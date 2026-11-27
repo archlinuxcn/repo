@@ -4,5 +4,7 @@ build_prefix: extra-x86_64
 update_on:
   - source: aur
     aur: xscreensaver-arch-logo
+  - source: manual
+    manual: '2026-11-28'
 pre_build_script: aur_pre_build(maintainers=['Geballin','morgenstern'])
 post_build: aur_post_build
