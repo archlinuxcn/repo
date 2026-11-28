@@ -2,7 +2,7 @@
 
 # shellcheck shell=bash
 pkgname=zig-master-bin
-pkgver=0.18.0dev.1327+c851a1daa
+pkgver=0.18.0dev.1335+e73250965
 pkgrel=1
 pkgdesc="A general-purpose programming language and toolchain for maintaining robust, optimal, and reusable software (master release)"
 arch=('aarch64' 'armv7h' 'i686' 'loong64' 'powerpc64le' 'riscv64' 'x86_64')
@@ -17,20 +17,20 @@ options=('!strip')
 _master_version=${pkgver/dev/-dev}
 
 source_aarch64=("https://ziglang.org/builds/zig-aarch64-linux-${_master_version}.tar.xz" "https://ziglang.org/builds/zig-aarch64-linux-${_master_version}.tar.xz.minisig")
-sha256sums_aarch64=('8871fa804924dc7e81ecfd4f8ad4b9c820f0f6a87e503424526fb539bf71f9a2'
-                    '169d882778af24996f36f8d5a125103e73cdc9bfccaa58d1ef06f11ba41fbcf1')
-sha256sums_armv7h=('9b5049c61395efcc63312b466447b3d33dcdac90c10e4406d62d33c1c5441b4c'
-                   'f3bfbd0bc189769af4d74c095e7746b8c489b6e120bbb4da028c0cb737f856ad')
-sha256sums_i686=('9ff2d7b5c184469135c6be2dedbf14e4b44db766ac9cfb3f87577ced9c289b80'
-                 'e0a30ae2b383b87bd4361110670456789ad31cb18d15c261962ff6709f07b86a')
-sha256sums_loong64=('ceee53c5e8d06822a7615718eecc3519365932ee49d947598a6dee41d0e4bf4a'
-                    '0d853e988b6aa1fc5978fbd668a0681c13daf478d1ec144ea0e5eb5312b8619d')
-sha256sums_powerpc64le=('136be0a916e13b36c1f0fadd591de2be2f1cbd18f573b21acc743da574234c72'
-                        '86d467719f57faaf99bcbc244390b96f3451f7ecbce1684800b4cc3798c26da7')
-sha256sums_riscv64=('11eb26760347d53cfbc38b5d6c5ddd83b87725bb1eb7b16b219243a10437d795'
-                    'ad1cbe021574b1724601880863937ae3fc2a8a3816b9323392b608d784f08483')
-sha256sums_x86_64=('26bd4ab8263e268b45c00ed92eb678b1efef8fec50e148c6dd22821152cda522'
-                   'bcf55524c719101c7fc11297bb820ee6abbc82cb46568d3db2d3bbadae2c02c2')
+sha256sums_aarch64=('9e40d99998bc9087e6424906519cb3ccd65e1ee3e7e977b0087da53da0d932b4'
+                    '8e5b4f27dfaf283cea40351e32582651f3ca938c1ead8b7e924275e49d5cdaa0')
+sha256sums_armv7h=('1eeeb97ed69150e818cc4ef80e93db21f7922c3ed1ae319bcc15e7a1ac86da5c'
+                   '1113bd165212e330229fe9710c704301e27c7dc0b746e9c9b184370d5ac209c4')
+sha256sums_i686=('65cc174b443cee0c668fb2da5e0993235bdcb5808fe4b5e7ca1cf908ef246099'
+                 '6f9bc70e5f3f401a0384c44f825b9831a63ee4d995324292782aa739ee902b9f')
+sha256sums_loong64=('3a5287d3b051e63050616fc26841461e42ff9dc7f10a55e86c972841b509647a'
+                    'e6cf933ffa041b7feb0fe946629c7beb8ea5475b14e5321958db414ffbcadee1')
+sha256sums_powerpc64le=('7bde424778b7141de5dda89b3c6884e3c359ea7a245d04de2ae277f04891ead7'
+                        'a44c78599b6710012b7af74341fe069ea9fd0f07133993fb81742447cb2465a3')
+sha256sums_riscv64=('704a0f3a2e0d8a60b094cfd02ca9caa2fd62ab7a9b7337063e2722bcb9949d3c'
+                    '42bd2fbcdd89ac97b75b88dc9d12675322a00ace62fda89fa740ee474febd9a7')
+sha256sums_x86_64=('b25ebc8e9ab68256968f8cf152116cd7549abc7bf8222a1ba53b0e408bc14598'
+                   '9af93158ebc29965892e62033ab46e2639d2e5ee0c8f73b86b120b57c0541806')
 source_armv7h=("https://ziglang.org/builds/zig-arm-linux-${_master_version}.tar.xz" "https://ziglang.org/builds/zig-arm-linux-${_master_version}.tar.xz.minisig")
 source_i686=("https://ziglang.org/builds/zig-x86-linux-${_master_version}.tar.xz" "https://ziglang.org/builds/zig-x86-linux-${_master_version}.tar.xz.minisig")
 source_loong64=("https://ziglang.org/builds/zig-loongarch64-linux-${_master_version}.tar.xz" "https://ziglang.org/builds/zig-loongarch64-linux-${_master_version}.tar.xz.minisig")
