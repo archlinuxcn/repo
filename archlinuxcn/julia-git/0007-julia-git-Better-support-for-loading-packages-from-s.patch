@@ -1,28 +1,29 @@
-From 01f928a656a6f3861a72e5e099194c1b01acb749 Mon Sep 17 00:00:00 2001
+From 9898f08edbdab5d0cb89cbd42a35a358302e6c0b Mon Sep 17 00:00:00 2001
 From: Yichao Yu <yyc1992@gmail.com>
 Date: Fri, 15 Aug 2025 12:24:38 -0400
 Subject: [PATCH 7/9] [julia-git] Better support for loading packages from
  stdlib
 
 ---
- base/loading.jl | 4 ++++
- 1 file changed, 4 insertions(+)
+ base/loading.jl | 5 +++++
+ 1 file changed, 5 insertions(+)
 
 diff --git a/base/loading.jl b/base/loading.jl
-index 9d193119c2..27efc9b38a 100644
+index 20990b785a..3992ac84b2 100644
 --- a/base/loading.jl
 +++ b/base/loading.jl
-@@ -1298,6 +1298,10 @@ function explicit_manifest_entry_load_spec(manifest_file::String, pkg::PkgId, en
-             ispath(path) && return PkgLoadSpec(entry_path(abspath(path), pkg.name, entryfile), edition)
+@@ -1317,6 +1317,11 @@ function find_installed_tree(pkg::PkgId, hash::SHA1)
+             ispath(path) && return path
          end
      end
 +    mbypath = manifest_uuid_path(Sys.STDLIB, pkg)
 +    if mbypath isa String && isfile(mbypath)
 +        return mbypath
 +    end
-     # no depot contains the package, return missing to stop looking
-     return missing
++    # no depot contains the package, return nothinging to stop looking
+     return nothing
  end
+ 
 -- 
-2.55.0
+2.56.1
 
