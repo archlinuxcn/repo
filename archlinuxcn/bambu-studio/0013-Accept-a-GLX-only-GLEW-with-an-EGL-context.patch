@@ -1,0 +1,27 @@
+--- a/src/slic3r/GUI/OpenGLManager.cpp
++++ b/src/slic3r/GUI/OpenGLManager.cpp
+@@ -364,6 +364,12 @@
+     if (!m_gl_initialized) {
+         glewExperimental = GL_TRUE;
+         GLenum result = glewInit();
++        // A GLX-only GLEW returns GLEW_ERROR_NO_GLX_DISPLAY when the context
++        // is an EGL one, as wxGLCanvas creates with an EGL-enabled wxWidgets.
++        // It has loaded the GL functions by then and only failed to load the
++        // GLX extensions, which are not used.
++        if (result == GLEW_ERROR_NO_GLX_DISPLAY)
++            result = GLEW_OK;
+         if (result != GLEW_OK) {
+             BOOST_LOG_TRIVIAL(error) << "Unable to init glew library";
+             return false;
+--- a/src/slic3r/GUI/TextureImportDialog.cpp
++++ b/src/slic3r/GUI/TextureImportDialog.cpp
+@@ -4451,6 +4451,9 @@
+ 
+     glewExperimental = GL_TRUE;
+     GLenum err = glewInit();
++    // See OpenGLManager::init_gl().
++    if (err == GLEW_ERROR_NO_GLX_DISPLAY)
++        err = GLEW_OK;
+     if (err != GLEW_OK) {
+         BOOST_LOG_TRIVIAL(error) << "TexturePreviewCanvas: glewInit failed: "
+                                  << glewGetErrorString(err);

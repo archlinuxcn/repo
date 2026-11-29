@@ -1,0 +1,15 @@
+--- a/src/slic3r/GUI/BBLTopbar.cpp
++++ b/src/slic3r/GUI/BBLTopbar.cpp
+@@ -674,8 +674,11 @@
+ #ifdef __WXMSW__
+         ReleaseMouse();
+         ::PostMessage((HWND) m_frame->GetHandle(), WM_NCLBUTTONDOWN, HTCAPTION, MAKELPARAM(mouse_pos.x, mouse_pos.y));
+-        return;
+ #endif //  __WXMSW__
++        // The click is used to drag the window. Don't pass it on to
++        // wxAuiToolBar, which would capture the mouse again when it is on the
++        // title label.
++        return;
+     }
+ 
+     event.Skip();

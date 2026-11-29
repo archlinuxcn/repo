@@ -1,0 +1,11 @@
+--- a/src/slic3r/GUI/Widgets/ProgressDialog.cpp
++++ b/src/slic3r/GUI/Widgets/ProgressDialog.cpp
+@@ -968,7 +968,7 @@
+     //    m_block_right->SetPosition(wxPoint(PROGRESSDIALOG_GAUGE_SIZE.x - 2, 0));
+     //}
+ #endif
+-    wxWindow::DoSetSize(x, y, width, height, sizeFlags);
++    wxDialog::DoSetSize(x, y, width, height, sizeFlags);
+ }
+ 
+ void ProgressDialog::DisableOtherWindows()
