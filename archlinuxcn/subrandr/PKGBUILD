@@ -1,7 +1,7 @@
 # Maintainer: Coelacanthus <coelacanthus@archlinuxcn.org>
 
 pkgname=subrandr
-pkgver=1.4.0
+pkgver=1.5.0
 pkgrel=1
 pkgdesc="A subtitle rendering library which aims to render SRV3 (YouTube) subtitles and WebVTT subtitles accurately."
 url="https://github.com/afishhh/subrandr"
@@ -26,7 +26,7 @@ provides=(
 source=(
     "$pkgname-$pkgver.tar.gz::https://github.com/afishhh/subrandr/archive/refs/tags/v$pkgver.tar.gz"
 )
-b2sums=('eeec506f486b48851dbd8df278b5d5826b75745627059130401cb24ffd22b7c1f36c2d541c83777167a2ddefd629600c085733a32dae50e211912a24b402ac76')
+b2sums=('461fc1361dbbb60a35c7553b54efaa9cc7abcd66aa6a646ed6f21d71421ce53b0e96ce5254339ccca72856f4f4f7f17c2ab5238fe11da7738d5363a523cfa15d')
 
 prepare() {
     cd "$pkgname-$pkgver"
