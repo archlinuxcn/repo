@@ -1,7 +1,7 @@
 # Maintainer: Julien Virey <julien.virey+aur@gmail.com>
 
 pkgname=dnsglobe
-pkgver=0.5.0
+pkgver=0.5.1
 pkgrel=1
 pkgdesc="Global DNS propagation checker TUI"
 arch=('x86_64' 'aarch64')
@@ -11,7 +11,7 @@ depends=(glibc libgcc)
 makedepends=(cargo git)
 options=(!lto)
 source=($pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz)
-sha256sums=('6bbcf1204abeb556bc502956f37c4b43ae0e1400ae1ce4550fabd215eca05b69')
+sha256sums=('07702c476d0c959cc4a925809aab021dd6706333c8c4e807b4a8eec86e0e5d41')
 
 prepare() {
   cd "$pkgname-$pkgver"
