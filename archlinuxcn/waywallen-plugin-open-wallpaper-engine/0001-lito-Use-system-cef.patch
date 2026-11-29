@@ -47,4 +47,19 @@ index e78def3..7532b51 100644
      auto acquired_profile =
          weweb::CefProfileLease::acquire(derive_cache_dir(opts.workshop_id.as_str()));
      if (acquired_profile.is_err()) {
-
+diff --git a/src/Web/BrowserHelper.cpp b/src/Web/BrowserHelper.cpp
+index 79341db..dc891fb 100644
+--- a/src/Web/BrowserHelper.cpp
++++ b/src/Web/BrowserHelper.cpp
+@@ -928,10 +928,7 @@ public:
+     }
+ };
+ auto resources_dir() -> rstd::path::PathBuf {
+-    auto executable = rstd::fs::read_link("/proc/self/exe"_str);
+-    if (executable.is_err()) return {};
+-    auto parent = executable->as_path().parent();
+-    return parent ? rstd::path::PathBuf::from(*parent) : rstd::path::PathBuf {};
++    return rstd::path::PathBuf::from("/usr/lib/cef"_str);
+ }
+ auto resource_error(const rstd::path::PathBuf& directory) -> String {
+     if (directory.is_empty())
