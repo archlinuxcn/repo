@@ -1,7 +1,11 @@
 maintainers:
   - github: yuyichao
 
-post_build: aur_post_build
+post_build: git_pkgbuild_commit
 
+# The official package is x86_64 only, so this tracks it on both architectures
 update_on:
-  - source: aur
+  - source: archpkg
+    archpkg: rustdesk
+  - source: manual
+    manual: 1
