@@ -1,11 +1,11 @@
 # Maintainer: Leo LI <i@hardrain980.com>
-_raw_pkgver=02.09.01.70
+_raw_pkgver=02.09.02.62
 # OpenMeshCraft commit pinned by deps/OpenMeshCraft/OpenMeshCraft.cmake
 _omc_commit=0e8d12c3df54804393593ab5d86c05caa340cbee
 
 pkgname=bambu-studio
-pkgver=2.9.1.70
-pkgrel=8
+pkgver=2.9.2.62
+pkgrel=1
 pkgdesc="PC Software for BambuLab and other 3D printers"
 arch=('aarch64' 'x86_64')
 url="https://github.com/bambulab/BambuStudio"
@@ -48,22 +48,22 @@ source=(
   "OpenMeshCraft-$_omc_commit.tar.gz::https://github.com/bambulab/OpenMeshCraft/archive/$_omc_commit.tar.gz"
   'openmeshcraft-system-deps.patch'
 )
-sha256sums=('39175631bcd01e942e0936fd3610a9c4bd43b5920768eda0bb365b00985537b0'
+sha256sums=('0c6b27d302ddb70fb34d3bd7e81aca001952a859945392978527672b82e12112'
             '06137b1a4034f23fb5e55f9f291a30b28ed48c8d019982f53d182b4232d2cb41'
-            'c573fafdcad32fc6fd03e6ee6643d71629df9f76e04ca7fc62985cf34b6a9df7'
-            'd5f91214e96417e42ea89249be33e789eee1b1ea3ddd09ff2df89a1833506e4e'
-            '488b31075f11052822986c96b7af6862c7557ae1ba30b0844b4f3552b18a769a'
-            'b4e18468a8f1fd34782864acb22efaf7f3d9a88cfd1b80ac5bcac882616efe84'
+            '8c5bbec0d2695d9d45b32fa77567b4293efe5e93a204c2a22bae10313b4b7352'
+            '2d932dfa00bc41cde4ec0cb3dde4f12ec31ab6931fe3344bef8d66ae14813c13'
+            '36f67e7990f3506bbdb022df8706353f5e3ae0fbd980c9de4266b7340fdd8871'
+            '4742a5dd139566cb2f35137d11ce53d0207d198c8d5ad8ee16d0915272d92eb3'
             '97b9d618ac22aa00231c9568e899fcefed56882d6a9c7fbf56abd6e683009af7'
-            'bb5393d023abd4c4d41209518eea58d02beeed98b418bc238e9997bf65670aaa'
+            '3c1171059ab0cee5ba45842b5bef3bd77ed5025df9e934147f339f3848d1765a'
             'e3d1fa28eddd753c7b7846cd2a34abc0c918d5a1a770225f4f45bf8c8a4bf4b9'
-            '89f2e89017903359f9ddc58c9def5a9c80623aefc9b229a5ffe4c6e08b153e5e'
-            'a59eb4e4e22d13025e72a35bd8601517a0230f6735789cc98bbd47581003d797'
-            'fdba65341c300f6b08f1eeb1d9e017621a70c9db451d512e14656f30e571decc'
+            '4a9ee17f53165bd4211f4a4c2bc8f80f8d714b53f06da252795e97a103c4d78e'
+            'b2fe7d5d6d94088d0abdaa99bf3c000e61ef9396839835f29eda4187e8697acd'
+            '4bd7a2a34e1b7855fea4c5580e64799fe4d47a43efe682051fd222a9d57d93a6'
             '5ff5c090875914a3272ae79ae947216a20a9068fb2e7d41e8f8e16f9fbd2fa79'
-            'edddfe8edf33cefc99d49a72af1d0b133d1c91797f7170489c8b38583551ea15'
-            '3472f950ff48c2e111906f1e668989efdd8d5f8272cae0a2884cc1f8b8a3b67e'
-            '8ddaa550f34a11ac1a3a97f17e306812592cdea401519cb00e536868bdd552bd'
+            'ca292d25a8fb8b9eaf0704e9b5abfea6b37e979d6b094d6226acb656edabd718'
+            '10a4d22971bc14102502c711d05262445463662e039f35ac3a39480f24bbd823'
+            '6f5df43b398300297568ea7d798385376bbb8287553915cbd723a6316d11e1eb'
             'baf1f5a16daf33779eb93e54955c0cf52f1bb8a5e5c12a19c641aa545b2d9253'
             'b8978c9258b400b101ca6828633f9a76dfef3dd3f776da80d57e15760a48a207'
             'ea7442716608a58c53f8e8dc3b72d97e3635885088b7f6b2e3c9228e05485b69')
@@ -90,6 +90,8 @@ prepare() {
   # OpenMeshCraft is set up the same way as the PATCH_COMMAND in
   # deps/OpenMeshCraft/OpenMeshCraft.cmake, except that the submodules it
   # would fill in come from the system and {fmt} is replaced by std::format.
+  # The recipe's patches are applied with patch instead of git apply, which
+  # skips files when run inside another git work tree.
   local recipe="$srcdir/BambuStudio-$_raw_pkgver/deps/OpenMeshCraft"
   if ! grep -q "OpenMeshCraft/archive/$_omc_commit\.zip" "$recipe/OpenMeshCraft.cmake"; then
     echo "Bambu Studio $_raw_pkgver does not use OpenMeshCraft $_omc_commit" >&2
@@ -107,6 +109,10 @@ prepare() {
     return 1
   fi
   patch -Np1 < ../openmeshcraft-system-deps.patch
+  local omc_patch
+  for omc_patch in "$recipe"/0*.patch; do
+    patch -Np1 -l < "$omc_patch"
+  done
 }
 
 _build_openmeshcraft() {

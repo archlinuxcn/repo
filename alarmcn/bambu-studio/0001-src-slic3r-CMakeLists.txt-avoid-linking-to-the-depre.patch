@@ -9,10 +9,10 @@ Subject: [PATCH] src/slic3r/CMakeLists.txt: avoid linking to the deprecated
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/src/slic3r/CMakeLists.txt b/src/slic3r/CMakeLists.txt
-index 8a707348d..e01206213 100644
+index 3283d26..7eaab71 100644
 --- a/src/slic3r/CMakeLists.txt
 +++ b/src/slic3r/CMakeLists.txt
-@@ -890,7 +890,7 @@ elseif (CMAKE_SYSTEM_NAME STREQUAL "Linux")
+@@ -904,7 +904,7 @@ elseif (CMAKE_SYSTEM_NAME STREQUAL "Linux")
      FIND_LIBRARY(WAYLAND_EGL_LIBRARIES    NAMES wayland-egl)
      FIND_LIBRARY(WAYLAND_CLIENT_LIBRARIES NAMES wayland-client)
      find_package(CURL REQUIRED)

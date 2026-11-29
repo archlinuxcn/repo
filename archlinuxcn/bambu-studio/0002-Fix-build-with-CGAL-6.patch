@@ -93,7 +93,7 @@
          const IntersectingElement *ie_t = vert_shape_map[mesh.target(hi)];
 --- a/src/libslic3r/MeshBoolean.cpp
 +++ b/src/libslic3r/MeshBoolean.cpp
-@@ -23,6 +23,7 @@
+@@ -25,6 +25,7 @@
  // BBS: for segment
  #include <CGAL/mesh_segmentation.h>
  #include <CGAL/property_map.h>
@@ -101,7 +101,7 @@
  #include <CGAL/boost/graph/copy_face_graph.h>
  #include <CGAL/boost/graph/Face_filtered_graph.h>
  // BBS: for boolean using mcut
-@@ -333,7 +334,7 @@
+@@ -335,7 +336,7 @@
          typedef boost::graph_traits<_EpicMesh>::halfedge_descriptor      halfedge_descriptor;
          typedef boost::graph_traits<_EpicMesh>::vertex_descriptor        vertex_descriptor;
          std::vector<halfedge_descriptor> border_cycles;

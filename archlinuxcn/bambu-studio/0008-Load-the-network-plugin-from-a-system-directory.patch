@@ -1,6 +1,6 @@
 --- a/src/slic3r/CMakeLists.txt
 +++ b/src/slic3r/CMakeLists.txt
-@@ -990,3 +990,10 @@
+@@ -1004,3 +1004,10 @@
  
  # Add a definition so that we can tell we are compiling slic3r.
  target_compile_definitions(libslic3r_gui PRIVATE SLIC3R_CURRENTLY_COMPILING_GUI_MODULE)
@@ -13,7 +13,7 @@
 +endif ()
 --- a/src/slic3r/GUI/GUI_App.cpp
 +++ b/src/slic3r/GUI/GUI_App.cpp
-@@ -3898,12 +3898,22 @@
+@@ -4107,12 +4107,22 @@
  {
      int  load_agent_dll       = Slic3r::NetworkAgent::initialize_network_module(false, !app_config->get_bool("ignore_module_cert"));
      bool create_network_agent = false;
@@ -36,7 +36,7 @@
              if (!bambu_source) {
                  BOOST_LOG_TRIVIAL(info) << "can not get bambu source module!";
                  m_networking_compatible = false;
-@@ -3921,6 +3931,13 @@
+@@ -4130,6 +4140,13 @@
                  try_backup = false;
                  goto __retry;
              }
@@ -50,7 +50,7 @@
              BOOST_LOG_TRIVIAL(info) << "version dismatch, need upload network module";
              if (app_config->get("installed_networking") == "1") {
                  m_networking_need_update = true;
-@@ -3928,6 +3945,11 @@
+@@ -4137,6 +4154,11 @@
          }
      } else {
          BOOST_LOG_TRIVIAL(info) << "load dll failed";
@@ -64,7 +64,7 @@
              m_networking_need_update = true;
 --- a/src/slic3r/GUI/WebGuideDialog.cpp
 +++ b/src/slic3r/GUI/WebGuideDialog.cpp
-@@ -1446,7 +1446,10 @@
+@@ -1468,7 +1468,10 @@
          m_Region = wxGetApp().app_config->get("region");
          m_ProfileJson["region"] = m_Region;
  
@@ -78,7 +78,7 @@
      }
 --- a/src/slic3r/Utils/NetworkAgent.cpp
 +++ b/src/slic3r/Utils/NetworkAgent.cpp
-@@ -27,6 +27,17 @@
+@@ -39,6 +39,17 @@
  static void* networking_module = NULL;
  static void* source_module = NULL;
  #endif
@@ -96,7 +96,7 @@
  
  
  func_check_debug_consistent         NetworkAgent::check_debug_consistent_ptr = nullptr;
-@@ -202,15 +213,24 @@
+@@ -212,15 +223,24 @@
  }
  
  
@@ -126,7 +126,7 @@
          plugin_folder = plugin_folder/"backup";
      }
      std::optional<SignerSummary> self_cert_summary, module_cert_summary;
-@@ -297,6 +317,7 @@
+@@ -302,6 +322,7 @@
          return -1;
      }
      BOOST_LOG_TRIVIAL(info) << boost::format("successfully loaded library, using_backup %1%, module %2%")%using_backup %networking_module;
@@ -134,7 +134,7 @@
  
      // load file transfer interface
      InitFTModule(networking_module);
-@@ -459,6 +480,7 @@
+@@ -464,6 +485,7 @@
          source_module = NULL;
      }
  #endif
@@ -142,7 +142,7 @@
  
      check_debug_consistent_ptr        =  nullptr;
      get_version_ptr                   =  nullptr;
-@@ -596,9 +618,7 @@
+@@ -601,9 +623,7 @@
  
      //int ret = -1;
      std::string library;
@@ -151,8 +151,8 @@
 -    auto plugin_folder = data_dir_path / "plugins";
 +    auto plugin_folder = get_plugin_folder();
  #if defined(_MSC_VER) || defined(_WIN32)
-     wchar_t lib_wstr[128];
- 
+     //goto load bambu source
+     library = plugin_folder.string() + "/" + std::string(BAMBU_SOURCE_LIBRARY) + ".dll";
 --- a/src/slic3r/Utils/NetworkAgent.hpp
 +++ b/src/slic3r/Utils/NetworkAgent.hpp
 @@ -146,7 +146,7 @@

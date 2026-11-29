@@ -1,6 +1,6 @@
 --- a/src/slic3r/GUI/BBLTopbar.cpp
 +++ b/src/slic3r/GUI/BBLTopbar.cpp
-@@ -674,8 +674,11 @@
+@@ -690,8 +690,11 @@
  #ifdef __WXMSW__
          ReleaseMouse();
          ::PostMessage((HWND) m_frame->GetHandle(), WM_NCLBUTTONDOWN, HTCAPTION, MAKELPARAM(mouse_pos.x, mouse_pos.y));

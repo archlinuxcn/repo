@@ -25,7 +25,7 @@
          throw Slic3r::PlaceholderParserError(L("Failed processing of the filename_format template.") + "\n" + err.what());
 --- a/src/libslic3r/utils.cpp
 +++ b/src/libslic3r/utils.cpp
-@@ -685,7 +685,7 @@
+@@ -686,7 +686,7 @@
  	// That may happen when copying on some exotic file system, for example Linux on Chrome.
  	copy_file_linux(source, target, ec);
  #else // __linux__
@@ -73,7 +73,7 @@
              boost::system::error_code ec;
 -            if (!fs::copy_file(src_bfs_path, fs::path(dir_path.ToStdWstring()), fs::copy_option::overwrite_if_exists, ec)) continue;
 +            if (!fs::copy_file(src_bfs_path, fs::path(dir_path.ToStdWstring()), fs::copy_options::overwrite_existing, ec)) continue;
-             Slic3r::put_other_changes();
+             wxGetApp().plater()->mark_project_dirty();
  
              // add in file list
 --- a/src/slic3r/GUI/AuxiliaryDataViewModel.cpp
@@ -101,7 +101,7 @@
  #else
  #include <sys/ipc.h>
  #include <sys/shm.h>
-@@ -1447,7 +1447,7 @@
+@@ -1476,7 +1476,7 @@
          std::vector<std::string> configss;
          boost::algorithm::split(configss, configs, boost::algorithm::is_any_of("\r\n"));
          configss.erase(std::remove(configss.begin(), configss.end(), std::string()), configss.end());
@@ -110,7 +110,7 @@
          boost::filesystem::path start_dir(boost::filesystem::path(data_dir()) / "plugins");
  #ifdef __WXMSW__
          auto plugins_dir = boost::nowide::widen(data_dir()) + L"\\plugins\\";
-@@ -1455,19 +1455,19 @@
+@@ -1484,19 +1484,19 @@
              auto file_dll  = tools_dir + dll;
              auto file_dll2 = plugins_dir + dll;
              if (!boost::filesystem::exists(file_dll) || boost::filesystem::last_write_time(file_dll) != boost::filesystem::last_write_time(file_dll2))
