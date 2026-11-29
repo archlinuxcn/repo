@@ -19,5 +19,7 @@ update_on:
     use_latest_release: true
     include_prereleases: false
     prefix: v
+  # Rebuild when OpenSSL changes its soname
+  - alias: libcrypto
   - source: manual
     manual: 2
