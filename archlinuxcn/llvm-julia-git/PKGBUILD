@@ -2,7 +2,7 @@
 # Contributor: Jan "heftig" Steffens <jan.steffens@gmail.com>
 
 pkgname=(llvm-julia-git llvm-libs-julia-git)
-pkgver=23.1.4
+pkgver=23.1.5
 pkgrel=1
 _archcn_rel=0
 _versioned_llvm=
@@ -17,7 +17,7 @@ makedepends=('cmake' 'ninja' 'zlib' 'zstd' 'libffi' 'libedit' 'ncurses'
 options=('staticlibs' '!strip' '!lto')
 source=(https://github.com/yuyichao/llvm-project/archive/refs/tags/archcn-$pkgver-$_archcn_rel.tar.gz)
 repodir=llvm-project-archcn-$pkgver-$_archcn_rel
-sha256sums=('3cd8e61340eaa1090dfe487f4b9f2a1092978f4435990c3107e979a29427142b')
+sha256sums=('7eaec8d11a51ccd055f28118d4bfb9a7c3920e52ae81decbe18ecce8d3ca7c9b')
 
 if [[ -z $_versioned_llvm ]]; then
   _llvm_prefix=/usr
