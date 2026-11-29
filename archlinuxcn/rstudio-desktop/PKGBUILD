@@ -6,24 +6,25 @@
 # https://github.com/rstudio/rstudio
 
 ## options
-: ${_gwt_version:=2.13.1-montauk-daisy}
+: ${_gwt_version:=2.13.1-montauk-daisy-4}
 : ${_java_version:=17}
 : ${_mathjax_version:=2.7.9}
 : ${_node_version:=25}
 : ${_pandoc_version:=current}
+: ${_rig_version:=0.11.0}
 : ${_soci_version:=4.0.3}
 
 : ${_quarto_branch:=release/rstudio-cranberry-hibiscus}
 : ${_quarto:=false}
 
 # dependencies/common/install-copilot-language-server
-: ${_copilot_version:=1.551.2}
+: ${_copilot_version:=1.555.7}
 
-: ${_commit:=0b06695c24e10f6de6b9166c35ae24804c21f95f}
+: ${_commit:=89da039685c00351300e398e01e286111e5b99d3}
 
 _pkgname="rstudio-desktop"
 pkgname="$_pkgname"
-pkgver=2026.10.1.239
+pkgver=2026.11.1.204
 pkgrel=1
 pkgdesc="A powerful and productive integrated development environment (IDE) for R programming language"
 url="https://github.com/rstudio/rstudio"
@@ -56,7 +57,7 @@ makedepends=(
   'libcups'
   'ninja'
   'nvm'
-  'openssl'
+  'openssl-3'
   'pam'
   'postgresql-libs'
   'python'
@@ -97,6 +98,7 @@ source=(
   "quarto"::"git+https://github.com/quarto-dev/quarto.git#branch=${_quarto_branch}"
 
   "https://rstudio-buildtools.s3.us-east-1.amazonaws.com/gwt/gwt-${_gwt_version}.$_pkgext"
+  "rig-$_rig_version.$_pkgext"::"https://github.com/r-lib/rig/releases/download/v${_rig_version}/rig-linux-x86_64-${_rig_version}.$_pkgext"
   "soci-$_soci_version.$_pkgext"::"https://github.com/SOCI/soci/archive/refs/tags/v$_soci_version.$_pkgext"
   "$_pkgsrc_mathjax.$_pkgext"::"https://github.com/mathjax/MathJax/archive/refs/tags/$_mathjax_version.$_pkgext"
 
@@ -106,7 +108,8 @@ source=(
 sha256sums=(
   'SKIP'
   'SKIP'
-  '0bcd8b33d2be7136a1b119e818f47b7930ffa9ec5a0564a5211f44bfeade8a3e'
+  'ca7a8469a866fe193d4f51709fbc0a7a2a416b0850d6cae1aaa9f7838786b518'
+  '27e063df84b6dadb325fa96d13951676b44b69103bb4237b061518fbf564fcf1'
   '4b1ff9c8545c5d802fbe06ee6cd2886630e5c03bf740e269bb625b45cf934928'
   'c9167279c87da044f2ff910ad573a02ce90354cb59440ae568eb86e1630f65df'
   'SKIP'
@@ -200,6 +203,10 @@ prepare() (
   # GWT
   mkdir -p common/gwtproject
   bsdtar -C common/gwtproject -xf "$srcdir/gwt-$_gwt_version.$_pkgext"
+
+  # rig
+  mkdir -p "rig/$_rig_version"
+  bsdtar -C "rig/$_rig_version" -xf "$srcdir/rig-$_rig_version.$_pkgext"
 )
 
 _build_soci() (
@@ -290,14 +297,6 @@ build() (
   export GIT_COMMIT="${_commit::7}"
   export PACKAGE_OS=$(uname -om)
 
-  # node-gyp or node have a bug that prevents building with "text file busy"
-  # if the kernel is too fast, so we have to disable IO_URING support. This
-  # is cleary a hack and needs to be removed as soon as possible
-  # nodejs/node#48444 is the necro bumped thread
-  # originally from docker
-  # https://github.com/nodejs/node/issues/48444
-  export UV_USE_IO_URING=0
-
   # -DCMAKE_INSTALL_PREFIX seems ignored for sub-dependencies,
   # which results as empty '/usr/local/bin' in package
   # Following override works for cmake >3.29
@@ -310,6 +309,11 @@ build() (
     -DCMAKE_BUILD_TYPE=None
     -DBUILD_TESTING=OFF
     -Wno-author
+
+    -DOPENSSL_ROOT_DIR=/usr
+    -DOPENSSL_INCLUDE_DIR=/usr/include/openssl-3
+    -DOPENSSL_SSL_LIBRARY=/usr/lib/openssl-3/libssl.so
+    -DOPENSSL_CRYPTO_LIBRARY=/usr/lib/openssl-3/libcrypto.so
 
     -DQUARTO_ENABLED=${_quarto}
     -DRSTUDIO_DISABLE_CHECK_FOR_UPDATES=ON
