@@ -1,7 +1,7 @@
 # AArch64 Apple Silicon (Asahi Linux)
 # Maintainer: Janne Grunau <j@jannau.net>
 
-pkgver=7.3.4.asahi2
+pkgver=7.3.6.asahi1
 pkgrel=1
 
 [[ $pkgver =~ ([.0-9]+)\.asahi([0-9]+) ]]
@@ -27,9 +27,9 @@ source=(
   https://github.com/AsahiLinux/linux/archive/${_commit_id}.tar.gz
   config         # the main kernel config file
 )
-sha256sums=('726c1ba2a9e0ba2481f2e73372d5d3849d41a3478f2580d92af66b3fe7722401'
+sha256sums=('3925ff8bf27a3a959e55dbc0ee9b1e0b50e9d45eb51dafbb701e2f60e929e576'
             'bb38f95bdabffd11b7a803f5bb31adfad1a73d8febfd6dbae0e4164c3af176be')
-b2sums=('0ad7b7d43ba9bcaa6c1a43e3ef61ff5f98f636afa941583609c93e86d749acbded844f8aa0d172bc11b44495d800b1bba73603604c50c722d809be69df0efb83'
+b2sums=('9a938b8716019c53982df6f7ec164041815134b05be708e498314039dfbb1e00b7cddbb65bc3cac678d68d25d4581171da9c5cd25a975564888a6bb8b628d92c'
         'e0dbf4ea9ae49d9a15241722d21065d27429a7f772d69af86af12578e1efeab642181f0443f6ac68f78b7f02520a0634518dfb4e669705163e18a3f18d2b762b')
 export KBUILD_BUILD_HOST=archlinux
 export KBUILD_BUILD_USER=$pkgbase
