@@ -45,9 +45,11 @@ checkdepends=()
 
 source=(
 	"git+https://github.com/oyzzo/camodet.git"
+	opencv5.patch
 )
 
-sha256sums=('SKIP')
+sha256sums=('SKIP'
+            '9bbc751ec62f4ab442d4e7a4ce1cc91b35cd3e4f4406b166bd668695d9eefb41')
 
 function pkgver() {
 	cd "${srcdir}/camodet"
@@ -57,8 +59,9 @@ function pkgver() {
 
 function prepare() {
 	cd camodet
-	sed -i '1i #include <opencv2/imgproc.hpp>' camodet.cpp
-	sed -i 's/\bcontourArea\b/cv::contourArea/g' camodet.cpp
+	#sed -i '1i #include <opencv2/imgproc.hpp>' camodet.cpp
+	#sed -i 's/\bcontourArea\b/cv::contourArea/g' camodet.cpp
+	patch -Np1 < ../opencv5.patch
 }
 
 function build() {
