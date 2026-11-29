@@ -45,6 +45,7 @@ source=(
   '0013-Accept-a-GLX-only-GLEW-with-an-EGL-context.patch'
   '0014-Do-not-capture-the-mouse-twice-in-the-topbar.patch'
   '0015-Use-the-dialog-DoSetSize-in-ProgressDialog.patch'
+  '0016-Paint-the-nozzle-rack-panel-background-itself.patch'
   "OpenMeshCraft-$_omc_commit.tar.gz::https://github.com/bambulab/OpenMeshCraft/archive/$_omc_commit.tar.gz"
   'openmeshcraft-system-deps.patch'
 )
@@ -65,6 +66,7 @@ sha256sums=('0c6b27d302ddb70fb34d3bd7e81aca001952a859945392978527672b82e12112'
             '10a4d22971bc14102502c711d05262445463662e039f35ac3a39480f24bbd823'
             '6f5df43b398300297568ea7d798385376bbb8287553915cbd723a6316d11e1eb'
             'baf1f5a16daf33779eb93e54955c0cf52f1bb8a5e5c12a19c641aa545b2d9253'
+            '5ffd9f1f3049f09336f609b1e1827e164f67fb99fbe7a642a06ae13331bdcd3c'
             'b8978c9258b400b101ca6828633f9a76dfef3dd3f776da80d57e15760a48a207'
             'ea7442716608a58c53f8e8dc3b72d97e3635885088b7f6b2e3c9228e05485b69')
 
@@ -84,6 +86,7 @@ prepare() {
   patch -Np1 -d BambuStudio-$_raw_pkgver < 0013-Accept-a-GLX-only-GLEW-with-an-EGL-context.patch
   patch -Np1 -d BambuStudio-$_raw_pkgver < 0014-Do-not-capture-the-mouse-twice-in-the-topbar.patch
   patch -Np1 -d BambuStudio-$_raw_pkgver < 0015-Use-the-dialog-DoSetSize-in-ProgressDialog.patch
+  patch -Np1 -d BambuStudio-$_raw_pkgver < 0016-Paint-the-nozzle-rack-panel-background-itself.patch
 
   mkdir -p BambuStudio-$_raw_pkgver/build
 
