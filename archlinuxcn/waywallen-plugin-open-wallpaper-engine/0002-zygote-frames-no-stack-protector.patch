@@ -1,28 +1,8 @@
---- a/src/Web/BrowserHost.cpp	2026-11-15 01:11:01.003916609 +0800
-+++ b/src/Web/BrowserHost.cpp	2026-11-15 01:36:03.749069217 +0800
-@@ -167,7 +167,7 @@
-     if (! Shutdown()) rstd::panic("BrowserHost destroyed before browser close completed");
- }
- 
--int BrowserHost::RunOrExitIfHelper(int argc, char** argv) {
-+[[gnu::no_stack_protector]] int BrowserHost::RunOrExitIfHelper(int argc, char** argv) {
-     impl_->saved_argc = argc;
-     impl_->saved_argv = argv;
- #if __is_target_os(macos)
---- a/src/Web/BrowserHost.cppm	2026-11-15 01:11:00.995625606 +0800
-+++ b/src/Web/BrowserHost.cppm	2026-11-15 01:36:03.748856587 +0800
-@@ -43,7 +43,7 @@
-     BrowserHost(const BrowserHost&)            = delete;
-     BrowserHost& operator=(const BrowserHost&) = delete;
- 
--    int  RunOrExitIfHelper(int argc, char** argv);
-+    [[gnu::no_stack_protector]] int RunOrExitIfHelper(int argc, char** argv);
-     bool Init(const InitOptions& opts);
- 
-     void SetAcceleratedPaintCallback(Option<AcceleratedPaintCallback> cb);
---- a/waywallen/WebRenderer/web_entry.cpp	2026-11-15 01:11:01.017391358 +0800
-+++ b/waywallen/WebRenderer/web_entry.cpp	2026-11-15 01:36:03.749531973 +0800
-@@ -519,7 +519,7 @@
+diff --git a/cli/web/src/waywallen.cpp b/cli/web/src/waywallen.cpp
+index 7532b51..da1225e 100644
+--- a/cli/web/src/waywallen.cpp
++++ b/cli/web/src/waywallen.cpp
+@@ -550,7 +550,7 @@ void reader_loop(HostState& s) {
  
  namespace waywallen
  {
@@ -31,12 +11,41 @@
      // Keep the profile leased through BrowserHost destruction and CEF shutdown.
      Option<weweb::CefProfileLease> profile;
      // CRITICAL: CEF re-execs this binary as helper procs. Must run
---- a/waywallen/WebRenderer/web_entry.cppm	2026-11-15 01:11:01.010481114 +0800
-+++ b/waywallen/WebRenderer/web_entry.cppm	2026-11-15 01:36:03.749217611 +0800
-@@ -2,5 +2,5 @@
+diff --git a/cli/web/src/waywallen.cppm b/cli/web/src/waywallen.cppm
+index 9c0d6a8..8d8f8e5 100644
+--- a/cli/web/src/waywallen.cppm
++++ b/cli/web/src/waywallen.cppm
+@@ -2,5 +2,5 @@ export module owe.cli.web.waywallen;
  
  export namespace waywallen
  {
 -int run(int argc, char** argv);
 +[[gnu::no_stack_protector]] int run(int argc, char** argv);
  }
+diff --git a/src/Web/BrowserHost.cpp b/src/Web/BrowserHost.cpp
+index 8d99993..4e7436e 100644
+--- a/src/Web/BrowserHost.cpp
++++ b/src/Web/BrowserHost.cpp
+@@ -168,7 +168,7 @@ BrowserHost::~BrowserHost() {
+     if (! Shutdown()) rstd::panic("BrowserHost destroyed before browser close completed");
+ }
+ 
+-int BrowserHost::RunOrExitIfHelper(int argc, char** argv) {
++[[gnu::no_stack_protector]] int BrowserHost::RunOrExitIfHelper(int argc, char** argv) {
+     impl_->saved_argc = argc;
+     impl_->saved_argv = argv;
+ #if __is_target_os(macos)
+diff --git a/src/Web/BrowserHost.cppm b/src/Web/BrowserHost.cppm
+index 4535e6b..7441a6e 100644
+--- a/src/Web/BrowserHost.cppm
++++ b/src/Web/BrowserHost.cppm
+@@ -50,7 +50,7 @@ public:
+     BrowserHost(const BrowserHost&)            = delete;
+     BrowserHost& operator=(const BrowserHost&) = delete;
+ 
+-    int  RunOrExitIfHelper(int argc, char** argv);
++    [[gnu::no_stack_protector]] int RunOrExitIfHelper(int argc, char** argv);
+     bool Init(const InitOptions& opts);
+ 
+     void SetAcceleratedPaintCallback(Option<AcceleratedPaintCallback> cb);
+
