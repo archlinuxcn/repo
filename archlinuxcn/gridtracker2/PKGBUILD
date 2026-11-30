@@ -1,7 +1,7 @@
 # Maintainer: Cryolitia <cryolitia at gmail dot com>
 
 pkgname=gridtracker2
-pkgver=2.261117.6
+pkgver=2.261129.0
 pkgrel=1
 pkgdesc="An Amateur Radio Companion"
 arch=('any')
@@ -12,7 +12,7 @@ depends=('electron' 'libxss' 'libappindicator-gtk3' 'libxtst' 'at-spi2-core' 'ut
 source=("https://gitlab.com/gridtracker.org/${pkgname}/-/archive/v${pkgver}/${pkgname}-v${pkgver}.tar.gz"
         "gridtracker2.desktop"
         "gridtracker2.sh")
-sha512sums=('db65702b211d1c5f1e03cb92d1081aa2b39fc01738539dcb3b18bf5a4f5a942e09595a92481967ffbec9fd34cbaa50c5d4ac78594c9f70579abf0a7c924a48c2'
+sha512sums=('52e076e861fcfb86bc92ceab54894147cefd41dc149d1da5789bd188bd3d177a170ff6ca690908246f2e5017652cad7b7135bcd528eefc64bb6290fa2db028c8'
             'd0b2a0aa0a1ef8826d594bfab433ce38bd2ba9c6db1fa290552e7cd72312d7de88fb5912b8a0459ba4a137251cc91fb1f981ffcf21d98234555d5fc59fca219f'
             '349837d334e216402c244f6cafda95bd4de4cec046a55d08989659ed064caeb0d9de7f3e492f1e85b3de584335c56509c1db72a85b32aacb231fb2fae989fa64')
 
