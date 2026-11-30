@@ -1,3 +1,14 @@
+--- a/src/slic3r/GUI/ExtraRenderers.cpp
++++ b/src/slic3r/GUI/ExtraRenderers.cpp
+@@ -321,7 +321,7 @@
+         c_editor->Append(_L("default"), *get_default_extruder_color_icon());
+ 
+     for (size_t i = 0; i < icons.size(); i++)
+-        c_editor->Append(wxString::Format("%d", i+1), *icons[i]);
++        c_editor->Append(wxString::Format("%d", int(i+1)), *icons[i]);
+ 
+     if (has_default_extruder && has_default_extruder())
+         c_editor->SetSelection(atoi(data.GetText().c_str()));
 --- a/src/slic3r/GUI/MainFrame.cpp
 +++ b/src/slic3r/GUI/MainFrame.cpp
 @@ -4285,7 +4285,7 @@
@@ -54,6 +65,17 @@
          }
  
  
+--- a/src/slic3r/GUI/SelectMachine.cpp
++++ b/src/slic3r/GUI/SelectMachine.cpp
+@@ -2796,7 +2796,7 @@
+             bool has_normal_msg = false;
+ 
+             for (size_t i = 0; i < confirm_text.size(); ++i) {
+-                confirm_text[i].text = wxString::Format("%d. %s", i + 1, confirm_text[i].text);
++                confirm_text[i].text = wxString::Format("%d. %s", int(i + 1), confirm_text[i].text);
+                 if (confirm_text[i].level == ConfirmBeforeSendInfo::InfoLevel::Warning)
+                     has_warning_msg = true;
+                 else
 --- a/src/slic3r/Utils/CalibUtils.cpp
 +++ b/src/slic3r/Utils/CalibUtils.cpp
 @@ -411,8 +411,8 @@
