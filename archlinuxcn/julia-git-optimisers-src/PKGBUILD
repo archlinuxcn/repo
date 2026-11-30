@@ -1,6 +1,6 @@
 pkgname=julia-git-optimisers-src
-pkgver=0.4.11
-_commit=4805a79183051049b6f658e7b0a93d014c0c7f99
+pkgver=0.4.13
+_commit=11ec5811d07a7a1cb2f32960248742065905f7a2
 pkgrel=1
 pkgdesc="Optimisers.jl"
 url="https://github.com/FluxML/Optimisers.jl.git"
@@ -9,7 +9,7 @@ license=('MIT')
 makedepends=(git julia-pkg-scripts)
 depends=(julia-git)
 source=("git+https://github.com/FluxML/Optimisers.jl.git#commit=$_commit")
-sha256sums=('d726f685d7adffa5d5f29d4ed22f3c0717391a5065477bda9e5985580fcf1cc7')
+sha256sums=('ad1080a3c12e335ffa2a5ad5187a8358fc4662b57625a46487a501af695bad9b')
 
 package() {
   cd Optimisers.jl
