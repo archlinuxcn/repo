@@ -1,6 +1,6 @@
 pkgname=julia-git-pixi_jll-src
-pkgver=0.76.2+0
-_commit=3335e1a5f50b6dc2712dd0cb4465b71c54b3879b
+pkgver=0.84.2+0
+_commit=c811c54606e82046538c7e70ecf1ed11d6af5d0c
 pkgrel=1
 pkgdesc="pixi_jll.jl"
 url="https://github.com/JuliaBinaryWrappers/pixi_jll.jl.git"
@@ -10,7 +10,7 @@ makedepends=(git julia-pkg-scripts pixi)
 depends=(julia-git)
 source=("git+https://github.com/JuliaBinaryWrappers/pixi_jll.jl.git#commit=$_commit"
         jll.toml)
-sha256sums=('032a0c2ad15157291d31c12c81107eb5e00e74c89bc2e04b9dcf63bd9b30c988'
+sha256sums=('2ab4369e7325f94fc62e08bdd077bde6dbf255d808e000ddedeb697729bd962a'
             'dfb387fc41549b83a54e73fb5fca1fbe6b566cc238546ffd8a7074420d0d4902')
 
 build() {
