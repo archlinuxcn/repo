@@ -1,6 +1,6 @@
 pkgname=julia-git-harfbuzz_jll-src
-pkgver=100.15001.0+0
-_commit=b13ce63eedb6dac4d24557dfa86df67140ecfd4c
+pkgver=100.15002.0+0
+_commit=cf6e352dd14916a3ae36fe894c38368685bafc77
 pkgrel=1
 pkgdesc="HarfBuzz_jll.jl"
 url="https://github.com/JuliaBinaryWrappers/HarfBuzz_jll.jl.git"
@@ -10,7 +10,7 @@ makedepends=(git julia-pkg-scripts)
 depends=(julia-git harfbuzz)
 source=("git+https://github.com/JuliaBinaryWrappers/HarfBuzz_jll.jl.git#commit=$_commit"
         jll.toml)
-sha256sums=('d46223dbcd53a682417ce04d31e6995b96a5054d09a06f0e97d2e9fad5c028a4'
+sha256sums=('268fe0e4f288a4e53e72fb482c32ca62471bad1d2735fc71b5be755240ac0b67'
             'bf34777870505abe405e19477efb6aab5d5ded74d63f9111b5c1ea7a7d15ea20')
 
 build() {
