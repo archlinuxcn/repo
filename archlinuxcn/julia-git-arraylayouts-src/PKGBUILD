@@ -1,6 +1,6 @@
 pkgname=julia-git-arraylayouts-src
-pkgver=1.16.0
-_commit=75a0bc97662ac38e57be3bb6e4d4ea62b380d4bc
+pkgver=1.16.1
+_commit=adcd970aed9aed53addd76cdc32b993a1cc07085
 pkgrel=1
 pkgdesc="ArrayLayouts.jl"
 url="https://github.com/JuliaLinearAlgebra/ArrayLayouts.jl.git"
@@ -9,7 +9,7 @@ license=('MIT')
 makedepends=(git julia-pkg-scripts)
 depends=(julia-git)
 source=("git+https://github.com/JuliaLinearAlgebra/ArrayLayouts.jl.git#commit=$_commit")
-sha256sums=('cee6a725288dd2bad42434641f212eb57c973a9f17557bd78e75c55a64f586a8')
+sha256sums=('51049c5dabeae14fce79ec8be989b438e6985e46ac4f1154696fc0ff82ad9b65')
 
 package() {
   cd ArrayLayouts.jl
