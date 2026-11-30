@@ -1,6 +1,6 @@
 pkgname=julia-git-sparsematrixcolorings-src
-pkgver=0.4.29
-_commit=dc88ffad71be74e30d3349f3fd18611062670354
+pkgver=0.4.30
+_commit=8c90b518d451eb032c3217d42ae2ce37ab8698e9
 pkgrel=1
 pkgdesc="SparseMatrixColorings.jl"
 url="https://github.com/gdalle/SparseMatrixColorings.jl.git"
@@ -9,7 +9,7 @@ license=('MIT')
 makedepends=(git julia-pkg-scripts)
 depends=(julia-git)
 source=("git+https://github.com/gdalle/SparseMatrixColorings.jl.git#commit=$_commit")
-sha256sums=('0d0023d038ee7d8f7199f44c809d861756fc8f99c503b78adb8ed4c36f539c42')
+sha256sums=('3704e102629eb680c46107cc5a0a4a71fdd8afa51502c3b2372230396d747724')
 
 package() {
   cd SparseMatrixColorings.jl
