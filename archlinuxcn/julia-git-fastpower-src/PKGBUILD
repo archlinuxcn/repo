@@ -1,6 +1,6 @@
 pkgname=julia-git-fastpower-src
-pkgver=1.5.1
-_commit=30feac22e8e7bd595aa9f604667e332b413f6059
+pkgver=1.5.2
+_commit=e8c7500b9b08316c9876f006fdac6624eef75be4
 pkgrel=1
 pkgdesc="FastPower.jl"
 url="https://github.com/SciML/FastPower.jl.git"
@@ -9,7 +9,7 @@ license=('MIT')
 makedepends=(git julia-pkg-scripts)
 depends=(julia-git)
 source=("git+https://github.com/SciML/FastPower.jl.git#commit=$_commit")
-sha256sums=('3974bd80fc9e5ed20e246e171b9fad1d12b7a021744d097552adca95a03f4c7e')
+sha256sums=('8367a94e591aafea0af212c177b6d8a74b04653282b7dfec6adafbdaff84efd0')
 
 package() {
   cd FastPower.jl
