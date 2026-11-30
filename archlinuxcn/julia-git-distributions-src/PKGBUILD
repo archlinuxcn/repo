@@ -1,6 +1,6 @@
 pkgname=julia-git-distributions-src
-pkgver=0.25.134
-_commit=d49950b0f0308f4bca8995bfa5ecddfe428f858b
+pkgver=0.25.135
+_commit=264883fdcb5057038d32a0cf143c3dee189da32c
 pkgrel=1
 pkgdesc="Distributions.jl"
 url="https://github.com/JuliaStats/Distributions.jl.git"
@@ -9,7 +9,7 @@ license=('MIT')
 makedepends=(git julia-pkg-scripts)
 depends=(julia-git)
 source=("git+https://github.com/JuliaStats/Distributions.jl.git#commit=$_commit")
-sha256sums=('1d5fe50c4057683963d317f7027cbf46a38158a5468cec67af517e52cf3fbd79')
+sha256sums=('ee48c5c12f6d065aaa3bcd041890d06c261f023d15f0031b69a988829040957d')
 
 package() {
   cd Distributions.jl
