@@ -1,6 +1,6 @@
 pkgname=julia-git-highs-src
-pkgver=1.26.1
-_commit=a6f10938f3b65e52a3801edefd7284460c3b53ce
+pkgver=1.27.0
+_commit=8d14a6bbb80ac9b7e441ecdc4653eb6f56cb877e
 pkgrel=1
 pkgdesc="HiGHS.jl"
 url="https://github.com/jump-dev/HiGHS.jl.git"
@@ -9,7 +9,7 @@ license=('MIT')
 makedepends=(git julia-pkg-scripts)
 depends=(julia-git)
 source=("git+https://github.com/jump-dev/HiGHS.jl.git#commit=$_commit")
-sha256sums=('41e47d998aed45798883aee82f12015bda028ffe2eee46f5333385734d3aa833')
+sha256sums=('7b446e7bb74de66144c77783f0dac06c716e97b2da6c14b65c7685c06902a895')
 
 package() {
   cd HiGHS.jl
