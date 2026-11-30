@@ -1,6 +1,6 @@
 pkgname=julia-git-highs_jll-src
-pkgver=1.15.1+3
-_commit=ce019041e02e1121b23cc6ab5ddd16e4ced49de7
+pkgver=1.16.0+0
+_commit=8f5ee46fcf385f70a06469b82a4099aeac73da25
 pkgrel=1
 pkgdesc="HiGHS_jll.jl"
 url="https://github.com/JuliaBinaryWrappers/HiGHS_jll.jl.git"
@@ -10,7 +10,7 @@ makedepends=(git julia-pkg-scripts)
 depends=(julia-git highs)
 source=("git+https://github.com/JuliaBinaryWrappers/HiGHS_jll.jl.git#commit=$_commit"
         jll.toml)
-sha256sums=('54b4bd9490288e1d2176bcba6510a8722a22b28c592b5619329d6a7c20c9ad76'
+sha256sums=('91db24ee3c03e6a58920f000476565837677384cc6c6028b8929ee473844f8cd'
             '195c0cdeed5e8e389b2de5d5bb8993fd871cbf89bb3d3eee00a575e1b34b3d16')
 
 build() {
