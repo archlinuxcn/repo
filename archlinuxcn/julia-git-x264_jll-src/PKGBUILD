@@ -1,7 +1,7 @@
 pkgname=julia-git-x264_jll-src
-pkgver=10164.0.1+0
-_commit=58e511a687b5eabd9f3de2df8eb655f0ad56c741
-pkgrel=4
+pkgver=10165.0.0+0
+_commit=262b6ea14e9c9555a2936693a38e98424e3d270e
+pkgrel=1
 pkgdesc="x264_jll.jl"
 url="https://github.com/JuliaBinaryWrappers/x264_jll.jl.git"
 arch=('any')
@@ -10,7 +10,7 @@ makedepends=(git julia-pkg-scripts)
 depends=(julia-git x264)
 source=("git+https://github.com/JuliaBinaryWrappers/x264_jll.jl.git#commit=$_commit"
         jll.toml)
-sha256sums=('4001fe27a23062c398021ec45285fe49110de96dec96d9a935f610408f74dccb'
+sha256sums=('ad64273ca259d9853a077e51658f31bfcec44009020ae99f5420fa177184b08b'
             '9d7290418a9752a3682a0d7ffba45a0519ec9e8d25b15cf6387bfbbff8b8481a')
 
 build() {
