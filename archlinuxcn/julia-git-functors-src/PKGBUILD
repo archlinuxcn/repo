@@ -1,6 +1,6 @@
 pkgname=julia-git-functors-src
-pkgver=0.5.4
-_commit=ea1c9bb7a67bfe19ea04d3aaa17b162e9e188066
+pkgver=0.5.5
+_commit=27b808854fa60920ee1f774d63b56e988b2572de
 pkgrel=1
 pkgdesc="Functors.jl"
 url="https://github.com/FluxML/Functors.jl.git"
@@ -9,7 +9,7 @@ license=('MIT')
 makedepends=(git julia-pkg-scripts)
 depends=(julia-git)
 source=("git+https://github.com/FluxML/Functors.jl.git#commit=$_commit")
-sha256sums=('de83a9517e79be7c19be272210b262d4c552eec20023cf6f11198e10933193ef')
+sha256sums=('584716697db913afdc879ea5b3ff612e9961450a149e466765c4b8a4de84ad39')
 
 package() {
   cd Functors.jl
