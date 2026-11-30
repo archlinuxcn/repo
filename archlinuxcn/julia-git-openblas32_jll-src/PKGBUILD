@@ -1,6 +1,6 @@
 pkgname=julia-git-openblas32_jll-src
-pkgver=0.3.34+1
-_commit=af525b0f58770fd46187a882b3d06b92063231d0
+pkgver=0.3.34+2
+_commit=4e192e8201a25e0f832ccc4b7cb6e2c01d279a26
 pkgrel=1
 pkgdesc="OpenBLAS32_jll.jl"
 url="https://github.com/JuliaBinaryWrappers/OpenBLAS32_jll.jl.git"
@@ -10,7 +10,7 @@ makedepends=(git julia-pkg-scripts)
 depends=(julia-git openblas)
 source=("git+https://github.com/JuliaBinaryWrappers/OpenBLAS32_jll.jl.git#commit=$_commit"
         jll.toml)
-sha256sums=('be9dc383b65ea87786dd51c4f4114245037889742e08b44fe6f4937055cdb7ef'
+sha256sums=('9e5ac4929685dcce5c80f202bcb5c1d5284f3c5a704d9f4b8b0c18033266e8d4'
             'd3589066d900fb9a24e34e3ded79f464ad01eae3dc5d359171ddffe1a49c1ed3')
 
 build() {
