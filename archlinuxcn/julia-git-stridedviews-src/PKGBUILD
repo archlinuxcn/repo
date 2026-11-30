@@ -1,6 +1,6 @@
 pkgname=julia-git-stridedviews-src
-pkgver=0.5.5
-_commit=8ec962beb2e35ceba38bc03e3c8a8f6b957cac98
+pkgver=0.5.8
+_commit=31251a0e98bddd0f0cb06b22c453c01dd445f9d7
 pkgrel=1
 pkgdesc="StridedViews.jl"
 url="https://github.com/Jutho/StridedViews.jl.git"
@@ -9,7 +9,7 @@ license=('MIT')
 makedepends=(git julia-pkg-scripts)
 depends=(julia-git)
 source=("git+https://github.com/Jutho/StridedViews.jl.git#commit=$_commit")
-sha256sums=('4345ac684dfa77120fc3296474885fcd77c8f041b4607ff0e9e58e0111bf908a')
+sha256sums=('9a168787a2f328e375fc731a10ed3db1e936282f0c1664b4ec7333ec564bcc32')
 
 prepare() {
   cd StridedViews.jl
