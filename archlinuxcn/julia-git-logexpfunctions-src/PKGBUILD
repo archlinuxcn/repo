@@ -1,6 +1,6 @@
 pkgname=julia-git-logexpfunctions-src
-pkgver=1.0.5
-_commit=d404e1f01e11e0f6fbf4db06c47e0f6a944a1e51
+pkgver=1.0.6
+_commit=f8d238c99d451aee64873ee2f84cbdaba2ff0773
 pkgrel=1
 pkgdesc="LogExpFunctions.jl"
 url="https://github.com/JuliaStats/LogExpFunctions.jl.git"
@@ -9,7 +9,7 @@ license=('MIT')
 makedepends=(git julia-pkg-scripts)
 depends=(julia-git)
 source=("git+https://github.com/JuliaStats/LogExpFunctions.jl.git#commit=$_commit")
-sha256sums=('f0431137816d0320969475d39a34062c501d854a1cd13eeaedb62d8b06b6be9a')
+sha256sums=('56aef7896b7cb8ebca43964f5996d9c8617503a99dbe18b5432c4e9b4640f1b1')
 
 package() {
   cd LogExpFunctions.jl
