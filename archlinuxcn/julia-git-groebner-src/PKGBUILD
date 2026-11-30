@@ -1,6 +1,6 @@
 pkgname=julia-git-groebner-src
-pkgver=0.10.11
-_commit=2d7d28845703782f49031804f3f897d7f8eb30cb
+pkgver=0.10.12
+_commit=0c34d0225a418197dd64208dee7afa8e50b157fa
 pkgrel=1
 pkgdesc="Groebner.jl"
 url="https://github.com/sumiya11/Groebner.jl.git"
@@ -9,7 +9,7 @@ license=('MIT')
 makedepends=(git julia-pkg-scripts)
 depends=(julia-git)
 source=("git+https://github.com/sumiya11/Groebner.jl.git#commit=$_commit")
-sha256sums=('f90a0b117538d7086a36b95f40db0a0f3be609608986f5fd13237ca6d992b2fe')
+sha256sums=('4f413d9126e13e8831657f799eb6946f3176381fb00f7fd8c04af3246aa904e5')
 
 package() {
   cd Groebner.jl
