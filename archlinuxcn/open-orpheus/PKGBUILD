@@ -28,11 +28,8 @@ makedepends=(
   'wasm-bindgen'
   'cargo-zigbuild'
 )
-# The native modules are cross-built with cargo-zigbuild, which uses zig's
-# clang as the C compiler. zig rejects makepkg's `-flto=auto` (added to
-# CFLAGS/CXXFLAGS/LDFLAGS when the `lto` option is on), which breaks the
-# bundled sqlite3 in libsqlite3-sys. Rust LTO (Cargo.toml [profile.release])
-# is unaffected by this makepkg option.
+# The cross toolchains used to build the native modules may reject makepkg's
+# -flto=auto. Rust LTO is configured separately in Cargo.toml.
 options=('!lto')
 source=(
   "$pkgname-$pkgver.tar.gz::https://github.com/YUCLing/open-orpheus/archive/refs/tags/v$pkgver.tar.gz"
@@ -53,22 +50,30 @@ prepare() {
 build() {
   cd "$pkgname-$pkgver"
 
-  # The wasm32 rust-lld used by the audio-effect module rejects
-  # `-Wl,--icf=safe`, which distro makepkg.conf files (e.g. CachyOS) inject
-  # via RUSTFLAGS. Drop it for the native-module build.
-  ORIGINAL_RUSTFLAGS="$RUSTFLAGS"
-  RUSTFLAGS="${RUSTFLAGS//-C link-arg=-Wl,--icf=safe/}"
-  RUSTFLAGS="${RUSTFLAGS//-Clink-arg=-Wl,--icf=safe/}"
-  export RUSTFLAGS
+  (
+    # The wasm32 linker rejects this flag from some makepkg configurations.
+    RUSTFLAGS="${RUSTFLAGS//-C link-arg=-Wl,--icf=safe/}"
+    RUSTFLAGS="${RUSTFLAGS//-Clink-arg=-Wl,--icf=safe/}"
+    export RUSTFLAGS
 
-  export CFLAGS="${CFLAGS//-mtune=generic/}"
-  export CXXFLAGS="${CXXFLAGS//-mtune=generic/}"
-
-  # Native modules (Rust napi + wasm) then the Forge package.
-  pnpm run build:modules
-
-  RUSTFLAGS="$ORIGINAL_RUSTFLAGS"
-  export RUSTFLAGS
+    # NAPI's Linux cross GCC rejects these flags when cc-rs compiles SQLite.
+    local flag
+    local -a supported_cflags=() supported_cxxflags=()
+    for flag in $CFLAGS; do
+      case "$flag" in
+      -mtune=generic | -fno-plt | -fstack-clash-protection | -fcf-protection | -fcf-protection=* | -ffile-prefix-map=*) continue ;;
+      esac
+      supported_cflags+=("$flag")
+    done
+    for flag in $CXXFLAGS; do
+      case "$flag" in
+      -mtune=generic | -fno-plt | -fstack-clash-protection | -fcf-protection | -fcf-protection=* | -ffile-prefix-map=*) continue ;;
+      esac
+      supported_cxxflags+=("$flag")
+    done
+    export CFLAGS="${supported_cflags[*]}" CXXFLAGS="${supported_cxxflags[*]}"
+    pnpm run build:modules
+  ) || return
 
   pnpm run package
 }
