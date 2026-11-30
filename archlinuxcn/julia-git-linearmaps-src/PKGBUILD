@@ -1,6 +1,6 @@
 pkgname=julia-git-linearmaps-src
-pkgver=3.11.4
-_commit=7a3190eb60be7a32d794bcee22255381f7565958
+pkgver=3.11.5
+_commit=14c36e34c2d1a10af2ee412159e938d0fdd9ecda
 pkgrel=1
 pkgdesc="LinearMaps.jl"
 url="https://github.com/JuliaLinearAlgebra/LinearMaps.jl.git"
@@ -9,7 +9,7 @@ license=('MIT')
 makedepends=(git julia-pkg-scripts)
 depends=(julia-git)
 source=("git+https://github.com/JuliaLinearAlgebra/LinearMaps.jl.git#commit=$_commit")
-sha256sums=('e0127dd0a0f25a72f5ead28baa5b69279cb22a131d216028d970a4f5edca8d50')
+sha256sums=('0d92f0b63a8d1795510fa3922152d9f460383920d7e797ac6e487be02ad0c48e')
 
 package() {
   cd LinearMaps.jl
