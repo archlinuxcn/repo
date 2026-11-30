@@ -1,6 +1,6 @@
 pkgname=julia-git-kernelabstractions-src
-pkgver=0.9.46
-_commit=20bf0b46b10b07fcf4da6f02b4e9724a09fe7597
+pkgver=0.9.48
+_commit=99bc44ff3c078fcb43f4cf6a832564ec0b1d8926
 pkgrel=1
 pkgdesc="KernelAbstractions.jl"
 url="https://github.com/JuliaGPU/KernelAbstractions.jl.git"
@@ -9,7 +9,7 @@ license=('MIT')
 makedepends=(git julia-pkg-scripts)
 depends=(julia-git)
 source=("git+https://github.com/JuliaGPU/KernelAbstractions.jl.git#commit=$_commit")
-sha256sums=('a343085f7a04579ad769dae051a9fa610a2237062bdb273d21863191335c533f')
+sha256sums=('ef85471dc59f1c4538bb52604687bbb5926067f796e8bd9d317f1e397deb3589')
 
 package() {
   cd KernelAbstractions.jl
