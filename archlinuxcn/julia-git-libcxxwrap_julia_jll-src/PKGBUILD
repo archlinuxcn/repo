@@ -1,6 +1,6 @@
 pkgname=julia-git-libcxxwrap_julia_jll-src
-pkgver=0.14.12+0
-_commit=d82e3a199d3b51470b42173d49b3a26886b10520
+pkgver=0.14.14+0
+_commit=36db68f69db11e59ae28452a580060b1ceb20ff6
 pkgrel=1
 pkgdesc="libcxxwrap_julia_jll.jl"
 url="https://github.com/JuliaBinaryWrappers/libcxxwrap_julia_jll.jl.git"
@@ -10,7 +10,7 @@ makedepends=(git julia-pkg-scripts)
 depends=(julia-git libcxxwrap_julia)
 source=("git+https://github.com/JuliaBinaryWrappers/libcxxwrap_julia_jll.jl.git#commit=$_commit"
         jll.toml)
-sha256sums=('148dbd909bf07ba9b64c697f57457ccd717efb1b473168915f823ecff17dff61'
+sha256sums=('ee58a577388d1f12c8905796ee01fc39c18e23bf610542e8ac4fb8055dabe587'
             '060d7eaf22c63514773d0d8d19f74a26f5d880032716a51e082d3603483d08d9')
 
 build() {
