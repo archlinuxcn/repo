@@ -1,6 +1,6 @@
 pkgname=julia-git-tulip-src
-pkgver=0.9.8
-_commit=5e3b51d1a4698441d60b3aee127a285fa19c3f14
+pkgver=0.9.9
+_commit=b6892e5bcb2267775b7954a3a21ab429d9b9c726
 pkgrel=1
 pkgdesc="Tulip.jl"
 url="https://github.com/ds4dm/Tulip.jl.git"
@@ -9,7 +9,7 @@ license=('MIT')
 makedepends=(git julia-pkg-scripts)
 depends=(julia-git)
 source=("git+https://github.com/ds4dm/Tulip.jl.git#commit=$_commit")
-sha256sums=('66ddf66038ef755b080397762f8b06fdf539b376e2e2eff638d32599b10a5061')
+sha256sums=('9dab9bed787df646fecc80bde40bb94c431e9215a0927fe41ce99fc888f7d77c')
 
 package() {
   cd Tulip.jl
