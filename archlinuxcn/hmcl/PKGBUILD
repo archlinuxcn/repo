@@ -5,7 +5,7 @@
 
 pkgname=hmcl
 _pkgname=HMCL
-pkgver=3.17.2
+pkgver=3.17.3
 _tag="v${pkgver}"
 pkgrel=1
 pkgdesc="A Minecraft Launcher which is multi-functional, cross-platform and popular"
@@ -20,7 +20,7 @@ source=("hmcl-launch-script"
         "${pkgname}-${pkgver}.tgz::${url}/archive/${_tag}.tar.gz")
 b2sums=('1de8eca922b01b9c4c6d9a173143f05b900fd6b12b1b27bae175948a43125619d0e14c82d704548f70539af13eb4fd9f7288749265949089c7d6a8fe9032d284'
         'c77f4a5103800f64b716e2593381f5a33dc2eb8264fd17f8832bb978b6e608acdaae0d3657f21e0caa77b68d9fb3e10ec25079e90ad29ae651a4f4ea54be0e10'
-        '047a9235fadb6724e667161b6e333c05519e1db33af6ba37cdad5bf0868e3b29b7545ff194ccba7d290b614e359b7b3122e209bdae9b762d087fb0b66ea3c803')
+        '71f2e659f44bd243d6bdea5bc8113ebd06e5953600e873fbcff5898dbec28126fada357f299c9e9304160037a12f9e641fa0a7d287a517173fe3f87d86472d73')
 
 build() {
   # Pre-configured Microsoft Azure app credentials for HMCL's Microsoft login feature
