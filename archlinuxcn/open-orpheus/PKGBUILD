@@ -1,13 +1,12 @@
 pkgname=open-orpheus
-pkgver=0.19.2
+pkgver=0.21.0
 pkgrel=1
 pkgdesc="An open-source implementation of Netease Cloud Music's Orpheus browser host"
 arch=('x86_64')
 url="https://github.com/YUCLing/open-orpheus"
 license=('MIT')
-_electronver=44
 depends=(
-  'electron44'
+  'electron'
   'freetype2'
   'glibc'
   'libgcc'
@@ -21,9 +20,6 @@ depends=(
   'mesa'
   'libxcb'
 )
-optdepends=(
-  'kde-cli-tools: KDE integration'
-)
 makedepends=(
   'nodejs>=24'
   'pnpm'
@@ -31,7 +27,6 @@ makedepends=(
   'rust-wasm'
   'wasm-bindgen'
   'cargo-zigbuild'
-  'libarchive'
 )
 # The native modules are cross-built with cargo-zigbuild, which uses zig's
 # clang as the C compiler. zig rejects makepkg's `-flto=auto` (added to
@@ -44,56 +39,19 @@ source=(
   "open-orpheus.sh"
   "open-orpheus.desktop"
 )
-sha256sums=('72720b90b39b80acba429967dba88704863478eb1f493d2eb158ab7b33bba6e1'
-            '8b4d4e8ec5ba7e7fc3666a07571635127427809b86ed37172a5c33f98aa2f522'
-            'de9b00ee7e7025cbcadda8cd16b63aa4092fb905803d0e6f4f570ab8461a5f5c')
+sha256sums=('9b4b6efdc779c99f8d1ad41afef3af373d94fa4427aa499827f8ee46f27e5501'
+  'd4ea02d404fd4c36bd5d0eb55138bc0740604d33b8365f28554d3d038a4b9f25'
+  'de9b00ee7e7025cbcadda8cd16b63aa4092fb905803d0e6f4f570ab8461a5f5c')
 
 prepare() {
   cd "$pkgname-$pkgver"
 
-  # Read the exact Electron version the project pins. Only check that its
-  # major version matches the system Electron we build against, so a minor
-  # or patch bump in package.json does not fail the build.
-  electron_npmver=$(node -p "require('./package.json').devDependencies.electron")
-  electron_npmver="${electron_npmver#\^}"
-  if [ "${electron_npmver%%.*}" != "$_electronver" ]; then
-    echo "Electron major version mismatch in package.json (expected $_electronver.x, got $electron_npmver)" >&2
-    exit 1
-  fi
-
-  # Skip Electron's postinstall, which would download Electron from GitHub;
-  # we build and run against the system Electron instead.
-  sed -i 's/electron: true/electron: false/' pnpm-workspace.yaml
-
-  # Make electron-forge package from a local zip of the system Electron
-  # instead of downloading it. ELECTRON_ZIP_DIR is read from the environment.
-  sed -i 's|^  packagerConfig: {$|  packagerConfig: {\n    electronZipDir: process.env.ELECTRON_ZIP_DIR,|' forge.config.ts
-
-  # Create the Electron zip that electron-packager will extract. Entry names
-  # must not be prefixed with "./" (extract-zip rejects those).
-  zipdir="$srcdir/electron-zip"
-  mkdir -p "$zipdir"
-  (
-    cd "/usr/lib/electron$_electronver"
-    find . -mindepth 1 -print | sed 's|^\./||' |
-      bsdtar --format=zip -cf "$zipdir/electron-v$electron_npmver-linux-x64.zip" -T -
-  )
-
-  export ELECTRON_ZIP_DIR="$zipdir"
-  export ELECTRON_OVERRIDE_DIST_PATH="/usr/lib/electron$_electronver"
+  # Install the project's locked Electron version for the build.
   pnpm install --frozen-lockfile
-
-  # Pre-seed the electron npm package so `require('electron')` resolves to
-  # the system binary instead of trying to download it.
-  mkdir -p node_modules/electron/dist
-  printf '%s' "$electron_npmver" >node_modules/electron/dist/version
-  printf 'electron' >node_modules/electron/path.txt
 }
 
 build() {
   cd "$pkgname-$pkgver"
-  export ELECTRON_ZIP_DIR="$srcdir/electron-zip"
-  export ELECTRON_OVERRIDE_DIST_PATH="/usr/lib/electron$_electronver"
 
   # The wasm32 rust-lld used by the audio-effect module rejects
   # `-Wl,--icf=safe`, which distro makepkg.conf files (e.g. CachyOS) inject
