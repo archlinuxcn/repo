@@ -1,6 +1,6 @@
 pkgname=julia-git-chainrules-src
-pkgver=1.74.13
-_commit=d9ef0f782c907372e569f7ea77247b4526d141b6
+pkgver=1.74.14
+_commit=98dc481f99a8a12f07a4a85544e1d6023b3888d3
 pkgrel=1
 pkgdesc="ChainRules.jl"
 url="https://github.com/JuliaDiff/ChainRules.jl.git"
@@ -9,7 +9,7 @@ license=('MIT')
 makedepends=(git julia-pkg-scripts)
 depends=(julia-git)
 source=("git+https://github.com/JuliaDiff/ChainRules.jl.git#commit=$_commit")
-sha256sums=('ba8e8395ae395e7418202da82e4b5ec6a150ec6b4f0938cdbedc8576ac05f9cc')
+sha256sums=('4551f38630ac7d5a533fbc9430505952515f1704da5b8af3bb0948c35eef6036')
 
 package() {
   cd ChainRules.jl
