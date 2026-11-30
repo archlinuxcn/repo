@@ -1,7 +1,7 @@
 # Maintainer: Gavin Luo <lunt.luo@gmail.com>
 
 pkgname=bsk-cli
-pkgver=0.5.0
+pkgver=0.6.0
 pkgrel=1
 pkgdesc="BrowserSkill CLI — let AI agents drive your browser through a local bsk daemon and the built-in agent skill"
 arch=('x86_64' 'aarch64')
@@ -16,7 +16,7 @@ options=('!lto')
 depends=('glibc' 'gcc-libs')
 makedepends=('cargo')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/Tencent/BrowserSkill/archive/refs/tags/cli-v${pkgver}.tar.gz")
-b2sums=('d0e74b9700559217797d5d5fde68209a4b77dfa96c9c41b303a15e5908aa350555ba3c82378fc88bae62b02550b12b4d84e87b93a538def570470acf7f5ed816')
+b2sums=('45e19a80a77806cd9fcbcb9aacc5976f98039c37c114a1cb20343816f2c3205303042f688e3036df451af834cfdabc2b9e974e95fadee48ceb5878a18f634b65')
 
 prepare() {
     cd "BrowserSkill-cli-v${pkgver}"
