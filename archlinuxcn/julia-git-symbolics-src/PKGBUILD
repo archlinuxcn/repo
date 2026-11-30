@@ -1,6 +1,6 @@
 pkgname=julia-git-symbolics-src
-pkgver=7.48.0
-_commit=c416cd1ac1af48db34a3f545b03f029bbff181ac
+pkgver=7.49.0
+_commit=bcd3de8b924803a46be646b96df51f720814e82e
 pkgrel=1
 pkgdesc="Symbolics.jl"
 url="https://github.com/JuliaSymbolics/Symbolics.jl.git"
@@ -9,7 +9,7 @@ license=('MIT')
 makedepends=(git julia-pkg-scripts)
 depends=(julia-git)
 source=("git+https://github.com/JuliaSymbolics/Symbolics.jl.git#commit=$_commit")
-sha256sums=('a21d9355eea5209faeb65f6f5b9d7d22d51c6d5bf6a472b5c6dd587aac394620')
+sha256sums=('49271e7e0dd5036bb4cbae7be942bbd083ffe39e446691dba69df515855bd262')
 
 package() {
   cd Symbolics.jl
