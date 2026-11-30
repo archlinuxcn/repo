@@ -1,6 +1,6 @@
 pkgname=julia-git-linearoperators-src
-pkgver=2.14.3
-_commit=e674a7694dc66f3d44c00e583f2542b5bd1fb1e6
+pkgver=2.14.4
+_commit=686ac995cff9862677424e50a523bdd6eba7f5ba
 pkgrel=1
 pkgdesc="LinearOperators.jl"
 url="https://github.com/JuliaSmoothOptimizers/LinearOperators.jl.git"
@@ -9,7 +9,7 @@ license=('MIT')
 makedepends=(git julia-pkg-scripts)
 depends=(julia-git)
 source=("git+https://github.com/JuliaSmoothOptimizers/LinearOperators.jl.git#commit=$_commit")
-sha256sums=('a0401463057a67d9ab627d5034f7b1d1a5149f3d3b79bf2ccd55a7e408742c3c')
+sha256sums=('335531ac01e90eea70abb5a9f6447c866a5a3393358989fcc1623337a1aa617e')
 
 package() {
   cd LinearOperators.jl
