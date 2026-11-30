@@ -1,7 +1,7 @@
 pkgname=open-orpheus
 pkgver=0.21.0
 _example_plugin_commit=d8eb6a95b4f87e3aa3a2c823378819fff6dabf3b
-pkgrel=2
+pkgrel=1
 pkgdesc="An open-source implementation of Netease Cloud Music's Orpheus browser host"
 arch=('x86_64')
 url="https://github.com/YUCLing/open-orpheus"
@@ -27,10 +27,9 @@ makedepends=(
   'rust'
   'rust-wasm'
   'wasm-bindgen'
-  'cargo-zigbuild'
 )
-# The cross toolchains used to build the native modules may reject makepkg's
-# -flto=auto. Rust LTO is configured separately in Cargo.toml.
+# Keep makepkg's C/C++ LTO disabled for the bundled C libraries.
+# Rust LTO is configured separately in Cargo.toml.
 options=('!lto')
 source=(
   "$pkgname-$pkgver.tar.gz::https://github.com/YUCLing/open-orpheus/archive/refs/tags/v$pkgver.tar.gz"
@@ -39,9 +38,9 @@ source=(
   "open-orpheus.desktop"
 )
 sha256sums=('9b4b6efdc779c99f8d1ad41afef3af373d94fa4427aa499827f8ee46f27e5501'
-            'e9d9f14783aacc9db97e57c12036b67127e398c37dce0542b7d3cb88f7b0aa93'
-            'd4ea02d404fd4c36bd5d0eb55138bc0740604d33b8365f28554d3d038a4b9f25'
-            'de9b00ee7e7025cbcadda8cd16b63aa4092fb905803d0e6f4f570ab8461a5f5c')
+  'e9d9f14783aacc9db97e57c12036b67127e398c37dce0542b7d3cb88f7b0aa93'
+  'd4ea02d404fd4c36bd5d0eb55138bc0740604d33b8365f28554d3d038a4b9f25'
+  'de9b00ee7e7025cbcadda8cd16b63aa4092fb905803d0e6f4f570ab8461a5f5c')
 
 prepare() {
   cd "$pkgname-$pkgver"
@@ -62,25 +61,12 @@ build() {
     RUSTFLAGS="${RUSTFLAGS//-Clink-arg=-Wl,--icf=safe/}"
     export RUSTFLAGS
 
-    # NAPI's Linux cross GCC rejects these flags when cc-rs compiles SQLite.
-    local flag
-    local -a supported_cflags=() supported_cxxflags=()
-    for flag in $CFLAGS; do
-      case "$flag" in
-        -mtune=generic|-fno-plt|-fstack-clash-protection|-fcf-protection|-fcf-protection=*|-ffile-prefix-map=*) continue ;;
-      esac
-      supported_cflags+=("$flag")
-    done
-    for flag in $CXXFLAGS; do
-      case "$flag" in
-        -mtune=generic|-fno-plt|-fstack-clash-protection|-fcf-protection|-fcf-protection=*|-ffile-prefix-map=*) continue ;;
-      esac
-      supported_cxxflags+=("$flag")
-    done
-    export CFLAGS="${supported_cflags[*]}" CXXFLAGS="${supported_cxxflags[*]}"
-    pnpm run build:modules
+    # Use the host toolchain, as in the upstream Flatpak build.
+    SKIP_PLATFORM_VARIANT=1 pnpm run build:modules
   ) || return
 
+  # The bundled example plugin imports the SDK's generated client.
+  pnpm run build:plugin-api || return
   pnpm run package
 }
 
