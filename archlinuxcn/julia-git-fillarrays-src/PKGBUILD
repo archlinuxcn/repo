@@ -1,6 +1,6 @@
 pkgname=julia-git-fillarrays-src
-pkgver=1.18.2
-_commit=4f856af05b76cfb51914e4209c4ec142d169983f
+pkgver=1.19.0
+_commit=1f01e3dd631ef56d9c57c83955e5a2b9a4623bf6
 pkgrel=1
 pkgdesc="FillArrays.jl"
 url="https://github.com/JuliaArrays/FillArrays.jl.git"
@@ -9,7 +9,7 @@ license=('MIT')
 makedepends=(git julia-pkg-scripts)
 depends=(julia-git)
 source=("git+https://github.com/JuliaArrays/FillArrays.jl.git#commit=$_commit")
-sha256sums=('03bd6d583e479151fc619ed5073b314cca30a475036c244d3a31db94a656ebf5')
+sha256sums=('e26274b637d4c70c390a502e4073781543051325e2adcc2e90231d4662499e6c')
 
 package() {
   cd FillArrays.jl
