@@ -1,6 +1,6 @@
 pkgname=julia-git-sparsebandedmatrices-src
-pkgver=1.4.0
-_commit=cf1034d86f333f7f1c52eafa65d283da400d26ed
+pkgver=1.4.1
+_commit=2ba631665508e49d1dc991613aa7c99ef672406b
 pkgrel=1
 pkgdesc="SparseBandedMatrices.jl"
 url="https://github.com/SciML/SparseBandedMatrices.jl.git"
@@ -9,7 +9,7 @@ license=('MIT')
 makedepends=(git julia-pkg-scripts)
 depends=(julia-git)
 source=("git+https://github.com/SciML/SparseBandedMatrices.jl.git#commit=$_commit")
-sha256sums=('fd4c537e78a560d7b2ca068072137344c0a7704b6c6b039962721e0463a6a964')
+sha256sums=('875fbbc4c0e7940e500453804072a79dee6f552393bfe0f03084dccee6a4e175')
 
 package() {
   cd SparseBandedMatrices.jl
