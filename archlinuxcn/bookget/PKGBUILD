@@ -2,8 +2,8 @@
 # Maintainer: DeepChirp <deepchirp@archlinuxcn.org>
 
 pkgname=bookget
-pkgver=25.0701
-pkgrel=3
+pkgver=26.1130
+pkgrel=1
 pkgdesc="A tool for downloading digitized classics, currently supporting 50+ digital libraries."
 arch=('x86_64' 'aarch64')
 url="https://github.com/deweizhu/bookget"
@@ -13,7 +13,7 @@ depends=(glibc)
 optdepends=('dezoomify-rs: Zoomable image downloader for Google Arts & Culture, Zoomify, IIIF, and others')
 makedepends=(go)
 source=("$pkgname-$pkgver.tar.gz::https://github.com/deweizhu/bookget/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('f4b6aa4762b2fa4b96147fd2a70613ced7cf0f69bfeed394eb8ecd44c955d4bd')
+sha256sums=('16edae5bfaf92bf6f8497af385d4745646523f795dd7d2bd5b05f2299770501f')
 
 build() {
     cd "$srcdir/$pkgname-$pkgver"
