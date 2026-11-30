@@ -1,6 +1,6 @@
 pkgname=julia-git-aqua-src
-pkgver=0.8.18
-_commit=fe0dc2c2695b33d6f4fd70995bec19001ee76385
+pkgver=0.8.19
+_commit=7a226ac9f8055c6c4e55858c14800d3c7e23c672
 pkgrel=1
 pkgdesc="Aqua.jl"
 url="https://github.com/JuliaTesting/Aqua.jl.git"
@@ -9,7 +9,7 @@ license=('MIT')
 makedepends=(git julia-pkg-scripts)
 depends=(julia-git)
 source=("git+https://github.com/JuliaTesting/Aqua.jl.git#commit=$_commit")
-sha256sums=('ffbf65f03b71e9aa18b51556452d98b15a1394c82e8ad6ce3059723b58e9707d')
+sha256sums=('a487423175ff1445c85a131acb020ede8e91a6438f1a2971810681e42eacde24')
 
 package() {
   cd Aqua.jl
