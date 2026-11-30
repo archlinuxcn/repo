@@ -1,6 +1,6 @@
 pkgname=julia-git-datastructures-src
-pkgver=0.19.6
-_commit=00d74cbd3e7bd6eb72f5cba19c1e8599dbe9d4f8
+pkgver=0.19.7
+_commit=392160d2f8e145b93d436db566fed27463d2b696
 pkgrel=1
 pkgdesc="DataStructures.jl"
 url="https://github.com/JuliaCollections/DataStructures.jl.git"
@@ -9,7 +9,7 @@ license=('MIT')
 makedepends=(git julia-pkg-scripts)
 depends=(julia-git)
 source=("git+https://github.com/JuliaCollections/DataStructures.jl.git#commit=$_commit")
-sha256sums=('1d097f9c6dc815a572e4d04f6098715398a0e6876f2ab3d21ee7008c7d073dc8')
+sha256sums=('03d407c77a2650ab6ee04490632bdbac5a64a91cee5c25822aac4aaf635ae843')
 
 package() {
   cd DataStructures.jl
