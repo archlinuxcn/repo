@@ -1,6 +1,6 @@
 pkgname=julia-git-mutablearithmetics-src
-pkgver=1.9.4
-_commit=ece11dec25cc095f78fce6ef630d451d44dc4cfb
+pkgver=1.9.5
+_commit=786eb910c8ddb06bb7f9aca06b92ad58ca4b6cd1
 pkgrel=1
 pkgdesc="MutableArithmetics.jl"
 url="https://github.com/jump-dev/MutableArithmetics.jl.git"
@@ -9,7 +9,7 @@ license=('MIT')
 makedepends=(git julia-pkg-scripts)
 depends=(julia-git)
 source=("git+https://github.com/jump-dev/MutableArithmetics.jl.git#commit=$_commit")
-sha256sums=('e875d6b1a700b7802804a9c8987e56d8e054d16e5e8d71055e36ee85e0638333')
+sha256sums=('33a1495c86734db1a5a63010b18c639926806ff4b1694c75cfea00c4637d53d2')
 
 package() {
   cd MutableArithmetics.jl
