@@ -1,6 +1,6 @@
 pkgname=julia-git-yaml-src
-pkgver=0.4.17
-_commit=7d662171ab21b68846aadc468b7ce399ec5da659
+pkgver=0.4.18
+_commit=015223afecd838824c8a3ebc747959a8b17d1b8a
 pkgrel=1
 pkgdesc="YAML.jl"
 url="https://github.com/JuliaData/YAML.jl.git"
@@ -9,7 +9,7 @@ license=('MIT')
 makedepends=(git julia-pkg-scripts)
 depends=(julia-git)
 source=("git+https://github.com/JuliaData/YAML.jl.git#commit=$_commit")
-sha256sums=('e5d50d990b80c3532e4f2bdcd20a6d5d020cdc7cfd22089bda1b145829e83427')
+sha256sums=('a96fad5c478f05d097a2d2effd8327cd0ef08cb871b930ce5c21254edb71d237')
 
 package() {
   cd YAML.jl
