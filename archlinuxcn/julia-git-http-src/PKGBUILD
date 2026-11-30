@@ -1,6 +1,6 @@
 pkgname=julia-git-http-src
-pkgver=2.15.2
-_commit=403fa454c26960ed72488648eeddd77c2283fe78
+pkgver=2.16.0
+_commit=5c80449432c5833213f0198304fc2ac80e83f201
 pkgrel=1
 pkgdesc="HTTP.jl"
 url="https://github.com/JuliaWeb/HTTP.jl.git"
@@ -9,7 +9,7 @@ license=('MIT')
 makedepends=(git julia-pkg-scripts)
 depends=(julia-git)
 source=("git+https://github.com/JuliaWeb/HTTP.jl.git#commit=$_commit")
-sha256sums=('2ac12ffea807ca3aa4020de24c97db26050854246e57aee9ab8a6a6783612758')
+sha256sums=('87b497fbfadb1dea1d0689ce4899c4a73621fc077d58e67521d8fe6d710f3a5c')
 
 package() {
   cd HTTP.jl
