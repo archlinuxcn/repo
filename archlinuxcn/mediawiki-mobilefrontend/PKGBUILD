@@ -1,14 +1,14 @@
 _name=MobileFrontend
 pkgname=mediawiki-mobilefrontend
-pkgver=20260701
+pkgver=20261201
 pkgrel=1
 pkgdesc="MediaWiki extension that provides a mobile-friendly view"
 arch=(any)
 url="https://www.mediawiki.org/wiki/Extension:MobileFrontend"
 license=(''GPL'')
-depends=('mediawiki>=1.46' 'mediawiki<1.47')
-source=("$_name-$pkgver-$pkgrel.tar.gz::https://extdist.wmflabs.org/dist/extensions/MobileFrontend-REL1_46-213a174.tar.gz")
-sha256sums=('1516727ad1ab6a7bd0a8a0878643dd05831fa90540af27c764afa284d98da0e8')
+depends=('mediawiki>=1.47' 'mediawiki<1.48')
+source=("$_name-$pkgver-$pkgrel.tar.gz::https://extdist.wmflabs.org/dist/extensions/MobileFrontend-REL1_47-3a28b97.tar.gz")
+sha256sums=('9a2e28f657acabdb9d5cd92ec5c3c7665d06929157cc6981ce394ebd356ebb48')
 
 build() {
   true
