@@ -12,7 +12,7 @@ source=("git+https://github.com/JuliaGraphics/ColorSchemes.jl.git#commit=$_commi
 sha256sums=('f7a6c7029caed5a0cec11c75b73f91c1fdf2fd3097dd02c3f6bbe8d7b90bc311')
 
 package() {
-  cd ColorSchemes.jl
+  cd ColorSchemes.jl/ColorSchemes
 
   JULIA_INSTALL_SRCPKG=1 . /usr/lib/julia/julia-install-pkg.sh ColorSchemes "${pkgdir}" "${pkgname}" julia-git
 }
