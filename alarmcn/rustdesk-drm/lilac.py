@@ -30,26 +30,17 @@ esac
 # Fixes being proposed upstream (git format-patch of the PR branches):
 # - tray-menu-wakeup.patch: tray "Open" waits up to 30s
 #   (https://github.com/rustdesk/rustdesk/discussions/17124)
-# - flutter-view-background.patch, desktop-multi-window-view-background.patch:
-#   black window borders with Flutter >= 3.27
-_PATCHES = ('tray-menu-wakeup.patch', 'flutter-view-background.patch')
-_PLUGIN_PATCH = 'desktop-multi-window-view-background.patch'
+# The transparent window background fixes are in the official PKGBUILD.
+_PATCHES = ('tray-menu-wakeup.patch',)
 
 _APPLY_PATCHES = ''.join(f'\n  patch -Np1 -i ../{p}' for p in _PATCHES)
 
-_APPLY_PLUGIN_PATCH = f'''
-  # desktop_multi_window is a git dependency, patch its pub cache checkout
-  local _dmw=("$PUB_CACHE"/git/rustdesk_desktop_multi_window-*/)
-  (( ${{#_dmw[@]}} == 1 ))
-  patch -Np1 -d "${{_dmw[0]}}" -i "$srcdir/{_PLUGIN_PATCH}"'''
-
 def _patch_sources():
-  files = _PATCHES + (_PLUGIN_PATCH,)
   sums = []
-  for f in files:
+  for f in _PATCHES:
     with open(f, 'rb') as fd:
       sums.append(hashlib.blake2b(fd.read()).hexdigest())
-  return (f'source+=({" ".join(files)})\n'
+  return (f'source+=({" ".join(_PATCHES)})\n'
           f'b2sums+=({" ".join(repr(s) for s in sums)})\n')
 
 _BUILD = '''
@@ -98,9 +89,6 @@ def edit_line(line, hits):
   elif line == '  patch -Np1 -i ../disable-update-check.patch':
     hit('patches')
     line += _APPLY_PATCHES
-  elif line == '  flutter pub get --enforce-lockfile':
-    hit('plugin_patch')
-    line += _APPLY_PLUGIN_PATCH
   elif line == 'build() {':
     hit('build')
     line += _BUILD
@@ -125,8 +113,7 @@ def edit_line(line, hits):
 
 def check_hits(hits):
   expected = {'pkgname': 1, 'pkgdesc': 1, 'arch': 1, 'globals': 1, 'build': 1,
-              'features': 1, 'package': 1, 'flarch': 2, 'patches': 1,
-              'plugin_patch': 1}
+              'features': 1, 'package': 1, 'flarch': 2, 'patches': 1}
   bad = {k: hits.get(k, 0) for k, n in expected.items() if hits.get(k, 0) != n}
   if not hits.get('_pkgname'):
     bad['_pkgname'] = 0
