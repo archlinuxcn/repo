@@ -1,0 +1,13 @@
+--- a/src/slic3r/GUI/UpgradePanel.cpp
++++ b/src/slic3r/GUI/UpgradePanel.cpp
+@@ -748,10 +748,6 @@
+ 
+     panel_rotary->SetSizer(content_sizer_v);
+ 
+-    m_laser_sizer = new wxBoxSizer(wxHORIZONTAL);
+-    m_laser_sizer->Add(m_cutting_img, 0, wxALIGN_TOP | wxALL, FromDIP(5));
+-    m_laser_sizer->Add(panel_rotary, 1, wxEXPAND, 0);
+-
+     m_rotary_sizer = new wxBoxSizer(wxHORIZONTAL);
+     m_rotary_sizer->Add(m_rotary_img, 0, wxALIGN_TOP | wxALL, FromDIP(5));
+     m_rotary_sizer->Add(panel_rotary, 1, wxEXPAND, 0);
