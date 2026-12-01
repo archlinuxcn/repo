@@ -1,14 +1,14 @@
 _name=Elastica
 pkgname=mediawiki-elastica
-pkgver=20260701
+pkgver=20261201
 pkgrel=1
 pkgdesc="MediaWiki extension that provides base elasticsearch functionality"
 arch=(any)
 url="https://www.mediawiki.org/wiki/Extension:Elastica"
 license=(''GPL'')
-depends=('mediawiki>=1.46' 'mediawiki<1.47')
-source=("$_name-$pkgver-$pkgrel.tar.gz::https://extdist.wmflabs.org/dist/extensions/Elastica-REL1_46-f35c8d9.tar.gz")
-sha256sums=('7e1fff71aca8388c9836e856d7d377fb03af48116d388e626bf2678c9d8e5927')
+depends=('mediawiki>=1.47' 'mediawiki<1.48')
+source=("$_name-$pkgver-$pkgrel.tar.gz::https://extdist.wmflabs.org/dist/extensions/Elastica-REL1_47-0b569d1.tar.gz")
+sha256sums=('0f1fd319b9bb6b6ac112b3d3add3cabcfc974d2bc72f23642c9c75ceee9cc690')
 
 build() {
   true
