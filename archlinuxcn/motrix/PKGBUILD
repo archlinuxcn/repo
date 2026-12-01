@@ -4,7 +4,7 @@
 
 pkgname=motrix
 _pkgname=Motrix
-pkgver=2.4.7
+pkgver=2.4.8
 pkgrel=1
 pkgdesc="A full-featured download manager"
 arch=('x86_64')
@@ -40,7 +40,7 @@ source=(
     'motrix.desktop'
     'system-electron.patch'
 )
-sha256sums=('eb07767003bfd8a683890721d92369ed2415daf257053b083195dcafd2d97c83'
+sha256sums=('a5f31977e70de14c8fed67bbd9300d3c218142ea60022170d493ee4625ce8dfd'
             '026c1c4ebd4451274c737f21e9636a3c2250e667ef5e9f21913f5b9a7181a67f'
             'ddc5858228ed3b4d6222cc0ec55c48f8caf0215b8f9d0b7ca9eb6ffb6e92f6fb'
             'd67f5b77882cfa5c0d28ebf69a85681efaa445469f2503b891b1def589f7d669')
