@@ -1,4 +1,4 @@
-From 7a8c315a584941698bd1fd48f534a12e1cfdbb0d Mon Sep 17 00:00:00 2001
+From d356e055f961d95c6077575fb734b1ccb2263f0d Mon Sep 17 00:00:00 2001
 From: Yichao Yu <yyc1992@gmail.com>
 Date: Tue, 1 Dec 2026 09:02:30 -0500
 Subject: [PATCH] fix(linux): keep the window background transparent with
@@ -11,41 +11,44 @@ GtkGLArea, so find_gl_area() returns nothing and the window border and
 rounded corners are drawn black (e.g. with Flutter 3.44, which
 apply_flutter_3.44_source_patches.sh supports and distributions use).
 
-Make the view transparent with fl_view_set_background_color() when Flutter
-has it. It is looked up at runtime so that Flutter 3.24 still builds and
-keeps using the GtkGLArea workaround.
+Make the view transparent with fl_view_set_background_color(), the API
+Flutter provides for this. Flutter >= 3.27 also sets up its GtkGLArea for
+transparency itself, so this replaces the GtkGLArea workaround there. The
+function is declared weak so that Flutter 3.24, which does not have it,
+still builds and keeps using the workaround.
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 ---
- flutter/linux/my_application.cc | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
+ flutter/linux/my_application.cc | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
 
 diff --git a/flutter/linux/my_application.cc b/flutter/linux/my_application.cc
-index 210adba96..51a001777 100644
+index 210adba96..24ca43fc0 100644
 --- a/flutter/linux/my_application.cc
 +++ b/flutter/linux/my_application.cc
-@@ -2,6 +2,7 @@
+@@ -27,6 +27,12 @@ void host_channel_call_handler(FlMethodChannel* channel, FlMethodCall* method_ca
+ GtkWidget *find_gl_area(GtkWidget *widget);
+ void try_set_transparent(GtkWindow* window, GdkScreen* screen, FlView* view);
  
- #include "bump_mouse.h"
++// Added in Flutter 3.27. Declared weak so that this builds with Flutter 3.24,
++// where it is NULL.
++extern "C" void fl_view_set_background_color(FlView* view,
++                                             const GdkRGBA* color)
++    __attribute__((weak));
++
+ extern bool gIsConnectionManager;
  
-+#include <dlfcn.h>
- #include <flutter_linux/flutter_linux.h>
- #ifdef GDK_WINDOWING_X11
- #include <gdk/gdkx.h>
-@@ -330,6 +331,18 @@ void try_set_transparent(GtkWindow* window, GdkScreen* screen, FlView* view)
+ // --- Side mouse button support (back/forward) ---
+@@ -330,6 +336,14 @@ void try_set_transparent(GtkWindow* window, GdkScreen* screen, FlView* view)
      gtk_gl_area_set_has_alpha(GTK_GL_AREA(gl_area), TRUE);
    }
  
-+  // Flutter >= 3.27 fills the view with an opaque black background unless
-+  // fl_view_set_background_color() is called, and newer versions draw without
-+  // a GtkGLArea, so the workaround above finds nothing. Look the function up at
-+  // runtime because Flutter 3.24 does not have it.
-+  typedef void (*FlViewSetBackgroundColor)(FlView*, const GdkRGBA*);
-+  FlViewSetBackgroundColor set_background_color =
-+      (FlViewSetBackgroundColor)dlsym(RTLD_DEFAULT, "fl_view_set_background_color");
-+  if (set_background_color != NULL) {
++  // Flutter >= 3.27 sets up its GtkGLArea for transparency itself (newer
++  // versions do not use one), but fills the view with an opaque black
++  // background unless a transparent background color is set.
++  if (fl_view_set_background_color != NULL) {
 +    const GdkRGBA transparent = {0.0, 0.0, 0.0, 0.0};
-+    set_background_color(view, &transparent);
++    fl_view_set_background_color(view, &transparent);
 +  }
 +
    if (screen != NULL) {

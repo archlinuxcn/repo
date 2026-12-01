@@ -1,4 +1,4 @@
-From 47b3200b7b7dc07ef5b717298af699f413b6368a Mon Sep 17 00:00:00 2001
+From 61c6a0e9ad22527d1e74b0b69af801abee816565 Mon Sep 17 00:00:00 2001
 From: Yichao Yu <yyc1992@gmail.com>
 Date: Tue, 1 Dec 2026 09:02:30 -0500
 Subject: [PATCH] fix(linux): keep the window background transparent with
@@ -10,54 +10,44 @@ fix for flutter/flutter#152154). Newer versions also draw without a
 GtkGLArea, so find_gl_area() returns nothing and the sub-window border and
 corners are drawn black.
 
-Make the view transparent with fl_view_set_background_color() when Flutter
-has it. It is looked up at runtime so that Flutter 3.24 still builds and
-keeps using the GtkGLArea workaround.
+Make the view transparent with fl_view_set_background_color(), the API
+Flutter provides for this. Flutter >= 3.27 also sets up its GtkGLArea for
+transparency itself, so this replaces the GtkGLArea workaround there. The
+function is declared weak so that Flutter 3.24, which does not have it,
+still builds and keeps using the workaround.
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 ---
- linux/CMakeLists.txt    |  1 +
- linux/flutter_window.cc | 13 +++++++++++++
- 2 files changed, 14 insertions(+)
+ linux/flutter_window.cc | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
 
-diff --git a/linux/CMakeLists.txt b/linux/CMakeLists.txt
-index 8338185..390a79c 100644
---- a/linux/CMakeLists.txt
-+++ b/linux/CMakeLists.txt
-@@ -20,6 +20,7 @@ target_include_directories(${PLUGIN_NAME} INTERFACE
-   "${CMAKE_CURRENT_SOURCE_DIR}/include")
- target_link_libraries(${PLUGIN_NAME} PRIVATE flutter)
- target_link_libraries(${PLUGIN_NAME} PRIVATE PkgConfig::GTK)
-+target_link_libraries(${PLUGIN_NAME} PRIVATE ${CMAKE_DL_LIBS})
- 
- # List of absolute paths to libraries that should be bundled with the plugin
- set(desktop_multi_window_bundled_libraries
 diff --git a/linux/flutter_window.cc b/linux/flutter_window.cc
-index 66d8ccf..17401e2 100755
+index 66d8ccf..4a76e8b 100755
 --- a/linux/flutter_window.cc
 +++ b/linux/flutter_window.cc
-@@ -4,6 +4,7 @@
+@@ -16,6 +16,12 @@ bool rustdesk_is_subwindow = false;
  
- #include "flutter_window.h"
+ GtkWidget *find_gl_area(GtkWidget *widget);
  
-+#include <dlfcn.h>
- #include <iostream>
- #include <cairo/cairo.h>
++// Added in Flutter 3.27. Declared weak so that this builds with Flutter 3.24,
++// where it is NULL.
++extern "C" void fl_view_set_background_color(FlView* view,
++                                             const GdkRGBA* color)
++    __attribute__((weak));
++
+ namespace
+ {
  
-@@ -77,6 +78,18 @@ FlutterWindow::FlutterWindow(
+@@ -77,6 +83,14 @@ FlutterWindow::FlutterWindow(
      gtk_gl_area_set_has_alpha(GTK_GL_AREA(gl_area), TRUE);
    }
  
-+  // Flutter >= 3.27 fills the view with an opaque black background unless
-+  // fl_view_set_background_color() is called, and newer versions draw without
-+  // a GtkGLArea, so the workaround above finds nothing. Look the function up at
-+  // runtime because Flutter 3.24 does not have it.
-+  typedef void (*FlViewSetBackgroundColor)(FlView*, const GdkRGBA*);
-+  auto set_background_color = reinterpret_cast<FlViewSetBackgroundColor>(
-+      dlsym(RTLD_DEFAULT, "fl_view_set_background_color"));
-+  if (set_background_color != nullptr) {
++  // Flutter >= 3.27 sets up its GtkGLArea for transparency itself (newer
++  // versions do not use one), but fills the view with an opaque black
++  // background unless a transparent background color is set.
++  if (fl_view_set_background_color != nullptr) {
 +    const GdkRGBA transparent = {0.0, 0.0, 0.0, 0.0};
-+    set_background_color(fl_view, &transparent);
++    fl_view_set_background_color(fl_view, &transparent);
 +  }
 +
    GdkScreen* screen_ = gtk_window_get_screen(GTK_WINDOW(window_));
