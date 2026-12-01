@@ -2,7 +2,7 @@
 
 pkgname=splayer-next
 _pkgname=SPlayer-Next
-pkgver=1.2.0
+pkgver=1.2.1
 pkgrel=1
 pkgdesc="Cross-platform desktop music player with rich lyric support and wide audio format compatibility"
 arch=('x86_64' 'aarch64')
@@ -38,7 +38,7 @@ source=(
   '0001-Disable-builtin-updater.patch'
   'top.imsyy.splayer_next.desktop'
 )
-sha256sums=('ff8e5b7259a434cd3854bed3e73ba9926f31076d2b962fa469648977d33afac6'
+sha256sums=('c1d4e32850f5833b84b597a90b000fc431593ecc0f1e364b3ed6d0a4ef96d70d'
             'fc87c1223f89603c5be1e991ba9c589469c4cd677e789ec3bd34cee8c4c7176d'
             'f9530b38c0222ce185bb2dfcd9f5c6ece6fdadb3ba7a0eb10a41846be8b7b632')
 
