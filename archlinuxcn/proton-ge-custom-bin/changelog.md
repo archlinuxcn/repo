@@ -1,3 +1,69 @@
+## GE-Proton11-16
+
+Changes since GE-Proton11-15.
+
+## Component Updates
+
+- DXVK updated to v3.2-11 (`a541938e`) and vkd3d-proton to `020fc944`. Both now carry the upstream dxbc-spirv fix for the shader miscompiles introduced in 11-15 (megathread: #1044); the affected games are listed under Rendering and HDR.
+- vkd3d-proton also picks up upstream buffer and resource state fixes.
+- The local dxbc-spirv cherry-picks from 11-15 are dropped in favour of the upstream commits.
+
+## Controllers
+
+- Fixed `winedevice.exe` crashing and no controller being detected in FINAL FANTASY XIV since 11-15 (#1053).
+- Games notice a replugged controller again; this broke in 11-15 (#1053).
+- FINAL FANTASY XIV: a DualSense was listed but gave no input in a prefix that had run with `PROTON_PREFER_SDL=1` before (#1055).
+- The joystick that some keyboards with analog keys expose (for example Keychron HE boards) is now ignored. It took XInput slot 0, and games switched to it when the real controller was unplugged. Set `PROTON_ENABLE_KEYBOARD_GAMEPADS=1` to keep it.
+- Fixed force feedback effect offsets in DirectInput: WRC 8 with Fanatec wheel bases (#928, by Matthias Gorzellik).
+
+## Wayland and Windowing
+
+- Wine-Wayland: NieR:Automata no longer minimizes itself in fullscreen mode on KDE; regression from 11-13 (#1035).
+- Wine-Wayland: a fullscreen state chosen by the compositor (key binding, window menu) is no longer undone. Battle.net dropped out of fullscreen on the first Hyprland toggle (#1059).
+- Wine-Wayland: a fullscreen window that is minimized and restored no longer comes back as a 160x31 strip on GNOME before 48.7 (#1041, by Jason Eggleston).
+- Wine-Wayland: windows maximized by the compositor get the size of their configure; they were cut off on GNOME and Hyprland and not shown on cage (#1043, by Jason Eggleston).
+- Wine-Wayland: the first OpenGL frame of a window is no longer black (#1042, by Jason Eggleston).
+- Wine-Wayland: Age of Wonders no longer hides its window on Alt+Tab.
+- Wine-Wayland: Return to Krondor shows its title screen and menu again, without the light strip below its videos (#1028).
+- Assassin's Creed Odyssey on Wine-Wayland no longer creates a 300 MB window surface while switching modes, which ended the session on wlroots compositors using the Vulkan renderer.
+- X11 on wlroots compositors (labwc, Sway and others): Assassin's Creed Odyssey now goes fullscreen instead of sitting under the panel, and programs can minimize and restore their own windows.
+- X11: fixed the mouse cursor offset while the pointer is clipped on Xwayland; regression from 11-15 (#1039).
+
+## Video Playback
+
+- Return to Krondor: the intro videos play again instead of a black screen with audio; regression from 11-15 (#1028).
+
+## Rendering and HDR
+
+- Fixed the broken shaders from 11-15 (dxbc-spirv, #1044) in Direct3D 9/10/11 and Direct3D 12 games:
+  - World of Warships: black water and ships (#1029)
+  - Assassin's Creed Odyssey: broken character models (#1030)
+  - World of Warcraft: broken fonts (#1032)
+  - Death Stranding Director's Cut: black, unreadable scene (#1033)
+  - Quake Champions: invisible rockets, trails and explosions (#1038)
+  - Genshin Impact: flickering and misplaced bushes (#1040)
+  - Sonic Racing CrossWorlds: missing images in game modes (#1048)
+  - Deadlock: blue models (#1051)
+  - The Talos Principle 2: partially black screen (#1054)
+  - Elite Dangerous: graphical errors, flat screen and VR (#1058)
+  - Warframe: items without textures or invisible (#1060)
+  - Kingdom Come: Deliverance: purple colours (#1061)
+  - Zenless Zone Zero: flickering environment (reported in #1044)
+- If a game still looks wrong after updating, clear its shader caches once: the Steam shader cache for the game, the driver cache (`~/.cache/nvidia` on NVIDIA) and any `vkd3d-proton.cache` in the game folder.
+- D7VK: Peggle Deluxe no longer shows an enlarged top-left part of the game on widescreen monitors; regression from 11-14, when D7VK became the default for 32-bit DirectDraw (#1056). Reported upstream as WinterSnowfall/d7vk#278.
+- FSR 4: the model can be selected with `FSR4_MODEL` (or `PROTON_FSR4_MODEL`) set to `fp8`, `int8`, `int8_lite` or `int8_rdna2`, for example `PROTON_FSR4_UPGRADE=1 FSR4_MODEL=int8`. `int8_lite` needs an FSR 4.1.2 or newer `amdxcffx64.dll` (#874, patch by Noel Knubel from proton-cachyos).
+
+## Protonfixes
+
+- Black Desert (582660): with `NOSTEAM=1` the launcher's missing `PASupport.dll` is fetched so that auto-login and saved credentials work; without it the library is disabled.
+
+## Other Changes
+
+- AION 2 no longer exits after its splash screen on kernels that report breakpoint traps without a trap number (#1052).
+- The EA app no longer hangs on "Connecting to the EA app"; regression from 11-15 (#1031).
+- The FINAL FANTASY XIV launcher keeps the saved Square Enix ID between starts (cookies that only carry `Max-Age` were dropped).
+- File dialogs suggest matching file names while typing in the File name box (#1045, by Vladyslav Karpenko).
+
 ## GE-Proton11-14
 
 # HOTFIX RELEASE
