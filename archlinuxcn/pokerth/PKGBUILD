@@ -4,8 +4,8 @@
 # Patches: xx55tt, viktoracoric, Mailaender, jlocash
 
 pkgname=pokerth
-pkgver=2.1.11
-pkgrel=2
+pkgver=2.1.12
+pkgrel=1
 pkgdesc="Client to online Poker game written in C++/Qt"
 arch=('x86_64')
 url="http://www.pokerth.net/"
@@ -29,7 +29,7 @@ makedepends=(
 )
 
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/pokerth/pokerth/archive/refs/tags/v${pkgver}.tar.gz")
-md5sums=('a1ed45d8d95b87747ad8a3a3186f5e5f')
+md5sums=('088c7da277acf4adf9dd85b59b3e1e6b')
 
 prepare() {
   sed -i \
@@ -67,6 +67,7 @@ package() {
   install -Dm644 docs/server_live_stats_schema.sql "${pkgdir}/usr/share/doc/pokerth/"
   install -Dm644 docs/server_shadow_mute_schema.sql "${pkgdir}/usr/share/doc/pokerth/"
   install -Dm644 docs/server_pending_pm_schema.sql "${pkgdir}/usr/share/doc/pokerth/"
+  install -Dm644 docs/server_log_schema.sql "${pkgdir}/usr/share/doc/pokerth/"
   install -Dm644 docs/server_setup_howto.txt "${pkgdir}/usr/share/doc/pokerth/"
   install -Dm644 docs/third_party_services.md "${pkgdir}/usr/share/doc/pokerth/"
   install -Dm644 docs/widget_client_keyboard_shortcuts.md "${pkgdir}/usr/share/doc/pokerth/"
