@@ -1,7 +1,7 @@
 # Maintainer: Jia Yin<yenfeng.shetiko at gmail dot com>
 
 pkgname=sing-box-for-linux-bin
-pkgver=1.14.6
+pkgver=1.14.7
 pkgrel=1
 pkgdesc="Linux client for sing-box, The universal proxy platform."
 arch=('x86_64' 'aarch64' )
@@ -30,8 +30,8 @@ source_x86_64=("SFL-${pkgname}-${pkgver}-${pkgrel}-x64.pkg.tar.zst::https://gith
 source_aarch64=("SFL-${pkgname}-${pkgver}-${pkgrel}-aarch64.pkg.tar.zst::https://github.com/SagerNet/sing-box/releases/download/v${pkgver}/SFL-${pkgver}-aarch64.pkg.tar.zst")
 
 sha512sums=('35b76843c30240d073dbffade3cc76f569e01b273974d2a7110fcb41fca76b22c0be04da0aac33157083f188ebf69177e1f5a158f08327c4d235996877b53ab4')
-sha512sums_x86_64=('fdd5797215f9fdaeb5bfe6035e996775dfff4058e17866911a7de66a41470717deada4ff8d51c2a2406b953457fe45296f66565e18bcad217fb4c4c609e8f662')
-sha512sums_aarch64=('a8d0784e24f80620baee0f0ae9214461b5fa200adacf16256f90f43f287c7d0d5ddb5c49232c81b121443194de4e4afc17bbd8fbf46eb13615af1b3ac2d6e07e')
+sha512sums_x86_64=('db2d51e9b181a7f81767b2e9d9eaca62bfd2f5833a05a4524acbd1450b7faa5aa0d858c1da2f52316b9d753f5d04c274803923e21318838869a9cf3e2df1fbe4')
+sha512sums_aarch64=('a7540e13fccf76fa9e2e124a48543211f24edee5a387712ab61f0cb489675fc069c08248fcf079642b3c108fd0c7a73cfc37b4a97f6731f5aae27e66272395bb')
 
 package() {
     install -Dm644 LicenseRef-${pkgname}-${pkgver}-${pkgrel}-exception -T "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
