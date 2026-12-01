@@ -1,7 +1,7 @@
 # Maintainer: Integral <integral@member.fsf.org>
 
 pkgname=avbroot
-pkgver=3.39.1
+pkgver=3.40.0
 pkgrel=1
 pkgdesc="Tool for manipulating and re-signing Android A/B OTAs"
 arch=('x86_64' 'aarch64' 'riscv64')
@@ -9,7 +9,7 @@ url="https://github.com/chenxiaolong/${pkgname}"
 license=('GPL-3.0-or-later')
 makedepends=('cargo')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('74b66005021336048bf610cefc87a8d9224beffd41de48103872f056589fb3a1')
+sha256sums=('965ac9c28d99034e9e71033c7d9ae31cf145683c1ee54e8005ea746a75a3c014')
 
 prepare() {
 	cd "${pkgname}-${pkgver}/"
