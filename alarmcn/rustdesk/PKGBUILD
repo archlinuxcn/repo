@@ -2,7 +2,7 @@
 
 pkgname=rustdesk
 pkgver=1.5.3
-pkgrel=3
+pkgrel=4
 # the newest Flutter that upstream's release workflow builds with
 _flutter_ver=3.44.9
 # the version upstream's bridge workflow installs
@@ -31,14 +31,18 @@ source=("git+https://github.com/rustdesk/rustdesk.git#tag=$pkgver"
         pubspec.lock
         build-date.patch
         disable-update-check.patch
-        hwcodec-system-ffmpeg.patch)
+        hwcodec-system-ffmpeg.patch
+        transparent-background.patch
+        multi-window-transparent-background.patch)
 b2sums=('6ddeccf3379eb173b9de253245a1b21583d3e0b14834f4026e94dcf163941b3f3dfb649c7156c7d36e7cb434d5c7964582a4f693d930e0f56caaf487cf41459b'
         'SKIP'
         '6aa8a0d8179ebb1683a880d982ad84d9167778ce67a96b49681d6c942bf8c28f9be76e972ed5473a0bfbebac8f8d1b2a91a66b79ec86554a5e6ce539239b51d7'
         '7c541706c17890bc4a0bdcee1211457d9447e4e60d3a221a5be378df1945793845dd9f09c5d637bc449f80a4ed414b00bc2f7461c0d0f86480272e487f0fb2cf'
         '7b7a80d78f92bf13cbb93dc9867bcc1635abcc71edf95ca949371ad299b53e2cadcb7fc8e52057fd3072126b46b35fc44307f1c151fa1efc8c449c5bf7c738ea'
         'b23ac76699b375414b4a735ee6c0647affa0bb2fb4a2d9448dca48bfc587f9b77ae41b9678cddf6364432db458457ed60d23c799ebf879f2856b6de3a9f818d5'
-        'adb75dcf12537220856bc644fba52195dc380a07419c0f3726af67e20f28bf7eb7756fc345d0d394625222d7998ec09b43e67188399c7ddfdcaa5ec5e0cec94f')
+        'adb75dcf12537220856bc644fba52195dc380a07419c0f3726af67e20f28bf7eb7756fc345d0d394625222d7998ec09b43e67188399c7ddfdcaa5ec5e0cec94f'
+        '0c048512e0eb35c7a989b2ec0afcce0d38634597ceaff14ed67714a4a9b783ab9a183d0d67f078bf6dfd196bdd8e2e97f28082d42691541f2e4d8b5274004556'
+        'a32d33909fee95ad5bcc550082a79ae5ba3ae6c1f3eb2cc54dac782741a922656ebcd3b6a5074d7fcd7dd7b8f64932fc784f8a4936538a8933a67766c315bc2d')
 
 case $CARCH in
   aarch64) _flarch=arm64 ;;
@@ -66,6 +70,9 @@ prepare() {
   patch -Np1 -i ../build-date.patch
   # updates come through pacman
   patch -Np1 -i ../disable-update-check.patch
+  # Flutter paints the view opaque black unless given a transparent background
+  # https://github.com/rustdesk/rustdesk/pull/17347
+  patch -Np1 -i ../transparent-background.patch
   # upstream's release builds drop the other crate types the same way
   sed -i 's/\["cdylib", "staticlib", "rlib"\]/["cdylib"]/' Cargo.toml
 
@@ -95,6 +102,10 @@ prepare() {
   # upstream resolves its lockfile for a different Flutter version
   cp "$srcdir/pubspec.lock" .
   flutter pub get --enforce-lockfile
+  # the sub-windows need the same background; their plugin is in the pub cache
+  # https://github.com/rustdesk-org/rustdesk_desktop_multi_window/pull/41
+  patch -Np1 -d "$PUB_CACHE"/git/rustdesk_desktop_multi_window-*/ \
+    -i "$srcdir/multi-window-transparent-background.patch"
 }
 
 build() {
