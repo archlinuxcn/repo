@@ -1,14 +1,14 @@
 _name=NativeSvgHandler
 pkgname=mediawiki-nativesvghandler
-pkgver=20260701
+pkgver=20261201
 pkgrel=1
 pkgdesc="MediaWiki extension that serves SVG images directly to clients"
 arch=(any)
 url="https://www.mediawiki.org/wiki/Extension:NativeSvgHandler"
 license=(''GPL3'')
-depends=('mediawiki>=1.46' 'mediawiki<1.47')
-source=("$_name-$pkgver-$pkgrel.tar.gz::https://extdist.wmflabs.org/dist/extensions/NativeSvgHandler-REL1_46-0de57c5.tar.gz")
-sha256sums=('4b48b3a4d89d6a213551f04eb980ed13cfb41f5005ba1d698878c1ba6589b4f4')
+depends=('mediawiki>=1.47' 'mediawiki<1.48')
+source=("$_name-$pkgver-$pkgrel.tar.gz::https://extdist.wmflabs.org/dist/extensions/NativeSvgHandler-REL1_47-1f1251c.tar.gz")
+sha256sums=('5d1e6d00c49c79a7304a1440fe2c67a1a7b3fcbbec5472ec8f586692d2181bd5')
 
 build() {
   true
