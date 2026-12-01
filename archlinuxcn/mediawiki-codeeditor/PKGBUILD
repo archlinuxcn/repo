@@ -1,14 +1,14 @@
 _name=CodeEditor
 pkgname=mediawiki-codeeditor
-pkgver=20260701
+pkgver=20261201
 pkgrel=1
 pkgdesc="MediaWiki extension that provides a syntax-highlighting code editor for site & user JS, CSS and Lua pages, integrating with advanced edit toolbar"
 arch=(any)
 url="https://www.mediawiki.org/wiki/Extension:CodeEditor"
 license=(''GPL' 'BSD-3-Clause'')
-depends=('mediawiki>=1.46' 'mediawiki<1.47')
-source=("$_name-$pkgver-$pkgrel.tar.gz::https://extdist.wmflabs.org/dist/extensions/CodeEditor-REL1_46-ba8b310.tar.gz")
-sha256sums=('f99c5a61630ac3f9481478f0e82e9f3b6804e7c18afc6be9071cd036e27c29cc')
+depends=('mediawiki>=1.47' 'mediawiki<1.48')
+source=("$_name-$pkgver-$pkgrel.tar.gz::https://extdist.wmflabs.org/dist/extensions/CodeEditor-REL1_47-140230b.tar.gz")
+sha256sums=('d8a9e43e46f1103822e47f5bb53fd3270992208b3d5e53690f42f6427bf5b082')
 
 build() {
   true
