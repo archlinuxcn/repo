@@ -1,14 +1,14 @@
 _name=AdvancedSearch
 pkgname=mediawiki-advancedsearch
-pkgver=20260701
+pkgver=20261201
 pkgrel=1
 pkgdesc="MediaWiki extension that creating an improved advanced search interface for MediaWiki and aiming for a user friendly integration of search keywords"
 arch=(any)
 url="https://www.mediawiki.org/wiki/Extension:AdvancedSearch"
 license=(''GPL'')
-depends=('mediawiki>=1.46' 'mediawiki<1.47')
-source=("$_name-$pkgver-$pkgrel.tar.gz::https://extdist.wmflabs.org/dist/extensions/AdvancedSearch-REL1_46-289565d.tar.gz")
-sha256sums=('646b5600a4987d8000a86ce7942cfed425858a3ad037d24062003dbe2ba763a7')
+depends=('mediawiki>=1.47' 'mediawiki<1.48')
+source=("$_name-$pkgver-$pkgrel.tar.gz::https://extdist.wmflabs.org/dist/extensions/AdvancedSearch-REL1_47-5176499.tar.gz")
+sha256sums=('96c09fca8127ed79d8c6595bf63a26fa08e1913d7ad92ee6667f4f077f415040')
 
 build() {
   true
