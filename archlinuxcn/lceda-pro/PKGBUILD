@@ -14,6 +14,7 @@ makedepends=("curl")
 provides=("$_pkgname")
 conflicts=("$_pkgname" "$_pkgname-git" "$_pkgname-bin")
 install=$pkgname.install
+options=('!strip' '!debug')
 source=("$pkgname.install"
         "$_pkgname.sh")
 source_x86_64=("$_pkgname-x86_64-$pkgver.zip::https://image.lceda.cn/files/lceda-pro-linux-x64-$pkgver.zip")
