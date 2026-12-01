@@ -1,0 +1,56 @@
+From 7a8c315a584941698bd1fd48f534a12e1cfdbb0d Mon Sep 17 00:00:00 2001
+From: Yichao Yu <yyc1992@gmail.com>
+Date: Tue, 1 Dec 2026 09:02:30 -0500
+Subject: [PATCH] fix(linux): keep the window background transparent with
+ Flutter >= 3.27
+
+Since Flutter 3.27, FlView fills itself with an opaque black background
+unless fl_view_set_background_color() is called (flutter/engine#54575, the
+fix for flutter/flutter#152154). Newer versions also draw without a
+GtkGLArea, so find_gl_area() returns nothing and the window border and
+rounded corners are drawn black (e.g. with Flutter 3.44, which
+apply_flutter_3.44_source_patches.sh supports and distributions use).
+
+Make the view transparent with fl_view_set_background_color() when Flutter
+has it. It is looked up at runtime so that Flutter 3.24 still builds and
+keeps using the GtkGLArea workaround.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ flutter/linux/my_application.cc | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
+
+diff --git a/flutter/linux/my_application.cc b/flutter/linux/my_application.cc
+index 210adba96..51a001777 100644
+--- a/flutter/linux/my_application.cc
++++ b/flutter/linux/my_application.cc
+@@ -2,6 +2,7 @@
+ 
+ #include "bump_mouse.h"
+ 
++#include <dlfcn.h>
+ #include <flutter_linux/flutter_linux.h>
+ #ifdef GDK_WINDOWING_X11
+ #include <gdk/gdkx.h>
+@@ -330,6 +331,18 @@ void try_set_transparent(GtkWindow* window, GdkScreen* screen, FlView* view)
+     gtk_gl_area_set_has_alpha(GTK_GL_AREA(gl_area), TRUE);
+   }
+ 
++  // Flutter >= 3.27 fills the view with an opaque black background unless
++  // fl_view_set_background_color() is called, and newer versions draw without
++  // a GtkGLArea, so the workaround above finds nothing. Look the function up at
++  // runtime because Flutter 3.24 does not have it.
++  typedef void (*FlViewSetBackgroundColor)(FlView*, const GdkRGBA*);
++  FlViewSetBackgroundColor set_background_color =
++      (FlViewSetBackgroundColor)dlsym(RTLD_DEFAULT, "fl_view_set_background_color");
++  if (set_background_color != NULL) {
++    const GdkRGBA transparent = {0.0, 0.0, 0.0, 0.0};
++    set_background_color(view, &transparent);
++  }
++
+   if (screen != NULL) {
+     GdkVisual *visual = NULL;
+     gtk_widget_set_app_paintable(GTK_WIDGET(window), TRUE);
+-- 
+2.56.1
+

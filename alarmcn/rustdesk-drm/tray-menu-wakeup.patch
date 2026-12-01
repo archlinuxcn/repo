@@ -1,0 +1,48 @@
+From cf141ae5bdb593c4c5d299f38e3c7174be40f645 Mon Sep 17 00:00:00 2001
+From: Yichao Yu <yyc1992@gmail.com>
+Date: Tue, 1 Dec 2026 09:02:21 -0500
+Subject: [PATCH] fix(linux): handle tray menu clicks without waiting for an
+ unrelated wakeup
+
+tao implements `ControlFlow::WaitUntil` on Linux by blocking in
+`gtk::main_iteration_do(true)` without a GLib timer for the deadline
+(tauri-apps/tao#988), and muda delivers menu events through a channel
+that does not wake GTK. Clicking a tray menu item makes the tray host send
+the dbusmenu "closed" event and then "clicked" a few milliseconds later.
+The first wakes the loop and runs the callback; the second lands before
+the 100ms deadline, so tao dispatches it and blocks again without calling
+the callback. The menu event then sits in the channel until some unrelated
+GLib source fires, which took 4 to 24 seconds (e.g. "Open" on KDE Plasma
+6, Wayland). See https://github.com/rustdesk/rustdesk/discussions/17124.
+
+tao fixed this in tauri-apps/tao#1458, which the rustdesk-org/tao fork
+(0.25) does not have. Add a 100ms GLib timeout on Linux so the loop wakes
+up as often as the `WaitUntil` it requests.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ src/tray.rs | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/src/tray.rs b/src/tray.rs
+index 50e2de05b..b995ea4f0 100644
+--- a/src/tray.rs
++++ b/src/tray.rs
+@@ -140,6 +140,14 @@ fn make_tray() -> hbb_common::ResultType<()> {
+         use tao::platform::macos::EventLoopExtMacOS;
+         event_loop.set_activation_policy(tao::platform::macos::ActivationPolicy::Accessory);
+     }
++    // On Linux, tao implements `ControlFlow::WaitUntil` by blocking in GTK without a timer, and
++    // menu events go to a channel that does not wake GTK. A click that comes within 100ms of
++    // the previous wakeup (the menu's "closed" event always does) would otherwise wait for an
++    // unrelated GLib event, up to 30s. Wake up every 100ms as the event loop below expects.
++    #[cfg(target_os = "linux")]
++    gtk::glib::timeout_add_local(std::time::Duration::from_millis(100), || {
++        gtk::glib::ControlFlow::Continue
++    });
+     event_loop.run(move |event, _, control_flow| {
+         *control_flow = ControlFlow::WaitUntil(
+             std::time::Instant::now() + std::time::Duration::from_millis(100),
+-- 
+2.56.1
+
