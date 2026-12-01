@@ -3,7 +3,7 @@
 _pkgname=rustdesk
 pkgname=rustdesk-drm
 pkgver=1.5.3
-pkgrel=4
+pkgrel=5
 # the newest Flutter that upstream's release workflow builds with
 _flutter_ver=3.44.9
 # the version upstream's bridge workflow installs
@@ -55,7 +55,7 @@ case $CARCH in
 esac
 
 source+=(tray-menu-wakeup.patch flutter-view-background.patch desktop-multi-window-view-background.patch)
-b2sums+=('194b33e8d0ff57b29ce9a27e99b61ae1d4244d937bd4d7f380957c973300951ee9e2749acc1adbb2d85cef8fcc3b4c56f5e724717be7ff5b38c4e5af08582f3a' 'e10672be7ce056cbecb490d61dcc49f1e5e632e2241a0c34b4e37ea4ee594b54c47623acdb843343e4e462246edcea15519e3f6b0c0a34e349b96278a95d03bb' '9492c08e059b613792547bd26a48345c32d0155914858b839b848adedec208ad008c155ca9a73515298ebbcdaa12ba2c31e03130aef288a5eebe80cdf3296049')
+b2sums+=('194b33e8d0ff57b29ce9a27e99b61ae1d4244d937bd4d7f380957c973300951ee9e2749acc1adbb2d85cef8fcc3b4c56f5e724717be7ff5b38c4e5af08582f3a' '98f08ae6015a4af8b48f8cd4c6f8ef8292299fc42ec7cf0a106e667cb867cf0150c021ccf7869f39f495cfd998f30c13ae0a24fa432816bc60b6da0a5bd8602c' 'f41cefee31a2c8085fa7bba89ac7ce28f2623a713edcca95471659df4fcdfbfbcf3061bc7f0b31875f95fa62dfc948a03699aaf1908a5739f2550cce39bda120')
 
 _env() {
   export CARGO_HOME="$srcdir/cargo-home"
