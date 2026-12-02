@@ -1,7 +1,7 @@
 # Maintainer: Hu Butui <hot123tea123@gmail.com>
 
 pkgname=cc-switch
-pkgver=4.0.46
+pkgver=4.0.47
 pkgrel=1
 pkgdesc='All-in-One assistant tool for Claude Code, Codex, OpenCode, openclaw & Gemini CLI'
 arch=('x86_64')
@@ -29,7 +29,7 @@ makedepends=(
 source=(
   "${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz"
 )
-sha256sums=('f1ba6f6da2693bf54ca0746133c1e3b6990f3495044613a117c9fc5e090844c8')
+sha256sums=('1a4237eaee16ea5a3c951241f34554892951de8c6fa598626d92f417bf211666')
 
 prepare() {
   export RUSTUP_TOOLCHAIN=stable
