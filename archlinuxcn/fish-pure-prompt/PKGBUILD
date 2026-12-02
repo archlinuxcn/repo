@@ -2,7 +2,7 @@
 # Contributor: Luis Martinez <luis dot martinez at disroot dot org>
 
 pkgname=fish-pure-prompt
-pkgver=4.19.3
+pkgver=4.19.4
 pkgrel=1
 pkgdesc="Pretty, minimal, and fast prompt for Fish"
 arch=('any')
@@ -12,7 +12,7 @@ groups=('fish-plugins')
 depends=('fish')	# remove >=3 to allow fish-git
 provides=('fish-prompt')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha256sums=('707701f1a851844c5780737de90807eedaad48bc25d4d76eadc69ad0dbc7c88b')
+sha256sums=('fce40e8fef9fc90dfd1cb8e9195453e8c2b4d66cf75e180791946f6b7e9f4711')
 
 package() {
 	cd "pure-$pkgver"
