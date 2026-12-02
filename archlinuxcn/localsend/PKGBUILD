@@ -1,4 +1,4 @@
-# Maintainer:
+# Maintainer: aur.chaotic.cx
 # Contributor: Patrick Northon <northon_patrick3@yahoo.ca>
 
 : ${CARGO_HOME:=$SRCDEST/cargo-home}
@@ -15,7 +15,7 @@ export FVM_CACHE_PATH
 
 _pkgname="localsend"
 pkgname="$_pkgname"
-pkgver=1.18.2
+pkgver=1.19.0
 pkgrel=2
 pkgdesc="An open source cross-platform alternative to AirDrop"
 url="https://github.com/localsend/localsend"
@@ -51,7 +51,7 @@ options=('!lto')
 _pkgsrc="$_pkgname-$pkgver"
 _pkgext="tar.gz"
 source=("$_pkgsrc.$_pkgext"::"$url/archive/refs/tags/v$pkgver.$_pkgext")
-sha256sums=('4425dfcf2e016d6540ea44941deb4ba6568201cc47d7f08753606e6e4b2769cd')
+sha256sums=('2906534b592685b98692d934805dbedd8158d62eec9931874250a010bfffa79b')
 
 _rust_setup() {
   if [ -n "$_arch" ]; then
@@ -83,13 +83,22 @@ prepare() {
   _rust_setup
 
   cd "$_pkgsrc"
+
+  # fix resource class capitalization
+  # see https://github.com/GNOME/gtk/blob/v3.22.20/gdk/gdk.c#L303-L305
+  patch -Nfp1 << 'END'
+--- a/app/linux/my_application.cc
++++ b/app/linux/my_application.cc
+@@ -263,1 +263,2 @@
+ static void my_application_activate(GApplication* application) {
++  gdk_set_program_class(APPLICATION_ID);
+END
+
   cargo fetch --locked --target host-tuple
 }
 
 build() {
   _rust_setup
-
-  export CXXFLAGS+=' -Wno-error=deprecated-declarations'
 
   cd "$_pkgsrc"
   cargo build --frozen --release --all-features
@@ -168,7 +177,7 @@ Exec=$_pkgname
 Icon=$_pkgname
 Terminal=false
 Categories=Utility;Network;
-StartupWMClass=Org.localsend.localsend_app
+StartupWMClass=org.localsend.localsend_app
 END
 
   # license
