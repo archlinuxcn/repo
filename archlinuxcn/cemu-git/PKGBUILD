@@ -81,6 +81,8 @@ build() {
 		-D CMAKE_CXX_FLAGS_RELEASE="-DNDEBUG"
 		-D ENABLE_SDL=ON
 		-D ENABLE_VCPKG=OFF
+		# wxwidgets-gtk3-git installs a versioned wx-config outside CMake's search list.
+		-D wxWidgets_CONFIG_EXECUTABLE=/usr/bin/wx-config-3.9
 		-W no-dev
 	)
 	cmake "${options[@]}" $_pkgname
