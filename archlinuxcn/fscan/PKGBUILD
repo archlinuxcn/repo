@@ -1,6 +1,6 @@
 # Maintainer: Misaka13514 <Misaka13514 at gmail dot com>
 pkgname=fscan
-pkgver=2.2.2
+pkgver=2.2.3
 _pkgver=${pkgver//_/-}
 pkgrel=1
 pkgdesc="An intranet comprehensive scanning tool"
@@ -10,7 +10,7 @@ license=('MIT')
 depends=('glibc')
 makedepends=('go')
 source=("$pkgname-$pkgver.tar.gz"::"$url/archive/v$_pkgver.tar.gz")
-sha256sums=('4ad616dc215ceb683113ec6d3b96480d13e3321495e0f9657c1bb42aa6d62556')
+sha256sums=('8d72d890d2c2e165a3cf5c511f89e7c421352536e19cdd0e84e924c7594a6439')
 
 prepare() {
     cd "$pkgname-$_pkgver"
