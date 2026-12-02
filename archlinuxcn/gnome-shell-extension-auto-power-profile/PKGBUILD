@@ -2,7 +2,7 @@
 
 pkgname=gnome-shell-extension-auto-power-profile
 _shortname=${pkgname#gnome-shell-extension-}
-pkgver=35
+pkgver=36
 pkgrel=1
 pkgdesc='Automatically switch between power profiles based on power supply'
 arch=('any')
@@ -10,7 +10,7 @@ url='https://github.com/dmy3k/auto-power-profile'
 license=('GPL-3.0-or-later')
 depends=('gnome-shell' 'power-profiles-daemon')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-b2sums=('c7a66fad92d8ab2be14b6ed22b516cc14e9e49f277eb5c9639c087719c865cdd49ba62b70154566f81df96418f95985e340bb467308e7d5c2716eaee46f08fb4')
+b2sums=('65f879226927b57a24c3055fee9cf1a18cc751c8b1a2e397c1188d69e48cfad720d8e40a958b2aa5673bcaa7aeda1e77ad1dd329486e65575d93592f0fa00781')
 
 build() {
     cd "${_shortname}-${pkgver}"
