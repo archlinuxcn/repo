@@ -1,7 +1,7 @@
 # Maintainer: Gavin Luo <lunt.luo@gmail.com>
 
 pkgname=gnome-shell-extension-window-nativizer
-pkgver=0.12.0
+pkgver=0.13.0
 pkgrel=1
 pkgdesc='Seamlessly nativize non-native applications into the GNOME desktop'
 arch=('any')
@@ -10,7 +10,7 @@ license=('GPL-2.0-or-later')
 depends=('gnome-shell>=50' 'dconf')
 makedepends=('gnome-shell' 'gettext' 'pnpm' 'nodejs')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-b2sums=('cbf8417174283caf26d1aaa16f2874a499dbef26abc736590b06cb5ad5a49bdd3b90e6b4426834b8e580b7e6225948632a1cbf8c721a249d1ac353e83df9508f')
+b2sums=('44fbe1c4e828bd5809afbe75852c0294464b33c6e4daad4e49b85952d0349d6dd3ab218b9c76d47a4191d7dfa57013350a6b1be1a865b81941fad0cf7c31dce5')
 
 build() {
     cd "${pkgname}-${pkgver}"
