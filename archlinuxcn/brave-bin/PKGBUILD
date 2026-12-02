@@ -10,7 +10,7 @@
 # Contributor: Giusy Digital <kurmikon at libero dot it>
 
 pkgname=brave-bin
-pkgver=1.100.59
+pkgver=1.100.62
 pkgrel=1
 epoch=1
 pkgdesc='Web browser that blocks ads and trackers by default (binary release)'
@@ -35,8 +35,8 @@ source_aarch64=(${pkgname}-${pkgver}-aarch64.zip::https://github.com/brave/brave
 noextract=(${pkgname}-${pkgver}-x86_64.zip ${pkgname}-${pkgver}-aarch64.zip)
 sha256sums=('75a87dd17b42fcc6f27adfd16c82bed1c08e9251b07d2012f8d49f7412fa1d00'
             'c07276b69c7304981525ecb022f92daf7ae125a4fb05ac3442157b50826e257a')
-sha256sums_x86_64=('54ef4f65ba3b6fa6ed767820e005d606196fc9b78b65cc6da68cfea2eb7c0a75')
-sha256sums_aarch64=('a532fae8c0244d5476375e3a1a9b8d1edf2d7317978bd376e1206e0f64689933')
+sha256sums_x86_64=('8d6af65f564ab5af1570565ed0023714337dba8754ca7b19e2033b2925c04fe8')
+sha256sums_aarch64=('20b493cccd9ba62796d82abe0a59f762d6c9799d1319f91ad0dc94e762e34e5b')
 
 prepare() {
 	mkdir -p brave
