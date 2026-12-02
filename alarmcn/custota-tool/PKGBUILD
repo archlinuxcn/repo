@@ -2,7 +2,7 @@
 
 pkgname=custota-tool
 _srcname=Custota
-pkgver=6.11
+pkgver=6.12
 pkgrel=1
 pkgdesc="Android A/B OTA updater app for custom OTA servers"
 arch=('x86_64' 'aarch64' 'riscv64')
@@ -10,7 +10,7 @@ url="https://github.com/chenxiaolong/${_srcname}"
 license=('GPL-3.0-or-later')
 makedepends=('git' 'cargo')
 source=("git+${url}.git#tag=v${pkgver}")
-sha256sums=('3b0f5c986af789850858a37fed1ae398f2e292995b6d2841a455ea7d9ffff1ea')
+sha256sums=('4780b314471a51a8f724fadabbc63f67cb19ba883cefe0260f452cd655ccbaf3')
 
 prepare() {
 	cd "${_srcname}/${pkgname}/"
