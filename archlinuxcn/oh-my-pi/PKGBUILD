@@ -1,7 +1,7 @@
 # Maintainer: Bin Jin <bjin@protonmail.com>
 
 pkgname=oh-my-pi
-pkgver=19.4.0
+pkgver=19.4.1
 pkgrel=1
 pkgdesc="Coding agent with the IDE wired in"
 arch=('x86_64')
@@ -50,14 +50,12 @@ source=(
     "stable-rust-const.patch"
     "relative-bundle-labels.patch"
 )
-sha256sums=('1328431e4d98cc81d109dc636ab66e52cd6c7e6fbd714c3507dcf65d5ff9e7ed'
+sha256sums=('5da74666222e68cdcad4f1932ef182a96153cd5b70a7176b2cb9c68005f0741a'
             '33718946cc77d4032911d4efe03a66dbcbfbd2bb16c3da06aaeadcc637c32216'
             '0f4c3a662fac5dc6420d260c7439ab0399061a1501dbbc1692e8fdf3e8db1785'
             '64e7ad5941b4578c59529ba30ffc8b18a5e2c21c333c52007aa20060096127b8'
             '687a39858c877258bc7d3fd96853646df4835ac8896bf6f86b745bcc47fdf3ba'
             'ecd9d6ffeb5f0b40608922b0a69571d655233bca1f7587787aa6686d602ad0eb')
-
-_variants=('baseline:x86-64-v2' 'modern:x86-64-v3')
 
 prepare() {
     cd "${srcdir}/${pkgname}-${pkgver}"
@@ -127,26 +125,27 @@ EOF
 }
 
 _build_native() {
-    local _variant="$1" _target_cpu="$2"
-    local _target_dir="target/${_variant}"
+    local _target_dir="target"
+    local _addon="packages/natives/native/pi_natives.linux-x64.node"
 
+    # One addon at the x86-64-v2 floor, as upstream ships it since
+    # can1357/oh-my-pi@25a1c0e (dropped the x86-64-v3 "modern" build): hot
+    # paths pick AVX2 at runtime, and -Ztune-cpu=generic keeps the x86-64-v2
+    # model's Sandy Bridge tuning from splitting their 256-bit loads. The
+    # 19.4.x loader still probes the -modern/-baseline names first, then falls
+    # back to the unsuffixed pi_natives.linux-x64.node next to the executable.
+    #
     # The patched opus copy lives outside the workspace, so rustc records its
     # absolute `$srcdir` path in panic locations; strip that prefix. Cargo
     # splits RUSTFLAGS on whitespace, so pass the flags 0x1f-separated.
     #
-    # With --remap-path-prefix present, Cargo leaves RUSTFLAGS out of the unit
-    # hash that names artifacts and fingerprint dirs, so in a shared target dir
-    # both variants map onto the same units and each build recompiles the
-    # whole graph over the other's. A target dir per variant keeps both caches
-    # warm across makepkg runs.
-    #
     # Upstream's .cargo/config.toml sets `trim-paths` on the dev and release
     # profiles (since 19.3.0). Their nightly Cargo accepts it as stable; stable
     # Cargo rejects the whole config unless -Ztrim-paths opts in, which
-    # RUSTC_BOOTSTRAP=1 permits.
+    # RUSTC_BOOTSTRAP=1 permits (as it does rustc's -Ztune-cpu).
     RUSTC_BOOTSTRAP=1 \
     CARGO_TARGET_DIR="${_target_dir}" \
-    CARGO_ENCODED_RUSTFLAGS="-Ctarget-cpu=${_target_cpu}"$'\x1f'"--remap-path-prefix=${srcdir}/=" \
+    CARGO_ENCODED_RUSTFLAGS="-Ctarget-cpu=x86-64-v2"$'\x1f'"-Ztune-cpu=generic"$'\x1f'"--remap-path-prefix=${srcdir}/=" \
     CC="${srcdir}/cc-tree-sitter" \
     PCRE2_SYS_STATIC=0 \
     ZSTD_SYS_USE_PKG_CONFIG=1 \
@@ -159,13 +158,11 @@ _build_native() {
     # the [patch.crates-io] redirect above ever stops applying.
     readelf -d "${_target_dir}/ci/libpi_natives.so" | grep -Fq libopus.so
 
-    install -Dm755 "${_target_dir}/ci/libpi_natives.so" \
-        "packages/natives/native/pi_natives.linux-x64-${_variant}.node"
+    install -Dm755 "${_target_dir}/ci/libpi_natives.so" "${_addon}"
     # The crate links an empty release-stamp slot; upstream's build-bindings.ts
     # fills it post-link, and the loader rejects an addon without it. Stamp the
     # copy so the cargo artifact (and its fingerprint) stays untouched.
-    bun scripts/stamp-native-version.ts \
-        "packages/natives/native/pi_natives.linux-x64-${_variant}.node"
+    bun scripts/stamp-native-version.ts "${_addon}"
 }
 
 _build_id() {
@@ -178,10 +175,7 @@ build() {
     export RUSTUP_TOOLCHAIN=stable
 
     bun install --frozen-lockfile
-    local _variant
-    for _variant in "${_variants[@]}"; do
-        _build_native "${_variant%%:*}" "${_variant##*:}"
-    done
+    _build_native
 
     unset CROSS_TARGET
     bun --cwd=packages/coding-agent run build
@@ -220,11 +214,8 @@ package() {
 
     install -Dm755 "packages/coding-agent/dist/omp" \
         "${pkgdir}/usr/lib/${pkgname}/omp"
-    local _variant
-    for _variant in "${_variants[@]}"; do
-        install -Dm755 "packages/natives/native/pi_natives.linux-x64-${_variant%%:*}.node" \
-            "${pkgdir}/usr/lib/${pkgname}/pi_natives.linux-x64-${_variant%%:*}.node"
-    done
+    install -Dm755 "packages/natives/native/pi_natives.linux-x64.node" \
+        "${pkgdir}/usr/lib/${pkgname}/pi_natives.linux-x64.node"
     install -dm755 "${pkgdir}/usr/bin"
     ln -s "../lib/${pkgname}/omp" "${pkgdir}/usr/bin/omp"
     _install_completions "${pkgdir}/usr/bin/omp"
