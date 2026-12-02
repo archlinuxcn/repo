@@ -91,13 +91,13 @@ source=(
 	"git+https://gitlab.gnome.org/GNOME/gvdb.git#commit=b54bc5da25127ef416858a3ad92e57159ff565b3"
 
 	# Fall back to presentation times for timelines, bound for 51.2
-	5386.patch::https://gitlab.gnome.org/GNOME/mutter/-/merge_requests/5386.patch
+	#5386.patch::https://gitlab.gnome.org/GNOME/mutter/-/merge_requests/5386.patch
 
 	# ScreenCast performance, bound for 51.2
-	5358.patch::https://gitlab.gnome.org/GNOME/mutter/-/merge_requests/5358.patch
+	#5358.patch::https://gitlab.gnome.org/GNOME/mutter/-/merge_requests/5358.patch
 
 	# Track damage of secondary GPU buffers, bound for 51.2
-	5300.patch::https://gitlab.gnome.org/GNOME/mutter/-/merge_requests/5300.patch
+	#5300.patch::https://gitlab.gnome.org/GNOME/mutter/-/merge_requests/5300.patch
 
 )
 b2sums=('0064caf6a85d9cb42d9544ad2dab31ef158a957d20d5a99aabe27f40986f128714f97a5cbe970c1aba1cb9c86f0b94f2f279a22072bbfefb9c0c7e715d7a411f'
@@ -109,14 +109,8 @@ b2sums=('0064caf6a85d9cb42d9544ad2dab31ef158a957d20d5a99aabe27f40986f128714f97a5
 prepare() {
 	cd mutter
 
-	echo 5386
-	git apply ../5386.patch
-
-	echo 5358
-	git apply ../5358.patch
-
-	echo 5300
-	git apply ../5300.patch
+	#echo 5386
+	#git apply ../5386.patch
 }
 
 build() {
