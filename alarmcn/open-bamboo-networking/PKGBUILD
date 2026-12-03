@@ -1,11 +1,11 @@
 pkgname=open-bamboo-networking
-pkgver=2.4.0
+pkgver=2.4.1
 # Bambu Studio plugin ABI (first three components of the Bambu Studio version)
 # this build targets. The plugin only loads into a Bambu Studio of the same
 # series.
 _studio_abi=02.09.02
 _mosquitto_ver=2.1.2
-pkgrel=2
+pkgrel=1
 pkgdesc="Open-source replacement for the Bambu Studio network plugin"
 arch=('aarch64' 'x86_64')
 url="https://github.com/ClusterM/open-bamboo-networking"
@@ -22,7 +22,7 @@ makedepends=('cjson' 'cmake' 'uthash')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/ClusterM/open-bamboo-networking/archive/refs/tags/v$pkgver.tar.gz"
         "mosquitto-$_mosquitto_ver.tar.gz::https://github.com/eclipse/mosquitto/archive/refs/tags/v$_mosquitto_ver.tar.gz"
         '0001-Allow-using-the-system-cJSON.patch')
-sha256sums=('0e6b42c9347fcc00cf8455dff9541d00f9c2354934130f0f4523a6d1ee6b2449'
+sha256sums=('18bcedf50b09bbecadcfb231a762705d3faa5e4ca8ecaaedc156170336f98239'
             '20e998aae86d1629e787a924c044bb912d21ac8f5d1c1b707f2af06eb4c6016d'
             'c3ff00cb57efc67c56d68951e1a8d04edde4ecfc4247652003d5aa9410f3fb78')
 
