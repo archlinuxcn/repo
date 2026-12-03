@@ -3,7 +3,7 @@
 
 pkgname=qcom-va-driver
 pkgver=1.2.0
-pkgrel=1
+pkgrel=2
 pkgdesc='VA-API backend for Qualcomm Iris stateful V4L2 M2M decoding and H.264/HEVC encoding'
 arch=('aarch64')
 url='https://github.com/radxa-pkg/qcom-va-driver'
@@ -11,7 +11,7 @@ license=('MIT' 'GPL-2.0-only') # backend MIT; bundled Linux patch GPL-2.0-only
 depends=('glibc' 'gcc-libs' 'libva' 'libdrm' 'mesa' 'libglvnd' 'vulkan-icd-loader' 'vulkan-freedreno')
 makedepends=('git' 'meson' 'ninja' 'pkgconf' 'vulkan-headers' 'glslang')
 source=("$pkgname::git+$url.git#tag=v$pkgver")
-sha256sums=('SKIP')
+sha256sums=('4654cdb1446e841e65eb6b0b8dbba17aae1b15b20bb293bfa2fef39e240ecd7b')
 
 build() {
     # CDSP VPP is disabled: it needs qcom-fastrpc at runtime and QAIC (ghc,
