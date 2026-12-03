@@ -1,0 +1,40 @@
+# Maintainer: Cryolitia PukNgae <cryolitia@archlinuxcn.org>
+# Contributor: Xilin Wu <sophon@radxa.com>
+
+pkgname=qcom-va-driver
+pkgver=1.2.0
+pkgrel=1
+pkgdesc='VA-API backend for Qualcomm Iris stateful V4L2 M2M decoding and H.264/HEVC encoding'
+arch=('aarch64')
+url='https://github.com/radxa-pkg/qcom-va-driver'
+license=('MIT' 'GPL-2.0-only') # backend MIT; bundled Linux patch GPL-2.0-only
+depends=('glibc' 'gcc-libs' 'libva' 'libdrm' 'mesa' 'libglvnd' 'vulkan-icd-loader' 'vulkan-freedreno')
+makedepends=('git' 'meson' 'ninja' 'pkgconf' 'vulkan-headers' 'glslang')
+source=("$pkgname::git+$url.git#tag=v$pkgver")
+sha256sums=('SKIP')
+
+build() {
+    # CDSP VPP is disabled: it needs qcom-fastrpc at runtime and QAIC (ghc,
+    # haskell-syb) plus the Hexagon toolchain at build time, none of which
+    # are available for Arch Linux ARM. Vulkan VPP is used instead.
+    arch-meson "$srcdir/$pkgname" "$srcdir/build" \
+        -Dgpu_copy=enabled -Dcdsp_vpp=disabled -Dvulkan_vpp=enabled
+    meson compile -C "$srcdir/build"
+}
+
+package() {
+    DESTDIR="$pkgdir" meson install -C "$srcdir/build" --no-rebuild
+    cp -a "$srcdir/$pkgname/patches" "$pkgdir/usr/share/doc/$pkgname/"
+
+    # Enable and prefer GStreamer VA elements in user sessions and login shells.
+    local feature_rank='vah264dec:1000,vah264enc:1000,vah265dec:1000,vah265enc:1000,vavp9dec:1000'
+    install -d "$pkgdir/usr/lib/environment.d" "$pkgdir/etc/profile.d"
+    printf '%s\n' 'GST_VA_ALL_DRIVERS=1' \
+        "GST_PLUGIN_FEATURE_RANK=$feature_rank" \
+        > "$pkgdir/usr/lib/environment.d/60-libva-v4l2.conf"
+    printf '%s\n' 'export GST_VA_ALL_DRIVERS=1' \
+        "export GST_PLUGIN_FEATURE_RANK=$feature_rank" \
+        > "$pkgdir/etc/profile.d/libva-v4l2.sh"
+    chmod 644 "$pkgdir/usr/lib/environment.d/60-libva-v4l2.conf" \
+        "$pkgdir/etc/profile.d/libva-v4l2.sh"
+}
