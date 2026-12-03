@@ -2,7 +2,7 @@
 # Contributor: mapleafgo <mapleafgo at 163 dot com>
 pkgname=pnpm-bin
 _pkgname=pnpm
-pkgver=12.25.1
+pkgver=12.26.0
 pkgrel=1
 pkgdesc="Fast, disk space efficient package manager (No dependency on nodejs)"
 arch=('x86_64' 'aarch64')
@@ -19,5 +19,5 @@ _app=${_pkgname}-${pkgver}-${CARCH}
 package() {
 	install -Dm755 "${srcdir}/${_app}" "${pkgdir}/usr/bin/pnpm"
 }
-sha256sums_x86_64=('390495e98adbed7ff00d8c2828d68ee39ad0b5bd95490e1e1be745e5fdbb7723')
-sha256sums_aarch64=('808a65b1794fd9da3f573e250694fd643c5c756c3c4dd54df36dafb165c710a3')
+sha256sums_x86_64=('1b27412c9d86763b5722a6e563c34f894e9ddcfa8f613d8778a476633b4e4402')
+sha256sums_aarch64=('321767eb7939c3d09577fed77d1c0c1b0802b690000f301382ea0b9297e01c2e')
