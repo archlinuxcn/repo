@@ -8,9 +8,10 @@ pre_build_script: aur_pre_build(maintainers=['zen', 'arojas', 'FabioLolix'])
 post_build: aur_post_build
 
 repo_depends:
-  - qt5-doc
-  - qt5-webchannel
+  - qt5-location
   - qt5-sensors
+  - qt5-webchannel
+  - qt5-doc
 
 update_on:
   - source: aur
