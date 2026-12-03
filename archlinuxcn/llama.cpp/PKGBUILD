@@ -3,7 +3,7 @@
 # Contributor: txtsd <aur.archlinux@ihavea.quest>
 
 pkgname=llama.cpp
-pkgver=b12811
+pkgver=b12969
 pkgrel=1
 pkgdesc="Port of Facebook's LLaMA model in C/C++ (with system ggml support)"
 arch=(x86_64 armv7h aarch64)
@@ -29,7 +29,7 @@ optdepends=(
 )
 provides=(llama-cpp)
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/ggml-org/llama.cpp/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('d7fc9bdd36e72c99f64e253fc581bc3deea73f27fded8fe1b2faf7e7fdef1252')
+sha256sums=('5a86c144dc62012b29a43b0a597bf003779a7dfb50931fbcd70f00c726d017d5')
 
 prepare() {
   ln -sf "${pkgname}-${pkgver}" llama.cpp
