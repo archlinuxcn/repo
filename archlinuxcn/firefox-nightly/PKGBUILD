@@ -6,8 +6,8 @@ _name=firefox
 _channel=nightly
 pkgbase=firefox-nightly
 pkgname=()
-_version=163.0a1
-pkgver=163.0a1.20261203.11
+_version=164.0a1
+pkgver=164.0a1.20261203.18
 pkgrel=1
 arch=('x86_64')
 license=('MPL-2.0')
@@ -22,16 +22,16 @@ optdepends=('pulseaudio: audio support'
             'xdg-desktop-portal: Screensharing with Wayland'
             'startup-notification: support for FreeDesktop Startup Notification')
 _url="https://ftp.mozilla.org/pub/${_name}/nightly/latest-mozilla-central-l10n"
-_filename_prefix="20261203.11-"
+_filename_prefix="20261203.18-"
 source=("${pkgbase}.desktop")
 sha512sums=('b58c1b3b09772d0866d511e83e3c7f54db0fe71d2978d2a06bd19b25c020f16e201aab825f0b3d5e9f0c1a3e9db028018e5e38f7ee4868e321938f11cb5ac817'
-            'add3c3a67051adf6c41acba928a08aac95322cb93da88867ab0b98863e6fb174a931d3831fda415a33e8c55024bb332b5a115fe6f348d102069a8e6336ca8040'
+            '4e14a95cbec661f91f81d7144cc9383308e886322c455358a237c617771f40e4a237ffe662a163d53bece0b8420ec33b84f7754596e840481ae4deae4b966255'
             'SKIP'
-            '9efbb0f0da6e048557224f5668046f242a650582e062cd55e58f924e266bfa7d0368fee67cc23f81f8fc17e74a966428517f48d22fdbd918e6207569843423a7'
+            '04eb3e280d865ac560f50dfdc83804ddfe4d89bf74a1b783daaaf920136afe6f7aecef716f49ee40ed4eb06eb86719c6286bc387ae8ba12708d910dfcf4402ab'
             'SKIP'
-            '414a2e249a03771591ce25f1d62a5a489e6d7d498d48a48d014c3ab74d89a1c895efd9a96a05ff8e267600c9063c2dde04b5bb93c31a47b09166b38ed908fb6d'
+            '8108383c50618ae878d6829aa32fa5b60a8fea0bd07fb6a13e9e3e974366105c2f4622242cd62f62b055530e5a6eb5a8e912ca807d9bdf6e096150ba479a3761'
             'SKIP'
-            '7e7c6d5269b9deb9e051e71a1595da1d448e11ce0521595071b80f0a94a57f0013156a22b44975ecd4080ebe8e970872b1ab6974770a11f1c8f78778031d7a20'
+            '6e4c1e41bd95f71f68f53a59815daab681d494d4609911838419dcedcdceef44ea4dcb7d800cbbc7ef562b5f1dcc4462b5b6502293774d0fcc3e9b9208698cda'
             'SKIP')
 validpgpkeys=('14F26682D0916CDD81E37B6D61B7B526D98F0353'
               '097B313077AE62A02F84DA4DF1A6668FBB7D572E') # Mozilla’s GnuPG release key
