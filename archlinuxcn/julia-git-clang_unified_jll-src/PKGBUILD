@@ -1,6 +1,6 @@
 pkgname=julia-git-clang_unified_jll-src
-pkgver=0.1.13+0
-_commit=2e278613f47f1a37acc2e967c71fb9e79fda2c35
+pkgver=0.1.14+0
+_commit=2746f827896174aab57f874e0cf6326972ce601c
 pkgrel=1
 pkgdesc="Clang_unified_jll.jl"
 url="https://github.com/JuliaBinaryWrappers/Clang_unified_jll.jl.git"
@@ -10,7 +10,7 @@ makedepends=(git julia-pkg-scripts)
 depends=(julia-git clang)
 source=("git+https://github.com/JuliaBinaryWrappers/Clang_unified_jll.jl.git#commit=$_commit"
         jll.toml)
-sha256sums=('ba4ae60221c2a5d12c0131ec2b0a2854c8ec78fb7fad8d12e3441466a33b7bc9'
+sha256sums=('583a6af8d261e043813e2081db4136438f440125012b2edb7fdd5ed5aa02d410'
             '95770c49718f23d957659820e7fd066c35b41bbf3c0d24ba9894d84f900c8c7a')
 
 build() {
