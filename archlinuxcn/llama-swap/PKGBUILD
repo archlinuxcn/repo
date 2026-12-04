@@ -2,7 +2,7 @@
 # Contributor: repsac
 
 pkgname=llama-swap
-pkgver=v278 # renovate: datasource=github-releases depName=mostlygeek/llama-swap
+pkgver=v279 # renovate: datasource=github-releases depName=mostlygeek/llama-swap
 pkgrel=1
 pkgdesc="Model swapping for llama.cpp (or any local OpenAPI compatible server)"
 arch=(x86_64 aarch64)
@@ -25,7 +25,7 @@ source=(
   "git+$url.git#tag=$pkgver"
   llama-swap.service
 )
-sha256sums=('52a99f1fdede8b3fb239c32dcfa70f37d6a86595af9f6a2e1f21e311de1885fb'
+sha256sums=('a82ba927487012cb744a5ce0be710e7c7b9e74d892df39cc2ff12d894ac678a6'
             '8f247fec3e347c212006415e23260a4851ccc435ea3fe0b2c7eaed12b49c406c')
 
 build() {
