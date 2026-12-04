@@ -1,6 +1,6 @@
 pkgname=julia-git-zygote-src
-pkgver=0.7.21
-_commit=04a110bd8c0b34ad080882dc6edd8888fe80246c
+pkgver=0.7.22
+_commit=1a62168ba21a58fb2d566754d31c0a81c500327d
 pkgrel=1
 pkgdesc="Zygote.jl"
 url="https://github.com/FluxML/Zygote.jl.git"
@@ -9,7 +9,7 @@ license=('MIT')
 makedepends=(git julia-pkg-scripts)
 depends=(julia-git)
 source=("git+https://github.com/FluxML/Zygote.jl.git#commit=$_commit")
-sha256sums=('d2803a21198c69eaa0651fe487e5259e8c7ca2792346407e26757e907856a93b')
+sha256sums=('dc7da6c0b022870d89c4abbab3109ab97c003de562d1cf6cce8cabcf1fd9c9eb')
 
 package() {
   cd Zygote.jl
