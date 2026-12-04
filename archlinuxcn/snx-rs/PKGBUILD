@@ -1,7 +1,7 @@
 # Maintainer: Zdeněk Biberle <zdenek at biberle dot net>
 pkgbase=snx-rs
 pkgname=(snx-rs-headless snx-rs)
-pkgver=6.7.0
+pkgver=6.7.1
 pkgrel=1
 pkgdesc="Rust client for Checkpoint VPN tunnels"
 arch=(x86_64)
@@ -9,7 +9,7 @@ url=https://github.com/ancwrd1/snx-rs
 license=(AGPL-3.0-only)
 makedepends=(cargo gtk4 webkitgtk-6.0)
 source=("$pkgbase-$pkgver.tar.gz::https://github.com/ancwrd1/$pkgbase/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('5aaa03284d696e5b2f503a337645094cd17fa7b6ee7ffca4ecf9f78289431015')
+sha256sums=('214a72e4eda16f620fce4543fa9a7a6d33d6a955d6074a811d5e9fee0ccca09f')
 
 prepare() {
   cd "$pkgbase-$pkgver"
