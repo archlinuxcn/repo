@@ -1,6 +1,6 @@
 pkgname=julia-git-arrayinterface-src
-pkgver=7.30.2
-_commit=14023f6251723597c0242397721dcb505b726219
+pkgver=7.31.0
+_commit=a8baff83b0aa6f325785de2a20bb29c2ded75434
 pkgrel=1
 pkgdesc="ArrayInterface.jl"
 url="https://github.com/JuliaArrays/ArrayInterface.jl"
@@ -9,7 +9,7 @@ license=('MIT')
 makedepends=(git julia-pkg-scripts)
 depends=(julia-git)
 source=("git+https://github.com/JuliaArrays/ArrayInterface.jl#commit=$_commit")
-md5sums=('baf3bee270bb77c6f8b9895e48b1e98c')
+md5sums=('02e4ad7b38de844dc10252318e6025c6')
 
 package() {
   cd ArrayInterface.jl
