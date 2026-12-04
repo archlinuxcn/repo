@@ -1,6 +1,6 @@
 pkgname=julia-git-bitflags-src
-pkgver=0.1.11
-_commit=b63dbaaadce8895dac90d42a068458ec49130160
+pkgver=0.1.12
+_commit=05393860894068f5fc345e36f0e3623ab3a4930e
 pkgrel=1
 pkgdesc="BitFlags.jl"
 url="https://github.com/jmert/BitFlags.jl.git"
@@ -9,7 +9,7 @@ license=('MIT')
 makedepends=(git julia-pkg-scripts)
 depends=(julia-git)
 source=("git+https://github.com/jmert/BitFlags.jl.git#commit=$_commit")
-sha256sums=('bf6343462ca2f979acdeebe27297adbe3f666ba656cfb685378e067a8cc239f4')
+sha256sums=('27b370d74a5e46d42b504b1ce9427453efeab0a2895fa6128c08f5c72510e582')
 
 package() {
   cd BitFlags.jl
