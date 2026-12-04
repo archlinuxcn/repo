@@ -1,6 +1,6 @@
 pkgname=julia-git-reseau-src
-pkgver=1.7.1
-_commit=deb611ea2c6d49b0fb209db9f64a73eba9b3393f
+pkgver=1.7.2
+_commit=c1028191a853ee27238405065cb3d35cdd29010c
 pkgrel=1
 pkgdesc="Reseau.jl"
 url="https://github.com/JuliaServices/Reseau.jl.git"
@@ -9,7 +9,7 @@ license=('MIT')
 makedepends=(git julia-pkg-scripts)
 depends=(julia-git)
 source=("git+https://github.com/JuliaServices/Reseau.jl.git#commit=$_commit")
-sha256sums=('f36953ef7648f80f784266bc39d71c2c418417296ff5424f73db241b743042e6')
+sha256sums=('257ce71b88dda63668c171c952dc50c70626bc241a186bad8173b6506f72f7bd')
 
 package() {
   cd Reseau.jl
