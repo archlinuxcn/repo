@@ -6,7 +6,7 @@
 pkgname=telegram-desktop-lily
 _pkgname=telegram-desktop
 pkgver=7.4.7
-_td_commit=c15d3f5a5de6e3ba5839822c451152e5e18bb700
+_td_commit=e7ac61dd69409c31b3c8c7367b33b07eecce701f
 _wallet_engine_ver=0.0.7
 pkgrel=1
 pkgdesc="Official Telegram Desktop client with lilydjwg's patch"
@@ -24,6 +24,7 @@ depends=(
   'hunspell'
   'kcoreaddons'
   'libavif'
+  'libdispatch'
   'libfido2' 'libfido2.so'
   'libgcc'
   'libheif' 'libheif.so'
@@ -50,6 +51,7 @@ depends=(
   'opus' 'libopus.so'
   'pango'
   'pipewire'
+  'qrcodegencpp-cmake'
   'qt6-base=6.12.1'
   'qt6-imageformats'
   'qt6-svg'
@@ -129,6 +131,7 @@ prepare() {
 
   cd wallet-engine-${_wallet_engine_ver}
   patch -Np1 -i "$srcdir"/wallet-engine.patch
+  cargo fetch --locked --target host-tuple
 }
 
 build() {
