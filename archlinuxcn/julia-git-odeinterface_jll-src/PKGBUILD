@@ -1,6 +1,6 @@
 pkgname=julia-git-odeinterface_jll-src
-pkgver=0.0.2+1
-_commit=33f9bf9bc3021ee5dbb65536d2f0070072afadf2
+pkgver=0.0.2+2
+_commit=7010b293ebe3878a2a72b5fc01b027af1e31cbdf
 pkgrel=1
 pkgdesc="ODEInterface_jll.jl"
 url="https://github.com/JuliaBinaryWrappers/ODEInterface_jll.jl.git"
@@ -10,7 +10,7 @@ makedepends=(git julia-pkg-scripts)
 depends=(julia-git libodeinterface_jll)
 source=("git+https://github.com/JuliaBinaryWrappers/ODEInterface_jll.jl.git#commit=$_commit"
         jll.toml)
-sha256sums=('fde947e53781e7f5e133f574fb98c4c5079a93d621c532f12c81b796c04e87ec'
+sha256sums=('86671985df11afad4a008293fe37eeaec6a85586e13abcf66eef2dccd537d8bb'
             'fc217c0e6c382706bab4475237c56abf33ce7e6ab43af45fb47f92366972c64e')
 
 build() {
