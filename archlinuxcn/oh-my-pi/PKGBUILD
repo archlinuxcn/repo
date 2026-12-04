@@ -1,7 +1,7 @@
 # Maintainer: Bin Jin <bjin@protonmail.com>
 
 pkgname=oh-my-pi
-pkgver=19.4.2
+pkgver=19.4.3
 pkgrel=1
 pkgdesc="Coding agent with the IDE wired in"
 arch=('x86_64')
@@ -50,7 +50,7 @@ source=(
     "stable-rust-const.patch"
     "relative-bundle-labels.patch"
 )
-sha256sums=('b8cb1fb4d9ef9183e514bf6452e7396b904b316f498ffd3ced00af92783da6af'
+sha256sums=('f7e11213b8c0a921b97cf3e6d6c4a0d8c75b7025fea691cb0b13703cf9f6a493'
             '33718946cc77d4032911d4efe03a66dbcbfbd2bb16c3da06aaeadcc637c32216'
             '0f4c3a662fac5dc6420d260c7439ab0399061a1501dbbc1692e8fdf3e8db1785'
             '64e7ad5941b4578c59529ba30ffc8b18a5e2c21c333c52007aa20060096127b8'
