@@ -1,6 +1,6 @@
 pkgname=julia-git-adapt-src
-pkgver=4.8.0
-_commit=0b74073a69e6568c7e6f7a1c0ecdf2ec96db309c
+pkgver=4.8.1
+_commit=721bd0318b6cada6491a10cc4909a9e1f0d718e8
 pkgrel=1
 pkgdesc="Adapt.jl"
 url="https://github.com/JuliaGPU/Adapt.jl"
@@ -9,7 +9,7 @@ license=('MIT')
 makedepends=(git julia-pkg-scripts)
 depends=(julia-git)
 source=("git+https://github.com/JuliaGPU/Adapt.jl#commit=$_commit")
-md5sums=('42d2817a519a1e3dcf677dde13654c6d')
+md5sums=('4606462cab8551dae8481b06882cc91c')
 
 package() {
   cd Adapt.jl
