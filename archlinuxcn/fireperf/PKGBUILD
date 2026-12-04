@@ -1,0 +1,30 @@
+# Maintainer: VZstless <i [at] vzstless [dot] moe>
+
+pkgname=fireperf
+pkgver=0.4.0
+pkgrel=1
+pkgdesc="Network benchmarking tool that tests what is in between, like a firewall"
+arch=('x86_64' 'aarch64')
+url="https://www.ipfire.org/${pkgname}"
+license=('GPL-3.0-or-later')
+depends=('glibc' 'liburing' 'ncurses')
+makedepends=('intltool' 'asciidoc')
+source=("https://source.ipfire.org/releases/${pkgname}/${pkgname}-${pkgver}.tar.xz")
+sha256sums=('bb63de4e9db13c72d81b3bf797ee81d6bbae0a4fab455f7120d3c72d68b51b83')
+options=()
+
+build() {
+  cd "${pkgname}-${pkgver}/"
+  ./configure --prefix=/usr --mandir=/usr/share/man
+  make
+}
+
+check() {
+  cd "${pkgname}-${pkgver}/"
+  LOCALDOMAIN="" make check
+}
+
+package() {
+  cd "${pkgname}-${pkgver}/"
+  make DESTDIR="$pkgdir" install
+}
