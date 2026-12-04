@@ -14,7 +14,7 @@ sha256sums=('a5bb28210676e08e3260a3c093d244a6af8f5cd53b58287e39844b1045088c0d')
 
 prepare() {
 	cd "${pkgname}-${pkgver}/"
-	npm ci
+	npm ci --allow-remote=all
 
 	cd src-tauri
 	cargo fetch --locked --target $(rustc --print host-tuple)
