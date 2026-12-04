@@ -1,7 +1,7 @@
 # Maintainer: Integral <integral@archlinuxcn.org>
 
 pkgname=flymd
-pkgver=1.4.3
+pkgver=1.4.5
 pkgrel=1
 pkgdesc="A 7MB high-performance Markdown note tool"
 arch=('x86_64' 'aarch64' 'riscv64')
@@ -10,7 +10,7 @@ license=('GPL-3.0-only')
 depends=('cairo' 'gcc-libs' 'gdk-pixbuf2' 'glib2' 'gtk3' 'libsoup3' 'webkit2gtk-4.1')
 makedepends=('npm' 'cargo')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('a5bb28210676e08e3260a3c093d244a6af8f5cd53b58287e39844b1045088c0d')
+sha256sums=('2f57334566abba87a8632408653fc59084705eb405fe564a55a11c0bb082e3a5')
 
 prepare() {
 	cd "${pkgname}-${pkgver}/"
