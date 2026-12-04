@@ -1,0 +1,9 @@
+post_install() {
+  echo "To enable the bennu portal, run the following command:"
+  echo "  systemctl --user enable --now bennu-portal.service"
+  echo "To enable the bennu search daemon, run the following command:"
+  echo "  systemctl --user enable --now bennu-search.service"
+  echo "Check status and logs:"
+  echo "  systemctl --user status bennu-portal.service"
+  echo "  journalctl --user -u bennu-search.service -f"
+}
