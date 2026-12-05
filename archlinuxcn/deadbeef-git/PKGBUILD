@@ -3,7 +3,7 @@
 # Contributor: archtux <antonio dot arias99999 at gmail dot com>
 pkgname=deadbeef-git
 pkgver=r12267.144fa4422
-pkgrel=1
+pkgrel=2
 pkgdesc="A GTK+ audio player for GNU/Linux (devel branch)"
 url="https://deadbeef.sourceforge.io/"
 arch=('i686' 'x86_64')
@@ -45,8 +45,10 @@ optdepends=('gtk3: for the GTK3 interface'
 options=('!libtool')
 conflicts=('deadbeef')
 provides=('deadbeef=1.10.0')
-source=('git+https://github.com/DeaDBeeF-Player/deadbeef.git')
-md5sums=('SKIP')
+source=('git+https://github.com/DeaDBeeF-Player/deadbeef.git'
+        'libsidplayfp-size_t.patch')
+md5sums=('SKIP'
+         'afafdf6f65a72401403bb564d9cd30af')
 
 prepare() {
   cd "$srcdir/deadbeef"
@@ -54,6 +56,9 @@ prepare() {
   git -c submodule."osx/deps".update=none -c submodule."external/apbuild".update=none \
     -c submodule."external/googletest".url=https://github.com/DeaDBeeF-Player/googletest.git \
     submodule update --init --recursive
+
+  # Declare size_t explicitly for newer C++ standard library headers.
+  patch -Np1 -i "$srcdir/libsidplayfp-size_t.patch"
 }
 
 build() {
