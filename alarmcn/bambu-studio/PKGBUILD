@@ -48,6 +48,7 @@ source=(
   '0016-Paint-the-nozzle-rack-panel-background-itself.patch'
   '0017-Do-not-add-the-cutter-image-to-a-stray-laser-sizer.patch'
   '0018-Create-the-drag-drop-panel-title-in-its-title-panel.patch'
+  '0019-Do-not-shape-popups-on-GTK.patch'
   "OpenMeshCraft-$_omc_commit.tar.gz::https://github.com/bambulab/OpenMeshCraft/archive/$_omc_commit.tar.gz"
   'openmeshcraft-system-deps.patch'
 )
@@ -71,6 +72,7 @@ sha256sums=('0c6b27d302ddb70fb34d3bd7e81aca001952a859945392978527672b82e12112'
             '5ffd9f1f3049f09336f609b1e1827e164f67fb99fbe7a642a06ae13331bdcd3c'
             'cf5de80ca92564fceb90ce5643d648deb2787e057103a4c7d48ec2a6c043120e'
             '7e4df86b491b763cac74b649d4b638c7295b5b1ac2df553adc79e23f07b6d8c7'
+            'eff5fc69f8feb8876e92cb9c795787dee6dd5dfd66cda7d1ebe5900fee06ac5d'
             'b8978c9258b400b101ca6828633f9a76dfef3dd3f776da80d57e15760a48a207'
             'ea7442716608a58c53f8e8dc3b72d97e3635885088b7f6b2e3c9228e05485b69')
 
@@ -93,6 +95,7 @@ prepare() {
   patch -Np1 -d BambuStudio-$_raw_pkgver < 0016-Paint-the-nozzle-rack-panel-background-itself.patch
   patch -Np1 -d BambuStudio-$_raw_pkgver < 0017-Do-not-add-the-cutter-image-to-a-stray-laser-sizer.patch
   patch -Np1 -d BambuStudio-$_raw_pkgver < 0018-Create-the-drag-drop-panel-title-in-its-title-panel.patch
+  patch -Np1 -d BambuStudio-$_raw_pkgver < 0019-Do-not-shape-popups-on-GTK.patch
 
   mkdir -p BambuStudio-$_raw_pkgver/build
 

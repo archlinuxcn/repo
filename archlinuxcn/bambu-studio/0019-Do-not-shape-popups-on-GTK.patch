@@ -1,0 +1,58 @@
+--- a/src/slic3r/GUI/TextureImportDialog.cpp
++++ b/src/slic3r/GUI/TextureImportDialog.cpp
+@@ -2790,6 +2790,12 @@
+         if (body)
+             SetWindowRgn(hwnd, body, TRUE);
+ #else
++        // Not created with wxFRAME_SHAPED, so on GTK wx only asserts and ignores the
++        // shape, and shaped GTK popups can freeze the UI (bambulab/BambuStudio#12253).
++        // OnPaint already draws the rounded card, as in ParamTooltip.
++#ifdef __WXGTK__
++        return;
++#endif
+         wxBitmap mask(sz.x, sz.y);
+         {
+             wxMemoryDC dc(mask);
+@@ -3078,6 +3084,12 @@
+         if (body)
+             SetWindowRgn(hwnd, body, TRUE);
+ #else
++        // Not created with wxFRAME_SHAPED, so on GTK wx only asserts and ignores the
++        // shape, and shaped GTK popups can freeze the UI (bambulab/BambuStudio#12253).
++        // OnPaint already draws the rounded card, as in ParamTooltip.
++#ifdef __WXGTK__
++        return;
++#endif
+         wxBitmap mask(sz.x, sz.y);
+         {
+             wxMemoryDC dc(mask);
+--- a/src/slic3r/GUI/Widgets/CascadeMenu.cpp
++++ b/src/slic3r/GUI/Widgets/CascadeMenu.cpp
+@@ -89,6 +89,12 @@
+         SetWindowRgn(hwnd, body, TRUE); // system takes ownership of body
+     }
+ #else
++    // Not created with wxFRAME_SHAPED, so on GTK wx only asserts and ignores the
++    // shape, and shaped GTK popups can freeze the UI (bambulab/BambuStudio#12253).
++    // OnPaint already draws the rounded card, as in ParamTooltip.
++#ifdef __WXGTK__
++    return;
++#endif
+     wxBitmap mask(sz.GetWidth(), sz.GetHeight());
+     {
+         wxMemoryDC dc(mask);
+--- a/src/slic3r/GUI/Widgets/RoundedPopupWindow.cpp
++++ b/src/slic3r/GUI/Widgets/RoundedPopupWindow.cpp
+@@ -77,6 +77,12 @@
+         SetWindowRgn(hwnd, body, TRUE); // system takes ownership of body
+     }
+ #else
++    // Not created with wxFRAME_SHAPED, so on GTK wx only asserts and ignores the
++    // shape, and shaped GTK popups can freeze the UI (bambulab/BambuStudio#12253).
++    // OnPaint already draws the rounded card, as in ParamTooltip.
++#ifdef __WXGTK__
++    return;
++#endif
+     wxBitmap mask(sz.GetWidth(), sz.GetHeight());
+     {
+         wxMemoryDC dc(mask);
