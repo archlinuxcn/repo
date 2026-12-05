@@ -1,7 +1,7 @@
 # Maintainer: Hector Martin <marcan@marcan.st>
 
 pkgname=asahi-scripts
-pkgver=20250713
+pkgver=20261205
 pkgrel=1
 pkgdesc='Asahi Linux maintenance scripts'
 arch=('any')
@@ -10,9 +10,9 @@ license=('MIT')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/AsahiLinux/${pkgname}/archive/refs/tags/${pkgver}.tar.gz"
         update-m1n1)
 install=asahi-scripts.install
-sha256sums=('1de1f220ebbf3eaed7b7d75c402ec0dbf799c73dee9ab6635cf106bfa8b117ab'
+sha256sums=('1f16b055c1f0d14ce61d3efe11317ae9568077993544dbacd04446552ff7ddb0'
             '7ef2863184996a52cb2a2f8ce4df6331916a3aefb3314d9aeae92f84c7b4bac0')
-b2sums=('22eb264d60bd83f2349e8dfc3eb7fb5e6931aef0b4866743791d6378daad2b69d64a486144c957ef268693b8978860e5f2ca645dc191d7471baea51a7959d2f9'
+b2sums=('75761acca397637a34263e3ec3be8af9111ff0c3b9df5e854cf55304f9c6767a34d031b8c257bcd2d9346bb2fce3956cde7bb3370b49e5542e403dd9e2cf226f'
         'b8417590b7fcb827cbb48201b27f124dd9edda5852f550de8884c85578a948441aace3e0d9828417ed9363491d388ab65ae94fec149526b826af013569518157')
 backup=(etc/m1n1.conf
         etc/default/update-m1n1)
