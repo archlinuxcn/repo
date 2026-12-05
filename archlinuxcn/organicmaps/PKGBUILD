@@ -3,9 +3,9 @@
 
 pkgname=organicmaps
 _appid=app.organicmaps.desktop
-pkgver=2026.11.11_39
-_pkgver=2026.11.11-39-android
-pkgrel=3
+pkgver=2026.12.02_5
+_pkgver=2026.12.02-5-android
+pkgrel=1
 pkgdesc="A privacy-focused offline maps & GPS app for hiking, cycling, biking, and driving"
 arch=('x86_64')
 # Reference: https://github.com/organicmaps/organicmaps/blob/master/docs/INSTALL.md
@@ -55,11 +55,11 @@ source=(
     "0001-build-do-not-hardcode-compile-and-link-flags.patch"
     "0002-build-respect-WITH_SYSTEM_PROVIDED_3PARTY-for-3party.patch"
 )
-sha256sums=('2ee785b59284d636acc4a4be4513d6b24c0c05b06b273add83878e540ea1ea21'
+sha256sums=('de29d6f2b9a660efcf6e03b3cc66d141e1e43b0d96e0093aa9ee0caf17de6056'
             'SKIP'
             'SKIP'
             'e5b8d66fb5a957abbe7ef4ba8467083dddf142d03cedbacc232e45a544191f34'
-            'eba60372f744e402553ca1f1fb9600c97d0d0aa5364d9be05af5cd770a8a1528')
+            '8fcac50753e95a7c7e55d07de16136624cb304fc63b45d39ed859e0c7ac84123')
 
 prepare() {
     cd "${pkgname}"
