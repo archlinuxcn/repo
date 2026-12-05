@@ -21,6 +21,22 @@
  
      if (force_gradient && colors.size() >= 2) {
          return create_gradient_filament_bitmap(colors, size);
+--- a/src/slic3r/GUI/SelectMachine.cpp
++++ b/src/slic3r/GUI/SelectMachine.cpp
+@@ -5805,8 +5805,12 @@
+     }
+ }
+ 
+-wxColour SelectMachineDialog::adjust_color_for_render(const wxColour &color)
++wxColour SelectMachineDialog::adjust_color_for_render(const wxColour &in_color)
+ {
++    // An unknown or empty AMS slot leaves an invalid colour here, whose
++    // accessors assert. Use transparent black, which is what they return
++    // when the assertions are disabled.
++    const wxColour color = in_color.IsOk() ? in_color : wxColour(0, 0, 0, wxALPHA_TRANSPARENT);
+     std::array<float, 4> _temp_color_color  = {color.Red() / 255.0f, color.Green() / 255.0f, color.Blue() / 255.0f, color.Alpha() / 255.0f};
+     auto                 _temp_color_color_ = adjust_color_for_rendering(_temp_color_color);
+     wxColour             render_color((int) (_temp_color_color_[0] * 255.0f), (int) (_temp_color_color_[1] * 255.0f), (int) (_temp_color_color_[2] * 255.0f),
 --- a/src/slic3r/GUI/wxExtensions.cpp
 +++ b/src/slic3r/GUI/wxExtensions.cpp
 @@ -785,7 +785,7 @@
