@@ -1,0 +1,19 @@
+# SPDX-FileCopyrightText: Arch Linux contributors
+# SPDX-License-Identifier: 0BSD
+
+[package]
+name = "tdesktop_rust"
+version = "0.1.0"
+edition = "2024"
+
+[lib]
+path = "lib.rs"
+crate-type = ["staticlib", "cdylib"]
+
+[dependencies]
+tlottie = { path = "../tlottie", features = ["c-api"] }
+wallet-engine = { path = "../wallet-engine" }
+tinyasr = { path = "../tinyasr", features = ["c-api"] }
+tinylid = { path = "../tinylid", features = ["c-api"] }
+tmath-c = { path = "../tmath/ffi" }
+tmarkdown-c = { path = "../tmarkdown/ffi" }
