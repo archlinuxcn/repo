@@ -1,7 +1,7 @@
 # Maintainer: Jasmin <theblazehen@gmail.com>
 pkgname=openchamber
 _npmname=@openchamber/web
-pkgver=2.8.2
+pkgver=2.9.0
 pkgrel=1
 pkgdesc="Desktop and web interface for OpenCode AI agent"
 arch=('x86_64')
@@ -11,7 +11,7 @@ depends=('nodejs' 'bash')
 makedepends=('npm' 'jq' 'patchelf')
 source=("https://registry.npmjs.org/@openchamber/web/-/web-${pkgver}.tgz")
 noextract=("web-${pkgver}.tgz")
-sha256sums=('2a28f4d1317ef330aca59b8d3c8d3e59777317456b8eb4b432566d9cacc0efd4')
+sha256sums=('f16d42d708de871d9c1eefb6ad374dca85b6f7a60262a5c8606637a46dd5c42b')
 
 package() {
     mkdir -p "${srcdir}/web"
