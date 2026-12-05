@@ -1,0 +1,72 @@
+# Maintainer: DeepChirp <deepchirp@archlinuxcn.org>
+# Contributor: HurricanePootis <hurricanepootis@protonmail.com>
+
+pkgname=anime-games-launcher
+_appid=moe.launcher.${pkgname}
+pkgver=2.3.0
+pkgrel=1
+pkgdesc="Universal linux launcher for anime games"
+arch=('x86_64')
+url="https://github.com/an-anime-team/${pkgname}"
+license=('GPL-3.0-only')
+depends=(
+    '7zip'
+    'cairo'
+    'glib2'
+    'glibc'
+    'gtk4'
+    'hicolor-icon-theme'
+    'libadwaita'
+    'libgcc'
+    'libstdc++'
+    'pango'
+    'sqlite'
+    'unzip'
+    'wayland'
+    'zstd'
+)
+makedepends=('cargo')
+options=("!lto")
+optdepends=(
+    'bubblewrap: Games sandboxing system'
+    'gamemode: CPU Scaling Control'
+    'gamescope: Micro-Compositor'
+    'mangohud: FPS Overlay'
+)
+source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
+sha256sums=('545fb450c1c268f444a2b17ce9e5a9c6a813a1bd24a54d01d84ac0f84192e15f')
+
+prepare() {
+    cd "${pkgname}-${pkgver}"
+
+    cargo fetch --locked --target host-tuple
+}
+
+build() {
+    cd "${pkgname}-${pkgver}"
+
+    export CARGO_PROFILE_RELEASE_LTO=true
+    export CARGO_PROFILE_RELEASE_CODEGEN_UNITS=1
+    export LIBSQLITE3_SYS_USE_PKG_CONFIG=1
+    export ZSTD_SYS_USE_PKG_CONFIG=1
+
+    cargo build --frozen --release --all-features -p anime-games-launcher -p anirun
+}
+
+check() {
+    cd "${pkgname}-${pkgver}"
+
+    export LIBSQLITE3_SYS_USE_PKG_CONFIG=1
+    export ZSTD_SYS_USE_PKG_CONFIG=1
+
+    cargo test --frozen --all-features --workspace
+}
+
+package() {
+    cd "${pkgname}-${pkgver}"
+
+    install -Dm755 "target/release/${pkgname}" -t "${pkgdir}/usr/bin"
+    install -Dm755 "target/release/anirun" -t "${pkgdir}/usr/bin"
+    install -Dm644 "crates/${pkgname}/assets/${pkgname}.desktop" "${pkgdir}/usr/share/applications/${_appid}.desktop"
+    install -Dm644 "crates/${pkgname}/assets/images/icon.png" "${pkgdir}/usr/share/icons/hicolor/512x512/apps/${_appid}.png"
+}
