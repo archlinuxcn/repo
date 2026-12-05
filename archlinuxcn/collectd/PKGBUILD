@@ -43,7 +43,7 @@ optdepends=('curl: apache, ascent, curl, nginx, and write_http plugins'
 makedepends=(${optdepends[@]%:*})
 depends=('libltdl' 'iptables' 'libnsl')
 
-source=("https://github.com/collectd/collectd/archive/refs/tags/${pkgname}-${pkgver}.tar.gz"
+source=("https://github.com/collectd/collectd/archive/refs/tags/${pkgname}-${pkgver}.tar.gz""
         https://github.com/collectd/collectd/commit/da62d300a1b9e3b8f3690a388105678a3a4620ea.patch
         ansidecl.patch
         'service')
