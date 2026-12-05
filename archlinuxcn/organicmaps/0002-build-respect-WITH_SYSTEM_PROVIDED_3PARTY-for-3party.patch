@@ -6,31 +6,33 @@ Subject: [PATCH] [build] respect WITH_SYSTEM_PROVIDED_3PARTY for 3party
 Use find_package to locate system-provided blake3, glaze, and minizip-ng
 when WITH_SYSTEM_PROVIDED_3PARTY is enabled.
 ---
- 3party/CMakeLists.txt         | 4 ++--
+ 3party/CMakeLists.txt         | 6 +++---
  3party/minizip/CMakeLists.txt | 7 +++++++
  3party/minizip/minizip.hpp    | 4 ++--
  CMakeLists.txt                | 3 +++
  libs/coding/blake3.hpp        | 2 +-
- 5 files changed, 15 insertions(+), 5 deletions(-)
+ 5 files changed, 16 insertions(+), 6 deletions(-)
 
 diff --git a/3party/CMakeLists.txt b/3party/CMakeLists.txt
-index de75bc338d..3532631173 100644
+index 609f788184..2d8c9a1b3e 100644
 --- a/3party/CMakeLists.txt
 +++ b/3party/CMakeLists.txt
-@@ -43,6 +43,8 @@ if (NOT WITH_SYSTEM_PROVIDED_3PARTY)
+@@ -43,6 +43,9 @@ if (NOT WITH_SYSTEM_PROVIDED_3PARTY)
    add_subdirectory(freetype)
    add_subdirectory(icu)
    add_subdirectory(harfbuzz)
-+  add_subdirectory(BLAKE3/c)
++  # BLAKE3 is a private static dependency; its development files are not installed.
++  add_subdirectory(BLAKE3/c EXCLUDE_FROM_ALL)
 +  add_subdirectory(glaze)
  
    add_library(utf8cpp INTERFACE)
    add_library(utf8cpp::utf8cpp ALIAS utf8cpp)
-@@ -86,9 +88,7 @@ if (NOT WITH_SYSTEM_PROVIDED_3PARTY)
+@@ -86,10 +89,7 @@ if (NOT WITH_SYSTEM_PROVIDED_3PARTY)
    endif()
  endif()
  
--add_subdirectory(BLAKE3/c)
+-# BLAKE3 is a private static dependency; its development files are not installed.
+-add_subdirectory(BLAKE3/c EXCLUDE_FROM_ALL)
  add_subdirectory(bsdiff-courgette)
 -add_subdirectory(glaze)
  add_subdirectory(minizip)
