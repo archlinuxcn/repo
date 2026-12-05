@@ -3,28 +3,34 @@
 
 pkgname=symengine-notcmalloc
 pkgver=0.15.0
-pkgrel=3
+pkgrel=4
 pkgdesc='Fast symbolic manipulation library, written in C++'
 url='http://sympy.org/'
 arch=(aarch64 x86_64)
 license=(MIT)
-depends=(flint
-         glibc
-         gmp
-         gmp-ecm
-         gperftools
-         libgcc
-         libmpc
-         libstdc++
-         llvm-libs
-         mpfr
-         primesieve)
-makedepends=(boost
-             cereal
-             cmake
-             git
-             llvm)
-source=(git+https://github.com/symengine/symengine#tag=v$pkgver)
+depends=(
+  flint
+  glibc
+  gmp
+  gmp-ecm
+  gperftools
+  libgcc
+  libmpc
+  libstdc++
+  llvm-libs
+  mpfr
+  primesieve
+)
+makedepends=(
+  boost
+  cereal
+  cmake
+  git
+  llvm
+)
+source=(
+  git+https://github.com/symengine/symengine#tag=v$pkgver
+)
 sha256sums=('e66a3ba7a1e3955cd6c3a4303bfc40f80818536f96b16690df20b8f7481ff40c')
 
 build() {
