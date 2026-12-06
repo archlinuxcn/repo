@@ -1,7 +1,7 @@
 # Maintainer: George Hu <integral@archlinux.org>
 
 pkgname=framework-tool-tui
-pkgver=0.8.6
+pkgver=0.9.0
 pkgrel=1
 pkgdesc="TUI for controlling and monitoring Framework Computers hardware built in Rust"
 arch=('x86_64' 'aarch64' 'riscv64')
@@ -10,7 +10,7 @@ license=('MIT')
 depends=('gcc-libs')
 makedepends=('cargo')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('a648a5f2cb8c2c0312ea02a2ae8904353072a61d41d23207fc4cc0fb8212181f')
+sha256sums=('1b003d106c594e1ff46f0ee2a5642460c21a585f278be7a5499f7eee6b085800')
 
 prepare() {
 	cd "${pkgname}-${pkgver}/"
