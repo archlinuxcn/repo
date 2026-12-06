@@ -7,7 +7,7 @@
 _target_arch=arm
 _target=${_target_arch}-linux-gnueabihf
 pkgname=${_target}-linux-api-headers
-pkgver=7.3.7
+pkgver=7.3.8
 pkgrel=1
 pkgdesc="Kernel headers sanitized for use in userspace (${_target})"
 arch=(any)
@@ -15,7 +15,7 @@ url='https://www.gnu.org/software/libc'
 license=(GPL2)
 makedepends=(rsync)
 source=(https://www.kernel.org/pub/linux/kernel/v${pkgver:0:1}.x/linux-${pkgver}.tar.xz)
-b2sums=('3a1e78505f93384354c0e0561b88e46dbbb92e35d0a0187a65c385324a5c3491363dbba9fd7bf4f95a12e8b878fbdd74fbc216f1b461a1f4c1df516edd597efd')
+b2sums=('5873e9fbacb6f5e5e8fbea280bd0372bc3b4dfd532716ec64910fda23191e7890e9b63e7da2eb9349211e3bf8f7e33a55f5385c6febd389a78b49498e00971ad')
 
 build() {
   cd linux-$pkgver
