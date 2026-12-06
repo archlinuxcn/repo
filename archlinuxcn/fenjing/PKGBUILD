@@ -3,7 +3,7 @@
 _name=Fenjing
 pkgname=fenjing
 pkgver=0.9.1
-pkgrel=1
+pkgrel=2
 pkgdesc="A Jinja2 SSTI cracker for bypassing WAF, designed for CTF"
 arch=(any)
 url="https://github.com/Marven11/$_name"
