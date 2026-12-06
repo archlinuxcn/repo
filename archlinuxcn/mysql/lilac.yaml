@@ -12,9 +12,6 @@ pre_build_script: |
       print('    -DOPENSSL_INCLUDE_DIR=/usr/include/openssl-3 \\')
       print('    -DOPENSSL_SSL_LIBRARY=/usr/lib/openssl-3/libssl.so \\')
       print('    -DOPENSSL_CRYPTO_LIBRARY=/usr/lib/openssl-3/libcrypto.so \\')
-    if line.strip() == '# provided by libmysqlclient':
-      print('  rm "${pkgdir}"/usr/lib/mysql/plugin/authentication_*_client.so')
-      print('  rm "${pkgdir}/usr/lib/mysql/plugin/mysql_native_password.so"')
 post_build: aur_post_build
 update_on:
   - source: aur
