@@ -1,6 +1,5 @@
 #!/usr/bin/python3
 
-import hashlib
 import os
 
 from lilaclib import *
@@ -12,7 +11,7 @@ from lilaclib import *
 # package.
 
 # libdrmtap, pinned to LIBDRMTAP_SHA_PINNED in rustdesk's build.py
-_DRMTAP_COMMIT = '5936a7a88b94aa43516a3dd0eb509d2383f31e2d'
+_DRMTAP_COMMIT = '12600215d37ae66417a8dcef1e56c01ccf2933ac'
 
 _GLOBALS = f'''# libdrmtap, pinned to LIBDRMTAP_SHA_PINNED in build.py
 _drmtap_commit={_DRMTAP_COMMIT}
@@ -26,22 +25,6 @@ case $CARCH in
 esac
 
 '''
-
-# Fixes being proposed upstream (git format-patch of the PR branches):
-# - tray-menu-wakeup.patch: tray "Open" waits up to 30s
-#   (https://github.com/rustdesk/rustdesk/discussions/17124)
-# The transparent window background fixes are in the official PKGBUILD.
-_PATCHES = ('tray-menu-wakeup.patch',)
-
-_APPLY_PATCHES = ''.join(f'\n  patch -Np1 -i ../{p}' for p in _PATCHES)
-
-def _patch_sources():
-  sums = []
-  for f in _PATCHES:
-    with open(f, 'rb') as fd:
-      sums.append(hashlib.blake2b(fd.read()).hexdigest())
-  return (f'source+=({" ".join(_PATCHES)})\n'
-          f'b2sums+=({" ".join(repr(s) for s in sums)})\n')
 
 _BUILD = '''
   # Fail if upstream moves LIBDRMTAP_SHA_PINNED; update _DRMTAP_COMMIT in lilac.py
@@ -85,10 +68,7 @@ def edit_line(line, hits):
     line = 'arch=(aarch64 x86_64)'
   elif line == '_env() {':
     hit('globals')
-    line = _GLOBALS + _patch_sources() + '\n' + line
-  elif line == '  patch -Np1 -i ../disable-update-check.patch':
-    hit('patches')
-    line += _APPLY_PATCHES
+    line = _GLOBALS + line
   elif line == 'build() {':
     hit('build')
     line += _BUILD
@@ -113,7 +93,7 @@ def edit_line(line, hits):
 
 def check_hits(hits):
   expected = {'pkgname': 1, 'pkgdesc': 1, 'arch': 1, 'globals': 1, 'build': 1,
-              'features': 1, 'package': 1, 'flarch': 2, 'patches': 1}
+              'features': 1, 'package': 1, 'flarch': 2}
   bad = {k: hits.get(k, 0) for k, n in expected.items() if hits.get(k, 0) != n}
   if not hits.get('_pkgname'):
     bad['_pkgname'] = 0
