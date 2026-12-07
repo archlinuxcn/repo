@@ -1,7 +1,7 @@
 pkgname=julia-git-libinput_jll-src
-pkgver=1.28.1+0
-_commit=0839fb0e3a2cbd7eedb5d9e7d9d829c79aed5ff5
-pkgrel=2
+pkgver=1.30.4+0
+_commit=1cf84afebc55186c05465845af14484805f1dad2
+pkgrel=1
 pkgdesc="libinput_jll.jl"
 url="https://github.com/JuliaBinaryWrappers/libinput_jll.jl.git"
 arch=('any')
@@ -10,7 +10,7 @@ makedepends=(git julia-pkg-scripts)
 depends=(julia-git libinput)
 source=("git+https://github.com/JuliaBinaryWrappers/libinput_jll.jl.git#commit=$_commit"
         jll.toml)
-sha256sums=('8ce4c9aed6a21e4d191140606fa6457befbe1445fff3d315ec50c4881fb4fde8'
+sha256sums=('3f4b42f832b05bcd0a712c7d344273eca3ca166ee91c92427d7d5da81e43e881'
             'af789ac699b2c0cd599713cc429ca4760cd24078c49b12bbfba458de2a4ef55c')
 
 build() {
