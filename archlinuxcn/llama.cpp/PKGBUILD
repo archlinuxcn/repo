@@ -3,7 +3,7 @@
 # Contributor: txtsd <aur.archlinux@ihavea.quest>
 
 pkgname=llama.cpp
-pkgver=b12969
+pkgver=b13042
 pkgrel=1
 pkgdesc="LLM inference in C/C++ (with system ggml)"
 arch=(x86_64 armv7h aarch64)
@@ -29,7 +29,7 @@ optdepends=(
 )
 provides=(llama-cpp)
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/ggml-org/llama.cpp/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('5a86c144dc62012b29a43b0a597bf003779a7dfb50931fbcd70f00c726d017d5')
+sha256sums=('bffc984b9b445c691da585762ac03ef5da448e6a7746ed3249d82cd82b1551d4')
 
 prepare() {
   ln -sf "${pkgname}-${pkgver}" llama.cpp
