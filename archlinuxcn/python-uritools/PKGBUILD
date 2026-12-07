@@ -2,7 +2,7 @@
 
 _name=uritools
 pkgname=python-$_name
-pkgver=7.0.1
+pkgver=7.0.2
 pkgrel=1
 pkgdesc="URI parsing, classification and composition"
 arch=(any)
@@ -12,7 +12,7 @@ depends=(python)
 makedepends=(python-build python-installer python-setuptools python-wheel python-setuptools-scm)
 checkdepends=(python-pytest)
 source=($pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz)
-sha512sums=('5db72481fe8fa474074a7d67c0f7b65812aa9a9c28563872955da7b3be30044a0c1919cdede3e9945a6a0afc5b37fd600ae6f3c7976a54825d32ea2ff192ea82')
+sha512sums=('575dcbd55b32fb2fc460961706a28d132a70513b74b6426e5746ee2c7603d571a9bb035078d2e9a4a4eb720450a49c6a3d4972520eeedac0d09b2c654a9e02df')
 
 build() {
   cd $_name-$pkgver
