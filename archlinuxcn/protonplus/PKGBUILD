@@ -1,8 +1,8 @@
 # Maintainer: nlsdt <nlsdt@archlinuxcn.org>
 
 pkgname=protonplus
-pkgver=0.6.8
-pkgrel=2
+pkgver=0.6.10
+pkgrel=1
 pkgdesc="Manage compatibility tools for Linux game launchersr"
 arch=('x86_64' 'aarch64')
 url="https://github.com/Vysp3r/ProtonPlus"
@@ -32,7 +32,7 @@ optdepends=(
 )
 
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('9635706b4649032add033fcedf6db8dcbafe20c63789523c10a4764cb08fd2c7')
+sha256sums=('cbc7ab2235d60ccc32aa17680aeb98ebba27a59519eb464b78b3237931a1be0f')
 
 build() {
   arch-meson "ProtonPlus-${pkgver}" build
