@@ -3,7 +3,7 @@
 
 pkgname=yacd-meta
 _pkgname=Yacd-meta
-pkgver=0.8.0
+pkgver=0.9.0
 pkgrel=1
 pkgdesc="Yet Another Clash Dashboard"
 arch=('any')
@@ -11,7 +11,7 @@ url="https://github.com/MetaCubeX/Yacd-meta"
 license=('MIT')
 makedepends=('bun')
 source=("${url}/archive/v${pkgver}.tar.gz")
-sha256sums=('08cf1c25451ede20b35afa6a81533c72b7725a10bac80815e383e91488b9c441')
+sha256sums=('051bb3803f77931284ecccfc9ea09c05ec5ac90399114f2b0aedc496a7a80d7f')
 
 build() {
     cd "${_pkgname}-${pkgver}"
