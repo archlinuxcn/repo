@@ -1,6 +1,6 @@
 pkgname=julia-git-symbolicanalysis-src
-pkgver=0.5.8
-_commit=73ee05f84b2709197989920b648d333f93823dd7
+pkgver=0.5.9
+_commit=d1f7f7b0817397831ebe7ebb5ccc49f411edebdd
 pkgrel=1
 pkgdesc="SymbolicAnalysis.jl"
 url="https://github.com/Vaibhavdixit02/SymbolicAnalysis.jl.git"
@@ -9,7 +9,7 @@ license=('MIT')
 makedepends=(git julia-pkg-scripts)
 depends=(julia-git)
 source=("git+https://github.com/Vaibhavdixit02/SymbolicAnalysis.jl.git#commit=$_commit")
-sha256sums=('3956d59afae0042d05f6cbbce840641a4dc4ba27d9e3c02df4c950413f24c184')
+sha256sums=('b3843dd288492ce41377f596418e82d41ee6c83ba4934e3314e795f81ecd8f03')
 
 package() {
   cd SymbolicAnalysis.jl
