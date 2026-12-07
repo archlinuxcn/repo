@@ -1,0 +1,36 @@
+# Maintainer: Xeonacid <h.dwwwwww@gmail.com>
+
+_name=Flask-Unsign
+pkgname=flask-unsign
+pkgver=1.2.1
+pkgrel=1
+pkgdesc="Command line tool to fetch, decode, brute-force and craft session cookies of a Flask application by guessing secret keys"
+arch=(any)
+url="https://github.com/Paradoxis/$_name"
+license=(MIT)
+depends=(python python-flask python-requests python-itsdangerous python-markupsafe python-werkzeug)
+makedepends=(git python-build python-installer python-setuptools python-wheel)
+optdepends=('flask-unsign-wordlist: default wordlist for unsigning cookies')
+provides=(python-flask-unsign)
+source=(git+$url.git#tag=v$pkgver)
+sha512sums=('8e24d60bc22beb3a073447ee09240e4b8cd1db4ad61af5dc0550200e32c21a970faacd166ae6923ecd981b1d322153060469c8093c2334c4e33117b361839d18')
+
+build() {
+  cd $_name
+  python -m build --wheel --no-isolation
+}
+
+check() {
+  cd $_name
+  python -m venv --system-site-packages test-env
+  local test_python="$PWD/test-env/bin/python"
+  "$test_python" -m installer dist/*.whl
+  "$test_python" -m unittest tests -v
+}
+
+package() {
+  cd $_name
+  python -m installer --destdir="$pkgdir" dist/*.whl
+  install -Dm644 LICENSE.md -t "$pkgdir/usr/share/licenses/$pkgname"
+  install -Dm644 README.md -t "$pkgdir/usr/share/doc/$pkgname"
+}
