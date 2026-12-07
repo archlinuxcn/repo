@@ -2,7 +2,7 @@
 
 pkgname=kazumi
 _srcname=Kazumi
-pkgver=2.4.8
+pkgver=2.4.9
 pkgrel=1
 pkgdesc="基于自定义规则的番剧采集APP，支持流媒体在线观看，支持弹幕"
 url="https://${pkgname}.app"
@@ -24,7 +24,7 @@ depends=(
 )
 makedepends=('clang' 'cmake' 'ninja' 'fvm' 'patchelf')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/Predidit/${_srcname}/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('962ac1b1c23447c6e7a17d8522196239baac62b8561910dfe08ea8465ebc43cd')
+sha256sums=('c7a47ae20773e0b575ef841d00d127671d3c7f086c4d610f6843b6be3d8eb766')
 
 prepare() {
 	cd "${_srcname}-${pkgver}/"
