@@ -1,6 +1,6 @@
 pkgname=julia-git-sparsecolumnpivotedqr-src
-pkgver=2.1.8
-_commit=544457079bd6118852577c9476210d0898d87808
+pkgver=2.2.0
+_commit=572177c1a9d471ebd86d3be5aedceeaa9672a56e
 pkgrel=1
 pkgdesc="SparseColumnPivotedQR.jl"
 url="https://github.com/SciML/SparseColumnPivotedQR.jl.git"
@@ -9,7 +9,7 @@ license=('MIT')
 makedepends=(git julia-pkg-scripts)
 depends=(julia-git)
 source=("git+https://github.com/SciML/SparseColumnPivotedQR.jl.git#commit=$_commit")
-sha256sums=('5198a08c21638549c30ebc4bc77d2bf5ed0cc72f3358de4b118ef4e5ec3fb761')
+sha256sums=('6b0fdf32e7377697615c0a086d917d4c97c7e3318b530a4b07c7f63caf3ab689')
 
 package() {
   cd SparseColumnPivotedQR.jl
