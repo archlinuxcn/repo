@@ -40,7 +40,7 @@ build() {
 }
 
 check() {
-  dbus-run-session -- meson test -C build --no-rebuild --print-errorlogs
+  MESON_TESTTHREADS=2 dbus-run-session -- meson test -C build --no-rebuild --print-errorlogs
 }
 
 package() {
