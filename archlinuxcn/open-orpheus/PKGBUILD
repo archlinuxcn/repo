@@ -1,7 +1,7 @@
 pkgname=open-orpheus
 pkgver=0.22.0
 _example_plugin_commit=d8eb6a95b4f87e3aa3a2c823378819fff6dabf3b
-pkgrel=1
+pkgrel=2
 pkgdesc="An open-source implementation of Netease Cloud Music's Orpheus browser host"
 arch=('x86_64')
 url="https://github.com/YUCLing/open-orpheus"
@@ -37,8 +37,8 @@ source=(
   "open-orpheus.desktop"
 )
 sha256sums=('89fefafff01f3c36022adb65ded9d8a02d8e867e0acbdf713db1abb800e2bfad'
-  'd4ea02d404fd4c36bd5d0eb55138bc0740604d33b8365f28554d3d038a4b9f25'
-  'de9b00ee7e7025cbcadda8cd16b63aa4092fb905803d0e6f4f570ab8461a5f5c')
+            'd4ea02d404fd4c36bd5d0eb55138bc0740604d33b8365f28554d3d038a4b9f25'
+            'de9b00ee7e7025cbcadda8cd16b63aa4092fb905803d0e6f4f570ab8461a5f5c')
 
 prepare() {
   cd "$pkgname-$pkgver"
