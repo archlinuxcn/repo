@@ -2,7 +2,7 @@
 
 _pkgname=transformers
 pkgname=python-transformers
-pkgver=5.26.0
+pkgver=5.27.0
 pkgrel=1
 pkgdesc='State-of-the-art Machine Learning for Pytorch, TensorFlow, and JAX'
 arch=('any')
@@ -34,7 +34,7 @@ optdepends=(
 )
 
 source=("${_pkgname}-${pkgver}.tar.gz::https://github.com/huggingface/transformers/archive/refs/tags/v${pkgver}.tar.gz")
-sha512sums=('e3495654134d30abe16485b3ec431c141ca4599408987194469666fa54d77c16c37e5e5fe18174526e56a4da842468d4953f3aeaf96afdcaeabe73a6e01276eb')
+sha512sums=('09444d3931a64e82f1891fca1b3a7bcc3262c7851e2844d8a7973b48d3ae47eb216a85baca4f3b8bffa9eb4d3ddbb7c2490447c61626d5d470277ce7b9d2d39b')
 
 prepare() {
   cd "${_pkgname}-${pkgver}"
