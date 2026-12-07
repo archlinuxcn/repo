@@ -3,7 +3,7 @@
 _name=Flask-Unsign-Wordlist
 pkgname=flask-unsign-wordlist
 pkgver=2024.01
-pkgrel=1
+pkgrel=2
 pkgdesc="Standalone wordlist-only component for flask-unsign"
 arch=(any)
 url="https://github.com/Paradoxis/$_name"
