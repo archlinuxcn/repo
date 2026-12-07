@@ -4,7 +4,7 @@
 # Maintainer: Peter Jung <ptr1337@archlinux.org>
 
 pkgname=nvidia-open-cachyos
-pkgver=620.73.04
+pkgver=620.85.02
 pkgrel=1
 pkgdesc="NVIDIA open kernel modules for linux-cachyos"
 arch=('x86_64')
@@ -18,7 +18,7 @@ replaces=('nvidia<=580.119.02-2')
 provides=('NVIDIA-MODULE')
 
 source=('lilac.yaml')
-sha256sums=('8fe48474e9b19f60e7f7b224a184e1be29e6bad811d8d86134b0d2547990c20f')
+sha256sums=('157c4109e2793c5153fbdc95abe4999879f8ade989f5ca21f30390a7b0d6326c')
 
 build() {
     _kernver=$(</usr/src/linux-cachyos/version)
