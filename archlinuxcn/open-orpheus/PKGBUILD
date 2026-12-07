@@ -1,7 +1,7 @@
 pkgname=open-orpheus
-pkgver=0.21.0
+pkgver=0.22.0
 _example_plugin_commit=d8eb6a95b4f87e3aa3a2c823378819fff6dabf3b
-pkgrel=3
+pkgrel=1
 pkgdesc="An open-source implementation of Netease Cloud Music's Orpheus browser host"
 arch=('x86_64')
 url="https://github.com/YUCLing/open-orpheus"
@@ -32,13 +32,11 @@ makedepends=(
 # Rust LTO is configured separately in Cargo.toml.
 options=('!lto')
 source=(
-  "$pkgname-$pkgver.tar.gz::https://github.com/YUCLing/open-orpheus/archive/refs/tags/v$pkgver.tar.gz"
-  "example-plugin-$_example_plugin_commit.tar.gz::https://codeload.github.com/open-orpheus/example-plugin/tar.gz/$_example_plugin_commit"
+  "$pkgname-$pkgver.tar.gz::https://github.com/YUCLing/open-orpheus/releases/download/v$pkgver/open-orpheus-$pkgver-source.tar.gz"
   "open-orpheus.sh"
   "open-orpheus.desktop"
 )
-sha256sums=('9b4b6efdc779c99f8d1ad41afef3af373d94fa4427aa499827f8ee46f27e5501'
-            'e9d9f14783aacc9db97e57c12036b67127e398c37dce0542b7d3cb88f7b0aa93'
+sha256sums=('89fefafff01f3c36022adb65ded9d8a02d8e867e0acbdf713db1abb800e2bfad'
             'd4ea02d404fd4c36bd5d0eb55138bc0740604d33b8365f28554d3d038a4b9f25'
             'de9b00ee7e7025cbcadda8cd16b63aa4092fb905803d0e6f4f570ab8461a5f5c')
 
@@ -48,8 +46,7 @@ prepare() {
   # GitHub tag archives omit the contents of submodules.
   cp -a "$srcdir/example-plugin-$_example_plugin_commit/." packages/plugin-builtin-example-plugin/
 
-  # Install the project's locked Electron version for the build.
-  pnpm install --frozen-lockfile
+  pnpm install
 }
 
 build() {
