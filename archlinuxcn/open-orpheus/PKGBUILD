@@ -32,7 +32,7 @@ makedepends=(
 # Rust LTO is configured separately in Cargo.toml.
 options=('!lto')
 source=(
-  "$pkgname-$pkgver.tar.gz::https://github.com/YUCLing/open-orpheus/releases/download/v$pkgver/open-orpheus-$pkgver-source.tar.gz"
+  "https://github.com/YUCLing/open-orpheus/releases/download/v$pkgver/$pkgname-$pkgver-source.tar.gz"
   "open-orpheus.sh"
   "open-orpheus.desktop"
 )
