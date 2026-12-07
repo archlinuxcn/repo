@@ -3,32 +3,24 @@
 pkgname=protonplus
 pkgver=0.6.8
 pkgrel=2
-pkgdesc="A modern compatibility tools manager"
+pkgdesc="Manage compatibility tools for Linux game launchersr"
 arch=('x86_64' 'aarch64')
 url="https://github.com/Vysp3r/ProtonPlus"
 license=('GPL-3.0-or-later')
 
 depends=(
-  'glibc'
-  'gtk4'
-  'json-glib'
-  'libadwaita'
-  'libarchive'
-  'libgee'
-  'libnotify'
-  'libsoup3'
-  'sdl3'
-  'glib-networking'
+  cairo ca-certificates dconf glib2 glibc glib-networking
+  'gtk4>=4.14' json-glib 'libadwaita>=1.5' libarchive
+  sqlite libyaml libgee libsoup3 'sdl3>=3.2'
 )
 
 makedepends=(
-  'meson'
-  'vala'
-  'gettext'
+  gettext glib2-devel libxml2 make meson ninja vala
 )
 
 checkdepends=(
-  'dbus'
+  appstream dbus desktop-file-utils git ttf-dejavu
+  xorg-server-xvfb xorg-xauth
 )
 
 optdepends=(
@@ -52,5 +44,5 @@ check() {
 }
 
 package() {
-  DESTDIR="$pkgdir" meson install -C build --no-rebuild
+  DESTDIR="${pkgdir}" meson install -C build --no-rebuild
 }
