@@ -2,7 +2,7 @@
 
 pkgbase=rime-wanxiang
 pkgname=(rime-wanxiang-dict rime-wanxiang-pro-dict rime-wanxiang-data rime-wanxiang-pro-data)
-pkgver=18.2.3
+pkgver=18.2.4
 pkgrel=1
 pkgdesc="万象拼音：词库基于AI筛选和语料辅助筛选精干高效，配合全新语法模型，输入不再纠结。"
 arch=(any)
@@ -11,7 +11,7 @@ license=('CC-BY-4.0')
 url="https://github.com/amzxyz/rime-wanxiang"
 source=("${url}/archive/refs/tags/v${pkgver}.tar.gz"
         build.sh)
-b2sums=('bd83de47a147cc74a8913e4ad12244898d9a56d664377af4c79b8649f2699788f2753e9020442f98c4a2307574f93a522cf71168741e2af55b226128fd3c8f28'
+b2sums=('399f7cd03bcfde5d1a5653e5fc71b28d7c72f2b41069a9ce93ef64ae8ae232e262ad6289243335268c977e9e4e99ca8644a846f222c65fa3d587235ba90e3e6c'
         '1c101a06e52afabaa5a2619022644ad1093449897b5e03abda85d604c4c9a39fe23248e543ab62b9dcafc5ab829b8dc14d4acd22f509124d25648b5d3bab2f8a')
 
 makedepends=("librime" "rime-prelude" "rime-essay" "python" "zip" "rsync" "luajit")
