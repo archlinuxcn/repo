@@ -9,7 +9,7 @@
 
 pkgbase=libopenshot-audio
 pkgname=(libopenshot-audio libopenshot-audio-docs)
-pkgver=1.0.2
+pkgver=1.2.0
 pkgrel=1
 pkgdesc="A high-quality audio editing and playback library used by libopenshot"
 arch=('x86_64')
@@ -17,8 +17,8 @@ url="https://github.com/OpenShot/libopenshot-audio"
 license=('GPL-3.0-or-later')
 makedepends=('alsa-lib' 'cmake' 'doxygen' 'zlib')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/v${pkgver}.tar.gz")
-sha512sums=('1391bcbcf35afbb815e823e6e2df941ef94427beb4cca3b7e5c5dadf75c582728fe0dbb71f0058c0e46360357222562d9fcfc31b376b4799a483116dbec0b73e')
-b2sums=('d457e0f9eb415dc45d72ff19b1e8928430c90fc56e4f1476b0e87dd7c90cec9b004764c398749bb1748f33d8275bdf1858fc598fe3ff56cb15f1dc08157cfd93')
+sha512sums=('7efd1ece02d76abe0921a1916d53d4065a4a7b05977caa552ebf16d0d45c0da81e1d66eb281ac383af9ca04e8516f51a486a1e3112f4b0209973bebc48303db8')
+b2sums=('4cb8cfeaed467735b777696ab5aa1c40f7ec2ce303cc36ef6c1b8b447b9f6be1adfb5566e4ef576d1e540d9b0b8ccc49841eac1df733c99bf462e67861f91f1f')
 
 _pick() {
     local p="$1" f d
