@@ -1,0 +1,15 @@
+Use List constructors to preserve capacity with Arch's .NET 10.0.1xx compiler.
+
+--- a/src/Ryujinx.Horizon/Services/Ro/Ipc/RoInterface.cs
++++ b/src/Ryujinx.Horizon/Services/Ro/Ipc/RoInterface.cs
+@@ -37,8 +37,8 @@
+ 
+         public RoInterface()
+         {
+-            _nrrInfos = [with(MaxNrr)];
+-            _nroInfos = [with(MaxNro)];
++            _nrrInfos = new(MaxNrr);
++            _nroInfos = new(MaxNro);
+             _owner = null;
+             _ownerMm = null;
+         }

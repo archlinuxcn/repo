@@ -16,8 +16,10 @@ optdepends=('openal: OpenAL audio backend' 'libsoundio: libsoundio audio backend
 provides=('ryujinx')
 conflicts=('ryujinx')
 options=('!strip' '!debug')
-source=('ryubing::git+https://git.ryujinx.app/projects/Ryubing.git')
-sha256sums=('SKIP')
+source=('ryubing::git+https://git.ryujinx.app/projects/Ryubing.git'
+        'dotnet-10.0.1xx-compat.patch')
+sha256sums=('SKIP'
+            '492cf6cb50788778fb9c871a6c25fa44c8109483802620eb095ffdee8bcc68ff')
 
 pkgver() {
   cd ryubing
@@ -28,6 +30,8 @@ prepare() {
   cd ryubing
   # Use Arch's .NET 10 SDK feature band.
   sed -i 's/"version": "[^"]*"/"version": "10.0.100"/' global.json
+  # Collection expression arguments require a newer compiler than that SDK.
+  patch -Np1 -i "$srcdir/dotnet-10.0.1xx-compat.patch"
 }
 
 build() {
