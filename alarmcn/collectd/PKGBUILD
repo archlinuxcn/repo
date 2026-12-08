@@ -42,7 +42,7 @@ optdepends=('curl: apache, ascent, curl, nginx, and write_http plugins'
 makedepends=(${optdepends[@]%:*})
 depends=('libltdl' 'iptables' 'libnsl')
 
-source=("https://storage.googleapis.com/collectd-tarballs/${pkgname}-${pkgver}.tar.bz2"
+source=("https://github.com/collectd/collectd/archive/refs/tags/${pkgname}-${pkgver}.tar.gz"
         https://github.com/collectd/collectd/commit/623e95394e0e62e7f9ced2104b786d21e9c0bf53.patch
         ansidecl.patch
         'service')
@@ -54,14 +54,14 @@ sha256sums=('5bae043042c19c31f77eb8464e56a01a5454e0b39fa07cf7ad0f1bfc9c3a09d6'
 backup=('etc/collectd.conf')
 
 prepare() {
-	cd ${pkgname}-${pkgver}
+	cd ${pkgname}-${pkgname}-${pkgver}
 	sed -i '/sys\/mount.h/d' src/utils/mount/mount.h
         patch -Np1 < ../623e95394e0e62e7f9ced2104b786d21e9c0bf53.patch
         patch -Np0 < ../ansidecl.patch
 }
 
 build() {
-	cd ${pkgname}-${pkgver}
+	cd ${pkgname}-${pkgname}-${pkgver}
         # fix nut plugin build
         export CFLAGS="$CFLAGS -Wno-incompatible-pointer-types"
         # quick fix for https://github.com/collectd/collectd/issues/4310
@@ -80,9 +80,9 @@ build() {
 }
 
 package() {
-	cd ${pkgname}-${pkgver}
+	cd ${pkgname}-${pkgname}-${pkgver}
 	make DESTDIR="${pkgdir}" install
-	rmdir "${pkgdir}/var/run" # FS#30201
+	rmdir "${pkgdir}/var/run" "${pkgdir}/var/log" # FS#30201
 	install -Dm644 ../service "${pkgdir}"/usr/lib/systemd/system/collectd.service
 	install -Dm644 contrib/collectd2html.pl "${pkgdir}"/usr/share/collectd/collectd2html.pl
 }
