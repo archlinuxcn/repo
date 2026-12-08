@@ -1,0 +1,14 @@
+#
+
+maintainers:
+  - github: yuyichao
+
+pre_build_script: aur_pre_build(maintainers=['AsukaMinato', 'mateushonorato'])
+
+post_build: aur_post_build
+
+update_on:
+  - source: aur
+    aur: notion-app-electron
+  - source: manual
+    manual: 1

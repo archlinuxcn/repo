@@ -3,18 +3,15 @@
 maintainers:
   - github: yuyichao
 
-pre_build_script: update_pkgver_and_pkgrel(_G.newver)
+pre_build_script: aur_pre_build(maintainers=['AsukaMinato', 'mateushonorato'])
 
-post_build: git_pkgbuild_commit
+post_build: aur_post_build
 
 repo_depends:
-  - electron41-bin
+  - electron45-bin
 
 update_on:
-  - source: manual
-    manual: 7.32.0
-  # - source: httpheader
-  #   url: https://www.notion.so/desktop/windows/download
-  #   regex: \%20(\d+\.\d+\.\d+)\.exe
+  - source: aur
+    aur: notion-app-electron
   - source: manual
     manual: 1
