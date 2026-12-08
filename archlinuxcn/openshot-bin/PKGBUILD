@@ -1,7 +1,7 @@
 # Maintainer: zxp19821005 <zxp19821005 at 163 dot com>
 pkgname=openshot-bin
 _pkgname=OpenShot
-pkgver=4.1.1
+pkgver=4.3.0
 pkgrel=1
 pkgdesc="An award-winning free and open-source video editor,is dedicated to delivering high quality video editing and animation solutions to the world."
 arch=('x86_64')
@@ -142,6 +142,13 @@ depends=(
     'xcb-util-keysyms'
     'xcb-util-renderutil'
     'xcb-util-wm'
+    'libsm'
+    'python-installer'
+    'python-numpy'
+    'qt5-wayland'
+    'python-distro'
+    'python-pyqt6'
+    'apparmor'
 )
 optdepends=(
     'faac: for exporting audio using AAC'
@@ -163,7 +170,7 @@ source=(
     "${pkgname%-bin}-${pkgver}-x86_64.AppImage::${_ghurl}/releases/download/v${pkgver}/${_pkgname}-v${pkgver}-${CARCH}.AppImage"
     "${pkgname%-bin}.sh"
 )
-sha256sums=('662d0c3cec67ddc90df6a8b0c723c0aac0d3bddf0c3c467eff562e818bb8c72f'
+sha256sums=('2d06badd0cfe969864f6d0597f70ddf4a8d0825d856158f951d17e2b81ca5d70'
             '40912f3657e52129985094b19047ac1d70451342b3933f736bedcd1a807c5e88')
 prepare() {
     sed -i -e "
