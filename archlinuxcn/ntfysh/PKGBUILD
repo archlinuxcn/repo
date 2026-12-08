@@ -1,7 +1,7 @@
 # Maintainer: Kimiblock Moe
 
 pkgname=ntfysh
-pkgver=2.38.3
+pkgver=2.38.4
 pkgrel=1
 pkgdesc="Send push notifications to your phone or desktop using PUT/POST "
 arch=("x86_64")
@@ -17,7 +17,7 @@ source=(
 	"$pkgname::git+https://github.com/binwiederhier/ntfy.git#tag=v$pkgver"
 	"ntfy.sysusers"
         )
-b2sums=('f213f65321b7e27f7dc6f9a3e115fd4faf97b8d57259f538650a12e359874ab5c77e62439185b9622a1d488644e2799e63e54b0469fd5fd1b308ea12f98bdba8'
+b2sums=('1835183d4450b21d9b88c873b40ae5cac8ade0847d4a105956a833b627575bf9354792b4ae1cac056099955d9708ab1dcacba16be8e184be443da4cfe3e9e40e'
         '958bdfc80eeb8ed62508593a94b379d7c099373a4ed2af3eaeedebdca05519378e2bc20940950db4f848be0575cebe16bcb79b794133e8f4467418f8e34278ca')
 
 build() {
