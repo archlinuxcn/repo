@@ -59,7 +59,6 @@ prepare() {
 
 build() {
 	cd ${pkgname}-${pkgname}-${pkgver}
-        # fix nut plugin build
         ./build.sh
 	./configure \
 		--prefix=/usr \
