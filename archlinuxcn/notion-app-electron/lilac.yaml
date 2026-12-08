@@ -3,12 +3,19 @@
 maintainers:
   - github: yuyichao
 
-pre_build_script: aur_pre_build(maintainers=['AsukaMinato', 'mateushonorato'])
-
 post_build: aur_post_build
 
 update_on:
   - source: aur
     aur: notion-app-electron
+  # Notion's signed Flatpak (OSTree) release, which lilac.py repins to.
+  # Fails (no update) while the two architectures are on different versions.
+  - source: cmd
+    cmd: >-
+      R=https://app.linux-packages.notion.com/;
+      v() { c=$(curl -fsS "${R}refs/heads/app/com.notion.app.desktop.notion/$1/stable") &&
+      curl -fsS "${R}objects/$(echo "$c" | cut -c1-2)/$(echo "$c" | cut -c3-).commit" |
+      grep -aoE 'Notion-(arm64-)?[0-9.]+[0-9]\.flatpak' | grep -oE '[0-9]+(\.[0-9]+)+'; };
+      a=$(v aarch64) && b=$(v x86_64) && [ -n "$a" ] && [ "$a" = "$b" ] && echo "$a"
   - source: manual
-    manual: 1
+    manual: 2
