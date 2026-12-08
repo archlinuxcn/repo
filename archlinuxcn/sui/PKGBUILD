@@ -1,7 +1,7 @@
 # Maintainer: Xeonacid <h.dwwwwww@gmail.com>
 
 pkgname=sui
-pkgver=1.85.2
+pkgver=1.85.3
 pkgrel=1
 pkgdesc='Sui, a next-generation smart contract platform with high throughput, low latency, and an asset-oriented programming model powered by the Move programming language.'
 url='https://sui.io'
@@ -10,7 +10,7 @@ license=(Apache-2.0)
 depends=(glibc libgcc libstdc++)
 makedepends=(git cargo clang)
 source=(git+https://github.com/MystenLabs/$pkgname#tag=mainnet-v$pkgver)
-sha512sums=('669db33a1a5fe65de720ed41ad8ba560c8a8742c7eca52385b5aff404690df41ddadfe5df514e803a4f9356a9d939aeedbf7013335e28257d79ba4fa581a1121')
+sha512sums=('0259105561658f32a7ba528e1227beeffa7165cbedc1ffdc8b221df53650838ec3074a1ae63bdc8ca850a626a23363aa3ffe6346929882531b8a5433d69e8d18')
 # https://github.com/briansmith/ring/issues/1444
 options=(!lto)
 
