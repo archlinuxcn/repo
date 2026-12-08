@@ -6,10 +6,7 @@ maintainers:
 
 build_prefix: extra-x86_64
 
-pre_build_script: aur_pre_build(maintainers=['vitaliikuzhdin'])
-
-post_build: aur_post_build
-
+# The AUR recipe was removed after shine moved to Arch's extra repository.
 update_on:
-  - source: aur
-    aur: 
+  - source: archpkg
+    archpkg: shine
