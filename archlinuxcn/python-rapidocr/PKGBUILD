@@ -22,7 +22,7 @@ pkgname=(
     python-rapidocr
     python-rapidocr-models-onnx
 )
-pkgver=3.10.0
+pkgver=3.10.1
 pkgrel=1
 pkgdesc='Awesome OCR multiple programing languages toolkits based on ONNX Runtime, OpenVINO, MNN, PaddlePaddle, TensorRT and PyTorch.'
 url='https://github.com/RapidAI/RapidOCR'
@@ -40,7 +40,7 @@ makedepends=(
 source=(
     "${pkgbase}-${pkgver}.tar.gz::https://github.com/RapidAI/RapidOCR/archive/v${pkgver}.tar.gz"
 )
-b2sums=('a0a10a98fa7d6c5f396423852470329a0f867c5d9d389de39f2a25c6cb9e9472ea1220151ae8e50ab733a1080e2a410cfa04e137d3c4544a919f83bc65f70ff0')
+b2sums=('48f94e87213ba2ae70188504c1fef593618a7c1c7e26a6038f1198192301d4e4779a65b2ec418983fb6c2fcb34f4dfaae9a573f68ed1135cc950ca495c11b951')
 
 prepare() {
     cd "${srcdir}/RapidOCR-${pkgver}/python"
