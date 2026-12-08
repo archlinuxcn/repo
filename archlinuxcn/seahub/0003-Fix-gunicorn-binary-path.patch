@@ -1,14 +1,28 @@
-From bf78847c690e5f0aa8b1aaa07c09b3d7339ee1b1 Mon Sep 17 00:00:00 2001
+From 2b8342471758f1fa9012ee661dfb3b36fb0e4fad Mon Sep 17 00:00:00 2001
 From: Yichao Yu <yyc1992@gmail.com>
-Date: Sun, 26 Feb 2023 14:11:52 -0500
-Subject: [PATCH 3/3] Fix gunicorn binary path
+Date: Mon, 7 Dec 2026 20:45:38 -0500
+Subject: [PATCH 3/4] Fix gunicorn binary path
 
 ---
- scripts/seahub.sh | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ scripts/seahub-monitor.sh | 2 +-
+ scripts/seahub.sh         | 6 +++---
+ 2 files changed, 4 insertions(+), 4 deletions(-)
 
+diff --git a/scripts/seahub-monitor.sh b/scripts/seahub-monitor.sh
+index 3e9154a..db5c84f 100755
+--- a/scripts/seahub-monitor.sh
++++ b/scripts/seahub-monitor.sh
+@@ -9,7 +9,7 @@ pro_pylibs_dir=${INSTALLPATH}/pro/python
+ seafesdir=${pro_pylibs_dir}/seafes
+ seahubdir=${INSTALLPATH}/seahub
+ gunicorn_conf=${TOPDIR}/conf/gunicorn.conf.py
+-gunicorn_exe=${INSTALLPATH}/seahub/thirdpart/bin/gunicorn
++gunicorn_exe=/usr/bin/gunicorn
+ logfile=${TOPDIR}/logs/seahub-monitor.log
+ 
+ export PATH=${INSTALLPATH}/seafile/bin:$PATH
 diff --git a/scripts/seahub.sh b/scripts/seahub.sh
-index 2c6bb68cb..aeb9fa8d2 100755
+index 1fd41ee..a8cc7fa 100755
 --- a/scripts/seahub.sh
 +++ b/scripts/seahub.sh
 @@ -24,7 +24,7 @@ gunicorn_conf=${TOPDIR}/conf/gunicorn.conf.py
@@ -20,6 +34,19 @@ index 2c6bb68cb..aeb9fa8d2 100755
  pro_pylibs_dir=${INSTALLPATH}/pro/python
  seafesdir=$pro_pylibs_dir/seafes
  seahubdir=${INSTALLPATH}/seahub
+@@ -262,10 +262,10 @@ function stop_seahub () {
+         return 1
+     else
+         echo "Stopping seahub ..."
+-        pkill -f "thirdpart/bin/gunicorn"
++        pkill -f "seahub.wsgi:application"
+         wait
+         sleep 1
+-        if pgrep -f "thirdpart/bin/gunicorn" 2>/dev/null 1>&2 ; then
++        if pgrep -f "seahub.wsgi:application" 2>/dev/null 1>&2 ; then
+             echo 'Failed to stop seahub.'
+             exit 1
+         fi
 -- 
-2.51.0
+2.56.1
 
