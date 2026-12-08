@@ -6,13 +6,13 @@ pkgdesc="a very cool, featureful fork of conduit (rust matrix homeserver)"
 url="https://forgejo.ellis.link/continuwuation/continuwuity"
 license=("Apache-2.0")
 arch=("x86_64" "aarch64")
-pkgver=26.11.0
-pkgrel=2
+pkgver=26.11.1
+pkgrel=1
 epoch=4
 makedepends=("rust" "cargo" "git" "clang")
 depends=("gcc-libs" "glibc" "liburing" "jemalloc" "zstd")
 source=("git+https://forgejo.ellis.link/continuwuation/continuwuity.git#tag=v$(echo ${pkgver} | sed 's|_|-|g')")
-sha256sums=('eb52901b577700d2368065a026f3ce923523aceac5ea4185ba5bea724a782ec6')
+sha256sums=('88fcf5450606935fbd5bdc34ec7dcdd1d6a078286cc3e0c4717acfbc1527d298')
 provides=("conduwuit" "continuwuity")
 conflicts=("conduwuit" "continuwuity")
 options=(!lto)
