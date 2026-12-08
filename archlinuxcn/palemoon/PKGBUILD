@@ -7,9 +7,9 @@
 pkgname=palemoon
 _repo=Pale-Moon
 epoch=1
-pkgver=35.0.3
+pkgver=35.1.0
 # Commit ID can be found at https://repo.palemoon.org/MoonchildProductions/Pale-Moon/tags
-_commit=502c2da4cb
+_commit=2ff220f697
 pkgrel=1
 pkgdesc="Open source web browser based on Firefox focusing on efficiency."
 arch=('i686' 'x86_64')
@@ -53,10 +53,10 @@ source=(git+"https://repo.palemoon.org/MoonchildProductions/${_repo}?signed#comm
         git+"https://repo.palemoon.org/MoonchildProductions/UXP"
         mozconfig.in)
 validpgpkeys=('3DAD8CD107197488D2A2A0BD40481E7B8FCF9CEC')
-sha1sums=('4e3d5c8efd78f4b70f24cf22323ae31d93dd0534'
+sha1sums=('bcf2f9780094b93392390c21a324255332b6b9ef'
           'SKIP'
           'a45ac7de3b664dcadb0917a975ee0b859385b719')
-sha256sums=('fc8933a21f3c6aaa6c375b23632c216d91c850010f6817e1934bcb9f19e90cfe'
+sha256sums=('0eaa179efbfcf3091edc403842777d048d23e586a82bfb9888c2b6491b43576c'
             'SKIP'
             'd74ba2d07f5ddb9a8268c64745995a310f5aa2033ca3c8634a22e0cbcf0fa3c2')
 
