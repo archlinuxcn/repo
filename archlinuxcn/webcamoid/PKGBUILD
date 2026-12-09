@@ -2,7 +2,7 @@
 
 pkgname=webcamoid
 pkgver=10.0.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Webcamoid is a full featured webcam capture application."
 url='https://webcamoid.github.io/'
 license=('GPL')
@@ -29,7 +29,8 @@ makedepends=('alsa-lib'
              'portaudio'
              'qt6-multimedia'
              'qt6-tools'
-             'v4l-utils')
+             'v4l-utils'
+             'vulkan-headers')
 provides=('webcamoid')
 conflicts=('webcamoid')
 install="${pkgname}.install"
