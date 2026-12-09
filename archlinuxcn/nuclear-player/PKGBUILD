@@ -1,0 +1,99 @@
+# Maintainer: DeepChirp <deepchirp@archlinuxcn.org>
+# Contributor: zxp19821005 <zxp19821005 at 163 dot com>
+# Contributor: Mikel Pintado <mikelaitornube2010@gmail.com>
+
+pkgname=nuclear-player
+_appid=com.nuclearplayer.Nuclear
+pkgver=1.58.0
+pkgrel=1
+pkgdesc='Streaming music player that finds free music for you'
+arch=('x86_64')
+url='https://nuclearplayer.com/'
+license=('AGPL-3.0-only')
+depends=(
+    'cairo'
+    'dbus'
+    'gdk-pixbuf2'
+    'glib2'
+    'glibc'
+    'gst-plugins-base'
+    'gst-plugins-good'
+    'gtk3'
+    'hicolor-icon-theme'
+    'libgcc'
+    'libsoup3'
+    'sqlite'
+    'webkit2gtk-4.1'
+    'yt-dlp'
+    'zstd'
+)
+makedepends=(
+    'cargo'
+    'git'
+    'nodejs'
+    'pnpm'
+)
+optdepends=(
+    'gst-plugins-bad: Additional media codec support'
+    'gst-plugins-ugly: Patented codec support'
+    'gst-libav: FFmpeg-based codec support'
+)
+options=('!lto')
+source=("${pkgname}-${pkgver}.tar.gz::https://github.com/nukeop/nuclear/archive/refs/tags/player@${pkgver}.tar.gz"
+        '0001-Prefer-system-yt-dlp-binary-when-available-in-PATH.patch'
+        '0002-Set-Wayland-app-ID-and-audio-stream-icon-on-Linux.patch')
+sha256sums=('c2ee8bcd7cd43c62e28974e25afc93e2dfd299b20563d05ef6f4379786d22f47'
+            'd82ef1242c6e2ed9bb20c1bcae3f9df8a66f61dc56f3ff7c5c4e87bb6a646f16'
+            'dd2afb15c734de893a315b170097bf11d8471d17e7a28c36cf1aac4412197782')
+
+prepare() {
+    cd "${pkgname}-${pkgver}"
+
+    patch -Np1 -i "${srcdir}/0001-Prefer-system-yt-dlp-binary-when-available-in-PATH.patch"
+    patch -Np1 -i "${srcdir}/0002-Set-Wayland-app-ID-and-audio-stream-icon-on-Linux.patch"
+
+    pnpm install --frozen-lockfile --filter . --filter '@nuclearplayer/player...'
+
+    cd packages/player/src-tauri
+    cargo fetch --locked --target host-tuple
+}
+
+build() {
+    cd "${pkgname}-${pkgver}"
+
+    export CI=true
+    export LIBSQLITE3_SYS_USE_PKG_CONFIG=1
+    export ZSTD_SYS_USE_PKG_CONFIG=1
+    export CARGO_PROFILE_RELEASE_LTO=true
+    export CARGO_PROFILE_RELEASE_CODEGEN_UNITS=1
+
+    pnpm exec turbo build --filter='@nuclearplayer/player^...'
+    pnpm --filter @nuclearplayer/player exec tauri build --no-bundle -- --frozen
+}
+
+check() {
+    cd "${pkgname}-${pkgver}"
+
+    export CI=true
+    export LIBSQLITE3_SYS_USE_PKG_CONFIG=1
+    export ZSTD_SYS_USE_PKG_CONFIG=1
+
+    pnpm --filter @nuclearplayer/player test
+    cargo test --frozen --manifest-path packages/player/src-tauri/Cargo.toml
+}
+
+package() {
+    cd "${pkgname}-${pkgver}"
+
+    install -Dm755 "packages/player/src-tauri/target/release/nuclear-music-player" -t "${pkgdir}/usr/bin"
+
+    install -Dm644 "flatpak/icons/${_appid}.svg" \
+        "${pkgdir}/usr/share/icons/hicolor/scalable/apps/${_appid}.svg"
+    for res in 32x32 64x64 128x128 256x256 512x512; do
+        install -Dm644 "flatpak/icons/${res}.png" \
+            "${pkgdir}/usr/share/icons/hicolor/${res}/apps/${_appid}.png"
+    done
+
+    install -Dm644 "packages/player/src-tauri/resources/${_appid}.desktop" -t "${pkgdir}/usr/share/applications"
+    install -Dm644 "packages/player/src-tauri/resources/${_appid}.metainfo.xml" -t "${pkgdir}/usr/share/metainfo"
+}
