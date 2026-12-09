@@ -35,7 +35,7 @@
 # shellcheck disable=SC1003,SC2034,SC2154,SC2164
 
 pkgname=ventoy
-pkgver=1.1.18
+pkgver=1.1.19
 _grub_ver=2.04                  # (Jul 2019)
 #_unifont_ver=15.0.01            # FIXME see NOTE below
 _ipxe_ver=3fe683e               # (Sep 29 2019)
@@ -49,15 +49,16 @@ _lz4_ver=1.8.1.2                # (Jan 2018) old! FIXME statically linked into u
 _xz_ver=5.0.4                   # (Jun 2012) old! FIXME statically linked into unsquashfs
 _lzo_ver=2.08                   # (Jun 2014) old! FIXME statically linked into unsquashfs
 _zstd_ver=1.4.4                 # (Nov 2019) old! FIXME statically linked into unsquashfs
-_zlib_ver=1.3.2                 # need a static lib for unsquashfs, build our own
+_zlib_ver=1.4                   # (Nov 2026) need a static lib for unsquashfs, build our own
 _squash_ver=4.4                 # (Aug 2019) old! FIXME for unsquashfs
 _dm_ver=1.02.28                 # (Sep 2008) old! FIXME for dmsetup
-_zstd1_ver=1.0.0                # (Sep 2016) old! FIXME for standalone zstdcat
+_zstd1_ver=1.6.0                # (Nov 2026) for standalone zstdcat
 _xz_embed_ver=20130513          # (May 2013) old! FIXME for xzminidec
 _busybox_ver=1.32.0             # (Jun 2020) old! FIXME
 _crypt_ver=1.7.5                # (Apr 2017) old! FIXME for veritysetup
 _lunzip_ver=1.11                # (Jan 2019) old! FIXME
 _wimboot_ver=2.7.3              # (Apr 2021) old! FIXME
+_7zip_ver=2605                  # (Oct 2026) Windows binaries built in GitHub CI by Ventoy
 pkgrel=1
 pkgdesc="A new bootable USB solution"
 arch=(x86_64)
@@ -80,7 +81,7 @@ makedepends=(
   linux                 # libguestfs
   musl                  # vtoycli fuse fuseiso xzminidec busybox
   nasm                  # edk2
-  python                # grub2 edk2
+  python                # grub2 edk2 zstdcat
   python-setuptools     # edk2 (python-3.12+)
   qt5-base              # GUI
   ttf-dejavu            # grub2
@@ -95,7 +96,7 @@ options=(!buildflags)
 source=(
   "$pkgname-$pkgver.tar.gz::https://github.com/ventoy/Ventoy/archive/refs/tags/v$pkgver.tar.gz"
   https://ftp.gnu.org/gnu/grub/grub-"$_grub_ver".tar.xz
-  ventoy-grub-fix-build-with-binutils-2.36.patch::https://git.savannah.gnu.org/cgit/grub.git/patch/configure.ac?id=b9827513
+  ventoy-grub-fix-build-with-binutils-2.36-2.patch
   # https://ftp.gnu.org/gnu/unifont/unifont-"$_unifont_ver/unifont-$_unifont_ver".bdf.gz
   git+https://github.com/ipxe/ipxe.git#commit="$_ipxe_ver"
   https://github.com/tianocore/edk2/archive/refs/tags/edk2-"$_edk2_ver".zip
@@ -103,7 +104,7 @@ source=(
   ventoy-fix-array.array.tostring-removal-in-python-3.9.patch::https://github.com/tianocore/edk2/commit/43bec9ea.patch?full_index=1
   https://github.com/ventoy/vtoytoolchain/releases/download/1.0/dietlibc-"$_diet_ver".tar.xz
   dietlibc-headers-fix.patch::https://salsa.debian.org/debian/dietlibc/-/raw/master/debian/patches/bugfixes/newer-linux-headers.diff
-  https://musl.libc.org/releases/musl-"$_musl_ver".tar.gz
+  https://fossies.org/linux/misc/musl-"$_musl_ver".tar.gz
   kernel-headers-musl-"$_kern_hdrs_musl_ver".tar.gz::https://github.com/sabotage-linux/kernel-headers/archive/v"$_kern_hdrs_musl_ver".tar.gz
   https://github.com/libfuse/libfuse/releases/download/fuse-"$_fuse_ver/fuse-$_fuse_ver".tar.gz
   exfat-"$_exfat_ver".tar.gz::https://github.com/relan/exfat/archive/refs/tags/v"$_exfat_ver".tar.gz
@@ -113,9 +114,12 @@ source=(
   zstd-"$_zstd1_ver".tar.gz::https://github.com/facebook/zstd/archive/refs/tags/v"$_zstd1_ver".tar.gz
   https://tukaani.org/xz/xz-embedded-"$_xz_embed_ver".tar.gz
   https://busybox.net/downloads/busybox-"$_busybox_ver".tar.bz2
-  https://mirrors.edge.kernel.org/pub/linux/utils/cryptsetup/v"${_crypt_ver%.*}"/cryptsetup-"$_crypt_ver".tar.xz
+  https://www.kernel.org/pub/linux/utils/cryptsetup/v"${_crypt_ver%.*}"/cryptsetup-"$_crypt_ver".tar.xz
   wimboot-"$_wimboot_ver".tar.gz::https://github.com/ipxe/wimboot/archive/v"$_wimboot_ver".tar.gz
   wimboot-binutils-2.42-fix.patch
+  https://github.com/ventoy/7zip/releases/download/ventoy-7zip-"$_7zip_ver"/7za-x64.exe
+  https://github.com/ventoy/7zip/releases/download/ventoy-7zip-"$_7zip_ver"/7za-x86.exe
+  ventoy-grub2-build-fix.patch::https://github.com/ventoy/Ventoy/commit/a9bcbb5432663e10b57319d5f0cf104e3c84f5ec.patch?full_index=1
 )
 noextract=(
   grub-"$_grub_ver".tar.xz
@@ -131,9 +135,9 @@ noextract=(
   cryptsetup-"$_crypt_ver".tar.xz
   wimboot-"$_wimboot_ver".tar.gz
 )
-sha256sums=('083ea5b7b9c0ca30c55fbfa21d8cdc7cee5c2dc3b034b4e65a664a9aa22d29bb'
+sha256sums=('5a6569c8303d85c8889d4cea553ed70eda7c483853d531f7fdb8946ce83ceb51'
             'e5292496995ad42dabe843a0192cf2a2c502e7ffcc7479398232b10a472df77d'
-            'dfdb2c0682a5ed62cb2b8bbd3d047302171593872bfdc18dfa120f8b963b4260'
+            'd884b101b1211ab714219cc129a25ffc057512593895aad0eaa27b043fd37a86'
             '5ee49d23d376aeea24269f7605fcaa7fbd326c04cda4e31b8eb7fa15a540ef44'
             'c6f691aa91afbaab811a369fe729f61d8e5b58bb5ad79a45446c9ee849c1a60b'
             '032d770f17a92b19e484ef43302cd8eb020d2148c797a65c7e63261960858fa3'
@@ -144,18 +148,18 @@ sha256sums=('083ea5b7b9c0ca30c55fbfa21d8cdc7cee5c2dc3b034b4e65a664a9aa22d29bb'
             'cd70720ccdae889ffb4c4e7764f11b8c26add20d6bde78c0012225d52d38d3cb'
             'd0e69d5d608cc22ff4843791ad097f554dd32540ddc9bed7638cc6fea7c1b4b5'
             '689bcb4a639acd2d45e6fa0ff455f7f18edb2421d4f4f42909943775adc0e375'
-            'd7a0654783a4da529d1bb793b7ad9c3318020af77667bcae35f95d0e42a792f3'
+            '4f11c512053d7bab8d9e9b89bde3575add3e4c50a383b42ef6cb837035fc5a7c'
             'a7fa4845e9908523c38d4acf92f8a41fdfcd19def41bd5090d7ad767a6dc75c3'
             '599a630fdf020282e27c66aa2b4f3d624d731bd150749a8d7b74f544be03b2bb'
-            '197e6ef74da878cbf72844f38461bb18129d144fd5221b3598e973ecda6f5963'
+            '289bb207935e5b4f241239f9832e665fa6b9636c3f87f479e125371e13842b8e'
             '19577e9f68a2d4e08bb5564e3946e35c6323276cb6749c101c86e26505e3bf0e'
             'c35d87f1d04b2b153d33c275c2632e40d388a88f19a9e71727e0bbbff51fe689'
             '2b30cd1d0dd606a53ac77b406e1d37798d4b0762fa89de6ea546201906a251bd'
             '3cf04ca4a5b4466e624570d980638f8ab72feaed9b94106dd6ed2bed674a4cdf'
-            '8121a64145ff317693de80148fbdca6cb73d3f2ed92f66b946949750ab71afe9')
-
-            # Cannot depend on Savannah (cgit) to maintain a stable patch checksum
-            sha256sums[2]='SKIP'
+            '8121a64145ff317693de80148fbdca6cb73d3f2ed92f66b946949750ab71afe9'
+            'a932bb048f9047d8d2c2f5cf07394e1eeb9f2d100e1bdbf2d113fa472116b8d3'
+            '52ca1aecf1db1be84a84d66cd14e931ddb2f7c19ca8121fdad2c47798176fb1c'
+            '73956ed46ff54dc6c4c83a5b329d063e03d3b74d9f667767d144268796d5c109')
 
 # Some components below are notated as follows:
 #
@@ -190,7 +194,10 @@ prepare() {
     fi
 
     # Fix build for newer toolchain.
-    patch -d SRC/grub-$_grub_ver -Np1 -i "$srcdir"/ventoy-grub-fix-build-with-binutils-2.36.patch
+    patch -d SRC/grub-$_grub_ver -Np1 -i "$srcdir"/ventoy-grub-fix-build-with-binutils-2.36-2.patch
+
+    # Backport build fix for regression in 1.1.19
+    patch -d SRC/grub-$_grub_ver -Np4 -i "$srcdir"/ventoy-grub2-build-fix.patch
 
     # Tweak font path.
     sed -i 's|\(/usr/share/fonts/dejavu\)|\1 /usr/share/fonts/TTF|g' SRC/grub-$_grub_ver/configure.ac
@@ -766,41 +773,21 @@ _EOF_
 # IMG/USB
 _build_zstdcat() (
   echo ":: zstdcat"
-  # Refer "ZSTD/build.txt"
+  # Refer "ZSTD/build.sh"
   cd Ventoy-$pkgver/ZSTD
   rm -fv zstdcat*
   tar -xf "$srcdir"/zstd-$_zstd1_ver.tar.gz
-  cp -a zstd-$_zstd1_ver{,-32}
-
-  local _compile_opts1=(
-    -I../lib -I../lib/common -I../lib/dictBuilder -I../lib/legacy -Wall -DZSTD_LEGACY_SUPPORT=1
-    ../lib/decompress/zstd_decompress.c -c -o ../lib/decompress/zstd_decompress.o
-  )
-
-  local _compile_opts2=(
-      -I../lib -I../lib/common -I../lib/dictBuilder -I../lib/legacy -Wall -DZSTD_LEGACY_SUPPORT=1
-      ../lib/decompress/zstd_decompress.o ../lib/decompress/huf_decompress.c ../lib/common/entropy_common.c
-      ../lib/common/fse_decompress.c ../lib/common/xxhash.c ../lib/common/zstd_common.c
-      ../lib/compress/zstd_compress.c ../lib/compress/fse_compress.c ../lib/compress/huf_compress.c
-      ../lib/legacy/zstd_v01.c ../lib/legacy/zstd_v02.c ../lib/legacy/zstd_v03.c ../lib/legacy/zstd_v04.c
-      ../lib/legacy/zstd_v05.c ../lib/legacy/zstd_v06.c ../lib/legacy/zstd_v07.c ../lib/dictBuilder/divsufsort.c
-      ../lib/dictBuilder/zdict.c zstdcli.c fileio.c bench.c datagen.c dibio.c -o zstd
-  )
+  local _CUR_DIR=$PWD
 
   (
-    cd zstd-$_zstd1_ver/programs
-    "$srcdir"/dietlibc-$_diet_ver/bin-x86_64/diet -Os gcc -pipe -nostdinc -falign-loops=32 "${_compile_opts1[@]}"
-    "$srcdir"/dietlibc-$_diet_ver/bin-x86_64/diet -Os gcc -pipe -nostdinc "${_compile_opts2[@]}"
-    strip --strip-all zstd
-    cp -av zstd ../../zstdcat64
-  )
+    cd zstd-$_zstd1_ver/build/single_file_libs
+    python3 combine.py -r ../../lib -x legacy/zstd_legacy.h -o zstddeclib.c zstddeclib-in.c
+    cp -v "$_CUR_DIR"/mini_zstdcat.c examples
+    cd examples
 
-  (
-    cd zstd-$_zstd1_ver-32/programs
-    "$srcdir"/dietlibc-$_diet_ver/bin-i386/diet -Os gcc -m32 -pipe -nostdinc -falign-loops=32 "${_compile_opts1[@]}"
-    "$srcdir"/dietlibc-$_diet_ver/bin-i386/diet -Os gcc -m32 -pipe -nostdinc "${_compile_opts2[@]}"
-    strip --strip-all zstd
-    cp -av zstd ../../zstdcat
+    musl-gcc -std=c99 -static -Os -D_FILE_OFFSET_BITS=64 mini_zstdcat.c -o "$_CUR_DIR"/zstdcat64
+    "$srcdir"/musl32/bin/musl-gcc -m32 -std=c99 -static -Os -D_FILE_OFFSET_BITS=64 -Wl,-melf_i386 mini_zstdcat.c -o "$_CUR_DIR"/zstdcat
+    strip --strip-all "$_CUR_DIR"/zstdcat{,64}
   )
 
   install -Dvt ../IMG/cpio_x86/ventoy/tool zstdcat{,64}
@@ -1126,8 +1113,11 @@ _pack_ventoy() (
   cp -avt INSTALL/ventoy INSTALL.upstream/ventoy/vtoyjump{64,32}.exe
 
   # 3rd party Windows stuff FIXME
-  # Refer "DOC/BuildVentoyFromSource.txt" Section(s) 5.12 and 5.8
-  cp -avt INSTALL/ventoy INSTALL.upstream/ventoy/7z
+  # Refer "DOC/BuildVentoyFromSource.txt" Section(s) 5.12 and 5.8 and INSTALL/docker_ci_build.sh
+  # These 7zip Windows binaries are built in GitHub CI by Ventoy
+  install -vD "$srcdir"/7za-x64.exe INSTALL/ventoy/7z/64/7za
+  install -vD "$srcdir"/7za-x86.exe INSTALL/ventoy/7z/32/7za
+  xz --check=crc32 INSTALL/ventoy/7z/{64,32}/7za
   cp -avt INSTALL/ventoy INSTALL.upstream/ventoy/imdisk
 
   # Unknown Windows crap. Config data for Windows Boot Manager? Where from? FIXME
