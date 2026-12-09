@@ -2,7 +2,7 @@
 
 _name=pyhanko_certvalidator
 pkgname=python-pyhanko-certvalidator
-pkgver=0.33.0
+pkgver=0.33.1
 pkgrel=1
 pkgdesc="Python library for validating X.509 certificates and paths"
 arch=(any)
@@ -12,7 +12,7 @@ depends=(python python-asn1crypto python-oscrypto python-cryptography python-uri
 makedepends=(python-build python-installer python-setuptools python-wheel)
 checkdepends=(python-pytest python-freezegun python-pytest-asyncio)
 source=(https://files.pythonhosted.org/packages/source/${_name::1}/$_name/$_name-$pkgver.tar.gz)
-sha512sums=('420f87fd13fe87084253cc24f29d33a95320f247ec447eef855d49193adc64cf5eeaea8ab3e4d4d5773c06e49abb100d595bf17fe4b15db7b221a4c90ebf0e16')
+sha512sums=('505e4f07d2a6471f528d8137d5410e6fa37d95ffde9243a4321ad09ffe7e4546ef6ddfe4f0324032bf3762f6084e8be196e47354d4820af497e113cfc919e7a6')
 
 build() {
   cd $_name-$pkgver
