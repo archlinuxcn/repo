@@ -1,7 +1,7 @@
 # Maintainer: Dee.H.Y <dongfengweixiao at hotmail dot com>
 
 pkgname="sylvakru"
-pkgver=3.0.0
+pkgver=4.6.1
 pkgrel=1
 pkgdesc="A cross-platform music player for local and self-hosted libraries, built with Flutter."
 url="https://github.com/AfalpHy/sylvakru"
@@ -18,6 +18,8 @@ depends=(
   'libayatana-appindicator'
   'libepoxy'
   'libgcc'
+  'libglvnd'
+  'libsecret'
   'libstdc++'
   'pango'
 )
@@ -37,25 +39,20 @@ _pkgext="tar.gz"
 source=(
   "$_pkgsrc.$_pkgext"::"$url/archive/refs/tags/v$pkgver.$_pkgext"
   "com.afalphy.sylvakru.desktop"
-  "0001-fix-build-error.patch"
 )
-sha256sums=(
-  '1f568f2d4bf0d60a7c9350f6f60e06dd9c0c2761c68a67f6f359a8f8a58475f0'
-  'd3c495fb546e70d6b809ef61e57b45b8e87e8c123c9d8cf0306a05b8c1cf2b64'
-  '95d19cfe5055e70df99559bc0a79df399abd615be8de7ef599d3a19904edb1e8'
-)
+sha256sums=('0a86e760956a73cc294a86886617e5a248f2109e7def7beecde5695d9bf5a2b0'
+            'd3c495fb546e70d6b809ef61e57b45b8e87e8c123c9d8cf0306a05b8c1cf2b64')
 
 prepare() {
   cd "$_pkgsrc"
-  patch -p1 -i "${srcdir}/0001-fix-build-error.patch"
+  # patch -p1 -i "${srcdir}/0001-fix-build-error.patch"
 }
 
 build() {
   export FVM_CACHE_PATH="$SRCDEST/fvm-cache"
 
   cd "$_pkgsrc"
-  fvm install $_flutterver
-  fvm use $_flutterver
+  fvm install
 
   fvm flutter --disable-analytics
   #fvm flutter pub upgrade --major-versions
@@ -72,7 +69,7 @@ package() {
 
   cd "$_pkgsrc/build/linux/$FLUTTER_ARCH/release/bundle"
 
-  install -Dm755 "Sylvakru" "$pkgdir/usr/lib/$pkgname/$pkgname"
+  install -Dm755 "$pkgname" "$pkgdir/usr/lib/$pkgname/$pkgname"
   cp --reflink=auto -r lib/ "$pkgdir/usr/lib/$pkgname/"
   cp --reflink=auto -r data/ "$pkgdir/usr/lib/$pkgname/"
 
