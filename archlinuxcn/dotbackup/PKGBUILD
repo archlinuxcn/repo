@@ -1,7 +1,7 @@
 # Maintainer: Jax Young <jaxvanyang@gmail.com>
 pkgname=dotbackup
 _name="$pkgname.rs"
-pkgver=2.2.0
+pkgver=2.3.0
 pkgrel=1
 pkgdesc='Dotfile backup utility'
 arch=('x86_64')
@@ -10,7 +10,7 @@ license=('MIT')
 depends=('gcc-libs' 'glibc')
 makedepends=('cargo' 'just' 'scdoc')
 source=("$_name-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('ee0a5e562f3fa08495988bb53a8f8b9ce6d692140f7dae628c2eb4699ee320bb')
+sha256sums=('9778dbecdfbfa8e8334827deb37f8203575eaad3f92c7c2a3c1212ac3f1c8dfc')
 
 prepare() {
 	cd "$_name-$pkgver"
