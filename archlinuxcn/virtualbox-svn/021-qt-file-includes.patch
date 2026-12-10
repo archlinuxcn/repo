@@ -1,0 +1,91 @@
+--- a/src/VBox/Frontends/VirtualBox/src/VBoxAboutDlg.cpp
++++ b/src/VBox/Frontends/VirtualBox/src/VBoxAboutDlg.cpp
+@@ -29,6 +29,7 @@
+ #include <QGuiApplication>
++#include <QFile>
+ #include <QLabel>
+ #include <QPainter>
+ #include <QVBoxLayout>
+ 
+ /* GUI includes: */
+--- a/src/VBox/Frontends/VirtualBox/src/helpbrowser/UIHelpBrowserWidget.cpp
++++ b/src/VBox/Frontends/VirtualBox/src/helpbrowser/UIHelpBrowserWidget.cpp
+@@ -29,6 +29,7 @@
+ #include <QApplication>
+ #include <QClipboard>
+ #include <QComboBox>
++#include <QFile>
+ #include <QtGlobal>
+ #include <QtHelp/QHelpContentWidget>
+ #include <QtHelp/QHelpEngine>
+--- a/src/VBox/Frontends/VirtualBox/src/helpbrowser/UIHelpViewer.cpp
++++ b/src/VBox/Frontends/VirtualBox/src/helpbrowser/UIHelpViewer.cpp
+@@ -29,6 +29,7 @@
+ #include <QApplication>
+ #include <QClipboard>
++#include <QFileInfo>
+ #include <QtGlobal>
+ #include <QtHelp/QHelpEngine>
+ #include <QtHelp/QHelpContentWidget>
+ #include <QtHelp/QHelpIndexWidget>
+--- a/src/VBox/Frontends/VirtualBox/src/settings/editors/UIStorageSettingsEditor.cpp
++++ b/src/VBox/Frontends/VirtualBox/src/settings/editors/UIStorageSettingsEditor.cpp
+@@ -34,6 +34,8 @@
+ #include <QCommonStyle>
+ #include <QDrag>
+ #include <QDragMoveEvent>
++#include <QFile>
++#include <QFileInfo>
+ #include <QGridLayout>
+ #include <QItemDelegate>
+ #include <QLabel>
+--- a/src/VBox/Frontends/VirtualBox/src/runtime/UIBootFailureDialog.cpp
++++ b/src/VBox/Frontends/VirtualBox/src/runtime/UIBootFailureDialog.cpp
+@@ -29,6 +29,7 @@
+ #include <QApplication>
+ #include <QAction>
+ #include <QCheckBox>
++#include <QFileInfo>
+ #include <QHeaderView>
+ #include <QLabel>
+ #include <QMenuBar>
+--- a/src/VBox/Frontends/VirtualBox/src/manager/details/UIDetailsElement.cpp
++++ b/src/VBox/Frontends/VirtualBox/src/manager/details/UIDetailsElement.cpp
+@@ -29,6 +29,7 @@
+ #include <QActionGroup>
+ #include <QApplication>
+ #include <QClipboard>
++#include <QFileInfo>
+ #include <QGraphicsSceneMouseEvent>
+ #include <QGraphicsView>
+ #include <QPropertyAnimation>
+--- a/src/VBox/Frontends/VirtualBox/src/wizards/exportappliance/UIWizardExportAppPageVMs.cpp
++++ b/src/VBox/Frontends/VirtualBox/src/wizards/exportappliance/UIWizardExportAppPageVMs.cpp
+@@ -28,6 +28,7 @@
+ /* Qt includes: */
+ #include <QApplication>
++#include <QFileInfo>
+ #include <QVBoxLayout>
+ 
+ /* GUI includes: */
+ #include "QIListWidget.h"
+--- a/src/VBox/Frontends/VirtualBox/src/wizards/exportappliance/UIWizardExportAppPageExpert.cpp
++++ b/src/VBox/Frontends/VirtualBox/src/wizards/exportappliance/UIWizardExportAppPageExpert.cpp
+@@ -29,6 +29,7 @@
+ #include <QButtonGroup>
+ #include <QCheckBox>
+ #include <QComboBox>
++#include <QFileInfo>
+ #include <QGridLayout>
+ #include <QGroupBox>
+ #include <QHeaderView>
+--- a/src/VBox/Frontends/VirtualBox/src/wizards/importappliance/UIWizardImportAppPageSource.cpp
++++ b/src/VBox/Frontends/VirtualBox/src/wizards/importappliance/UIWizardImportAppPageSource.cpp
+@@ -29,6 +29,7 @@
+ #include <QComboBox>
++#include <QFile>
+ #include <QGridLayout>
+ #include <QLabel>
+ #include <QListWidget>
+ #include <QPushButton>
+ #include <QStackedWidget>

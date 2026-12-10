@@ -9,7 +9,7 @@ pkgname=('virtualbox-svn'
          'virtualbox-guest-utils-svn'
          'virtualbox-guest-utils-nox-svn'
          'virtualbox-ext-vnc-svn')
-pkgver=113849
+pkgver=113853
 pkgrel=1
 arch=('x86_64')
 _vbox_arch='amd64'
@@ -23,7 +23,7 @@ makedepends=('alsa-lib'
              'glu'
              'gsoap'
              'glslang'
-             'iasl'
+             'acpica'
              'jdk8-openjdk'
              'libidl2'
              'libpulse'
@@ -76,7 +76,8 @@ source=('VirtualBox::svn+https://www.virtualbox.org/svn/vbox/trunk'
         '013-support-building-from-dkms.patch'
         '018-upate-xclient-script.patch'
         '019-linux-7.2-vboxnetadp.patch'
-        '0020-python-3-12.patch')
+        '0020-python-3-12.patch'
+        '021-qt-file-includes.patch')
 options=(!debug)
 
 pkgver() {
@@ -378,4 +379,5 @@ sha256sums=('SKIP'
             '00f68b86d32a1fada900c2da8dad2ab4215106cd58004f049bded99727cda2ff'
             '3d790cb7c7ca0860d87d220c5aa047124bc6ba3697a01b511fa096e53e20ba78'
             'cba1f2f9f6170e40ca9bddcbffc45feb1169811c707b885090c1b3aae3f1e6cd'
-            'ddb2092a5a000aa6ef854796f39dcdf86e72c06d53b24bac3835350571182df6')
+            'ddb2092a5a000aa6ef854796f39dcdf86e72c06d53b24bac3835350571182df6'
+            '8b5c71462112f12c10374f0d26d7ff41e8976f7922271e2a920a7475bd06a370')
