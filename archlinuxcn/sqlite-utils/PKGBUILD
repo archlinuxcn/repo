@@ -1,5 +1,5 @@
 pkgname=sqlite-utils
-pkgver=4.2.1
+pkgver=4.2.2
 pkgrel=1
 pkgdesc="CLI tool and Python utility functions for manipulating SQLite databases"
 arch=("any")
@@ -10,7 +10,7 @@ makedepends=("python-build" "python-installer" "python-setuptools")
 checkdepends=("python-pytest" "python-hypothesis")
 conflicts=("sqlite-utils")
 source=("https://pypi.io/packages/source/${pkgname::1}/${pkgname}/sqlite_utils-${pkgver}.tar.gz")
-sha256sums=('76114b6a5414714e6c70e5fa5c4781b301b590f6951b5da39c8cc60c21382ba1')
+sha256sums=('5c54dc4d77260b44e8d0ccf4461c321c40ca1451dd6b6a63398ed058722aff13')
 
 build() {
 	cd "sqlite_utils-${pkgver}"
