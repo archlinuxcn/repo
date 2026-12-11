@@ -1,0 +1,103 @@
+# Maintainer: Dee.H.Y <dongfengweixiao at hotmail dot com>
+
+pkgname='bennu'
+_pkgname="Bennu"
+pkgver=0.5.1
+pkgrel=1
+arch=('x86_64' 'aarch64')
+url="https://github.com/nsjsv/Bennu"
+pkgdesc="File manager for Linux written in Rust"
+license=('GPL-3.0-only')
+depends=(
+  'alsa-lib'
+  'libjpeg-turbo'
+  'glib2'
+  'libgcc'
+  'hicolor-icon-theme'
+  'acl'
+  'glibc'
+  'dav1d'
+)
+
+optdepends=(
+  'ffmpeg: Audio and video preview, media metadata, HEIC / JPEG XL and similar images'
+  'ffmpegthumbnailer: for video thumbnails'
+  'poppler: PDF preview'
+  '7zip: .zip/.7z creation, .zip/.7z /.rar preview, browsing, and extraction'
+  'tar: .tar.gz and .tar.xz archive handling'
+  'gzip: .tar.gz archive handling'
+  'xz: .tar.xz archive handling'
+  'zstd: .tar.zst archive handling'
+  'bzip2: .tar.bz2 archive handling'
+  'git: Git status'
+  'gvfs: SFTP, FTP, opening folders as administrator'
+  'gvfs-dnssd: WebDAV backend'
+  'gvfs-smb: SMB backend'
+  'gvfs-nfs: NFS backend'
+  'gvfs-mtp: MTP backend'
+  'gvfs-wsdd: WS-Discovery backend'
+  'gvfs-gphoto2: Digital cameras backend'
+  'gvfs-afc: Apple / AFC devices backend'
+  'libsecret: Saving network passwords'
+  'udisks2: Storage device discovery, mounting, unlocking encrypted drives, safe removal'
+)
+makedepends=(
+  'acl'
+  'alsa-lib'
+  'base-devel'
+  'cargo'
+  'dav1d'
+  'fontconfig'
+  'git'
+  'glib2'
+  'libjpeg-turbo'
+  'libnotify'
+  'libxkbcommon'
+  'pkgconf'
+  'rust'
+  'wayland'
+  'wl-clipboard'
+  'xdg-utils'
+)
+provides=('bennu')
+conflicts=('bennu')
+_pkgsrc="$_pkgname-$pkgver"
+_pkgext="tar.gz"
+source=("$_pkgsrc.$_pkgext"::"${url}/archive/refs/tags/v${pkgver}.tar.gz")
+sha256sums=('b3a41cda8c9a6c65fde0efd645e47f7429405b44eb63bcfa6b5008620a875b89')
+install="bennu.install"
+
+# 关闭 LTO，否则 rust-lld 无法链接 gcc 编译出的 C 代码
+options=('!lto')
+
+build(){
+  cd "$_pkgsrc"
+  # 项目 Cargo.toml 的 [profile.release] 硬编码 lto="fat"，链接阶段内存会到十几 GB
+  # 导致 pkgctl 容器里 rust-lld 被 OOM killer SIGKILL。用环境变量覆盖关掉 fat LTO。
+  export CARGO_PROFILE_RELEASE_LTO=off
+  cargo build --release --locked \
+    -p app-ui \
+    -p file-search-daemon \
+    -p portal-backend \
+    -p bennu-confine \
+    -p bennu-decoder
+}
+
+package() {
+	cd "$_pkgsrc"
+	install -Dm755 "target/release/app-ui" "$pkgdir/usr/bin/bennu"
+	install -Dm755 "target/release/bennu-portal" "$pkgdir/usr/bin/bennu-portal"
+  install -Dm644 "target/release/bennu-confine" "$pkgdir/usr/lib/${pkgname}/bennu-confine"
+  install -Dm644 "target/release/bennu-decoder" "$pkgdir/usr/lib/${pkgname}/bennu-decoder"
+  install -Dm644 "target/release/bennu-portal" "$pkgdir/usr/lib/${pkgname}/bennu-portal"
+  install -Dm644 "packaging/linux/bennu-portal.service" "$pkgdir/usr/lib/systemd/system/user/bennu-portal.service"
+  install -Dm644 "packaging/linux/bennu-search.service" "$pkgdir/usr/lib/systemd/system/user/bennu-search.service"
+  install -Dm644 "packaging/linux/${pkgname}.desktop" "${pkgdir}/usr/share/applications/${pkgname}.desktop"
+  install -Dm644 "packaging/matugen/bennu-colors.toml" "${pkgdir}/usr/share/${pkgname}/matugen/bennu-colors.toml"
+  install -Dm644 "packaging/linux/io.github.nsjsv.Bennu.service" "${pkgdir}/usr/share/dbus-1/services/io.github.nsjsv.Bennu.service"
+  install -Dm644 "packaging/linux/org.freedesktop.impl.portal.desktop.bennu.service" "${pkgdir}/usr/share/dbus-1/services/org.freedesktop.impl.portal.desktop.bennu.service"
+  install -Dm644 "docs/matugen.md" "${pkgdir}/usr/share/docs/${pkgname}/matugen.md"
+  install -Dm644 "packaging/linux/icons/hicolor/512x512/apps/${pkgname}.png" "${pkgdir}/usr/share/icons/hicolor/512x512/apps/${pkgname}.png"
+  install -Dm644 "LICENSE" "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
+  install -Dm644 "packaging/linux/bennu.portal" "${pkgdir}/usr/share/xdg-desktop-portal/portals/${pkgname}.portal"
+}
