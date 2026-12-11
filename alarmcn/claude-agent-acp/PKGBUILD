@@ -5,7 +5,7 @@
 org=agentclientprotocol
 realname=claude-agent-acp
 pkgname=$realname
-pkgver=0.117.0
+pkgver=0.117.1
 pkgrel=1
 pkgdesc="Use Claude Agent from any ACP client such as Zed!"
 arch=(aarch64 x86_64)
@@ -16,7 +16,7 @@ depends=('nodejs')
 conflicts=('claude-code-acp')
 provides=('claude-code-acp')
 source=("$realname-$pkgver.tar.gz::https://github.com/$org/$realname/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('450b39e3a02c6bc5015322f2de35bdde67c6625b66ab35130b0e7df1a3328c1b')
+sha256sums=('04283e034a68ddaa032d3d9922f38267497c9e3b5aea40a2251905d344f78482')
 # Stripping drops the bundled Bun-compiled claude binary's embedded app, leaving bare bun
 options=(!strip)
 
