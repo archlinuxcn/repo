@@ -2,7 +2,7 @@
 
 _pkgname=osam
 pkgname=python-osam
-pkgver=0.12.1
+pkgver=0.12.2
 pkgrel=1
 pkgdesc='A tool to run open-source promptable vision models locally'
 arch=('any')
@@ -26,7 +26,7 @@ makedepends=(
   python-wheel
 )
 source=("${_pkgname}-${pkgver}.tar.gz::https://github.com/wkentaro/osam/archive/refs/tags/v${pkgver}.tar.gz")
-sha512sums=('8d43eca65dccc8c4d8eeb68484ff7cc45fb9668c0423364e343f63e4a5274109a65a56351d43f5995ff5eaf78bf3199e4d24fe91c2916c0f7c679e226c392f31')
+sha512sums=('f8ed11329bcb0915116dd0cf2375d3100708e07b22ec09706e0303d8bcb6d0ce595dbb68c1c7f83fbde0c117f4bf7c79e7e1384ee05fb940bdf546279507bb36')
 
 build() {
   cd "${_pkgname}-${pkgver}"
