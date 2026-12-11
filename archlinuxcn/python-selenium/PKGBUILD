@@ -8,7 +8,7 @@
 
 pkgname=python-selenium
 _pkgname="${pkgname#python-}"
-pkgver=4.54.0
+pkgver=4.55.0
 pkgrel=1
 pkgdesc="Python language bindings for Selenium WebDriver"
 arch=(x86_64 aarch64)
@@ -39,7 +39,7 @@ options=(!lto)
 source=(
   "https://files.pythonhosted.org/packages/source/${_pkgname::1}/${_pkgname}/${_pkgname}-${pkgver}.tar.gz"
 )
-sha256sums=('ed5ad5a8c77372ac824ed736ac627d02f41c5bf38be33467f15aaf5a4e038888')
+sha256sums=('330fc27cf9656281f1bff4ccfa85ec902600fd0efc58afeba0d48491540e1bfd')
 
 _archive="${_pkgname}-${pkgver}"
 
