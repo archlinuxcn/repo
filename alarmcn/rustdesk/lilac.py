@@ -4,14 +4,8 @@ import os
 
 from lilaclib import *
 
-# The official rustdesk PKGBUILD (x86_64 only) built for aarch64.
-
-_GLOBALS = '''case $CARCH in
-  aarch64) _flarch=arm64 ;;
-  *) _flarch=x64 ;;
-esac
-
-'''
+# The official rustdesk PKGBUILD built for aarch64. It supports aarch64 but
+# only lists x86_64 in arch.
 
 def edit_line(line, hits):
   def hit(name):
@@ -20,17 +14,10 @@ def edit_line(line, hits):
   if line.startswith('arch='):
     hit('arch')
     line = 'arch=(aarch64 x86_64)'
-  elif line == '_env() {':
-    hit('globals')
-    line = _GLOBALS + line
-
-  if 'linux/x64/' in line:
-    hit('flarch')
-    line = line.replace('linux/x64/', 'linux/$_flarch/')
   return line
 
 def check_hits(hits):
-  expected = {'arch': 1, 'globals': 1, 'flarch': 2}
+  expected = {'arch': 1}
   bad = {k: hits.get(k, 0) for k, n in expected.items() if hits.get(k, 0) != n}
   if bad:
     raise Exception(f'PKGBUILD edits did not apply as expected: {bad}')
