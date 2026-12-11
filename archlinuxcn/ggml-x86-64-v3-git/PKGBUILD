@@ -8,7 +8,7 @@ url="https://github.com/ggml-org/ggml"
 license=('MIT')
 arch=('x86_64')
 
-depends=('openblas')
+depends=('libstdc++' 'libgcc' 'libgomp' 'openblas')
 makedepends=(
   'cmake'
   'git'
