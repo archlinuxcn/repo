@@ -1,8 +1,8 @@
 # Maintainer: Gavin Luo <lunt.luo@gmail.com>
 
 pkgname=gnome-shell-extension-ibus-tweaker
-pkgver=51.1
-pkgrel=3
+pkgver=51.2
+pkgrel=1
 pkgdesc="GNOME Shell extension to tweak IBus font, input mode, clipboard history, etc."
 arch=('any')
 url="https://github.com/tuberry/ibus-tweaker"
@@ -10,7 +10,7 @@ license=('GPL-3.0-or-later')
 depends=('gnome-shell>=49')
 makedepends=('meson' 'sassc')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/tuberry/ibus-tweaker/archive/refs/tags/${pkgver}.tar.gz")
-b2sums=('4c65346a1aed0734ad39d5f302aa26d5c4dcad4811920cd5a0cc947bdcec096260cf2edae1a46971bce7a5880f0f59dde6b3ecd1571eb5ba85d5988df7e44c03')
+b2sums=('aef0ed2e0c8934c73513d7e29b430d115245213b74d3cd5811e6263bd6585e3e7225fb15446d7ca0d30a007ab833c488b7692d6c11149a9c2312decef9216910')
 
 build() {
     cd "ibus-tweaker-${pkgver}"
