@@ -1,0 +1,26 @@
+pkgname=julia-git-mpg123_jll-src
+pkgver=1.34.0
+_commit=5097d561a8b37d7e00e819e483ef0fde817b9356
+pkgrel=1
+pkgdesc="mpg123_jll.jl"
+url="https://github.com/JuliaBinaryWrappers/mpg123_jll.jl.git"
+arch=('any')
+license=('MIT')
+makedepends=(git julia-pkg-scripts)
+depends=(julia-git mpg123)
+source=("git+https://github.com/JuliaBinaryWrappers/mpg123_jll.jl.git#commit=$_commit"
+        jll.toml)
+sha256sums=('1dc19c44724d9412023fb3b529ec28869e7ac100d7d0139531abf3a3cc21a6d5'
+            '26f5cb1b75eaac36771d6e09f5aecbb6a3ac2a76d433198d30d96ae4fae6424b')
+
+build() {
+  cd mpg123_jll.jl
+
+  julia /usr/lib/julia/julia-gen-jll.jl mpg123_jll ../jll.toml
+}
+
+package() {
+  cd mpg123_jll.jl
+
+  JULIA_INSTALL_SRCPKG=1 . /usr/lib/julia/julia-install-pkg.sh mpg123_jll "${pkgdir}" "${pkgname}" julia-git
+}

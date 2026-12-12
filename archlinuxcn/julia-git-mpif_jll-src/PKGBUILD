@@ -1,0 +1,26 @@
+pkgname=julia-git-mpif_jll-src
+pkgver=1.0.1+0
+_commit=ce61cee751173d871f80743c936e1349d754195d
+pkgrel=1
+pkgdesc="mpif_jll.jl"
+url="https://github.com/JuliaBinaryWrappers/mpif_jll.jl.git"
+arch=('any')
+license=('MIT')
+makedepends=(git julia-pkg-scripts)
+depends=(julia-git mpif)
+source=("git+https://github.com/JuliaBinaryWrappers/mpif_jll.jl.git#commit=$_commit"
+        jll.toml)
+sha256sums=('a256a24ffa54cb42b75f075e0f6e071d0976c4594a2787365cf44a5d1daaa174'
+            '669aebc8b629f443d1baf21cd1cc6fa25520ae9d8692b198d60a392e8528f0b0')
+
+build() {
+  cd mpif_jll.jl
+
+  julia /usr/lib/julia/julia-gen-jll.jl mpif_jll ../jll.toml
+}
+
+package() {
+  cd mpif_jll.jl
+
+  JULIA_INSTALL_SRCPKG=1 . /usr/lib/julia/julia-install-pkg.sh mpif_jll "${pkgdir}" "${pkgname}" julia-git
+}

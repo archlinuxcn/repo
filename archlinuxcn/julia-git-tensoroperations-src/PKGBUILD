@@ -1,0 +1,18 @@
+pkgname=julia-git-tensoroperations-src
+pkgver=5.8.5
+_commit=9bbca32216350a882d14e2b38e961e4e570471c7
+pkgrel=1
+pkgdesc="TensorOperations.jl"
+url="https://github.com/QuantumKitHub/TensorOperations.jl.git"
+arch=('any')
+license=('MIT')
+makedepends=(git julia-pkg-scripts)
+depends=(julia-git)
+source=("git+https://github.com/QuantumKitHub/TensorOperations.jl.git#commit=$_commit")
+sha256sums=('SKIP')
+
+package() {
+  cd TensorOperations.jl
+
+  JULIA_INSTALL_SRCPKG=1 . /usr/lib/julia/julia-install-pkg.sh TensorOperations "${pkgdir}" "${pkgname}" julia-git
+}

@@ -1,0 +1,18 @@
+pkgname=julia-git-hdf5docurls-src
+pkgver=1.1.0
+_commit=5c64dcf5e7cbec8ed103976d46b9f5882b284847
+pkgrel=1
+pkgdesc="HDF5DocURLs.jl"
+url="https://github.com/JuliaIO/HDF5.jl.git"
+arch=('any')
+license=('MIT')
+makedepends=(git julia-pkg-scripts)
+depends=(julia-git)
+source=("git+https://github.com/JuliaIO/HDF5.jl.git#commit=$_commit")
+sha256sums=('SKIP')
+
+package() {
+  cd HDF5DocURLs.jl
+
+  JULIA_INSTALL_SRCPKG=1 . /usr/lib/julia/julia-install-pkg.sh HDF5DocURLs "${pkgdir}" "${pkgname}" julia-git
+}

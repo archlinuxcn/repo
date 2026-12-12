@@ -1,0 +1,26 @@
+pkgname=julia-git-libdeflate_jll-src
+pkgver=1.27.0+0
+_commit=9bdb69c5cf0bb931ec802a11841dd597a2b336e1
+pkgrel=1
+pkgdesc="libdeflate_jll.jl"
+url="https://github.com/JuliaBinaryWrappers/libdeflate_jll.jl.git"
+arch=('any')
+license=('MIT')
+makedepends=(git julia-pkg-scripts)
+depends=(julia-git libdeflate)
+source=("git+https://github.com/JuliaBinaryWrappers/libdeflate_jll.jl.git#commit=$_commit"
+        jll.toml)
+sha256sums=('6ede5800a38dceb7fb7a20b05d4a2b4540a182cb2a41fc9ddbe8905e348d5bb5'
+            '32a94a21f0f5f6431131c62fda8eb1ca183e564efffcd2c32deea9dde8a7d7fa')
+
+build() {
+  cd libdeflate_jll.jl
+
+  julia /usr/lib/julia/julia-gen-jll.jl libdeflate_jll ../jll.toml
+}
+
+package() {
+  cd libdeflate_jll.jl
+
+  JULIA_INSTALL_SRCPKG=1 . /usr/lib/julia/julia-install-pkg.sh libdeflate_jll "${pkgdir}" "${pkgname}" julia-git
+}

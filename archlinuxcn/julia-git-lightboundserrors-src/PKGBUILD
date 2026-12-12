@@ -1,0 +1,18 @@
+pkgname=julia-git-lightboundserrors-src
+pkgver=1.1.0
+_commit=0ad8a94a7eb20e54efb6af050a0c323c38d63968
+pkgrel=1
+pkgdesc="LightBoundsErrors.jl"
+url="https://github.com/JuliaArrays/LightBoundsErrors.jl.git"
+arch=('any')
+license=('MIT')
+makedepends=(git julia-pkg-scripts)
+depends=(julia-git)
+source=("git+https://github.com/JuliaArrays/LightBoundsErrors.jl.git#commit=$_commit")
+sha256sums=('SKIP')
+
+package() {
+  cd LightBoundsErrors.jl
+
+  JULIA_INSTALL_SRCPKG=1 . /usr/lib/julia/julia-install-pkg.sh LightBoundsErrors "${pkgdir}" "${pkgname}" julia-git
+}

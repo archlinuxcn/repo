@@ -1,0 +1,26 @@
+pkgname=julia-git-tree_sitter_ptx_jll-src
+pkgver=0.1.0+0
+_commit=4bd9881cd26e52078e2c43197f7845dee2177893
+pkgrel=1
+pkgdesc="tree_sitter_ptx_jll.jl"
+url="https://github.com/JuliaBinaryWrappers/tree_sitter_ptx_jll.jl.git"
+arch=('any')
+license=('MIT')
+makedepends=(git julia-pkg-scripts)
+depends=(julia-git tree-sitter-ptx)
+source=("git+https://github.com/JuliaBinaryWrappers/tree_sitter_ptx_jll.jl.git#commit=$_commit"
+        jll.toml)
+sha256sums=('84f55e73b1706d9e94d19f4c238f1c61469cf679fbe9e1ec6a18bc171361c737'
+            '9759a6c57f36185432e8ede6d8dce7be71361748206fae2edbe8cec9a0b48f13')
+
+build() {
+  cd tree_sitter_ptx_jll.jl
+
+  julia /usr/lib/julia/julia-gen-jll.jl tree_sitter_ptx_jll ../jll.toml
+}
+
+package() {
+  cd tree_sitter_ptx_jll.jl
+
+  JULIA_INSTALL_SRCPKG=1 . /usr/lib/julia/julia-install-pkg.sh tree_sitter_ptx_jll "${pkgdir}" "${pkgname}" julia-git
+}

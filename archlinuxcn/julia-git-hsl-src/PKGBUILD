@@ -1,0 +1,18 @@
+pkgname=julia-git-hsl-src
+pkgver=0.5.7
+_commit=b8b5eba0802190117ddcc2ccb762fef92ced4f94
+pkgrel=1
+pkgdesc="HSL.jl"
+url="https://github.com/JuliaSmoothOptimizers/HSL.jl.git"
+arch=('any')
+license=('MIT')
+makedepends=(git julia-pkg-scripts)
+depends=(julia-git)
+source=("git+https://github.com/JuliaSmoothOptimizers/HSL.jl.git#commit=$_commit")
+sha256sums=('SKIP')
+
+package() {
+  cd HSL.jl
+
+  JULIA_INSTALL_SRCPKG=1 . /usr/lib/julia/julia-install-pkg.sh HSL "${pkgdir}" "${pkgname}" julia-git
+}

@@ -1,0 +1,26 @@
+pkgname=julia-git-hsl_jll-src
+pkgver=4.0.8+0
+_commit=c2e2f8447ddc7f1259f2bcb87c65e20774208aef
+pkgrel=1
+pkgdesc="HSL_jll.jl"
+url="https://github.com/JuliaBinaryWrappers/HSL_jll.jl.git"
+arch=('any')
+license=('MIT')
+makedepends=(git julia-pkg-scripts)
+depends=(julia-git libhsl)
+source=("git+https://github.com/JuliaBinaryWrappers/HSL_jll.jl.git#commit=$_commit"
+        jll.toml)
+sha256sums=('15bf0e22597c04e99e58aa8178b95cb871e9e084f30f487ab640d14b3d2210b4'
+            '4119bddcd7535457281329f593869c54aaa88ed3a367d3859e9923a74e3f51e1')
+
+build() {
+  cd HSL_jll.jl
+
+  julia /usr/lib/julia/julia-gen-jll.jl HSL_jll ../jll.toml
+}
+
+package() {
+  cd HSL_jll.jl
+
+  JULIA_INSTALL_SRCPKG=1 . /usr/lib/julia/julia-install-pkg.sh HSL_jll "${pkgdir}" "${pkgname}" julia-git
+}

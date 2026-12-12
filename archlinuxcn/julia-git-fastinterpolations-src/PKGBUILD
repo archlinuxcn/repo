@@ -1,0 +1,18 @@
+pkgname=julia-git-fastinterpolations-src
+pkgver=0.4.20
+_commit=608074db733ba71155424680b2f456fee56aafb9
+pkgrel=1
+pkgdesc="FastInterpolations.jl"
+url="https://github.com/ProjectTorreyPines/FastInterpolations.jl.git"
+arch=('any')
+license=('MIT')
+makedepends=(git julia-pkg-scripts)
+depends=(julia-git)
+source=("git+https://github.com/ProjectTorreyPines/FastInterpolations.jl.git#commit=$_commit")
+sha256sums=('SKIP')
+
+package() {
+  cd FastInterpolations.jl
+
+  JULIA_INSTALL_SRCPKG=1 . /usr/lib/julia/julia-install-pkg.sh FastInterpolations "${pkgdir}" "${pkgname}" julia-git
+}

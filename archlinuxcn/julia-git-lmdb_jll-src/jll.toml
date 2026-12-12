@@ -1,0 +1,20 @@
+[[library]]
+name = "liblmdb"
+
+[[binary]]
+name = "mdb_copy"
+
+[[binary]]
+name = "mdb_drop"
+# Not available in lmdb 0.9 (archlinux). No known user of LMDB_jll uses it.
+# Remove once archlinux updates to lmdb 1.0.
+file = "false"
+
+[[binary]]
+name = "mdb_dump"
+
+[[binary]]
+name = "mdb_load"
+
+[[binary]]
+name = "mdb_stat"

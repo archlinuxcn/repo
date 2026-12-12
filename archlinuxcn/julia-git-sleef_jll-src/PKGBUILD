@@ -1,0 +1,26 @@
+pkgname=julia-git-sleef_jll-src
+pkgver=3.9.0+2
+_commit=5d14662e4fcda37ab3e50996383ba93dfd38064f
+pkgrel=1
+pkgdesc="SLEEF_jll.jl"
+url="https://github.com/JuliaBinaryWrappers/SLEEF_jll.jl.git"
+arch=('any')
+license=('MIT')
+makedepends=(git julia-pkg-scripts)
+depends=(julia-git sleef-git)
+source=("git+https://github.com/JuliaBinaryWrappers/SLEEF_jll.jl.git#commit=$_commit"
+        jll.toml)
+sha256sums=('c7b8dc59a9964a30358a30bdcf9fa776c8daecb19d0417ce2a10e02ecfe8846f'
+            '303e94269f3d577df17c817bb3acdb631f5387aa908e3514422685e7b76620c3')
+
+build() {
+  cd SLEEF_jll.jl
+
+  julia /usr/lib/julia/julia-gen-jll.jl SLEEF_jll ../jll.toml
+}
+
+package() {
+  cd SLEEF_jll.jl
+
+  JULIA_INSTALL_SRCPKG=1 . /usr/lib/julia/julia-install-pkg.sh SLEEF_jll "${pkgdir}" "${pkgname}" julia-git
+}

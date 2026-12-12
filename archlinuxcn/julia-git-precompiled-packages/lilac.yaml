@@ -49,8 +49,10 @@ repo_depends:
   - julia-git-abstractlattices-src
   - julia-git-abstractplutodingetjes-src
   - julia-git-abstracttrees-src
+  - julia-git-acceleratedkernels-src
   - julia-git-accessors-src
   - julia-git-adapt-src
+  - julia-git-adaptivearraypools-src
   - julia-git-adaptivepredicates-src
   - julia-git-adtypes-src
   - julia-git-abstractalgebra-src
@@ -141,6 +143,7 @@ repo_depends:
   - julia-git-chainrulescore-src
   - julia-git-chainrulestestutils-src
   - julia-git-changesofvariables-src
+  - julia-git-checkedsizeproduct-src
   - julia-git-chunkcodecbitshuffle-src
   - julia-git-chunkcodeccore-src
   - julia-git-chunkcodeclibaec-src
@@ -173,6 +176,7 @@ repo_depends:
   - julia-git-commonworldinvalidations-src
   - julia-git-compat-src
   - julia-git-compiler-src
+  - julia-git-compilercaching-src
   - julia-git-compositetypes-src
   - julia-git-compositionsbase-src
   - julia-git-computepipeline-src
@@ -277,6 +281,7 @@ repo_depends:
   - julia-git-fastclosures-src
   - julia-git-fastexpm-src
   - julia-git-fastgaussquadrature-src
+  - julia-git-fastinterpolations-src
   - julia-git-fastlapackinterface-src
   - julia-git-fastlevenbergmarquardt-src
   - julia-git-fastpower-src
@@ -356,11 +361,15 @@ repo_depends:
   - julia-git-hcubature-src
   - julia-git-hdf5-src
   - julia-git-hdf5_jll-src
+  - julia-git-hdf5docurls-src
   - julia-git-highlights-src
   - julia-git-highs-src
   - julia-git-highs_jll-src
   - julia-git-histogramthresholding-src
   - julia-git-hostcpufeatures-src
+  - julia-git-hsl-src
+  - julia-git-hsl_jll-src
+  - julia-git-helpplots-src
   - julia-git-http-src
   - julia-git-harfbuzz_jll-src
   - julia-git-hungarian-src
@@ -440,6 +449,7 @@ repo_depends:
   - julia-git-juniper-src
   - julia-git-kernelabstractions-src
   - julia-git-kerneldensity-src
+  - julia-git-kernelinterface-src
   - julia-git-klu-src
   - julia-git-kronecker-src
   - julia-git-krylov-src
@@ -482,6 +492,9 @@ repo_depends:
   - julia-git-llvmextra_jll-src
   - julia-git-llvmopenmp_jll-src
   - julia-git-latexstrings-src
+  - julia-git-lmdb-src
+  - julia-git-lmdb_jll-src
+  - julia-git-lightboundserrors-src
   - julia-git-logexpfunctions-src
   - julia-git-loopvectorization-src
   - julia-git-loraine-src
@@ -540,6 +553,9 @@ repo_depends:
   - julia-git-moshi-src
   - julia-git-mpc_jll-src
   - julia-git-mpi-src
+  - julia-git-mpiabi_jll-src
+  - julia-git-madcore-src
+  - julia-git-madnlpcore-src
   - julia-git-mpich_jll-src
   - julia-git-mpitrampoline_jll-src
   - julia-git-msgpack-src
@@ -595,6 +611,8 @@ repo_depends:
   - julia-git-openexr-src
   - julia-git-openexr_jll-src
   - julia-git-openjpeg_jll-src
+  - julia-git-openjph_jll-src
+  - julia-git-openlibm_jll-src
   - julia-git-openmpi_jll-src
   - julia-git-openssh_jll-src
   - julia-git-openssl-src
@@ -694,6 +712,7 @@ repo_depends:
   - julia-git-qt6svg_jll-src
   - julia-git-qt6wayland_jll-src
   - julia-git-quadgk-src
+  - julia-git-quadmath-src
   - julia-git-quantumclifford-src
   - julia-git-quantumcumulants-src
   - julia-git-quantuminterface-src
@@ -763,6 +782,8 @@ repo_depends:
   - julia-git-simplepolynomials-src
   - julia-git-simplerandom-src
   - julia-git-simpleunpack-src
+  - julia-git-sleef_jll-src
+  - julia-git-simpleimagemetadata-src
   - julia-git-sleefpirates-src
   - julia-git-simpletraits-src
   - julia-git-simpleweightedgraphs-src
@@ -850,6 +871,7 @@ repo_depends:
   - julia-git-tables-src
   - julia-git-tasklocalvalues-src
   - julia-git-tensorcore-src
+  - julia-git-tensoroperations-src
   - julia-git-term-src
   - julia-git-terminalloggers-src
   - julia-git-terminterface-src
@@ -858,6 +880,11 @@ repo_depends:
   - julia-git-threadingutilities-src
   - julia-git-threadpools-src
   - julia-git-threadsx-src
+  - julia-git-threadteams-src
+  - julia-git-libdeflate_jll-src
+  - julia-git-mpg123_jll-src
+  - julia-git-mpif_jll-src
+  - julia-git-pocl_standalone_jll-src
   - julia-git-tiffimages-src
   - julia-git-tilediteration-src
   - julia-git-timeroutputs-src
@@ -867,6 +894,10 @@ repo_depends:
   - julia-git-pixi_jll-src
   - julia-git-transcodingstreams-src
   - julia-git-transducers-src
+  - julia-git-tree_sitter_gcn_jll-src
+  - julia-git-tree_sitter_llvm_jll-src
+  - julia-git-tree_sitter_ptx_jll-src
+  - julia-git-tree_sitter_spirv_jll-src
   - julia-git-treesitter-src
   - julia-git-tree_sitter_jll-src
   - julia-git-tree_sitter_julia_jll-src
@@ -988,8 +1019,10 @@ update_on_build:
   - pkgbase: julia-git-abstractlattices-src
   - pkgbase: julia-git-abstractplutodingetjes-src
   - pkgbase: julia-git-abstracttrees-src
+  - pkgbase: julia-git-acceleratedkernels-src
   - pkgbase: julia-git-accessors-src
   - pkgbase: julia-git-adapt-src
+  - pkgbase: julia-git-adaptivearraypools-src
   - pkgbase: julia-git-adaptivepredicates-src
   - pkgbase: julia-git-adtypes-src
   - pkgbase: julia-git-abstractalgebra-src
@@ -1080,6 +1113,7 @@ update_on_build:
   - pkgbase: julia-git-chainrulescore-src
   - pkgbase: julia-git-chainrulestestutils-src
   - pkgbase: julia-git-changesofvariables-src
+  - pkgbase: julia-git-checkedsizeproduct-src
   - pkgbase: julia-git-chunkcodecbitshuffle-src
   - pkgbase: julia-git-chunkcodeccore-src
   - pkgbase: julia-git-chunkcodeclibaec-src
@@ -1112,6 +1146,7 @@ update_on_build:
   - pkgbase: julia-git-commonworldinvalidations-src
   - pkgbase: julia-git-compat-src
   - pkgbase: julia-git-compiler-src
+  - pkgbase: julia-git-compilercaching-src
   - pkgbase: julia-git-compositetypes-src
   - pkgbase: julia-git-compositionsbase-src
   - pkgbase: julia-git-computepipeline-src
@@ -1216,6 +1251,7 @@ update_on_build:
   - pkgbase: julia-git-fastclosures-src
   - pkgbase: julia-git-fastexpm-src
   - pkgbase: julia-git-fastgaussquadrature-src
+  - pkgbase: julia-git-fastinterpolations-src
   - pkgbase: julia-git-fastlapackinterface-src
   - pkgbase: julia-git-fastlevenbergmarquardt-src
   - pkgbase: julia-git-fastpower-src
@@ -1295,11 +1331,15 @@ update_on_build:
   - pkgbase: julia-git-hcubature-src
   - pkgbase: julia-git-hdf5-src
   - pkgbase: julia-git-hdf5_jll-src
+  - pkgbase: julia-git-hdf5docurls-src
   - pkgbase: julia-git-highlights-src
   - pkgbase: julia-git-highs-src
   - pkgbase: julia-git-highs_jll-src
   - pkgbase: julia-git-histogramthresholding-src
   - pkgbase: julia-git-hostcpufeatures-src
+  - pkgbase: julia-git-hsl-src
+  - pkgbase: julia-git-hsl_jll-src
+  - pkgbase: julia-git-helpplots-src
   - pkgbase: julia-git-http-src
   - pkgbase: julia-git-harfbuzz_jll-src
   - pkgbase: julia-git-hungarian-src
@@ -1379,6 +1419,7 @@ update_on_build:
   - pkgbase: julia-git-juniper-src
   - pkgbase: julia-git-kernelabstractions-src
   - pkgbase: julia-git-kerneldensity-src
+  - pkgbase: julia-git-kernelinterface-src
   - pkgbase: julia-git-klu-src
   - pkgbase: julia-git-kronecker-src
   - pkgbase: julia-git-krylov-src
@@ -1421,6 +1462,9 @@ update_on_build:
   - pkgbase: julia-git-llvmextra_jll-src
   - pkgbase: julia-git-llvmopenmp_jll-src
   - pkgbase: julia-git-latexstrings-src
+  - pkgbase: julia-git-lmdb-src
+  - pkgbase: julia-git-lmdb_jll-src
+  - pkgbase: julia-git-lightboundserrors-src
   - pkgbase: julia-git-logexpfunctions-src
   - pkgbase: julia-git-loopvectorization-src
   - pkgbase: julia-git-loraine-src
@@ -1479,6 +1523,9 @@ update_on_build:
   - pkgbase: julia-git-moshi-src
   - pkgbase: julia-git-mpc_jll-src
   - pkgbase: julia-git-mpi-src
+  - pkgbase: julia-git-mpiabi_jll-src
+  - pkgbase: julia-git-madcore-src
+  - pkgbase: julia-git-madnlpcore-src
   - pkgbase: julia-git-mpich_jll-src
   - pkgbase: julia-git-mpitrampoline_jll-src
   - pkgbase: julia-git-msgpack-src
@@ -1534,6 +1581,8 @@ update_on_build:
   - pkgbase: julia-git-openexr-src
   - pkgbase: julia-git-openexr_jll-src
   - pkgbase: julia-git-openjpeg_jll-src
+  - pkgbase: julia-git-openjph_jll-src
+  - pkgbase: julia-git-openlibm_jll-src
   - pkgbase: julia-git-openmpi_jll-src
   - pkgbase: julia-git-openssh_jll-src
   - pkgbase: julia-git-openssl-src
@@ -1633,6 +1682,7 @@ update_on_build:
   - pkgbase: julia-git-qt6svg_jll-src
   - pkgbase: julia-git-qt6wayland_jll-src
   - pkgbase: julia-git-quadgk-src
+  - pkgbase: julia-git-quadmath-src
   - pkgbase: julia-git-quantumclifford-src
   - pkgbase: julia-git-quantumcumulants-src
   - pkgbase: julia-git-quantuminterface-src
@@ -1702,6 +1752,8 @@ update_on_build:
   - pkgbase: julia-git-simplepolynomials-src
   - pkgbase: julia-git-simplerandom-src
   - pkgbase: julia-git-simpleunpack-src
+  - pkgbase: julia-git-sleef_jll-src
+  - pkgbase: julia-git-simpleimagemetadata-src
   - pkgbase: julia-git-sleefpirates-src
   - pkgbase: julia-git-simpletraits-src
   - pkgbase: julia-git-simpleweightedgraphs-src
@@ -1789,6 +1841,7 @@ update_on_build:
   - pkgbase: julia-git-tables-src
   - pkgbase: julia-git-tasklocalvalues-src
   - pkgbase: julia-git-tensorcore-src
+  - pkgbase: julia-git-tensoroperations-src
   - pkgbase: julia-git-term-src
   - pkgbase: julia-git-terminalloggers-src
   - pkgbase: julia-git-terminterface-src
@@ -1797,6 +1850,11 @@ update_on_build:
   - pkgbase: julia-git-threadingutilities-src
   - pkgbase: julia-git-threadpools-src
   - pkgbase: julia-git-threadsx-src
+  - pkgbase: julia-git-threadteams-src
+  - pkgbase: julia-git-libdeflate_jll-src
+  - pkgbase: julia-git-mpg123_jll-src
+  - pkgbase: julia-git-mpif_jll-src
+  - pkgbase: julia-git-pocl_standalone_jll-src
   - pkgbase: julia-git-tiffimages-src
   - pkgbase: julia-git-tilediteration-src
   - pkgbase: julia-git-timeroutputs-src
@@ -1806,6 +1864,10 @@ update_on_build:
   - pkgbase: julia-git-pixi_jll-src
   - pkgbase: julia-git-transcodingstreams-src
   - pkgbase: julia-git-transducers-src
+  - pkgbase: julia-git-tree_sitter_gcn_jll-src
+  - pkgbase: julia-git-tree_sitter_llvm_jll-src
+  - pkgbase: julia-git-tree_sitter_ptx_jll-src
+  - pkgbase: julia-git-tree_sitter_spirv_jll-src
   - pkgbase: julia-git-treesitter-src
   - pkgbase: julia-git-tree_sitter_jll-src
   - pkgbase: julia-git-tree_sitter_julia_jll-src

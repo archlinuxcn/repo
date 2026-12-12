@@ -1,0 +1,6 @@
+# Make sure libmpi_abi is loaded (globally) before libmpif.
+depends = ["MPIABI_jll"]
+
+[[library]]
+name = "libmpif"
+file = "/opt/mpif/lib/libmpif.so"

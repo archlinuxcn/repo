@@ -1,0 +1,26 @@
+pkgname=julia-git-lmdb_jll-src
+pkgver=1.0.4+0
+_commit=9560170900c9e171273950a73b334c6bbe408c53
+pkgrel=1
+pkgdesc="LMDB_jll.jl"
+url="https://github.com/JuliaBinaryWrappers/LMDB_jll.jl.git"
+arch=('any')
+license=('MIT')
+makedepends=(git julia-pkg-scripts)
+depends=(julia-git lmdb)
+source=("git+https://github.com/JuliaBinaryWrappers/LMDB_jll.jl.git#commit=$_commit"
+        jll.toml)
+sha256sums=('65ff291a92c5f56aa251eff1d055681032572fc513a86eed3c468791619f1cbc'
+            'f27345ca92c102017ed605af58a16923e3dd3a0fde3764fdc3782481b6613e25')
+
+build() {
+  cd LMDB_jll.jl
+
+  julia /usr/lib/julia/julia-gen-jll.jl LMDB_jll ../jll.toml
+}
+
+package() {
+  cd LMDB_jll.jl
+
+  JULIA_INSTALL_SRCPKG=1 . /usr/lib/julia/julia-install-pkg.sh LMDB_jll "${pkgdir}" "${pkgname}" julia-git
+}

@@ -15,8 +15,10 @@ _jlpackages=(
   AbstractLattices
   AbstractPlutoDingetjes
   AbstractTrees
+  AcceleratedKernels
   Accessors
   Adapt
+  AdaptiveArrayPools
   AdaptivePredicates
   AliasTables
   AlmostBlockDiagonals
@@ -102,6 +104,7 @@ _jlpackages=(
   ChainRulesCore
   ChainRulesTestUtils
   ChangesOfVariables
+  CheckedSizeProduct
   ChunkCodecBitshuffle
   ChunkCodecCore
   ChunkCodecLibAec
@@ -143,6 +146,7 @@ _jlpackages=(
   CommonWorldInvalidations
   Compat
   Compiler
+  CompilerCaching
   CompositeTypes
   CompositionsBase
   ComputationalResources
@@ -233,6 +237,7 @@ _jlpackages=(
   FastClosures
   FastExpm
   FastGaussQuadrature
+  FastInterpolations
   FastLapackInterface
   FastLevenbergMarquardt
   FastPower
@@ -307,13 +312,17 @@ _jlpackages=(
   H5Zzstd
   HCubature
   HDF5
+  HDF5DocURLs
   HDF5_jll
+  HSL
+  HSL_jll
   HTTP
   HYPRE
   HYPRE_jll
   HalfIntegers
   HarfBuzz_jll
   HashArrayMappedTries
+  HelpPlots
   HiGHS
   HiGHS_jll
   Highlights
@@ -395,6 +404,7 @@ _jlpackages=(
   KLU
   KernelAbstractions
   KernelDensity
+  KernelInterface
   Kronecker
   Krylov
   KrylovKit
@@ -408,6 +418,8 @@ _jlpackages=(
   LLVM
   LLVMExtra_jll
   LLVMOpenMP_jll
+  LMDB
+  LMDB_jll
   LRUCache
   LZO_jll
   L_BFGS_B_jll
@@ -437,6 +449,7 @@ _jlpackages=(
   Librsvg_jll
   Libtiff_jll
   Libuuid_jll
+  LightBoundsErrors
   LightXML
   LineSearch
   LineSearches
@@ -462,12 +475,15 @@ _jlpackages=(
   MLStyle
   MPC_jll
   MPI
+  MPIABI_jll
   MPICH_jll
   MPIPreferences
   MPItrampoline_jll
   MUMPS_seq_jll
   MacroTools
+  MadCore
   MadNLP
+  MadNLPCore
   Makie
   ManifoldDiff
   Manifolds
@@ -546,7 +562,9 @@ _jlpackages=(
   OpenCL_jll
   OpenEXR
   OpenEXR_jll
+  OpenJPH_jll
   OpenJpeg_jll
+  OpenLibm_jll
   OpenMPI_jll
   OpenSSH_jll
   OpenSSL
@@ -644,6 +662,7 @@ _jlpackages=(
   Qt6Svg_jll
   Qt6Wayland_jll
   QuadGK
+  Quadmath
   QuantumClifford
   QuantumCumulants
   QuantumInterface
@@ -694,6 +713,7 @@ _jlpackages=(
   SIMD
   SIMDTypes
   SLEEFPirates
+  SLEEF_jll
   SPIRVIntrinsics
   SPIRV_LLVM_Backend_jll
   SPIRV_LLVM_Translator_unified_jll
@@ -717,6 +737,7 @@ _jlpackages=(
   Showoff
   SignedDistanceFields
   SimpleBufferStream
+  SimpleImageMetadata
   SimpleNonlinearSolve
   SimplePartitions
   SimplePolynomials
@@ -799,12 +820,14 @@ _jlpackages=(
   Tables
   TaskLocalValues
   TensorCore
+  TensorOperations
   Term
   TermInterface
   TerminalLoggers
   TestItemDetection
   TestItems
   ThreadPools
+  ThreadTeams
   ThreadingUtilities
   ThreadsX
   TiffImages
@@ -923,6 +946,7 @@ _jlpackages=(
   libass_jll
   libcxxwrap_julia_jll
   libdecor_jll
+  libdeflate_jll
   libdrm_jll
   libevdev_jll
   libevent_jll
@@ -937,14 +961,21 @@ _jlpackages=(
   libwebp_jll
   libzip_jll
   micromamba_jll
+  mpg123_jll
+  mpif_jll
   mtdev_jll
   oneTBB_jll
   pixi_jll
+  pocl_standalone_jll
   s2n_tls_jll
   snappy_jll
   spirv2clc_jll
+  tree_sitter_gcn_jll
   tree_sitter_jll
   tree_sitter_julia_jll
+  tree_sitter_llvm_jll
+  tree_sitter_ptx_jll
+  tree_sitter_spirv_jll
   x264_jll
   x265_jll
   xkbcommon_jll

@@ -1,0 +1,26 @@
+pkgname=julia-git-tree_sitter_spirv_jll-src
+pkgver=0.1.0+0
+_commit=255cf9b59f0d8d16526eb95059b10ed5d7ec3d84
+pkgrel=1
+pkgdesc="tree_sitter_spirv_jll.jl"
+url="https://github.com/JuliaBinaryWrappers/tree_sitter_spirv_jll.jl.git"
+arch=('any')
+license=('MIT')
+makedepends=(git julia-pkg-scripts)
+depends=(julia-git tree-sitter-spirv)
+source=("git+https://github.com/JuliaBinaryWrappers/tree_sitter_spirv_jll.jl.git#commit=$_commit"
+        jll.toml)
+sha256sums=('4db62ce37c8f1093e8ba3ae452a78e40f166b668cda30334945ef9788fdf9be2'
+            '59460a810716ae8cf297ef9c3a2baea71f7a3a3e9cf8eb9d545c9f2e1401f8d8')
+
+build() {
+  cd tree_sitter_spirv_jll.jl
+
+  julia /usr/lib/julia/julia-gen-jll.jl tree_sitter_spirv_jll ../jll.toml
+}
+
+package() {
+  cd tree_sitter_spirv_jll.jl
+
+  JULIA_INSTALL_SRCPKG=1 . /usr/lib/julia/julia-install-pkg.sh tree_sitter_spirv_jll "${pkgdir}" "${pkgname}" julia-git
+}

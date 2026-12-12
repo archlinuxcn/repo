@@ -1,0 +1,9 @@
+# Built by the pocl-standalone package (installed in /opt to not conflict with pocl)
+[[library]]
+name = "libpocl"
+file = "/opt/pocl-standalone/lib/libpocl_standalone.so"
+
+# Not packaged (only the library is used, e.g. by KernelAbstractions).
+[[binary]]
+name = "poclcc"
+file = "false"

@@ -1,0 +1,18 @@
+pkgname=julia-git-lmdb-src
+pkgver=3.0.1
+_commit=ee2d444c378be6d3ee620c2e6324f9bd2b81015f
+pkgrel=1
+pkgdesc="LMDB.jl"
+url="https://github.com/JuliaDatabases/LMDB.jl.git"
+arch=('any')
+license=('MIT')
+makedepends=(git julia-pkg-scripts)
+depends=(julia-git)
+source=("git+https://github.com/JuliaDatabases/LMDB.jl.git#commit=$_commit")
+sha256sums=('SKIP')
+
+package() {
+  cd LMDB.jl
+
+  JULIA_INSTALL_SRCPKG=1 . /usr/lib/julia/julia-install-pkg.sh LMDB "${pkgdir}" "${pkgname}" julia-git
+}

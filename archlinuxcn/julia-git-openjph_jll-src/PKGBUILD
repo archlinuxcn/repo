@@ -1,0 +1,26 @@
+pkgname=julia-git-openjph_jll-src
+pkgver=0.32.0+0
+_commit=6c391367d8723bd839ef4b24af28fe32063488da
+pkgrel=1
+pkgdesc="OpenJPH_jll.jl"
+url="https://github.com/JuliaBinaryWrappers/OpenJPH_jll.jl.git"
+arch=('any')
+license=('MIT')
+makedepends=(git julia-pkg-scripts)
+depends=(julia-git openjph)
+source=("git+https://github.com/JuliaBinaryWrappers/OpenJPH_jll.jl.git#commit=$_commit"
+        jll.toml)
+sha256sums=('49b679e1d901ba11aaf1de37923a29978c8fcdd70de4a63feeb7b126ed545791'
+            'da422032eb14b306e095614327509e4bf544d5d8a6561798052bf458538e3abd')
+
+build() {
+  cd OpenJPH_jll.jl
+
+  julia /usr/lib/julia/julia-gen-jll.jl OpenJPH_jll ../jll.toml
+}
+
+package() {
+  cd OpenJPH_jll.jl
+
+  JULIA_INSTALL_SRCPKG=1 . /usr/lib/julia/julia-install-pkg.sh OpenJPH_jll "${pkgdir}" "${pkgname}" julia-git
+}
