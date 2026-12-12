@@ -1,3 +1,74 @@
+## GE-Proton11-18
+
+Changes since GE-Proton11-17.
+
+## Component Updates
+
+- Wine updated to Valve's bleeding-edge of 2026-12-11. It includes a GStreamer caps leak fix and a Metro Redux shared fence workaround.
+- DXVK updated to v3.2.1-8-g167f9de1, which includes the memory residency and budget changes and the release of v3.2.1.
+- D7VK updated to v3.2.1-122-g74eb356e1. It includes many DirectDraw/D3D3-7 fixes: mode enumeration, viewports, gamma, color keying, R3G3B2 surfaces and new per-game workarounds.
+- vkd3d-proton updated to v3.2-1-g91320c71, which disables UAV compression for 007 First Light.
+- vkd3d updated to vkd3d-2.2-110-g3d463080.
+- FEX updated to FEX-2612-49-g8d41b19f6.
+- vrclient supports OpenVR SDK v2.18.4. VR games now set up correctly when the SteamVR compositor isn't running (Valve backports).
+
+## Controllers
+
+- DualShock 4 over Bluetooth: rumble no longer turns the lightbar off (Diablo IV, [#1106](https://github.com/GloriousEggroll/proton-ge-custom/issues/1106)). Confirmed by the reporter.
+- DualSense USB haptics enabled for Resident Evil Requiem ([#1102](https://github.com/GloriousEggroll/proton-ge-custom/issues/1102)).
+- XInput: fixed a stall when the game polls a controller that was reconnected ([#1109](https://github.com/GloriousEggroll/proton-ge-custom/pull/1109)).
+- XInput: new opt-in `PROTON_XINPUT_ASYNC_POLL=1` for games that stutter when controllers are connected or disconnected. It can be combined with `PROTON_XINPUT_PERSISTENT_PLAYER1=1` ([#1110](https://github.com/GloriousEggroll/proton-ge-custom/pull/1110)).
+- X11: lock key states are synced when a window gains focus. NumLock no longer breaks StarCraft II control group double-taps ([#1105](https://github.com/GloriousEggroll/proton-ge-custom/pull/1105)).
+
+## Steam Overlay
+
+- Wine-Wayland: the Steam overlay and MangoHud stay at screen resolution when a Vulkan game runs at a lower resolution, as on X11. Previously they were scaled up with the game (Gabriel Knight 3 at 640x480). OpenGL games are unchanged. `WINE_DISABLE_VULKAN_FULLSCREEN_HACK=1` restores the old behaviour.
+
+## Wayland and Windowing
+
+- Vermintide 2 launcher on Wine-Wayland ([#1098](https://github.com/GloriousEggroll/proton-ge-custom/issues/1098)), confirmed by the reporter on KWin:
+  - The Play bar no longer stays above other applications or over the game.
+  - The launcher minimizes properly and comes back in the same place.
+  - The Play bar is no longer hidden until hovered.
+- Fixed empty WPF launcher windows with GPU rendering (Vermintide 2 Play button and first-run dialog), via the DXVK update ([#1098](https://github.com/GloriousEggroll/proton-ge-custom/issues/1098)).
+- Hybrid GPU laptops on Wine-Wayland: windows rendered on the discrete GPU no longer crash the compositor (GNOME crashed when Autodesk Fusion opened a drawing) ([#1112](https://github.com/GloriousEggroll/proton-ge-custom/pull/1112)).
+- Embedded browsers under transparent windows are no longer painted over (Altium Designer's WebView2 page) ([#1099](https://github.com/GloriousEggroll/proton-ge-custom/pull/1099)).
+- Gabriel Knight 3 with D7VK on X11: fixed black or flickering intro videos and menus.
+
+## Video Playback
+
+- Frosthaven: hero videos play their sound instead of white noise. 8, 24 and 32-bit PCM audio is now decoded correctly ([#1113](https://github.com/GloriousEggroll/proton-ge-custom/issues/1113)).
+- Night Trap: 25th Anniversary Edition: videos play without the crash at Start Game, and the bonus HD videos no longer show a green band or crash.
+- Fixed old frames showing after seeking in videos.
+- Unity VideoPlayer games (e.g. Master Sniper): videos no longer stay black or stop after about 15 seconds ([#1116](https://github.com/GloriousEggroll/proton-ge-custom/pull/1116)).
+
+## Rendering and HDR
+
+- vkd3d-proton: `VK_EXT_descriptor_heap` is now off on NVIDIA's proprietary driver. It caused black scenes with only the HUD visible in DX12 games ([#1075](https://github.com/GloriousEggroll/proton-ge-custom/issues/1075), [vkd3d-proton#2872](https://github.com/HansKristian-Work/vkd3d-proton/issues/2872)). AMD, Intel and NVK are unchanged. `PROTON_VKD3D_DESCRIPTOR_HEAP=1` keeps it on NVIDIA for testing. We will re-enable it when the upstream vkd3d-proton issue is resolved.
+- FSR 4 ML frame generation now works with the default Windows 10 prefix: only AMD's frame generation provider is told it runs on Windows 11 (The Witcher 3, Crimson Desert, [#1103](https://github.com/GloriousEggroll/proton-ge-custom/issues/1103)).
+- `FSR4_MODEL=int8` no longer disables ML frame generation on GPUs that use the emulated FP8 path ([#1103](https://github.com/GloriousEggroll/proton-ge-custom/issues/1103)).
+- Gabriel Knight 3 with D7VK: the software cursor no longer leaves trails in the main menu.
+- Wine-Wayland: 16-bit Vulkan swapchain formats are hidden while games are scaled to the screen. D7VK's 16-bit mode no longer picks a format that crashed the GPU.
+
+## Protonfixes
+
+- Added a fix for STOVE Launcher.
+- Faaast Penguin (Epic Games Store): EOS is installed.
+- PKHeX: updated to .NET 10.
+- `MLFG_UPGRADE` is only enabled when `mlfg` is set in the compat config.
+- The EGS launcher registry key is skipped when it already exists.
+- umu-database updated.
+
+## Other Changes
+
+- Ubisoft Connect started with `uplay://launch/<id>` (Lutris) now closes after the game exits, so the game no longer stays "running" ([#1083](https://github.com/GloriousEggroll/proton-ge-custom/issues/1083)).
+- SteamVR no longer starts along with Steam when the Steam Linux Runtime imports the host's OpenXR runtime ([#1104](https://github.com/GloriousEggroll/proton-ge-custom/issues/1104)).
+- File dialogs: the new-style file dialog gets an editable address box, New folder and View buttons, and a remembered size ([#1111](https://github.com/GloriousEggroll/proton-ge-custom/pull/1111)).
+- File dialogs: new opt-in `PROTON_USE_VISTA_FILE_DIALOG=1` uses the new-style dialog for classic Open/Save dialogs ([#1115](https://github.com/GloriousEggroll/proton-ge-custom/pull/1115)).
+- Fixed several file dialog crashes and leaks, including a crash creating a new folder in a read-only directory.
+- Faster missing-file lookups in large directories on case-sensitive filesystems ([#1114](https://github.com/GloriousEggroll/proton-ge-custom/pull/1114)).
+- WOW64 mode is enabled for Surgeon Simulator: Experience Reality and Surgeon Simulator VR: Meet The Medic (Valve backport).
+
 ## GE-Proton11-16
 
 Changes since GE-Proton11-15.
