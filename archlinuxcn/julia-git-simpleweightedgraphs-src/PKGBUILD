@@ -1,6 +1,6 @@
 pkgname=julia-git-simpleweightedgraphs-src
-pkgver=1.6.0
-_commit=2d8ab29a07bdf27ab26b90e08fe845ef79d1771c
+pkgver=1.7.0
+_commit=27f3bf0ab506dc63f0998f0f82864f65600afef9
 pkgrel=1
 pkgdesc="SimpleWeightedGraphs.jl"
 url="https://github.com/JuliaGraphs/SimpleWeightedGraphs.jl.git"
@@ -9,7 +9,7 @@ license=('MIT')
 makedepends=(git julia-pkg-scripts)
 depends=(julia-git)
 source=("git+https://github.com/JuliaGraphs/SimpleWeightedGraphs.jl.git#commit=$_commit")
-sha256sums=('569c914776b42412c4e93bb9a8728784653c393a620ce817925d354938935d9f')
+sha256sums=('107fa8d94b6dead8ed4026e53baea6d1c275773b54f677f5f8c85dc639bf57d1')
 
 package() {
   cd SimpleWeightedGraphs.jl
