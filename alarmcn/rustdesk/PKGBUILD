@@ -2,21 +2,23 @@
 
 pkgname=rustdesk
 pkgver=1.5.5
-pkgrel=1
+pkgrel=2
 # the newest Flutter that upstream's release workflow builds with
 _flutter_ver=3.44.9
 # the version upstream's bridge workflow installs
 _frb_ver=1.80.1
+# LIBDRMTAP_SHA_PINNED in upstream's build.py, for DRM/KMS capture
+_drmtap_commit=12600215d37ae66417a8dcef1e56c01ccf2933ac
 pkgdesc='Remote desktop application that can be self-hosted'
 arch=(aarch64 x86_64)
 url='https://rustdesk.com'
-license=(AGPL-3.0-only)
+license=('AGPL-3.0-only AND MIT')
 depends=(aom at-spi2-core cairo dbus ffmpeg fontconfig gdk-pixbuf2 glib2 glibc
          gst-plugin-pipewire gst-plugins-base gst-plugins-base-libs gstreamer gtk3
-         hicolor-icon-theme libayatana-appindicator libepoxy libgcc libpulse
-         libsodium libstdc++ libvpx libx11 libxcb libxfixes libxkbcommon libxtst
-         libyuv openssl opus pango wayland which xdotool zstd)
-makedepends=(cargo clang cmake fvm git ninja patchelf wayland-protocols)
+         hicolor-icon-theme libayatana-appindicator libdrm libegl libepoxy libgcc
+         libgles libpulse libsodium libstdc++ libvpx libx11 libxcb libxfixes
+         libxkbcommon libxtst libyuv openssl opus pango wayland which xdotool zstd)
+makedepends=(cargo clang cmake fvm git meson ninja patchelf wayland-protocols)
 optdepends=('fuse3: copy and paste files between machines'
             'kdialog: file dialogs for the recording directory and screenshots'
             'sudo: unlock the security settings and run rustdesk.service'
@@ -28,16 +30,19 @@ options=(!lto)
 source=("git+https://github.com/rustdesk/rustdesk.git#tag=$pkgver"
         "git+https://github.com/rustdesk/hbb_common.git"
         "flutter_rust_bridge_codegen-$_frb_ver.tar.gz::https://static.crates.io/crates/flutter_rust_bridge_codegen/flutter_rust_bridge_codegen-$_frb_ver.crate"
+        "git+https://github.com/rustdesk-org/libdrmtap.git#commit=$_drmtap_commit"
         build-date.patch
         disable-update-check.patch
         hwcodec-system-ffmpeg.patch)
 b2sums=('558c612dda224520d98132c322e3c47d086d3e11255f8a106128d3cb955b2c004d06972e1aa5e1706d9e5fd0aec7794a1a27c850819877c11c900386c817689b'
         'SKIP'
         '6aa8a0d8179ebb1683a880d982ad84d9167778ce67a96b49681d6c942bf8c28f9be76e972ed5473a0bfbebac8f8d1b2a91a66b79ec86554a5e6ce539239b51d7'
+        'fa15806e137d6d7d1d398dee0b66a7a5e4e7b820fcd245921670368a02add5eb056c0d0653735ae08226cbc5f0a9a2390cbdf3017b821f7fdabb092979392365'
         '7b7a80d78f92bf13cbb93dc9867bcc1635abcc71edf95ca949371ad299b53e2cadcb7fc8e52057fd3072126b46b35fc44307f1c151fa1efc8c449c5bf7c738ea'
         'b23ac76699b375414b4a735ee6c0647affa0bb2fb4a2d9448dca48bfc587f9b77ae41b9678cddf6364432db458457ed60d23c799ebf879f2856b6de3a9f818d5'
         'adb75dcf12537220856bc644fba52195dc380a07419c0f3726af67e20f28bf7eb7756fc345d0d394625222d7998ec09b43e67188399c7ddfdcaa5ec5e0cec94f')
 
+# Flutter's name for the target architecture
 case $CARCH in
   aarch64) _flarch=arm64 ;;
   *) _flarch=x64 ;;
@@ -59,6 +64,9 @@ prepare() {
   git submodule init
   git config submodule.libs/hbb_common.url "$srcdir/hbb_common"
   git -c protocol.file.allow=always submodule update
+
+  # fail if upstream moves the pin
+  grep -qx "LIBDRMTAP_SHA_PINNED = '$_drmtap_commit'" build.py
 
   bash .github/patches/apply_flutter_3.44_source_patches.sh
   patch -Np1 -i ../build-date.patch
@@ -95,6 +103,11 @@ prepare() {
 
 build() {
   _env
+  # the same configuration as upstream's build.py; rustdesk needs only the library
+  arch-meson libdrmtap build-drmtap -Dhelper=disabled -Degl=enabled \
+    -Db_ndebug=true -Dwerror=false
+  meson compile -C build-drmtap drmtap:shared_library
+
   cargo build --frozen --release \
     --manifest-path flutter_rust_bridge_codegen-$_frb_ver/Cargo.toml
 
@@ -110,7 +123,7 @@ build() {
   export OPENSSL_NO_VENDOR=1 SODIUM_USE_PKG_CONFIG=1 ZSTD_SYS_USE_PKG_CONFIG=1
   export CARGO_PROFILE_RELEASE_RPATH=false CARGO_PROFILE_RELEASE_STRIP=false
   cargo build --frozen --release --lib \
-    --features flutter,hwcodec,linux-pkg-config,unix-file-copy-paste
+    --features flutter,hwcodec,linux-pkg-config,unix-file-copy-paste,drm,drm-wake
 
   cd flutter
   # prepare() ran pub get; an implicit rerun would not enforce the lockfile
@@ -130,6 +143,9 @@ package() {
   ln -s /usr/lib/$pkgname/$pkgname "$pkgdir"/usr/bin/$pkgname
   # the plugins carry a RUNPATH into the build directory
   patchelf --set-rpath '$ORIGIN' "$pkgdir"/usr/lib/$pkgname/lib/lib*_plugin.so
+  # the root service loads it from this path only
+  install -Dm755 ../build-drmtap/libdrmtap.so.0 -t "$pkgdir"/usr/lib/$pkgname
+  install -Dm644 ../libdrmtap/LICENSE "$pkgdir"/usr/share/licenses/$pkgname/libdrmtap-LICENSE
 
   install -Dm644 res/$pkgname.service -t "$pkgdir"/usr/lib/systemd/system
   install -Dm644 res/$pkgname.desktop res/$pkgname-link.desktop \
