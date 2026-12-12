@@ -312,14 +312,6 @@ prepare() {
   cargo fetch --locked --target host-tuple
 }
 
-pkgver() {
-  cd chromium-$_chromium_ver
-
-  # python tool to get the full CEF version. For the full output, look at
-  # /usr/include/cef/include/cef_version.h in the built package.
-  python cef/tools/make_version_header.py cef_version_header
-  grep -oP 'CEF_VERSION "\K[^"]+' cef_version_header | sed -E 's/\+.*//'
-}
 
 build() {
   cd chromium-$_chromium_ver
