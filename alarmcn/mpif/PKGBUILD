@@ -1,0 +1,57 @@
+pkgname=mpif
+pkgver=1.0.1
+pkgrel=1
+pkgdesc="MPI Fortran bindings on top of the MPI standard ABI"
+arch=(aarch64 x86_64)
+url="https://github.com/eschnett/mpif"
+license=('MIT')
+# mpich provides libmpi_abi.so (the only MPI ABI provider for now)
+depends=(glibc libgfortran gcc-fortran mpich)
+makedepends=(git cmake)
+source=("git+https://github.com/eschnett/mpif.git#tag=v${pkgver}"
+        "git+https://github.com/mpi-forum/mpi-abi-stubs.git")
+sha256sums=('SKIP'
+            'SKIP')
+
+_mpi_prefix=/opt/mpich
+
+prepare() {
+  # mpif is built against the official MPI ABI header (with mpif's own
+  # Fortran declarations added) rather than any implementation's mpi.h.
+  # Use the mpi-abi-stubs commit pinned by mpif.
+  local stubs_commit=$(sed -n 's/^MPI_ABI_STUBS_COMMIT=//p' mpif/ci-scripts/install-mpi-header.sh)
+  [[ -n $stubs_commit ]]
+  git -C mpi-abi-stubs checkout -q "$stubs_commit"
+
+  rm -rf mpi-abi-include
+  mkdir mpi-abi-include
+  cp mpi-abi-stubs/mpi.h mpi-abi-include/
+  patch -d mpi-abi-include -p1 < mpif/fortran/mpi.h.patch
+}
+
+build() {
+  # The MPI library is only used as the default for the mpifort wrapper and
+  # mpif_info; libmpif itself does not link it and works with any provider
+  # of libmpi_abi.so.
+  cmake -B build -S mpif \
+        -DCMAKE_BUILD_TYPE=None \
+        -DCMAKE_INSTALL_PREFIX=/opt/mpif \
+        -DBUILD_SHARED_LIBS=ON \
+        -DMPI_HOME=${_mpi_prefix} \
+        -DMPI_SKIP_COMPILER_WRAPPER=ON \
+        -DMPI_C_HEADER_DIR="${srcdir}/mpi-abi-include" \
+        -DMPI_C_LIB_NAMES=mpi_abi \
+        -DMPI_mpi_abi_LIBRARY=${_mpi_prefix}/lib/libmpi_abi.so
+  cmake --build build
+}
+
+package() {
+  # Installed into its own prefix since mpifort, mpif.h and mpi.mod
+  # conflict with other MPI implementations in /usr.
+  DESTDIR="$pkgdir" cmake --install build
+
+  install -Dm644 mpif/LICENSE -t "$pkgdir/usr/share/licenses/$pkgname"
+
+  mkdir -p "$pkgdir/etc/ld.so.conf.d"
+  echo /opt/mpif/lib > "$pkgdir/etc/ld.so.conf.d/mpif.conf"
+}
