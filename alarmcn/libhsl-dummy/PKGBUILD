@@ -1,0 +1,37 @@
+pkgname=libhsl-dummy
+pkgver=4.0.8+0
+_commit=3241c8afe76b0809a2c56476328d61a47330df76
+pkgrel=1
+pkgdesc="Dummy libHSL (libhsl, libhsl_subset) as used by HSL_jll"
+arch=('aarch64' 'x86_64')
+url="https://github.com/ralna/libHSL"
+license=('BSD-3-Clause')
+depends=('glibc' 'libgfortran')
+makedepends=('git' 'meson' 'ninja' 'gcc-fortran')
+provides=('libhsl' 'libhsl.so' 'libhsl_subset.so' 'libhsl_subset_64.so')
+conflicts=('libhsl')
+# Source commit used by HSL_jll (set by lilac.py from Yggdrasil)
+source=("git+https://github.com/ralna/libHSL.git#commit=$_commit")
+sha256sums=('SKIP')
+
+build() {
+  cd libHSL
+
+  # Same as the Yggdrasil recipe: no quadruple precision on aarch64
+  local quadruple=true
+  [[ $CARCH = aarch64 ]] && quadruple=false
+
+  arch-meson libhsl build_libhsl
+  meson compile -C build_libhsl
+
+  arch-meson hsl_subset build_hsl_subset -Dquadruple=$quadruple
+  meson compile -C build_hsl_subset
+}
+
+package() {
+  cd libHSL
+
+  meson install -C build_libhsl --destdir "$pkgdir"
+  meson install -C build_hsl_subset --destdir "$pkgdir"
+  install -Dm644 LICENSE.md -t "$pkgdir/usr/share/licenses/$pkgname"
+}

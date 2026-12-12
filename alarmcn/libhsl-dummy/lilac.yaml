@@ -1,0 +1,11 @@
+maintainers:
+  - github: yuyichao
+
+post_build: git_pkgbuild_commit
+
+update_on:
+  - source: regex
+    url: https://build.archlinuxcn.org/~yuyichao/julia/pkgs/HSL_jll/version
+    regex: 'version: *([^ ]*@[^ ]*)'
+  - source: manual
+    manual: 1
