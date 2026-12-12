@@ -1,7 +1,7 @@
 # Maintainer: Chih-Hsuan Yen <yan12125@archlinux.org>
 
 pkgname=netron-cli
-pkgver=9.3.9
+pkgver=9.4.0
 pkgrel=1
 pkgdesc='Visualizer for neural network, deep learning, and machine learning models (CLI only)'
 url='https://netron.app/'
@@ -14,7 +14,7 @@ optdepends=(
   'python-pytorch: serializing PyTorch models'
 )
 source=(https://github.com/lutzroeder/netron/archive/v$pkgver/netron-$pkgver.tar.gz)
-sha256sums=('d4c97669153b5904de5ebd637ee5d59f5f26e95cace9ec9d4c0acec20cd19ae0')
+sha256sums=('e381abb6c0abe17d5ab95bd005b675383958e9d6aa5b5eb57431a328f0efc9b2')
 
 build() {
   cd netron-$pkgver
