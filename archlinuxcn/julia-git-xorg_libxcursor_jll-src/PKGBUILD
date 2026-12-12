@@ -1,7 +1,7 @@
 pkgname=julia-git-xorg_libxcursor_jll-src
-pkgver=1.2.4+0
-_commit=7c613b6585938e62511ebc57251a5afecdd9586b
-pkgrel=2
+pkgver=1.2.4+1
+_commit=9edd3aa80cfd2fc0dfcac0af4c512c9b7a24d7fb
+pkgrel=1
 pkgdesc="Xorg_libXcursor_jll.jl"
 url="https://github.com/JuliaBinaryWrappers/Xorg_libXcursor_jll.jl.git"
 arch=('any')
@@ -10,7 +10,7 @@ makedepends=(git julia-pkg-scripts)
 depends=(julia-git libxcursor)
 source=("git+https://github.com/JuliaBinaryWrappers/Xorg_libXcursor_jll.jl.git#commit=$_commit"
         jll.toml)
-sha256sums=('30243b895b597ab9c0e076980cbdafc57537973f24f0420cb3d1ffe9aa5c8f95'
+sha256sums=('951cfa6e1c221ee10e870866cfa9ca345fde9cf4983950f2b3a0554cc450ed47'
             '4a680828941df639ee7b14be6e5f3a2c00e63a3cb6dd6dd49f5b680b5b0ee9e1')
 
 build() {
