@@ -1,6 +1,6 @@
 pkgname=julia-git-gamma-src
-pkgver=1.2.1
-_commit=513263b856c3fd4eb31044dadf9b2b952b7ea42e
+pkgver=1.2.2
+_commit=982df7485a8211c359716e189795a05e62b8cf44
 pkgrel=1
 pkgdesc="Gamma.jl"
 url="https://github.com/JuliaMath/Gamma.jl.git"
@@ -9,7 +9,7 @@ license=('MIT')
 makedepends=(git julia-pkg-scripts)
 depends=(julia-git)
 source=("git+https://github.com/JuliaMath/Gamma.jl.git#commit=$_commit")
-sha256sums=('5071efb600cca89220770571f8ee344caf918705f1977f6ee63638a768a1b6cb')
+sha256sums=('f476db507530bc8590479d7f6bc9fb6bd984eb0dfec369634e8f569ba7f92c6d')
 
 package() {
   cd Gamma.jl
