@@ -5,8 +5,8 @@ Subject: [PATCH 3/4] Fix gunicorn binary path
 
 ---
  scripts/seahub-monitor.sh | 2 +-
- scripts/seahub.sh         | 6 +++---
- 2 files changed, 4 insertions(+), 4 deletions(-)
+ scripts/seahub.sh         | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/scripts/seahub-monitor.sh b/scripts/seahub-monitor.sh
 index 3e9154a..db5c84f 100755
@@ -22,7 +22,7 @@ index 3e9154a..db5c84f 100755
  
  export PATH=${INSTALLPATH}/seafile/bin:$PATH
 diff --git a/scripts/seahub.sh b/scripts/seahub.sh
-index 1fd41ee..a8cc7fa 100755
+index 291fadf..1cab8d9 100755
 --- a/scripts/seahub.sh
 +++ b/scripts/seahub.sh
 @@ -24,7 +24,7 @@ gunicorn_conf=${TOPDIR}/conf/gunicorn.conf.py
@@ -34,19 +34,6 @@ index 1fd41ee..a8cc7fa 100755
  pro_pylibs_dir=${INSTALLPATH}/pro/python
  seafesdir=$pro_pylibs_dir/seafes
  seahubdir=${INSTALLPATH}/seahub
-@@ -262,10 +262,10 @@ function stop_seahub () {
-         return 1
-     else
-         echo "Stopping seahub ..."
--        pkill -f "thirdpart/bin/gunicorn"
-+        pkill -f "seahub.wsgi:application"
-         wait
-         sleep 1
--        if pgrep -f "thirdpart/bin/gunicorn" 2>/dev/null 1>&2 ; then
-+        if pgrep -f "seahub.wsgi:application" 2>/dev/null 1>&2 ; then
-             echo 'Failed to stop seahub.'
-             exit 1
-         fi
 -- 
 2.56.1
 
