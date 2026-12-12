@@ -1,7 +1,7 @@
 # Maintainer: Amin Vakil <info AT aminvakil DOT com>
 
 pkgname=pi
-pkgver=1.9.1
+pkgver=1.10.0
 pkgrel=1
 pkgdesc="AI coding agent for the terminal — minimal, extensible and optimized for tool use"
 arch=('x86_64' 'aarch64')
@@ -18,8 +18,8 @@ options=('!strip' '!debug')
 
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz"
         "pi-ai-${pkgver}.tgz::https://registry.npmjs.org/@earendil-works/pi-ai/-/pi-ai-${pkgver}.tgz")
-sha256sums=('737783c400bf63c2839d47ef1a52dff1472c1221ed68f9a319b2c8843dcd8bfc'
-            '83a9c4503dc4f46e427513bc80be7b63d00f4c1f7f465fbd9d307c6253745d75')
+sha256sums=('a7cdb836fdadde3ca3e4c765ad8ce870e96be5e01d7831be46ff9756625a8537'
+            'f420440083d4019e957ebaa8cad67d81873c666232f088b9bc4dd4ae558d7c11')
 
 prepare() {
   rm -rf "${srcdir}/${pkgname}-${pkgver}/packages/ai/src/providers/data"
