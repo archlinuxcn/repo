@@ -1,7 +1,7 @@
 pkgname=julia-git-pkgversion-src
-pkgver=0.3.3
-_commit=7f460f5796bbc5f5f08c5a6a52abdde01aedcb00
-pkgrel=3
+pkgver=0.3.4
+_commit=37cb24336f41640ec3db52ab47ce8d01a7b07af6
+pkgrel=1
 pkgdesc="PkgVersion.jl"
 url="https://github.com/KlausC/PkgVersion.jl.git"
 arch=('any')
@@ -9,7 +9,7 @@ license=('MIT')
 makedepends=(git julia-pkg-scripts)
 depends=(julia-git)
 source=("git+https://github.com/KlausC/PkgVersion.jl.git#commit=$_commit")
-sha256sums=('SKIP')
+sha256sums=('e250347839dc6d1436841c49247b95030307ba0d7d9648fc6f9dc0b630f82068')
 
 package() {
   cd PkgVersion.jl
