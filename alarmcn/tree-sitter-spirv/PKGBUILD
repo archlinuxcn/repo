@@ -1,7 +1,7 @@
 pkgname=tree-sitter-spirv
 pkgver=0.1.0+0
 _commit=57032ecc3e8472593137910ecc154356420c26df
-pkgrel=1
+pkgrel=2
 pkgdesc="SPIR-V assembly (spvasm) grammar for tree-sitter"
 arch=('aarch64' 'i686' 'x86_64')
 url="https://github.com/JuliaGPU/tree-sitter-spirv"
@@ -11,7 +11,7 @@ makedepends=('git' 'nodejs' 'tree-sitter-cli' 'cmake')
 provides=('libtree-sitter-spirv.so')
 # Source commit used by tree_sitter_spirv_jll (set by lilac.py from Yggdrasil)
 source=("git+https://github.com/JuliaGPU/tree-sitter-spirv.git#commit=$_commit")
-sha256sums=('SKIP')
+sha256sums=('c93c404cb87c782b2883549618ca53cd79b8ef1ae0ba7b7361df6bf73ec7300c')
 
 build() {
   cd "tree-sitter-spirv"
