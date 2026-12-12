@@ -1,0 +1,204 @@
+# Standalone (non-ICD) PoCL with the JuliaGPU patch series, as used by pocl_standalone_jll
+# (KernelAbstractions.jl's CPU back-end). Based on the Yggdrasil recipe
+# P/pocl/pocl_standalone + P/pocl/common.jl, but dynamically linked to the system
+# LLVM 23 (llvm-libs-julia-git, the same library Julia uses), Clang, LLD and SPIR-V
+# translator. Only one LLVM may be loaded in the process: LLVM's STB_GNU_UNIQUE symbols
+# are shared process-wide regardless of symbol versions, so a second LLVM of another
+# version crashes. Vectorized math builtins use glibc's libmvec.
+# The _*commit and _patches values are updated by lilac.py from the JLL / Yggdrasil.
+pkgname=pocl-standalone
+pkgver=7.2.3+9
+pkgrel=1
+_ygg_commit=f7eb238a6d339fb2fb50e5a6d16cb5d53311c6e3
+_pocl_commit=0a8861d1b989a926dcdf506aeed69d0de2394274
+_ygg_patchdir=P/pocl/pocl_next/bundled/patches
+_patches=(
+  0001-MinGW-support-building-with-the-Clang-lld-toolchain.patch
+  0002-core-math-provide-missing-FP16-host-math-overloads.patch
+  0003-Load-CPU-host-kernels-in-process-via-ORC-JITLink.patch
+  0004-CanonicalizeBarriers-split-reconverging-barrier-succ.patch
+  0005-tests-cover-barrier-successors-reconverging-around-a.patch
+  0006-UnreachablesToReturns-remove-regions-leading-only-to.patch
+  0007-UnreachablesToReturns-keep-loops-with-side-effects.patch
+  0008-Preprocess-OpenCL-C-into-memory-instead-of-a-tempora.patch
+  0009-Don-t-force-LLVM-to-register-its-signal-handlers.patch
+  0010-UnreachablesToReturns-don-t-delete-the-entry-block.patch
+  0011-WorkitemLoops-don-t-rematerialize-allocas-without-an.patch
+  0012-CPU-keep-frexp-on-libclc-when-vectorizing-builtins.patch
+  0013-pthread-only-wake-up-the-worker-threads-a-command-ca.patch
+  0014-pthread-wake-up-the-worker-threads-after-releasing-t.patch
+  0015-pthread-create-the-worker-threads-with-an-8-MiB-stac.patch
+  0016-Windows-create-the-worker-threads-with-an-8-MiB-stac.patch
+  0017-Estimate-kernel-stack-sizes-on-SROA-d-IR.patch
+  0018-lib-kernel-don-t-use-functions-using-double-type-in-.patch
+  0019-Accept-SPV_INTEL_subgroups-SPIR-V-on-the-CPU-device-.patch
+  0020-SPIR-wrapper-also-match-the-unnormalized-mingw32-tri.patch
+  0021-printf-widen-half-arguments-in-software.patch
+  0022-pthread-don-t-lose-wake-ups-of-worker-threads-going-.patch
+  0023-Fail-commands-whose-wait-list-dependency-is-already-.patch
+  0024-tests-add-test_event_failed_dependency-for-failed-wa.patch
+  0025-clCreateBuffer-report-failures-to-register-a-device-.patch
+  0026-clEnqueueSVMMemFill-fill-system-SVM-pointers-directl.patch
+  0027-Link-kernels-against-the-vector-math-library-found-a.patch
+  0028-core-math-handle-FP16-powr-indeterminate-forms.patch
+  0029-lib-kernel-use-CORE-math-version-of-rsqrt-for-FP16-i.patch
+  0030-Implement-clEnqueueWaitForEvents.patch
+  0031-Forward-clEnqueueWaitForEvents-to-clEnqueueBarrierWi.patch
+  0032-Report-invalid-events-in-clEnqueueWaitForEvents-as-C.patch
+  0033-Remove-the-SIGFPE-handler.patch
+  0034-Add-cl_pocl_host_kernel-run-work-groups-on-the-calli.patch
+  0035-Report-the-stack-estimate-as-CL_KERNEL_PRIVATE_MEM_S.patch
+  0036-pthread-don-t-join-kernels-whose-work-groups-have-al.patch
+  0037-pthread-give-each-thread-a-static-block-of-work-grou.patch
+  0038-pthread-pin-threads-to-the-allowed-CPUs-spread-over-.patch
+  0039-Skip-host-kernel-coordinate-divisions-for-ranges-sta.patch
+  0040-Skip-the-second-MXCSR-read-when-host-kernel-FP-modes.patch
+  0041-Provide-the-bfloat16-conversion-helpers-to-JIT-compi.patch
+  0042-Accept-SPV_KHR_bfloat16-SPIR-V-on-the-CPU-devices.patch
+  0043-Fix-abs-of-the-minimum-signed-integer.patch
+  0044-WorkitemLoops-fix-rematerialized-alloca-loads-used-a.patch
+  0045-Fold-the-local-and-sub-group-sizes-before-the-barrie.patch
+  0046-Fold-a-zero-global-offset-before-the-barrier-passes.patch
+  0047-Fully-unroll-requested-loops-with-barriers-before-th.patch
+  0048-Run-the-front-end-optimization-pipeline-without-Clan.patch
+  0049-Fully-unroll-short-loops-with-barriers-by-default.patch
+  0050-Enable-SPV_KHR_float_controls2-for-the-CPU-devices.patch
+  0051-CBS-widen-allocas-whose-address-escapes-the-analysis.patch
+  0051-Drop-tune-cpu-when-unifying-function-attributes.patch
+  0052-Give-the-loop-vectorizer-the-vector-math-library-of-.patch
+)
+pkgdesc="Standalone PoCL (renamed PO* OpenCL entry points) for KernelAbstractions.jl"
+arch=('x86_64' 'aarch64')
+url="https://github.com/JuliaPackaging/Yggdrasil/tree/master/P/pocl"
+license=('MIT')
+depends=('llvm-libs-julia-git' 'clang-libs' 'lld' 'spirv-llvm-translator' 'hwloc' 'glibc' 'gcc-libs')
+makedepends=('llvm-julia-git' 'clang' 'lld' 'spirv-llvm-translator'
+             'cmake' 'ninja' 'python' 'git')
+_pfx=/opt/pocl-standalone
+source=("git+https://github.com/pocl/pocl.git#commit=$_pocl_commit")
+_ygg_raw=https://raw.githubusercontent.com/JuliaPackaging/Yggdrasil/$_ygg_commit/$_ygg_patchdir
+for _p in "${_patches[@]}"; do
+  source+=("ygg-${_ygg_commit:0:10}-pocl-$_p::$_ygg_raw/pocl/$_p")
+done
+sha256sums=('2e2ae3fb2c0dc8694b30274b1643997db9a14d605f5947c78e89ac75a92cf103'
+            '8edd5441f8a2c9dad81379c499a19d9b4a4e2e480be934003c147c97e056cee6'
+            'a3ca893c4db7b337581dffdebe89be8b3cff77ac729c929b8d8668bdb8951878'
+            '65ae587e4e0561c3b4d82ffaf707744704586b78617983962d9568a28e1bda32'
+            '05f51ec6109ac0ead76b47a944479dbe4b98cbb8585c17b2273152e4c6869f8e'
+            '648a0a87554972316563256f043b3cbff4b7defc660051e2106a158d4da3507a'
+            '1e73686656b2ebe94e47d360e66aabad8de43c22e00bbfe4964ebae5cb5cfb47'
+            '11ae1d29430128e5b15cb11f5cd80c094d89c549afb873bd65535b4f7c40b6ec'
+            'f6de33525462aded8136757e024e1b663802ec04ee3c207e76224ad4442cf24d'
+            '5573ca89d0b3027e27ba78b40c13cbac5564ea8c53d6fecc5c61aa361136f47d'
+            'ea85d61aa02f1ebbae24988d9305b8fba3ed735974a14ff29d39fa2d7d6c95f2'
+            'c81ed95c60d82298843c851855297f01809fee46553f2507d3b2b09f780f0e0c'
+            '3d35a28b0a4ea80d9a4ef1abab941dbbc26dbe45942db1df8b330640a3010749'
+            '5244718963cf02060c6e2a38f76b8b07bd3cec1071c77767226e435b5226fc85'
+            '97c05ab15c8925c03dc76a819457c96e8e4255a6e25770cc3a7d3f900b880f76'
+            '5f3c7f0c68d32adc0096ae903c86eb82f8d146e4f3bed6e03d155c23608d2f8d'
+            '6282dc0e554434182a34754c873bd47aa2ea5bad6f0baa99083e488280fd10b5'
+            'af2a959c64f701461c74e58a421fad9e2556bd4079c0bc26d7d55a1732803b0b'
+            '7ee420247e49c4fb7b541072ba607c7bf11ad8dcfd0908f13f1a9049841bd2f8'
+            '7377dcda77b401c7344628f4de2a3de274317342d15bc36054ff4fe505521b8f'
+            'e56fd97158019f72de3f283613615a7e754a02279447b0bed81a9a6aa698eb6e'
+            '43038f30ab87ce1ec840980b93dea428b003665f6e4a26e0baa4edcf3f8be0a6'
+            '46ecbecfb535e00a84acfd308089de70074257b8412583310a8c69d5ca2505a5'
+            '2304448658cd10036b481a49f21048bcbf68ea27704f57bd685e0eada8bfb793'
+            'd1576df90130f77b4231e99bc4e134c506d9bc8fc6836df8e63b2707115210c3'
+            '328b64e5a4120a6040a0dda17b8acd9fd1e5dcd5588f3a1ea9f5f3f83b9ab3be'
+            'b3d15ae4edd4916dc9e6fa1e43c16086ad52a88b8526fa20c3a2dacb868f867b'
+            '215e93e7a983e626be6f8f46e1158f5bb2f9631895cda757471cda02f26d0217'
+            'f7096b465e0f91f4c9180fe3735e0c1cf1d1f62df7c1161eddb2d886bcadbf4c'
+            '2b18997c32dc8494d0aa9f05e6a3b09e0738b0874a0df397964e36e93403b673'
+            '3ad8fcb7157aafa803400dfa6283d46dd69b87c0abdad55ae8afe129ffc2914e'
+            '76346e265786932111bb40cc4190cb48b7c8a32f5217bc71ef8413f9dd7cd187'
+            '6cb5015cfc2f14b4caa35ca762409d41fe4a85f9022c576aa83825e838038275'
+            '1c77a20a5523fd7cd17c11f5cbee1fd6099b80ffcfd9d11334da3260fefffb7d'
+            '29863b6740bc5f9c3f752610ce503a6d1b730a2d670002d1accfd5aca99e9071'
+            '6aeea0d249b1c8468d4b7747bd5c3b93840f42825b0945c7b2e1bd555c6df779'
+            '73b6e2bff069c25551a13f9eddf43da8b0d0c7a8c134f7d558de536969b519a7'
+            'bad0d0b2a8973e1df01fde98a3f2d19be1f1ad2609e97b25948a5b821c22757a'
+            '7b7b32a46effd99d07d4932a8336c21821b2965e59d23b341fe7dac8449914b9'
+            '9ad012765e5f1a3338f49edf4fe4a5db178d91453eb65b7f06c9c98ec09b0188'
+            'fe4f973a4d40af1b92cc95ec14c12925814f79f082a5b45eb719b00ced3dba82'
+            '58874b9279d1769845a027cc4b82e387a338ac508c83ec38acafca70cd534f8a'
+            'eccfd9fd0a4645a87e92b4a1d31fea7b863d6dcf2dc0e6db6d0f3dc195f3bcb1'
+            '364453381e45e105746792a719d501254f0ff5ff9b75f25d482a636a1d21472c'
+            '246a105982518d80e2a1698af1e25e34a039d7b968462bc519bd9d07d515cf37'
+            '7cbddccda886de7062481d50b575e9a12e1013e7b565b2dc157ed776fe6e5388'
+            'cfae2928fdcd1e8dfee1f69904aafb8eae2db186f0c9f50cb85726a53af93227'
+            '306657677e386b54f5f3841ca90e8fd78d0417471e981ab53632fa89c8d6e252'
+            '0cc966d192d7028db2228c081804df230602826f255fc01e58f1f2493257f8d4'
+            'd2c615b6f08a9a5b801812e6c6adfdf12f13b40b7ca24a25b22136ea7b1dafb4'
+            'd21a6ed5882efa4b16e263dddda2fde840d7a807a5dd687e1a671c6a6d0e2933'
+            'a7eef8e041feea39ed45e3216000b16aad79bd21fc285965aa085227410dca87'
+            'a9f3a41a0a13ec1244d8d092109c34bd46ac5d56b1ebee6ab8f2556a038fbbc2'
+            'd542e9d0a93c0eadcd49b08d305fefe625f338105641dda568fd30938859aba4')
+
+prepare() {
+  local _p
+
+  cd "$srcdir/pocl"
+  for _p in "${_patches[@]}"; do
+    patch -Np1 -i "$srcdir/ygg-${_ygg_commit:0:10}-pocl-$_p"
+  done
+
+  # Same as Yggdrasil: tag the version with a hash of the patch series so that the
+  # kernel cache isn't shared with builds without it (distinct from the JLL's tag).
+  local _hash=$(cd "$srcdir" && cat "${_patches[@]/#/ygg-${_ygg_commit:0:10}-pocl-}" |
+                  sha256sum | cut -c1-12)
+  sed -i "s/^set(VERSION_SUFFIX_FIXED_TEXT \"\")/set(VERSION_SUFFIX_FIXED_TEXT \"~julia-archcn-${_hash}\")/" CMakeLists.txt
+  grep -q "~julia-archcn-${_hash}" CMakeLists.txt
+
+  # LLVM is shared with Julia, so don't change the process-wide inline threshold.
+  sed -i '/^    O = opts\["inline-threshold"\];$/,+2d' lib/CL/pocl_llvm_utils.cc
+  ! grep -q 'StringRef("inline-threshold")' lib/CL/pocl_llvm_utils.cc
+
+  # With ENABLE_ICD=OFF PoCL would be named libOpenCL
+  sed -i 's/set(POCL_LIBRARY_NAME "OpenCL")/set(POCL_LIBRARY_NAME "pocl_standalone")/' CMakeLists.txt
+  grep -q 'set(POCL_LIBRARY_NAME "pocl_standalone")' CMakeLists.txt
+}
+
+build() {
+  local cmake_options=(
+    -G Ninja
+    -DCMAKE_BUILD_TYPE=Release
+    -DCMAKE_INSTALL_PREFIX=$_pfx
+    -DCMAKE_INSTALL_LIBDIR=lib
+    -DCMAKE_INSTALL_RPATH=$_pfx/lib
+    -DWITH_LLVM_CONFIG=/usr/bin/llvm-config
+    -DENABLE_POCL_BUILDING=OFF
+    -DENABLE_TESTS=OFF
+    -DPOCL_DEBUG_MESSAGES=ON
+    -DKERNELLIB_HOST_CPU_VARIANTS=distro
+    -DHOST_CPU_ENABLE_STACK_SIZE_CHECK=ON
+    # Standalone library with renamed (PO*) entry points
+    -DENABLE_ICD=OFF
+    -DRENAME_POCL=ON
+    -DINSTALL_OPENCL_HEADERS=OFF
+    -DENABLE_LOADABLE_DRIVERS=OFF
+    -DHOST_CPU_ENABLE_JIT=ON
+    -DENABLE_LEVEL0=OFF
+    -DBUILD_SHARED_LIBS=ON
+    # Vectorized math with glibc's libmvec (the JLL uses SLEEF's libsleefgnuabi, which
+    # sleef no longer builds). PoCL only probes for the x86 variants; glibc also provides
+    # the AArch64 variants LLVM's libmvec table uses.
+    -DENABLE_HOST_CPU_VECTORIZE_SLEEF=OFF
+    -DENABLE_HOST_CPU_VECTORIZE_LIBMVEC=ON
+    -DLIBMVEC=/usr/lib/libmvec.so.1
+    -DLIBMVEC_HAS_REQUIRED_SYMBOLS=ON
+    # Optional builtin-kernel dependencies, not used by the JLL build
+    -DCMAKE_DISABLE_FIND_PACKAGE_onnxruntime=ON
+    -DCMAKE_DISABLE_FIND_PACKAGE_LIBJPEG_TURBO=ON
+    -DCMAKE_DISABLE_FIND_PACKAGE_OpenCV=ON
+  )
+  cmake -S pocl -B build "${cmake_options[@]}"
+  ninja -C build
+}
+
+package() {
+  DESTDIR="$pkgdir" ninja -C build install
+  # Only the library (and its data files) is used by pocl_standalone_jll
+  rm -rf "$pkgdir/$_pfx/bin" "$pkgdir/$_pfx/lib/pkgconfig"
+  install -Dm644 pocl/LICENSE -t "$pkgdir/usr/share/licenses/$pkgname"
+}
