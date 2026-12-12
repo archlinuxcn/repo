@@ -7,85 +7,91 @@ pkgname=(qt6-base-24h)
 
 _pkgver=6.12.1
 pkgver=${_pkgver/-/}
-pkgrel=1.4
+pkgrel=2.4
 arch=(x86_64)
 url='https://www.qt.io'
-license=(GPL-3.0-only
-         LGPL-3.0-only
-         LicenseRef-Qt-Commercial
-         Qt-GPL-exception-1.0)
+license=(
+  GPL-3.0-only
+  LGPL-3.0-only
+  LicenseRef-Qt-Commercial
+  Qt-GPL-exception-1.0
+)
 pkgdesc='A cross-platform application and UI framework'
-depends=(libicui18n.so brotli
-         dbus
-         double-conversion
-         fontconfig
-         freetype2
-         glib2
-         glibc
-         harfbuzz
-         icu
-         krb5
-         libb2
-         libcups
-         libdrm
-         libgcc
-         libgl
-         libice
-         libinput
-         libjpeg-turbo
-         libpng
-         libproxy
-         libsm
-         libstdc++
-         liburing
-         libx11
-         libxcb
-         libxkbcommon
-         libxkbcommon-x11
-         md4c
-         mesa
-         mtdev
-         openssl
-         pcre2
-         shared-mime-info
-         sqlite
-         systemd-libs
-         tslib
-         wayland
-         xcb-util-cursor
-         xcb-util-image
-         xcb-util-keysyms
-         xcb-util-renderutil
-         xcb-util-wm
-         xdg-utils
-         zlib
-         zstd)
-makedepends=(python alsa-lib
-             cmake
-             cups
-             freetds
-             git
-             gst-plugins-base-libs
-             gtk3
-             jemalloc
-             libfbclient
-             libpulse
-             mariadb-libs
-             ninja
-             postgresql
-             renderdoc
-             unixodbc
-             vulkan-headers
-             xmlstarlet)
-optdepends=('freetds: MS SQL driver'
-            'gdk-pixbuf2: GTK platform plugin'
-            'gtk3: GTK platform plugin'
-            'libfbclient: Firebird/iBase driver'
-            'mariadb-libs: MariaDB driver'
-            'pango: GTK platform plugin'
-            'perl: for syncqt'
-            'postgresql-libs: PostgreSQL driver'
-            'unixodbc: ODBC driver')
+depends=(libicui18n.so 
+  brotli
+  dbus
+  double-conversion
+  fontconfig
+  freetype2
+  glib2
+  glibc
+  harfbuzz
+  icu
+  krb5
+  libb2
+  libcups
+  libdrm
+  libgcc
+  libgl
+  libice
+  libinput
+  libjpeg-turbo
+  libpng
+  libproxy
+  libsm
+  libstdc++
+  liburing
+  libx11
+  libxcb
+  libxkbcommon
+  libxkbcommon-x11
+  md4c
+  mesa
+  mtdev
+  openssl
+  pcre2
+  shared-mime-info
+  sqlite
+  systemd-libs
+  tslib
+  wayland
+  xcb-util-cursor
+  xcb-util-image
+  xcb-util-keysyms
+  xcb-util-renderutil
+  xcb-util-wm
+  xdg-utils
+  zlib
+  zstd
+)
+makedepends=(python 
+  alsa-lib
+  cmake
+  cups
+  git
+  gst-plugins-base-libs
+  gtk3
+  jemalloc
+  libfbclient
+  libpulse
+  mariadb-libs
+  ninja
+  postgresql
+  renderdoc
+  unixodbc
+  vulkan-headers
+  xmlstarlet
+)
+optdepends=(
+  'gdk-pixbuf2: GTK platform plugin'
+  'gtk3: GTK platform plugin'
+  'libfbclient: Firebird/iBase driver'
+  'mariadb-libs: MariaDB driver'
+  'pango: GTK platform plugin'
+  'perl: for syncqt'
+  'postgresql-libs: PostgreSQL driver'
+  'unixodbc: ODBC driver'
+)
 
 provides=("qt6-base=$pkgver")
 conflicts=(qt6-base "qt6-3d>$pkgver" "qt6-5compat>$pkgver" "qt6-base>$pkgver" "qt6-charts>$pkgver" "qt6-connectivity>$pkgver" "qt6-datavis3d>$pkgver" "qt6-declarative>$pkgver" "qt6-doc>$pkgver" "qt6-examples>$pkgver" "qt6-imageformats>$pkgver" "qt6-lottie>$pkgver" "qt6-multimedia>$pkgver" "qt6-networkauth>$pkgver" "qt6-positioning>$pkgver" "qt6-quick3d>$pkgver" "qt6-quicktimeline>$pkgver" "qt6-remoteobjects>$pkgver" "qt6-scxml>$pkgver" "qt6-sensors>$pkgver" "qt6-serialbus>$pkgver" "qt6-serialport>$pkgver" "qt6-shadertools>$pkgver" "qt6-svg>$pkgver" "qt6-tools>$pkgver" "qt6-translations>$pkgver" "qt6-virtualkeyboard>$pkgver" "qt6-wayland>$pkgver" "qt6-webchannel>$pkgver" "qt6-websockets>$pkgver" "qt6-webview>$pkgver" )
@@ -94,9 +100,11 @@ source=(
       oldherl-24h.patch
       'https://build.archlinuxcn.org/~oldherl/files/cldr/47/core.zip'
       'https://iso639-3.sil.org/sites/iso639-3/files/downloads/iso-639-3.tab'
-      git+https://code.qt.io/qt/$_pkgfn#tag=v$_pkgver
-        qt6-base-cflags.patch
-        qt6-base-nostrip.patch)
+      
+  git+https://code.qt.io/qt/$_pkgfn#tag=v$_pkgver
+  qt6-base-cflags.patch
+  qt6-base-nostrip.patch
+)
 sha256sums=(
       '8c1599167d7ed0b326f6bc19ea8a93be584ae8144570104be3584d0c4eae677f'
       'd5ee2abac64158c04884a722f8ef4830ea22b6c74aac20185be2838db8eda788'
@@ -108,6 +116,8 @@ sha256sums=(
 prepare() {
   patch -d $_pkgfn -p1 < qt6-base-cflags.patch # Use system CFLAGS
   patch -d $_pkgfn -p1 < qt6-base-nostrip.patch # Don't strip binaries with qmake
+
+  git -C $_pkgfn cherry-pick -n 11155d6187f823c091e67d388bf049401069aef0 # Fix qwidgetlinecontrol regression
 
   cd $_pkgfn
   patch -p1 -i ../oldherl-24h.patch
