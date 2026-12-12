@@ -48,11 +48,9 @@ optdepends=(
 provides=('eglantine')
 conflicts=('eglantine')
 source=("eglantine::git+https://github.com/Djihads80/Eglantine.git#branch=nx2"
-        'explicit-optional-json.patch'
         'eglantine-names.patch')
 sha256sums=('SKIP'
-            '37616bc50db1d8289043c5eb731f87735023cf9db6f958edc6df0d4a5c2f9b64'
-            '82c9e7ad7c21c6aa7ca62244408297e09254a506b4a8ae8e8d913d427d907429')
+            'efc4d9bd500ba40bc8a7ed7ed8f0688983169c1422d8f3d62fd2bcc9701d7458')
 
 pkgver() {
   cd "$srcdir/eglantine"
@@ -61,8 +59,6 @@ pkgver() {
 
 prepare() {
   cd "$srcdir/eglantine"
-  # Avoid ambiguous JSON conversion to std::optional with current nlohmann-json.
-  patch -Np1 -i "$srcdir/explicit-optional-json.patch"
   # Keep installed binaries and runtime paths separate from Eden.
   patch -Np1 -i "$srcdir/eglantine-names.patch"
 }
