@@ -1,7 +1,7 @@
 pkgname=tree-sitter-ptx
 pkgver=0.1.0+0
 _commit=a993c54d2c60a943b8c6bcfe0972ea1d9633f314
-pkgrel=1
+pkgrel=2
 pkgdesc="PTX (NVIDIA Parallel Thread Execution assembly) grammar for tree-sitter"
 arch=('aarch64' 'i686' 'x86_64')
 url="https://github.com/JuliaGPU/tree-sitter-ptx"
@@ -11,7 +11,7 @@ makedepends=('git' 'nodejs' 'tree-sitter-cli' 'cmake')
 provides=('libtree-sitter-ptx.so')
 # Source commit used by tree_sitter_ptx_jll (set by lilac.py from Yggdrasil)
 source=("git+https://github.com/JuliaGPU/tree-sitter-ptx.git#commit=$_commit")
-sha256sums=('SKIP')
+sha256sums=('bd66b0a716999c031b29b5074bdd9d4f51b1de9f69d1ba4301e3172b888614ad')
 
 build() {
   cd "tree-sitter-ptx"
