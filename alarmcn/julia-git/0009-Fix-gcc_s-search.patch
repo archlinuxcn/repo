@@ -1,4 +1,4 @@
-From 9f0a2de190515bd392f7ea2156dd2bab3107c07c Mon Sep 17 00:00:00 2001
+From 044d695139860748530acdeb8168197822e4e462 Mon Sep 17 00:00:00 2001
 From: Yichao Yu <yyc1992@gmail.com>
 Date: Wed, 5 Aug 2026 00:49:20 -0400
 Subject: [PATCH 9/9] Fix gcc_s search
@@ -8,18 +8,18 @@ Subject: [PATCH 9/9] Fix gcc_s search
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/base/linking.jl b/base/linking.jl
-index a359c22a9b..7b483acde5 100644
+index 157f9c8351..2d97c1eeb6 100644
 --- a/base/linking.jl
 +++ b/base/linking.jl
-@@ -227,7 +227,7 @@ function link_image_cmd(path, out; is_sysimage::Bool = false, debug_runtime::Boo
+@@ -231,7 +231,7 @@ function link_image_cmd(path, out; is_sysimage::Bool = false, debug_runtime::Boo
          libc           = _find_loaded(r"/(?:libc|ld-musl-[^/]+)\.so\.\d+$")     # system libc
          ld_linux       = _find_loaded(r"/ld-(?:linux|musl|elf)[^/]*\.so\.\d+$") # system ld
          libc_nonshared = _find_static("libc_nonshared.a")
--        append!(LIBS,     String["-lgcc", "--as-needed", "-lgcc_s", "-latomic", "-lopenlibm", "--no-as-needed", libc])
-+        append!(LIBS,     String["-lgcc", "--as-needed", _find_loaded(r"libgcc_s\."), "-latomic", "-lopenlibm", "--no-as-needed", libc])
-         isfile(libc_nonshared) && push!(LIBS, libc_nonshared)
-         append!(LIBS,     String["--as-needed", ld_linux, "--no-as-needed"])
-         append!(crtbegin, String[_find_static("crti.o"), _find_static("crtbeginS.o")])
+-        append!(LIBS,     String["-lgcc", "--as-needed", "-lgcc_s", "-latomic", "--no-as-needed"])
++        append!(LIBS,     String["-lgcc", "--as-needed", _find_loaded(r"libgcc_s\."), "-latomic", "--no-as-needed"])
+         # musl has no separate libm: its math functions are part of libc
+         libm = _find_loaded_or_nothing(r"/libm\.so\.\d+$")               # system libm
+         libm === nothing || append!(LIBS, String["--as-needed", libm, "--no-as-needed"])
 -- 
 2.56.1
 
