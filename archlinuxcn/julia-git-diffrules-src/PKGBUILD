@@ -1,6 +1,6 @@
 pkgname=julia-git-diffrules-src
-pkgver=1.18.0
-_commit=1990a9004d40bc48c20233902914270219ba0871
+pkgver=1.18.1
+_commit=e3a66d38df84f59439c991a76e8b6171f6ae1e29
 pkgrel=1
 pkgdesc="DiffRules.jl"
 url="https://github.com/JuliaDiff/DiffRules.jl.git"
@@ -9,7 +9,7 @@ license=('MIT')
 makedepends=(git julia-pkg-scripts)
 depends=(julia-git)
 source=("git+https://github.com/JuliaDiff/DiffRules.jl.git#commit=$_commit")
-sha256sums=('d8b2fa2b28a3feddba5aec3abd01d78b163d63157c06f0bf7a862153cb31737c')
+sha256sums=('f6cf50b65804cec849cc4502cb7f26441a64c910dcfded7cb4a7aef74f7a2cd4')
 
 package() {
   cd DiffRules.jl
