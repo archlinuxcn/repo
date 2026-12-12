@@ -1,0 +1,36 @@
+pkgname=tree-sitter-ptx
+pkgver=0.1.0+0
+_commit=a993c54d2c60a943b8c6bcfe0972ea1d9633f314
+pkgrel=1
+pkgdesc="PTX (NVIDIA Parallel Thread Execution assembly) grammar for tree-sitter"
+arch=('aarch64' 'i686' 'x86_64')
+url="https://github.com/JuliaGPU/tree-sitter-ptx"
+license=('MIT')
+depends=('glibc')
+makedepends=('git' 'nodejs' 'tree-sitter-cli' 'cmake')
+provides=('libtree-sitter-ptx.so')
+# Source commit used by tree_sitter_ptx_jll (set by lilac.py from Yggdrasil)
+source=("git+https://github.com/JuliaGPU/tree-sitter-ptx.git#commit=$_commit")
+sha256sums=('SKIP')
+
+build() {
+  cd "tree-sitter-ptx"
+
+  rm -rf build
+  mkdir build
+  cd build
+  cmake .. -DCMAKE_INSTALL_PREFIX=/usr
+  make VERBOSE=1
+}
+
+package() {
+  cd "tree-sitter-ptx"
+
+  make -C build DESTDIR="$pkgdir" install
+  install -Dm644 "LICENSE" -t "$pkgdir/usr/share/licenses/tree-sitter-ptx"
+  install -Dm644 "README.md" -t "$pkgdir/usr/share/doc/tree-sitter-ptx"
+
+  # https://gitlab.archlinux.org/archlinux/packaging/packages/neovim/-/blob/390a730f1f0e85d48b3e49c69421cc7baeb3e00d/PKGBUILD#L74-76
+  install -d "$pkgdir/usr/lib/tree_sitter"
+  ln -s "/usr/lib/libtree-sitter-ptx.so" "$pkgdir/usr/lib/tree_sitter/ptx.so"
+}
