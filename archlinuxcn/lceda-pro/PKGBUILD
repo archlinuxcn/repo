@@ -26,6 +26,10 @@ sha256sums_aarch64=('6a3790ee635083e1e22bfcdb05101ad0db645b8b8d7bed787b49574fb56
 
 package() {
     install -Dm755 "$srcdir/$_pkgname.sh" "$pkgdir/usr/bin/$_pkgname"
+    
+    if [ -f "$srcdir/$_pkgname.xml" ]; then
+        install -Dm644 "$srcdir/$_pkgname.xml" "$pkgdir/usr/share/mime/packages/$_pkgname.xml"
+    fi
 
     cd "$srcdir/$_pkgname"
     if [ -f "EasyEDA-Distribution-License.txt" ]; then
@@ -46,11 +50,13 @@ package() {
     local _icon
     for _icon in 16 32 64 128 256 512; do
         if [ -f "icon/icon_${_icon}x${_icon}.png" ]; then
-            install -Dm644 "icon/icon_${_icon}x${_icon}.png"                            "$pkgdir/usr/share/icons/hicolor/${_icon}x${_icon}/apps/$_pkgname.png"
+            install -Dm644 "icon/icon_${_icon}x${_icon}.png" \
+		    "$pkgdir/usr/share/icons/hicolor/${_icon}x${_icon}/apps/$_pkgname.png"
         fi
     done
     if [ -f "icon/icon_512x512@2x.png" ]; then
-        install -Dm644 "icon/icon_512x512@2x.png"                        "$pkgdir/usr/share/icons/hicolor/1024x1024/apps/$_pkgname.png"
+        install -Dm644 "icon/icon_512x512@2x.png" \
+		"$pkgdir/usr/share/icons/hicolor/1024x1024/apps/$_pkgname.png"
     fi
 
     # desktop entry
