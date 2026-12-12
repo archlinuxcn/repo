@@ -29,6 +29,11 @@ prepare() {
   # fixes build, copied from the gdb PKGBUILD
   # hack! - libiberty configure tests for header files using "$CPP $CPPFLAGS"
   sed -i "/ac_cpp=/s/\$CPPFLAGS/\$CPPFLAGS -O2/" libiberty/configure
+
+  # Guile 3.0.12 resolves `include` relative to the file being compiled,
+  # so loading gdb.scm from source while compiling gdb/*.scm looks for
+  # gdb/gdb/init.scm. Let guild use the freshly compiled gdb.go instead.
+  sed -i 's/^\t-L \.$/\t-L . -C ./' gdb/data-directory/Makefile.in
 }
 
 build() {
