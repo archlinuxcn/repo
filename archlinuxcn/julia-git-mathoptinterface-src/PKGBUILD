@@ -1,6 +1,6 @@
 pkgname=julia-git-mathoptinterface-src
-pkgver=1.56.0
-_commit=122edff5be2c86d43881f135d6047b45df8593ea
+pkgver=1.56.1
+_commit=a793c745aaa003cef5e60c7e56f9fa9d8d6cdd71
 pkgrel=1
 pkgdesc="MathOptInterface.jl"
 url="https://github.com/jump-dev/MathOptInterface.jl.git"
@@ -9,7 +9,7 @@ license=('MIT')
 makedepends=(git julia-pkg-scripts)
 depends=(julia-git)
 source=("git+https://github.com/jump-dev/MathOptInterface.jl.git#commit=$_commit")
-sha256sums=('1bc7de73c135113490d39e13d2c571fec930c7c624d9348607a024cc2a368f20')
+sha256sums=('865a919a09b765c2868fd6eeeabcc3a2dfe201ab42ffa1983189976813c1bc3d')
 
 package() {
   cd MathOptInterface.jl
