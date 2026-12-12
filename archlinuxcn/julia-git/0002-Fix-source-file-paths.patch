@@ -1,4 +1,4 @@
-From c29961e5dcd83f686aab99ff7039968bb672569b Mon Sep 17 00:00:00 2001
+From 539aafe8ff5a35397568c5b0a834cc729667e8b7 Mon Sep 17 00:00:00 2001
 From: Yichao Yu <yyc1992@gmail.com>
 Date: Sun, 19 Jul 2020 09:40:32 -0400
 Subject: [PATCH 2/9] Fix source file paths
@@ -29,7 +29,7 @@ index f83e231f4a..818b9b12ab 100644
      ccall(:jl_clear_implicit_imports, Cvoid, (Any,), Main)
  
 diff --git a/base/sysinfo.jl b/base/sysinfo.jl
-index 8623ec78c2..37f17b8fe7 100644
+index 0b2f37051b..e235dada23 100644
 --- a/base/sysinfo.jl
 +++ b/base/sysinfo.jl
 @@ -49,7 +49,7 @@ A string containing the full path to the directory containing the `stdlib` packa
@@ -59,7 +59,7 @@ index a81908b96a..4c463db143 100644
          write(io, filename)
          write(io, UInt64(sizeof(src)))
 diff --git a/src/ast.c b/src/ast.c
-index bbad1c8359..e28830da8c 100644
+index 10b9533868..8af7a5d24c 100644
 --- a/src/ast.c
 +++ b/src/ast.c
 @@ -727,6 +727,18 @@ static value_t julia_to_scm_(fl_context_t *fl_ctx, jl_value_t *v, int check_vali

@@ -81,11 +81,12 @@
          if (ec) {
 --- a/src/qt_common/util/mod.cpp
 +++ b/src/qt_common/util/mod.cpp
-@@ -4,6 +4,7 @@
+@@ -4,7 +4,8 @@
  #include <filesystem>
  #include <system_error>
  #include <JlCompress.h>
 +#include "common/fs/fs_paths.h"
+ #include "common/fs/fs_util.h"
  #include "frontend_common/mod_manager.h"
  #include "mod.h"
  #include "qt_common/abstract/frontend.h"
@@ -93,8 +94,8 @@
              }
  
              // now make a temp directory...
--            const auto mod_dir = fs::temp_directory_path() / "eden" / "mod" / name.toStdString();
-+            const auto mod_dir = fs::temp_directory_path() / EDEN_DIR / "mod" / name.toStdString();
+-            const auto mod_dir = fs::temp_directory_path() / "eden" / "mod" / name.toStdU16String();
++            const auto mod_dir = fs::temp_directory_path() / EDEN_DIR / "mod" / name.toStdU16String();
              const auto tmp = mod_dir / to_make;
              std::error_code ec;
              fs::remove_all(mod_dir, ec);
@@ -107,31 +108,3 @@
      std::error_code ec;
      fs::remove_all(tmp, ec);
      if (!fs::create_directories(tmp, ec)) {
---- a/src/yuzu/main_window.cpp
-+++ b/src/yuzu/main_window.cpp
-@@ -416,19 +416,19 @@
-     Common::Log::SetGlobalFilter(filter);
- 
-     if (user_data_migrator.migrated) {
--        // Sort-of hack whereby we only move the old dir if it's a subfolder of the user dir
-+        // Redirect migrated paths only when they are inside the old user directory.
- 
-         using namespace Common::FS;
- 
-         static constexpr const std::array<const EdenPath, 4> paths = {
-             EdenPath::NANDDir, EdenPath::SDMCDir, EdenPath::DumpDir, EdenPath::LoadDir};
- 
-+        const std::filesystem::path old_root = user_data_migrator.selected_emu.get_user_dir();
-+        const auto new_root = GetEdenPath(EdenPath::EdenDir);
-         for (const EdenPath& path : paths) {
--            std::string str_path = Common::FS::GetEdenPathString(path);
--            if (str_path.starts_with(user_data_migrator.selected_emu.get_user_dir())) {
--                boost::replace_all(
--                    str_path, user_data_migrator.selected_emu.lower_name().toStdString(), "eden");
--                Common::FS::SetEdenPath(path, str_path);
-+            const auto relative = GetEdenPath(path).lexically_relative(old_root);
-+            if (!relative.empty() && *relative.begin() != "..") {
-+                SetEdenPath(path, new_root / relative);
-             }
-         }
-     }

@@ -1,4 +1,4 @@
-From f18e2beff4404bc0e96ded5097beae705658fe91 Mon Sep 17 00:00:00 2001
+From ad32c3899f862c60fe16126182e6c1fcdffb6f98 Mon Sep 17 00:00:00 2001
 From: Yichao Yu <yyc1992@gmail.com>
 Date: Tue, 22 Jun 2021 10:35:16 -0400
 Subject: [PATCH 3/9] Clear soname and hard code system lib path
@@ -15,7 +15,6 @@ Subject: [PATCH 3/9] Clear soname and hard code system lib path
  stdlib/MPFR_jll/src/MPFR_jll.jl               |  32 +--
  .../src/MozillaCACerts_jll.jl                 |  11 +-
  stdlib/OpenBLAS_jll/src/OpenBLAS_jll.jl       |  38 +--
- stdlib/OpenLibm_jll/src/OpenLibm_jll.jl       |  30 +--
  stdlib/OpenSSL_jll/src/OpenSSL_jll.jl         |  51 +---
  stdlib/PCRE2_jll/src/PCRE2_jll.jl             |  29 +-
  stdlib/SuiteSparse_jll/src/SuiteSparse_jll.jl | 253 ++----------------
@@ -25,10 +24,10 @@ Subject: [PATCH 3/9] Clear soname and hard code system lib path
  .../src/libblastrampoline_jll.jl              |  24 +-
  stdlib/nghttp2_jll/src/nghttp2_jll.jl         |  30 +--
  stdlib/p7zip_jll/src/p7zip_jll.jl             |  30 +--
- 21 files changed, 151 insertions(+), 912 deletions(-)
+ 20 files changed, 146 insertions(+), 887 deletions(-)
 
 diff --git a/stdlib/CompilerSupportLibraries_jll/src/CompilerSupportLibraries_jll.jl b/stdlib/CompilerSupportLibraries_jll/src/CompilerSupportLibraries_jll.jl
-index da772799e3..78e6f7e1a8 100644
+index b7ca0a2e0e..78e6f7e1a8 100644
 --- a/stdlib/CompilerSupportLibraries_jll/src/CompilerSupportLibraries_jll.jl
 +++ b/stdlib/CompilerSupportLibraries_jll/src/CompilerSupportLibraries_jll.jl
 @@ -10,134 +10,24 @@ export libgfortran, libstdcxx, libgomp, libatomic, libgcc_s
@@ -106,8 +105,8 @@ index da772799e3..78e6f7e1a8 100644
 -    else
 -        error("CompilerSupportLibraries_jll: Library 'libgfortran' is not available for $(Sys.KERNEL)")
 -    end;
--    # On aarch64 macOS, this library and libstdc++ do not link against libgcc_s
--    dependencies = @static if Sys.isapple() && Sys.ARCH === :aarch64
+-    # On macOS, this library and libstdc++ do not link against libgcc_s
+-    dependencies = @static if Sys.isapple()
 -        LazyLibrary[libquadmath]
 -    elseif @isdefined(libquadmath)
 -        LazyLibrary[libgcc_s, libquadmath]
@@ -127,7 +126,7 @@ index da772799e3..78e6f7e1a8 100644
 -    else
 -        error("CompilerSupportLibraries_jll: Library 'libstdcxx' is not available for $(Sys.KERNEL)")
 -    end;
--    dependencies = @static if Sys.isapple() && Sys.ARCH === :aarch64
+-    dependencies = @static if Sys.isapple()
 -        LazyLibrary[]
 -    else
 -        LazyLibrary[libgcc_s]
@@ -753,53 +752,6 @@ index 54591c8e17..564b63ce87 100644
  end
  
  end  # module OpenBLAS_jll
-diff --git a/stdlib/OpenLibm_jll/src/OpenLibm_jll.jl b/stdlib/OpenLibm_jll/src/OpenLibm_jll.jl
-index b24389af1b..d86c553ce4 100644
---- a/stdlib/OpenLibm_jll/src/OpenLibm_jll.jl
-+++ b/stdlib/OpenLibm_jll/src/OpenLibm_jll.jl
-@@ -12,25 +12,12 @@ export libopenlibm
- # These get calculated in __init__()
- const PATH = Ref("")
- const PATH_list = String[]
--const LIBPATH = Ref("")
--const LIBPATH_list = String[]
--artifact_dir::String = ""
-+const LIBPATH = Ref("/usr/lib")
-+const LIBPATH_list = String["/usr/lib"]
-+artifact_dir::String = "/usr"
- 
--libopenlibm_path::String = ""
--const libopenlibm = LazyLibrary(
--    if Sys.iswindows()
--        BundledLazyLibraryPath("libopenlibm.dll")
--    elseif Sys.isapple()
--        BundledLazyLibraryPath("libopenlibm.4.dylib")
--    else
--        BundledLazyLibraryPath("libopenlibm.so.4")
--    end,
--    dependencies = if Sys.iswindows()
--        LazyLibrary[libgcc_s]
--    else
--        LazyLibrary[]
--    end
--)
-+const libopenlibm_path = "/usr/lib/libopenlibm.so"
-+const libopenlibm = LazyLibrary(libopenlibm_path)
- 
- function eager_mode()
-     dlopen(libopenlibm)
-@@ -43,11 +30,4 @@ is_available() = true
- # JLLWrappers path compatibility accessor
- get_libopenlibm_path() = libopenlibm_path
- 
--function __init__()
--    global libopenlibm_path = string(libopenlibm.path)
--    global artifact_dir = dirname(Sys.BINDIR)
--    LIBPATH[] = dirname(libopenlibm_path)
--    push!(LIBPATH_list, LIBPATH[])
--end
--
- end  # module OpenLibm_jll
 diff --git a/stdlib/OpenSSL_jll/src/OpenSSL_jll.jl b/stdlib/OpenSSL_jll/src/OpenSSL_jll.jl
 index 3cce4dc638..8f5b36ac62 100644
 --- a/stdlib/OpenSSL_jll/src/OpenSSL_jll.jl

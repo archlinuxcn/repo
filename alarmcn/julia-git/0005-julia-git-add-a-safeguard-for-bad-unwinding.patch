@@ -1,4 +1,4 @@
-From d000cee2ed6917a4895d1e028a712950c27c1e7e Mon Sep 17 00:00:00 2001
+From 51a7aa303f1043b2094112bf45f4765b42863b5c Mon Sep 17 00:00:00 2001
 From: Yichao Yu <yyc1992@gmail.com>
 Date: Tue, 3 Oct 2023 19:00:59 -0400
 Subject: [PATCH 5/9] [julia-git] add a safeguard for bad unwinding
@@ -8,7 +8,7 @@ Subject: [PATCH 5/9] [julia-git] add a safeguard for bad unwinding
  1 file changed, 2 insertions(+)
 
 diff --git a/src/stackwalk.c b/src/stackwalk.c
-index ef307ac0fa..ba56001fbb 100644
+index 2bdd2d2cbd..1f5676c63c 100644
 --- a/src/stackwalk.c
 +++ b/src/stackwalk.c
 @@ -340,6 +340,8 @@ JL_DLLEXPORT jl_value_t *jl_backtrace_from_here(int returnsp, int skip)

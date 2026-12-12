@@ -1,4 +1,4 @@
-From 639dc9418dce859d458c02b7150fd98cf64e511b Mon Sep 17 00:00:00 2001
+From 7c94801376dcd2d75b760ed3adb1754f4f2cc0f6 Mon Sep 17 00:00:00 2001
 From: Yichao Yu <yyc1992@gmail.com>
 Date: Wed, 30 Aug 2023 09:28:03 -0400
 Subject: [PATCH 4/9] Support loading extensions from STDLIB
@@ -8,10 +8,10 @@ Subject: [PATCH 4/9] Support loading extensions from STDLIB
  1 file changed, 51 insertions(+)
 
 diff --git a/base/loading.jl b/base/loading.jl
-index 2d459eceea..20990b785a 100644
+index 797de0a887..dd461cc529 100644
 --- a/base/loading.jl
 +++ b/base/loading.jl
-@@ -1346,6 +1346,34 @@ end
+@@ -1425,6 +1425,34 @@ end
  
  # look for an entry-point for `pkg` and return its path if UUID matches
  function implicit_manifest_uuid_load_spec(dir::String, pkg::PkgId)::Union{Nothing, PkgLoadSpec}
@@ -46,7 +46,7 @@ index 2d459eceea..20990b785a 100644
      path, project_file = entry_point_and_project_file(dir, pkg.name)
      if project_file === nothing
          pkg.uuid === nothing || return nothing
-@@ -1776,6 +1804,26 @@ const EXT_PRIMED = Dict{PkgId,Vector{PkgId}}() # Extension -> Parent + Triggers
+@@ -1855,6 +1883,26 @@ const EXT_PRIMED = Dict{PkgId,Vector{PkgId}}() # Extension -> Parent + Triggers
  const EXT_DORMITORY = Dict{PkgId,Vector{ExtensionId}}() # Trigger -> Extensions that can be triggered by it
  const EXT_DORMITORY_FAILED = ExtensionId[]
  
@@ -73,7 +73,7 @@ index 2d459eceea..20990b785a 100644
  function insert_extension_triggers(pkg::PkgId)
      pkg.uuid === nothing && return
      table = preresolved_table()
-@@ -1789,6 +1837,9 @@ function insert_extension_triggers(pkg::PkgId)
+@@ -1868,6 +1916,9 @@ function insert_extension_triggers(pkg::PkgId)
      path_env_loc = locate_package_env(pkg)
      path_env_loc === nothing && return
      _, env_loc = path_env_loc
