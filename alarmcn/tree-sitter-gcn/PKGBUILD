@@ -1,7 +1,7 @@
 pkgname=tree-sitter-gcn
 pkgver=0.1.0+0
 _commit=4ce48aad94400ac1fba191170445abfaa477d69a
-pkgrel=1
+pkgrel=2
 pkgdesc="AMD GCN/RDNA (AMDGPU) assembly grammar for tree-sitter"
 arch=('aarch64' 'i686' 'x86_64')
 url="https://github.com/JuliaGPU/tree-sitter-gcn"
@@ -11,7 +11,7 @@ makedepends=('git' 'nodejs' 'tree-sitter-cli' 'cmake')
 provides=('libtree-sitter-gcn.so')
 # Source commit used by tree_sitter_gcn_jll (set by lilac.py from Yggdrasil)
 source=("git+https://github.com/JuliaGPU/tree-sitter-gcn.git#commit=$_commit")
-sha256sums=('SKIP')
+sha256sums=('065bec0221713084944a91f88fd9cbe7ff26176a681cbd1f6c430a440f296d2f')
 
 build() {
   cd "tree-sitter-gcn"
