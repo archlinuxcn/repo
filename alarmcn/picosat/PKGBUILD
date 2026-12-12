@@ -1,0 +1,35 @@
+# Maintainer: Yichao Yu <yyc1992@gmail.com>
+
+pkgname=picosat
+pkgver=965
+pkgrel=1
+pkgdesc="PicoSAT SAT solver library"
+arch=(aarch64 x86_64)
+url="https://fmv.jku.at/picosat/"
+license=('MIT')
+depends=(glibc)
+source=("https://fmv.jku.at/picosat/picosat-${pkgver}.tar.gz")
+sha256sums=('15169b4f28ba8f628f353f6f75a100845cdef4a2244f101a02b6e5a26e46a754')
+
+build() {
+  cd picosat-$pkgver
+
+  # configure.sh/mkconfig.sh overwrite CFLAGS and break on commas in them,
+  # so generate config.h and compile directly.
+  # TRACE enables the proof trace/core API, matching libpicosat_jll.
+  printf '%s\n' \
+         "#define PICOSAT_CC \"${CC:-cc}\"" \
+         "#define PICOSAT_CFLAGS \"-DNDEBUG -DTRACE\"" \
+         "#define PICOSAT_VERSION \"${pkgver}\"" > config.h
+  ${CC:-cc} $CPPFLAGS $CFLAGS -DNDEBUG -DTRACE -fPIC -c picosat.c version.c
+  ${CC:-cc} $CFLAGS $LDFLAGS -shared -Wl,-soname,libpicosat.so \
+            -o libpicosat.so picosat.o version.o
+}
+
+package() {
+  cd picosat-$pkgver
+
+  install -Dm755 libpicosat.so "$pkgdir/usr/lib/libpicosat.so"
+  install -Dm644 picosat.h "$pkgdir/usr/include/picosat.h"
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}
