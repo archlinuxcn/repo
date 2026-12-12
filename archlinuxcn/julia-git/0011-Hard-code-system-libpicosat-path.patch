@@ -1,0 +1,58 @@
+From dce94e7ea4047d646eefdf33086288f11fcf9f46 Mon Sep 17 00:00:00 2001
+From: Yichao Yu <yyc1992@gmail.com>
+Date: Sat, 12 Dec 2026 01:21:46 -0500
+Subject: [PATCH 11/11] Hard code system libpicosat path
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ stdlib/libpicosat_jll/src/libpicosat_jll.jl | 27 +++++----------------
+ 1 file changed, 6 insertions(+), 21 deletions(-)
+
+diff --git a/stdlib/libpicosat_jll/src/libpicosat_jll.jl b/stdlib/libpicosat_jll/src/libpicosat_jll.jl
+index b1ad217074..64d0612dd3 100644
+--- a/stdlib/libpicosat_jll/src/libpicosat_jll.jl
++++ b/stdlib/libpicosat_jll/src/libpicosat_jll.jl
+@@ -15,20 +15,12 @@ export libpicosat
+ # These get calculated in __init__()
+ const PATH = Ref("")
+ const PATH_list = String[]
+-const LIBPATH = Ref("")
+-const LIBPATH_list = String[]
+-artifact_dir::String = ""
+-
+-libpicosat_path::String = ""
+-const libpicosat = LazyLibrary(
+-    if Sys.iswindows()
+-        BundledLazyLibraryPath("libpicosat.dll")
+-    elseif Sys.isapple()
+-        BundledLazyLibraryPath("libpicosat.dylib")
+-    else
+-        BundledLazyLibraryPath("libpicosat.so")
+-    end
+-)
++const LIBPATH = Ref("/usr/lib")
++const LIBPATH_list = String["/usr/lib"]
++artifact_dir::String = "/usr"
++
++const libpicosat_path = "/usr/lib/libpicosat.so"
++const libpicosat = LazyLibrary(libpicosat_path)
+ 
+ function eager_mode()
+     dlopen(libpicosat)
+@@ -38,13 +30,6 @@ is_available() = true
+ # JLLWrappers path compatibility accessor
+ get_libpicosat_path() = libpicosat_path
+ 
+-function __init__()
+-    global libpicosat_path = string(libpicosat.path)
+-    global artifact_dir = dirname(Sys.BINDIR)
+-    LIBPATH[] = dirname(libpicosat_path)
+-    push!(LIBPATH_list, LIBPATH[])
+-end
+-
+ if Base.generating_output()
+     precompile(eager_mode, ())
+     precompile(is_available, ())
+-- 
+2.56.1
+
