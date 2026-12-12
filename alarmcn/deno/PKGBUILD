@@ -2,9 +2,9 @@
 # Contributor: Metal A-wing <1 at 233 dot email>
 
 pkgname=deno
-pkgver=2.9.7
+pkgver=2.9.9
 pkgrel=2
-_rusty_v8_ver=150.4.0
+_rusty_v8_ver=158.0.0
 pkgdesc="A secure runtime for JavaScript and TypeScript"
 arch=(aarch64 x86_64)
 url="https://deno.com"
@@ -13,12 +13,10 @@ depends=('dbus' 'lcms2' 'libffi' 'libgcc' 'sqlite' 'wayland' 'zlib' 'zstd')
 makedepends=('git' 'python' 'rust' 'rust-bindgen' 'nodejs' 'gn' 'ninja' 'clang' 'lld' 'cmake' 'protobuf')
 source=("git+https://github.com/denoland/deno.git#tag=v$pkgver"
         "git+https://github.com/denoland/rusty_v8.git#tag=v$_rusty_v8_ver"
-        "compiler-rt-adjust-paths.patch"
-        "deno-2.9.6-rust-system.patch")
-sha512sums=('ef295c7d65c21aeccc8527fdbf3d0d0d2fcdcc833dd548f353ea6658214c17674ece711c4410c27aa1d85f851ffbe63c81056e9d388f866cacd9718f7031f6ff'
-            'ae0d6d585cf7ba0172930d09e3d7a2d4bb5d748409e86b44dfa5a12741a51aab138ab12ca8327ac6a36506b9caf6a20fed20f0efd5b7fdf145bd8fdca20f5ed0'
-            '8a782d68a6140f739f00d3eb341d742584ee0be80e85e89bc1540a21d15ad8b75274672ebd02e1e4fd1925ed9ca68b05142388e795dff81b0a864d38f5514253'
-            '658e32634fc7463f79099d19e2e54ef59318811209d1e5f7adf5caae9b57ad06dfe9bbe41d272c47d92cd0ad1c746cc0e04775c495c8e120cbd62c88239d1945')
+        "compiler-rt-adjust-paths.patch")
+sha512sums=('cb34eef58988eb4f425554cb603653e0fd269bd0b282a47194aa2b26a9efd7e9aadc1f04cf027aa938ec58eb03f3f28458244258c19ee810daa287bfab7af76c'
+            '170f03283c1a6c01b0d543fd37618394ddaf05433ab3f38641d147e4a3db461b479bc7b8d47750181571f6e2b7f29c1e456861682cda3453562e592592fd3800'
+            '8a782d68a6140f739f00d3eb341d742584ee0be80e85e89bc1540a21d15ad8b75274672ebd02e1e4fd1925ed9ca68b05142388e795dff81b0a864d38f5514253')
 
 prepare() {
   cd rusty_v8
@@ -27,7 +25,6 @@ prepare() {
 
   # Use system-provided Rust toolchain for V8 build
   sed -i '/download_rust_toolchain();/d' build.rs
-  patch -Np1 -i ../deno-2.9.6-rust-system.patch
 
   # https://github.com/denoland/rusty_v8/issues/1587
   patch -Np1 -i ../compiler-rt-adjust-paths.patch
@@ -59,8 +56,13 @@ build() {
     'rust_sysroot_absolute="/usr"'
     'rust_bindgen_root="/usr"'
     "rustc_version=\"$_rustc_version\""
+    # Arch's libstd needs these backtrace archives when Clang links mksnapshot.
+    # https://github.com/obentoo/bentoo/pull/89
+    'added_rust_stdlib_libs=["addr2line", "adler2", "gimli", "miniz_oxide"]'
     'use_sysroot=false'
     'use_system_libffi=true'
+    'v8_metagen_libclang_so="/usr/lib/libclang.so"'
+    "v8_metagen_libclang_bindings_dir=\"$(python -c 'import site; print(site.getsitepackages()[0])')\""
   )
 
   export CC=clang CXX=clang++ AR=/usr/bin/ar NM=nm
