@@ -2,8 +2,8 @@
 # Contributor: Michael Schubert <mschu.dev at gmail>
 
 pkgname=symengine-notcmalloc
-pkgver=0.15.0
-pkgrel=3
+pkgver=0.16.0
+pkgrel=1
 pkgdesc='Fast symbolic manipulation library, written in C++'
 url='http://sympy.org/'
 arch=(aarch64 x86_64)
@@ -31,7 +31,7 @@ makedepends=(
 source=(
   git+https://github.com/symengine/symengine#tag=v$pkgver
 )
-sha256sums=('e66a3ba7a1e3955cd6c3a4303bfc40f80818536f96b16690df20b8f7481ff40c')
+sha256sums=('007fd2ba2195d8b138b224789fbf00468e31cf5f8edbb2b90f85ae1454816601')
 
 build() {
   cmake -B build -S symengine \
