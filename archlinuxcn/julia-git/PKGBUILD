@@ -42,7 +42,7 @@ _soname_deps=(libcurl.so libgit2.so libssh2.so libcrypto.so libssl.so)
 depends_libs=(arpack fftw gmp libunwind mpfr pcre2 suitesparse
               openspecfun libutf8proc libblastrampoline
               openssl zlib 7zip libnghttp2 ca-certificates-utils lld
-              blas-openblas mimalloc lmdb picosat)
+              blas-openblas lmdb picosat)
 case "$CARCH" in
   x86_64)
     depends_libs=("${depends_libs[@]}" openblas64-git blas64-openblas)
@@ -57,7 +57,7 @@ case "$CARCH" in
     depends_libs=("${depends_libs[@]}" openblas-git)
     ;;
 esac
-makedepends=("${depends_libs[@]}" llvm-julia-git gcc-fortran git patchelf python proot
+makedepends=("${depends_libs[@]}" llvm-julia-git gcc-fortran git patchelf python proot cmake
              "${_soname_deps[@]}" julia-git-common-scripts tar)
 # Both debug and strip cause pacman to edit the ELF files and breaking them
 # for loading.
@@ -149,7 +149,6 @@ julia_opts=(prefix=/usr sysconfdir=/etc
             USE_SYSTEM_P7ZIP=1
             USE_SYSTEM_LLD=1
             USE_SYSTEM_LMDB=1
-            USE_SYSTEM_MIMALLOC=1
             USE_SYSTEM_LIBPICOSAT=1
             USE_INTEL_JITEVENTS=0
             USE_LLVM_SHLIB=1
