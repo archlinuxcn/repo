@@ -1,0 +1,91 @@
+From ad7126aa76d02f0c103e9b2c8789704b9b522e47 Mon Sep 17 00:00:00 2001
+From: Yichao Yu <yyc1992@gmail.com>
+Date: Sat, 12 Dec 2026 01:16:38 -0500
+Subject: [PATCH 10/10] Add USE_SYSTEM_MIMALLOC option
+
+Link libjulia-internal against the system mimalloc instead of building
+the static library in deps.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ Make.inc      | 7 ++++++-
+ deps/Makefile | 2 ++
+ src/Makefile  | 6 ++++--
+ 3 files changed, 12 insertions(+), 3 deletions(-)
+
+diff --git a/Make.inc b/Make.inc
+index f959c428d5..e98e656aa4 100644
+--- a/Make.inc
++++ b/Make.inc
+@@ -91,6 +91,7 @@ USE_SYSTEM_LMDB:=0
+ USE_SYSTEM_P7ZIP:=0
+ USE_SYSTEM_LLD:=0
+ USE_SYSTEM_LIBPICOSAT:=0
++USE_SYSTEM_MIMALLOC:=0
+ 
+ # Link libjulia-internal with static libgcc and libstdc++
+ USE_RT_STATIC_LIBGCC:=1
+@@ -1458,7 +1459,11 @@ override WITH_MIMALLOC := 0
+ endif
+ 
+ ifeq ($(WITH_MIMALLOC), 1)
+-  MIMALLOC := $(build_libdir)/libmimalloc.a
++  ifeq ($(USE_SYSTEM_MIMALLOC), 1)
++    MIMALLOC := -lmimalloc
++  else
++    MIMALLOC := $(build_libdir)/libmimalloc.a
++  endif
+   JCFLAGS += -DMIMALLOC_ENABLED
+   JCXXFLAGS += -DMIMALLOC_ENABLED
+ else
+diff --git a/deps/Makefile b/deps/Makefile
+index ab2a6dd23d..71d85c92c7 100644
+--- a/deps/Makefile
++++ b/deps/Makefile
+@@ -189,8 +189,10 @@ DEP_LIBS += terminfo
+ endif
+ 
+ ifeq ($(WITH_MIMALLOC), 1)
++ifeq ($(USE_SYSTEM_MIMALLOC), 0)
+ DEP_LIBS += mimalloc
+ endif
++endif
+ 
+ # Only compile standalone LAPACK if we are not using OpenBLAS.
+ # OpenBLAS otherwise compiles LAPACK as part of its build.
+diff --git a/src/Makefile b/src/Makefile
+index d712d00eda..789f3fe4f5 100644
+--- a/src/Makefile
++++ b/src/Makefile
+@@ -618,7 +618,7 @@ $(BUILDDIR)/julia.expmap: $(SRCDIR)/julia.expmap.in $(JULIAHOME)/VERSION $(LLVM_
+ 		        -e "s/@LLVM_SHLIB_SYMBOL_VERSION@/$(LLVM_SHLIB_SYMBOL_VERSION)/"; \
+ 	mv $$TMPFILE $@
+ 
+-$(build_shlibdir)/libjulia-internal.$(JL_MAJOR_MINOR_SHLIB_EXT): $(BUILDDIR)/julia.expmap $(OBJS) $(BUILDDIR)/flisp/libflisp.a $(BUILDDIR)/support/libsupport.a $(LIBUV) $(MIMALLOC) $(LIBTARGET_PARSING)
++$(build_shlibdir)/libjulia-internal.$(JL_MAJOR_MINOR_SHLIB_EXT): $(BUILDDIR)/julia.expmap $(OBJS) $(BUILDDIR)/flisp/libflisp.a $(BUILDDIR)/support/libsupport.a $(LIBUV) $(filter %.a,$(MIMALLOC)) $(LIBTARGET_PARSING)
+ 	@$(call PRINT_LINK, $(call link-dll,$@, \
+ 		$(call IMPLIB_FLAGS,$@) $(JLDFLAGS) $(BOLT_LDFLAGS), \
+ 		$(WIN_LD_DLL_CRT_START) $(OBJS) $(JLIBLDFLAGS) $(RT_RELEASE_LIBS) $(WIN_LD_CRT_END), \
+@@ -627,7 +627,7 @@ $(build_shlibdir)/libjulia-internal.$(JL_MAJOR_MINOR_SHLIB_EXT): $(BUILDDIR)/jul
+ 	@$(INSTALL_NAME_CMD)libjulia-internal.$(SHLIB_EXT) $@
+ 	$(call dsymutil,$@)
+ 
+-$(build_shlibdir)/libjulia-internal-debug.$(JL_MAJOR_MINOR_SHLIB_EXT): $(BUILDDIR)/julia.expmap $(DOBJS) $(BUILDDIR)/flisp/libflisp-debug.a $(BUILDDIR)/support/libsupport-debug.a $(LIBUV) $(MIMALLOC) $(LIBTARGET_PARSING)
++$(build_shlibdir)/libjulia-internal-debug.$(JL_MAJOR_MINOR_SHLIB_EXT): $(BUILDDIR)/julia.expmap $(DOBJS) $(BUILDDIR)/flisp/libflisp-debug.a $(BUILDDIR)/support/libsupport-debug.a $(LIBUV) $(filter %.a,$(MIMALLOC)) $(LIBTARGET_PARSING)
+ 	@$(call PRINT_LINK, $(call link-dll,$@, \
+ 		$(call IMPLIB_FLAGS,$@) $(JLDFLAGS), \
+ 		$(WIN_LD_DLL_CRT_START) $(DOBJS) $(JLIBLDFLAGS) $(RT_DEBUG_LIBS) $(WIN_LD_CRT_END), \
+@@ -813,8 +813,10 @@ $(build_shlibdir)/lib%Plugin.$(SHLIB_EXT): $(SRCDIR)/clangsa/%.cpp $(SRCDIR)/cla
+ #   make -C src install-analysis-deps
+ ANALYSIS_DEPS := llvm clang llvm-tools libuv utf8proc zstd cpufeatures lmdb
+ ifeq ($(WITH_MIMALLOC),1)
++ifneq ($(USE_SYSTEM_MIMALLOC),1)
+ ANALYSIS_DEPS += mimalloc
+ endif
++endif
+ ifeq ($(OS),Darwin)
+ ANALYSIS_DEPS += llvmunwind
+ else ifeq ($(OS),OpenBSD)
+-- 
+2.56.1
+

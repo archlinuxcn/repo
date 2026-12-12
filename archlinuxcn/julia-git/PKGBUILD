@@ -38,11 +38,11 @@ pkgdesc="Julia is a high-level, high-performance, dynamic programming language."
 arch=('i686' 'x86_64' 'armv7h' 'aarch64')
 url="http://julialang.org"
 license=('GPL')
-_soname_deps=(libcurl.so libgit2.so libopenlibm.so libssh2.so libcrypto.so libssl.so)
+_soname_deps=(libcurl.so libgit2.so libssh2.so libcrypto.so libssl.so)
 depends_libs=(arpack fftw gmp libunwind mpfr pcre2 suitesparse
               openspecfun libutf8proc libblastrampoline
               openssl zlib 7zip libnghttp2 ca-certificates-utils lld
-              blas-openblas)
+              blas-openblas mimalloc)
 case "$CARCH" in
   x86_64)
     depends_libs=("${depends_libs[@]}" openblas64-git blas64-openblas)
@@ -72,6 +72,7 @@ _patches=(
   0007-julia-git-Better-support-for-loading-packages-from-s.patch
   0008-Reduce-likelyhood-of-symbol-conflict.patch
   0009-Fix-gcc_s-search.patch
+  0010-Add-USE_SYSTEM_MIMALLOC-option.patch
 )
 source=('git+https://github.com/JuliaLang/julia'
         "${_patches[@]}"
@@ -82,15 +83,16 @@ source=('git+https://github.com/JuliaLang/julia'
         0002-Hard-code-7z-and-zstd-path.diff
         download_curl.diff)
 sha512sums=('SKIP'
-            'b34eb46c82dd6e3e7c1c873d6d8eb0982fd28de58b150f8331d49a657a5eafed557ff13d40472dec92e2bad9ec8df3441823a08b994bef7eaeb965e82e93d724'
-            'c9c5cb2c840386052ec50f6341f3828501798217695f4929ae0ed82fe342b1d39f2621a32159d5cf8cb7ec796906aa17988acd2c0bce45fcb073ec3dc8572fa4'
-            '9e9c43ece0e3483154a13d5efb117d2cc144ca899efc0e08e7baf699a236c98d9dbe9674c583433c57ec0509d12c0efa736a54f154e15b6e916a9c5d58dca753'
-            'd908007280f17c95523f31010e1193850538e80d31cdedbf8d8931b7acc48ce7dd9cb8f495e5afa3d183a2afc1cd2d25f729c934e516e1d055ff6b70d883d6ad'
-            '39cd7d4a0289129ce61a4cbbf8cfd8e8fa4d99c8b190ca0676fb7da181349d9514959f2afaad8c7cfd636e81afa6aa8bf9ebabec93ac77aa62da3491dcd49018'
-            '67ff14cb82cd37c35c0865a935fea547d264ade51d0f56bdfcc5a77c89dde99dceeb6d8b77ad91308fb246d21ff0afacce050ddbdd60c4c2429558cd69307ce6'
-            '15be5f92ccff0623d36d3792ffb561cce569ab6fb86e71bba5022b459d4f0609febfab9088cccf22b8c93282fad68925432b328087a1da788c44fb6ffbd17195'
-            'ab1d79fa3fd126002c2a562664819c926d8ac448ae4e8c0e2b28cf60c4ec010ce26f6b7fc428afc5de6301a98942152aba2bbcdc37274e45b3f44aac1480faa3'
-            '5fd848e6f904fe2ee3b02d686223636d724f93c980276ea3abd3bdab75168603229e1f3247ffac446b28d77c31bdaa7616a84fbed3a4ea203e112a063a8f111d'
+            'a6210a3412abceef18a65d245a0beea2196ba4f47cf75cf41053a002ffafc9aa3a7d5ad3c093e5041d9c44f7dbde5b78ecfff732c875deab3dfc722cd3e304dc'
+            '1a09a718264c756127b386cc96a319c0d5c21e701dd4c1fb47b5e6969d9844b391db598ae96491670d0f6def941885c19450315ea620d42cb3e0ed2aaf416de7'
+            '77acf7fa650ddfbcc1336214805d84eca6a32b09e3f848b00ed84814a615bf2ab73273c07e9a52b2039b7a59698015a1575d18d0966e504ae59ee3e183b95209'
+            'f3bc931ce45d838cccb12f18ced4a97a6394fb9dfa4b860bd1d87e969ef3432b35ba352ca48e0262f36c197fd0b0248384bd600f048052500f9cfcb123d5b586'
+            'ba706ade5981db02218e9d31e5d2dba5d446038c9382eb50b351464c81515ad5e4972946902ae90a2bd4da89e867e455de269b8b9ab1340b86660f85505e29c5'
+            '209516b71c647306fb75265317482fb3154f557e8633aefdfe5d01758c6e9844348bf98f86e56e7548ccdc06210307d22f53e6876f056d39ef97d74e8608397d'
+            '9f76c1b47c25c97788d592731d6709f16e36865496dc2f45a5d1f3fcb14dfecce7ff056632f791e7de8ada3f714f1d585e887b354b8ef5484af5936b1d0e2ba4'
+            'b288ea96ddb688bcb74c92813e90e309b733edcba1a60d9036c967aa00bcfb07152eb9e14367047aeff21d0d1a48741bf9b4afda04edd6424da1d2612b3abf1a'
+            '3a51b8b64b8f07c72d1ff9c31c4aee900df3bd749647fa4000f2077ec650dcddb014e1c1e78cf1cffa8671299edcd5b6d8ba3df6058fcd6422a905ce0dd41ace'
+            '127ac632604fb4271eb92017d0315db27ded0cf4ddb41d0cbf478ad4195bee2a62a6a3efa1d411a3e7803a307dc8014cab315186c1ec12bb43060802889c9022'
             '997f22456f175c6cc03b2dd407b7584df514bc4c91602ef011b93d8b558f7c587b4e216535e573f6063f3a606f88c48dee3041a5122a7dbf0bee6d1bc8df15b4'
             'a668a9bd01cec8f53f457d9124107a230260c79fd57cbce4c4bf80e3451758d8e67263faa3f9d8b3da0c10bffbe29e4032106881ebe682c7f66414d8989638be'
             'c2da7461c53e56293d35581cb4aa2500ef9a98e52a354bfa9271f44bd768ed77c5b362e304e0ab467fb286d2198f3e28cf91089e8773ebcfc85e294223a12f0e'
@@ -125,7 +127,6 @@ julia_opts=(prefix=/usr sysconfdir=/etc
             USE_SYSTEM_LLVM=1
             USE_SYSTEM_LIBUNWIND=1
             USE_SYSTEM_PCRE=1
-            USE_SYSTEM_OPENLIBM=1
             USE_SYSTEM_BLAS=1
             USE_SYSTEM_LAPACK=1
             USE_SYSTEM_GMP=1
@@ -144,6 +145,7 @@ julia_opts=(prefix=/usr sysconfdir=/etc
             USE_SYSTEM_P7ZIP=1
             USE_SYSTEM_LLD=1
             USE_SYSTEM_LMDB=1
+            USE_SYSTEM_MIMALLOC=1
             USE_INTEL_JITEVENTS=0
             USE_LLVM_SHLIB=1
             USE_BINARYBUILDER=0
