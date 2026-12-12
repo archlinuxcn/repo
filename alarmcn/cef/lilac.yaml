@@ -1,0 +1,16 @@
+maintainers:
+  - github: yuyichao
+
+time_limit_hours: 10
+
+allowed_workers:
+  - yyc
+
+update_on:
+  # Note that we need to get the official package and not the archlinux arm package
+  # (which doesn't exist yet) in this case.
+  - source: alpm
+    dbpath: /home/lilydjwg/.lilac/pacmandb-x86_64
+    alpm: cef
+  - source: manual
+    manual: 0
