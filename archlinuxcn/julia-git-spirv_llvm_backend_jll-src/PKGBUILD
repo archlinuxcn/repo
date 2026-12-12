@@ -11,7 +11,7 @@ depends=(julia-git) # Provided by llvm-julia-git package
 source=("git+https://github.com/JuliaBinaryWrappers/SPIRV_LLVM_Backend_jll.jl.git#commit=$_commit"
         jll.toml)
 sha256sums=('1346ddbefd7fb8ffaf56db90044e20dabc9c4ab26e08385c1a465ef51747920c'
-            'a77d4e73db64e193cd5b09864754efd9ac329e92cf27f750216cacc3cf86fe6a')
+            '6d49ad2857793d91d92965ebcda09864529fa038b9603aadcfc4a78d94e9e762')
 
 build() {
   cd SPIRV_LLVM_Backend_jll.jl

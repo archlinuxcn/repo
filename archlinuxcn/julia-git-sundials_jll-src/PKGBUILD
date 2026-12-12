@@ -12,7 +12,7 @@ depends=(julia-git sundials-lapack)
 source=("git+https://github.com/JuliaBinaryWrappers/Sundials_jll.jl.git#commit=$_commit"
         jll.toml)
 sha256sums=('b9e19e4afe7311e89f0e334b0f024527d9332c5190ac6a9d9eb5de33e7ac5bd1'
-            '2f5381484c380a7e63be0c421608d99425b5e8afda22c8e342d287a833dfb5e6')
+            'ad555269e5a8316b139ce0eb3a8f751990c4e69162d0fbe718cc857ecab44e55')
 
 build() {
   cd Sundials_jll.jl
