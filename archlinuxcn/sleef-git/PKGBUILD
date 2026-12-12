@@ -8,7 +8,7 @@ pkgdesc='SIMD Library for Evaluating Elementary Functions, vectorized libm and D
 arch=('aarch64' 'i686' 'x86_64')
 url="https://sleef.org"
 license=('BSL-1.0')
-depends=(libtlfloat.so tlfloat-git)
+depends=(libtlfloat.so tlfloat-git libgomp)
 makedepends=(cmake git tlfloat-git)
 provides=(libsleef.so)
 conflicts=("sleef")
@@ -40,6 +40,8 @@ build() {
     -DCMAKE_INSTALL_PREFIX=/usr \
     -DSLEEF_BUILD_TESTS=Off \
     -DSLEEF_BUILD_QUAD=On \
+    -DSLEEF_BUILD_DFT=On \
+    -DSLEEF_ENFORCE_DFT=On \
     -DBUILD_SHARED_LIBS=On
   make
 }
