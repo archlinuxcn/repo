@@ -6,9 +6,8 @@ pkgdesc="tree_sitter_julia_jll.jl"
 url="https://github.com/JuliaBinaryWrappers/tree_sitter_julia_jll.jl.git"
 arch=('any')
 license=('MIT')
-# TODO: Add dependency on the libraries
 makedepends=(git julia-pkg-scripts)
-depends=(julia-git)
+depends=(julia-git tree-sitter-julia)
 source=("git+https://github.com/JuliaBinaryWrappers/tree_sitter_julia_jll.jl.git#commit=$_commit"
         jll.toml)
 sha256sums=('c9766e412b0d40c2cdc326e127e32cb356c3eaa5f9d6a0446cc7e7cf021a401d'
