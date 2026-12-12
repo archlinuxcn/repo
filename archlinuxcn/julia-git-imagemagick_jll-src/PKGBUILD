@@ -1,6 +1,6 @@
 pkgname=julia-git-imagemagick_jll-src
-pkgver=7.1.2038+0
-_commit=23f409709caee86535f5358d82afd7676eece220
+pkgver=7.1.2039+0
+_commit=d808acb8aec5235543bc25be2e5c0694ae93c567
 pkgrel=1
 pkgdesc="ImageMagick_jll.jl"
 url="https://github.com/JuliaBinaryWrappers/ImageMagick_jll.jl.git"
@@ -10,7 +10,7 @@ makedepends=(git julia-pkg-scripts)
 depends=(julia-git imagemagick)
 source=("git+https://github.com/JuliaBinaryWrappers/ImageMagick_jll.jl.git#commit=$_commit"
         jll.toml)
-sha256sums=('73f8b777bdda1e60efee8670dde741cd366c264c2c264cb63e8d110a0ab4ac94'
+sha256sums=('3615f2cd470763bf19f687f46b137ae3fb68da8a235dfa80aec1e5375ec54243'
             '4beeeb02d3df64b3c2e46e4d812df78a2831d188173170a56b699a1a81eca0a7')
 
 build() {
