@@ -1,6 +1,6 @@
 pkgname=julia-git-lerc_jll-src
-pkgver=4.3.0+0
-_commit=b5f1c3168534b27c88b7be2c88dc5b722f532b74
+pkgver=4.3.1
+_commit=882f0939bd17f6ca60af941b3d30a7878d9b7b65
 pkgrel=1
 pkgdesc="LERC_jll.jl"
 url="https://github.com/JuliaBinaryWrappers/LERC_jll.jl.git"
@@ -10,7 +10,7 @@ makedepends=(git julia-pkg-scripts)
 depends=(julia-git lerc)
 source=("git+https://github.com/JuliaBinaryWrappers/LERC_jll.jl.git#commit=$_commit"
         jll.toml)
-sha256sums=('9ddda197dd52c0bd1b4e14520405200464982b787a3b237a9b3c6d863aea50bf'
+sha256sums=('ad434776ddc6a6317cf2dacc887cd5a79a259acb736304cca54584f03628f59e'
             '06fe3efff7186add1b80b381b894e25ac1621b9234a4ba30540443c7c1901b09')
 
 build() {
