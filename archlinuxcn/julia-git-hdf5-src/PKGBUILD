@@ -5,8 +5,8 @@ _subpkgs=(H5Zbitshuffle
           H5Zlz4
           H5Zzstd)
 pkgname=(julia-git-hdf5-src)
-pkgver=0.17.4
-_commit=bb25838e9b1c5baa6e3b0b0d8558ac7ca1bfa29e
+pkgver=0.17.5
+_commit=4c4592a397a4e4f6045a56003ca4d038c8eb3a78
 pkgrel=1
 pkgdesc="HDF5.jl"
 url="https://github.com/JuliaIO/HDF5.jl.git"
@@ -15,7 +15,7 @@ license=('MIT')
 makedepends=(git julia-pkg-scripts)
 depends=(julia-git)
 source=("git+https://github.com/JuliaIO/HDF5.jl.git#commit=$_commit")
-sha256sums=('35df3545fb909b7ead2d2a4dddf02caf990fb1fcf980705f074f5c64463361ee')
+sha256sums=('c3421eb89765204787d163654de1263ec17d6d729b14dc28b2599cd0695fadd7')
 
 package_julia-git-hdf5-src() {
   cd HDF5.jl
