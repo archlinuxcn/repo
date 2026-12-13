@@ -1,6 +1,6 @@
 pkgname=julia-git-yaoplots-src
-pkgver=0.9.6
-_commit=1cc85a40c940a1bd36dd68dd7d1fef8cfd8ea193
+pkgver=0.9.7
+_commit=554df3328b1c49f27acfcb35dc011999606333c7
 pkgrel=1
 pkgdesc="YaoPlots.jl"
 url="https://github.com/QuantumBFS/Yao.jl.git"
@@ -9,7 +9,7 @@ license=('MIT')
 makedepends=(git julia-pkg-scripts)
 depends=(julia-git)
 source=("git+https://github.com/QuantumBFS/Yao.jl.git#commit=$_commit")
-sha256sums=('d2fe538df0d5338680f95b330a5d3df0c5f0cd4530f05dbcb5dade52702b0240')
+sha256sums=('d990d0156cbe46d2b16179bb2efd14c38df7791510cd75bcf2b2b5cfaf1c79dd')
 
 package() {
   cd Yao.jl/lib/YaoPlots
