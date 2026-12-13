@@ -1,7 +1,7 @@
 pkgname=julia-git-gpucompiler-src
-pkgver=1.23.0
-_commit=3c19d2fb778bb5b9e58570cc73622c2c8fb2a536
-pkgrel=2
+pkgver=2.29.0
+_commit=f2225773bc39cc3f62e7e6c5b1cc605109928b06
+pkgrel=1
 pkgdesc="GPUCompiler.jl"
 url="https://github.com/JuliaGPU/GPUCompiler.jl.git"
 arch=('any')
@@ -9,7 +9,7 @@ license=('MIT')
 makedepends=(git julia-pkg-scripts)
 depends=(julia-git)
 source=("git+https://github.com/JuliaGPU/GPUCompiler.jl.git#commit=$_commit")
-sha256sums=('669815046b7c745c0db4621b4cd215d32e680423d9fddfde3e3c5cbcff07eac0')
+sha256sums=('7c19dc4c26180fbc67f8af2d45bb7da598809bd1f623f5cda156bec3f818de55')
 
 prepare() {
   cd GPUCompiler.jl
