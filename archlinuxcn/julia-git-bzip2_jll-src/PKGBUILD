@@ -1,7 +1,7 @@
 pkgname=julia-git-bzip2_jll-src
-pkgver=1.0.9+0
-_commit=1c7ea49c936e3c9a32ceb4466b06a245ee4c9e7f
-pkgrel=2
+pkgver=1.0.10
+_commit=bf60ecaf60d3ad1d80925b9a11c781b51528b0ec
+pkgrel=1
 pkgdesc="Bzip2_jll.jl"
 url="https://github.com/JuliaBinaryWrappers/Bzip2_jll.jl.git"
 arch=('any')
@@ -10,7 +10,7 @@ makedepends=(git julia-pkg-scripts)
 depends=(julia-git bzip2)
 source=("git+https://github.com/JuliaBinaryWrappers/Bzip2_jll.jl.git#commit=$_commit"
         jll.toml)
-sha256sums=('dde0e3a286fa12aec57c9ea0c26cd3f27055b4d84eee32356df3860107695b5a'
+sha256sums=('b9977a8e3de95885e5598c362d5ee98bcf988f01ccb401032ace29a650afe3ce'
             '121100faf7eb962f3633d012c503f000b9b3c8db26a8778ddda1a0cdbdf2153f')
 
 build() {
