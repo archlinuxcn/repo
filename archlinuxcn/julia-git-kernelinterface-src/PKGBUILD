@@ -12,7 +12,7 @@ source=("git+https://github.com/JuliaGPU/KernelAbstractions.jl.git#commit=$_comm
 sha256sums=('SKIP')
 
 package() {
-  cd KernelInterface.jl
+  cd KernelAbstractions.jl/lib/KernelInterface
 
   JULIA_INSTALL_SRCPKG=1 . /usr/lib/julia/julia-install-pkg.sh KernelInterface "${pkgdir}" "${pkgname}" julia-git
 }

@@ -12,7 +12,7 @@ source=("git+https://github.com/JuliaIO/HDF5.jl.git#commit=$_commit")
 sha256sums=('SKIP')
 
 package() {
-  cd HDF5DocURLs.jl
+  cd HDF5.jl/HDF5DocURLs
 
   JULIA_INSTALL_SRCPKG=1 . /usr/lib/julia/julia-install-pkg.sh HDF5DocURLs "${pkgdir}" "${pkgname}" julia-git
 }

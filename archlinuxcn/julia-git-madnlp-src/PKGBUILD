@@ -3,16 +3,16 @@ pkgver=0.11.0
 _commit=439af6c9d7b17bf1c2e3ec7aa688cf94502586c9
 pkgrel=1
 pkgdesc="MadNLP.jl"
-url="https://github.com/MadNLP/MadNLP.jl.git"
+url="https://github.com/madsuite-org/MadNLP.jl.git"
 arch=('any')
 license=('MIT')
 makedepends=(git julia-pkg-scripts)
 depends=(julia-git)
-source=("git+https://github.com/MadNLP/MadNLP.jl.git#commit=$_commit")
+source=("git+https://github.com/madsuite-org/MadNLP.jl.git#commit=$_commit")
 sha256sums=('e207b774ff06ea35ce63dc4f9be10f6858116db4f58d3179df421008bfb7b308')
 
 package() {
-  cd MadNLP.jl
+  cd MadNLP.jl/MadNLP
 
   JULIA_INSTALL_SRCPKG=1 . /usr/lib/julia/julia-install-pkg.sh MadNLP "${pkgdir}" "${pkgname}" julia-git
 }

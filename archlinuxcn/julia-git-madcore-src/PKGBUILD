@@ -12,7 +12,7 @@ source=("git+https://github.com/madsuite-org/MadNLP.jl.git#commit=$_commit")
 sha256sums=('SKIP')
 
 package() {
-  cd MadCore.jl
+  cd MadNLP.jl/MadCore
 
   JULIA_INSTALL_SRCPKG=1 . /usr/lib/julia/julia-install-pkg.sh MadCore "${pkgdir}" "${pkgname}" julia-git
 }
