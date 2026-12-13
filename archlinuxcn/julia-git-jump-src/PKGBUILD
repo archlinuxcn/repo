@@ -1,6 +1,6 @@
 pkgname=julia-git-jump-src
-pkgver=1.32.1
-_commit=35669eb339a93a7a5b8b7687bc635c2b6ef35252
+pkgver=1.33.0
+_commit=454c8402bc32eb59c2f75f8fb9531e4b98d91562
 pkgrel=1
 pkgdesc="JuMP.jl"
 url="https://github.com/jump-dev/JuMP.jl.git"
@@ -9,7 +9,7 @@ license=('MIT')
 makedepends=(git julia-pkg-scripts)
 depends=(julia-git)
 source=("git+https://github.com/jump-dev/JuMP.jl.git#commit=$_commit")
-sha256sums=('2f0f396b091e77b80ceb835f9138d1cb49a92d7f4ed10e15b3aa695129c6bcae')
+sha256sums=('f54bad765b6ce828bc8f379f1c829ef44fdafbaf2eedbb33c6bfb35246ceec23')
 
 package() {
   cd JuMP.jl
