@@ -1,6 +1,6 @@
 pkgname=julia-git-atomix-src
-pkgver=1.2.1
-_commit=7e8ae6c763758fbc77693063ae53d4c2737a99b8
+pkgver=1.7.0
+_commit=3102d9b1dbcee8423c201f294f3ef0c62ee8bdbe
 pkgrel=1
 pkgdesc="Atomix.jl"
 url="https://github.com/JuliaConcurrent/Atomix.jl.git"
@@ -9,7 +9,7 @@ license=('MIT')
 makedepends=(git julia-pkg-scripts)
 depends=(julia-git)
 source=("git+https://github.com/JuliaConcurrent/Atomix.jl.git#commit=$_commit")
-sha256sums=('e5c26285b0d8806559b0cede326bb61b972ac74955e1e8f4b21725482dab95bc')
+sha256sums=('2aedce6203a715a256109e57006b4a1b4090fdf8fb6f9c20de9da86ddf0234c9')
 
 package() {
   cd Atomix.jl
