@@ -3,8 +3,8 @@
 
 pkgname=(llvm-julia-git llvm-libs-julia-git)
 pkgver=23.1.7
-pkgrel=1
-_archcn_rel=1
+pkgrel=2
+_archcn_rel=2
 _versioned_llvm=
 arch=(i686 x86_64 armv7h aarch64)
 url="https://llvm.org/"
@@ -17,7 +17,7 @@ makedepends=('cmake' 'ninja' 'zlib' 'zstd' 'libffi' 'libedit' 'ncurses'
 options=('staticlibs' '!strip' '!lto')
 source=(https://github.com/yuyichao/llvm-project/archive/refs/tags/archcn-$pkgver-$_archcn_rel.tar.gz)
 repodir=llvm-project-archcn-$pkgver-$_archcn_rel
-sha256sums=('266feb29700cc8225924a73674c184a96dba24e99cdea2fe87c6fba7fff7f9b1')
+sha256sums=('30ee900351f0a912fb5c7ded3ef4e1b386a33d789496421cb9e2dd6b3f8f95e3')
 
 if [[ -z $_versioned_llvm ]]; then
   _llvm_prefix=/usr
