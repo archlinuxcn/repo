@@ -1,6 +1,6 @@
 pkgname=mpif
 pkgver=1.0.1
-pkgrel=1
+pkgrel=2
 pkgdesc="MPI Fortran bindings on top of the MPI standard ABI"
 arch=(aarch64 x86_64)
 url="https://github.com/eschnett/mpif"
@@ -10,7 +10,7 @@ depends=(glibc libgfortran gcc-fortran mpich)
 makedepends=(git cmake)
 source=("git+https://github.com/eschnett/mpif.git#tag=v${pkgver}"
         "git+https://github.com/mpi-forum/mpi-abi-stubs.git")
-sha256sums=('SKIP'
+sha256sums=('8213637ecd6debccad657a5eed6ccd5ab75118e51f65694a63da9466619db991'
             'SKIP')
 
 _mpi_prefix=/opt/mpich
