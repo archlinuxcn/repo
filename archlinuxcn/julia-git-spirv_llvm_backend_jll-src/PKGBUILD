@@ -1,6 +1,6 @@
 pkgname=julia-git-spirv_llvm_backend_jll-src
-pkgver=22.1.8+1
-_commit=5aa4e2e658a1e3d37460d443a4fc7fb13d9a559c
+pkgver=23.1.4+7
+_commit=0877dee5854a11931fd55a1d0a2a5d9ad22da8e4
 pkgrel=1
 pkgdesc="SPIRV_LLVM_Backend_jll.jl"
 url="https://github.com/JuliaBinaryWrappers/SPIRV_LLVM_Backend_jll.jl.git"
@@ -10,7 +10,7 @@ makedepends=(git julia-pkg-scripts)
 depends=(julia-git libspirv-julia)
 source=("git+https://github.com/JuliaBinaryWrappers/SPIRV_LLVM_Backend_jll.jl.git#commit=$_commit"
         jll.toml)
-sha256sums=('1346ddbefd7fb8ffaf56db90044e20dabc9c4ab26e08385c1a465ef51747920c'
+sha256sums=('90bbd0f78f6fd6f6e169301115ccea6b3fc8a415988f1be97ba6c7aab02b0cf8'
             '3e4b7670d63dbb136ceb6bbb57bff6aea4908042701d28ac49c7393794cf9d89')
 
 build() {
