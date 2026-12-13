@@ -1,7 +1,7 @@
 pkgname=libhsl-dummy
 pkgver=4.0.8+0
 _commit=3241c8afe76b0809a2c56476328d61a47330df76
-pkgrel=1
+pkgrel=2
 pkgdesc="Dummy libHSL (libhsl, libhsl_subset) as used by HSL_jll"
 arch=('aarch64' 'x86_64')
 url="https://github.com/ralna/libHSL"
@@ -12,7 +12,7 @@ provides=('libhsl' 'libhsl.so' 'libhsl_subset.so' 'libhsl_subset_64.so')
 conflicts=('libhsl')
 # Source commit used by HSL_jll (set by lilac.py from Yggdrasil)
 source=("git+https://github.com/ralna/libHSL.git#commit=$_commit")
-sha256sums=('SKIP')
+sha256sums=('7e28ddaaf51cae1c24908def9dee96f7bc28a9ec5b5cc353df8737ef69f117e0')
 
 build() {
   cd libHSL
