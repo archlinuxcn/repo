@@ -1,6 +1,6 @@
 pkgname=julia-git-forwarddiff-src
-pkgver=1.5.0
-_commit=730e156e0c01a10adc03e046fb2bab4940dc4f8d
+pkgver=1.5.1
+_commit=a1c3deab302c9759eb2942a9b931b57366f7a1b8
 pkgrel=1
 pkgdesc="ForwardDiff.jl"
 url="https://github.com/JuliaDiff/ForwardDiff.jl.git"
@@ -9,7 +9,7 @@ license=('MIT')
 makedepends=(git julia-pkg-scripts)
 depends=(julia-git)
 source=("git+https://github.com/JuliaDiff/ForwardDiff.jl.git#commit=$_commit")
-sha256sums=('56c86275d3632ebc67a865ea32d6248542c91ce6c070e7e90638338e41782c5e')
+sha256sums=('ecbd8f50fd226e807152f8f29750e62ba00c9018afbe5ede215ba362c2c08d0d')
 
 package() {
   cd ForwardDiff.jl
