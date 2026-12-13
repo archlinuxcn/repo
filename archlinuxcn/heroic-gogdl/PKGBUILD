@@ -3,7 +3,7 @@
 
 pkgname=heroic-gogdl
 pkgver=1.4.1
-pkgrel=1
+pkgrel=2
 pkgdesc='GOG Downloading module for Heroic Games Launcher'
 arch=('x86_64')
 url='https://github.com/Heroic-Games-Launcher/heroic-gogdl'
@@ -27,10 +27,8 @@ source=(
     "${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz"
     '0001-Link-against-system-xdelta3.patch'
 )
-sha256sums=(
-    '860f21edc9e6debfeb49d6075bdfbf7f1fb7407d73b1cedc6b55be058a81a351'
-    '6d2b46eb63f5d12e8fc78c29476a495e8e1bdf3f6789c1fa95f0034f5437e90a'
-)
+sha256sums=('860f21edc9e6debfeb49d6075bdfbf7f1fb7407d73b1cedc6b55be058a81a351'
+            '6d2b46eb63f5d12e8fc78c29476a495e8e1bdf3f6789c1fa95f0034f5437e90a')
 
 prepare() {
     cd "${pkgname}-${pkgver}"
