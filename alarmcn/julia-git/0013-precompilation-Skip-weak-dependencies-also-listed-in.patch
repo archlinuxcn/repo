@@ -1,0 +1,35 @@
+From 8f444847d2a667f650267f927bbea54ebed609b0 Mon Sep 17 00:00:00 2001
+From: Yichao Yu <yyc1992@gmail.com>
+Date: Sun, 13 Dec 2026 11:25:31 -0500
+Subject: [PATCH 13/13] precompilation: Skip weak dependencies also listed in
+ `[deps]` of stdlibs
+
+Some packages list a dependency under both `[deps]` and `[weakdeps]` for
+compatibility with Julia versions without weak dependencies. Such a dependency is
+weak and may not be installed, but `fixup_stdlib_deps!` added it as a hard
+dependency of a package loaded from `Sys.STDLIB`. When it is not installed, building
+the dependency graph throws a `KeyError` and aborts the whole precompilation.
+
+Assisted-by: Claude Code (Opus 5.5)
+---
+ base/precompilation.jl | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/base/precompilation.jl b/base/precompilation.jl
+index 8e0a310302..feb6581ff1 100644
+--- a/base/precompilation.jl
++++ b/base/precompilation.jl
+@@ -896,6 +896,10 @@ function fixup_stdlib_deps!(deps::Dict{UUID, Vector{UUID}}, weakdeps::Dict{UUID,
+         project_extensions = get(Dict{String, Any}, project_d, "extensions")::Dict{String, Any}
+         pkg_deps = get!(Vector{UUID}, deps, uuid)
+         for (dep_name, _dep_uuid) in project_deps
++            # A package can list a dependency under both `[deps]` and `[weakdeps]`
++            # (for compatibility with Julia versions without weak dependencies).
++            # It is a weak dependency then and may not be installed.
++            haskey(project_weakdeps, dep_name) && continue
+             dep_uuid = UUID(_dep_uuid::String)
+             dep_uuid in pkg_deps && continue
+             push!(pkg_deps, dep_uuid)
+-- 
+2.56.1
+
