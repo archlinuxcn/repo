@@ -1,7 +1,7 @@
 pkgname=julia-git-libfdk_aac_jll-src
-pkgver=2.0.4+0
-_commit=c7ee326f56b00556f07d2ab173e95799ea64beaa
-pkgrel=2
+pkgver=3.0.0+0
+_commit=05fbb3995b8996e35626596483673e95b38f4498
+pkgrel=1
 pkgdesc="libfdk_aac_jll.jl"
 url="https://github.com/JuliaBinaryWrappers/libfdk_aac_jll.jl.git"
 arch=('any')
@@ -10,7 +10,7 @@ makedepends=(git julia-pkg-scripts)
 depends=(julia-git libfdk-aac)
 source=("git+https://github.com/JuliaBinaryWrappers/libfdk_aac_jll.jl.git#commit=$_commit"
         jll.toml)
-sha256sums=('2d5e23aa8089f962d4b80b303898e31743ebb3cbfbac5d60f9aec6b0e36d50bf'
+sha256sums=('41d7dff6724766275f8a11abd028a8547cc2dc0dc47786ddcc7f18b6802ba55c'
             '5c4b8f684ef6ddb731801a1290a61e81a14bcd2641141e63fda03d55c8a667b4')
 
 build() {
