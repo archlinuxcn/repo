@@ -1,6 +1,6 @@
 pkgname=julia-git-gr_jll-src
-pkgver=0.73.28+0
-_commit=32ea2d747facb8a89fee7fb9a4e96f70ab0fa75f
+pkgver=0.73.30+0
+_commit=71cd1ce69b14a4cc7fe264c1c36b25387dfbb1a9
 pkgrel=1
 pkgdesc="GR_jll.jl"
 url="https://github.com/JuliaBinaryWrappers/GR_jll.jl.git"
@@ -10,7 +10,7 @@ makedepends=(git julia-pkg-scripts)
 depends=(julia-git gr-framework)
 source=("git+https://github.com/JuliaBinaryWrappers/GR_jll.jl.git#commit=$_commit"
         jll.toml)
-sha256sums=('f2c714e3f07d336f97ced3cee62bd5750635f7e67d2320c3bed2a1855850a47d'
+sha256sums=('8d4112bbefefab8742b765b7dfdf2d67bd874341ba865671347f1c11406ea45b'
             '9dba19d68c090a9b25c1ed5af55ad805e73b1f305ec37b42abc0c35bdec461d6')
 
 build() {
