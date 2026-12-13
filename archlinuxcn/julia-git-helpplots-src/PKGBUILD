@@ -1,7 +1,7 @@
 pkgname=julia-git-helpplots-src
 pkgver=1.1.1
 _commit=4824c6bfa939f6c2dc8ae3169a6df99a87134c27
-pkgrel=1
+pkgrel=2
 pkgdesc="HelpPlots.jl"
 url="https://github.com/ProjectTorreyPines/HelpPlots.jl.git"
 arch=('any')
@@ -9,7 +9,7 @@ license=('MIT')
 makedepends=(git julia-pkg-scripts)
 depends=(julia-git)
 source=("git+https://github.com/ProjectTorreyPines/HelpPlots.jl.git#commit=$_commit")
-sha256sums=('SKIP')
+sha256sums=('62ed164d80e066dcb3bcddebdea19bf37aa6b872811448638adbb2e0396d63ff')
 
 package() {
   cd HelpPlots.jl
