@@ -1,6 +1,6 @@
 pkgname=julia-git-mumps_seq_jll-src
-pkgver=500.900.100+0
-_commit=8c416e5f9ac03a58187d451509f7b3d147d4bf0a
+pkgver=500.900.200+0
+_commit=8706ac07fa3d6883b75d3146231abe3889d56523
 pkgrel=1
 pkgdesc="MUMPS_seq_jll.jl"
 url="https://github.com/JuliaBinaryWrappers/MUMPS_seq_jll.jl.git"
@@ -10,7 +10,7 @@ makedepends=(git julia-pkg-scripts)
 depends=(julia-git mumps-seq)
 source=("git+https://github.com/JuliaBinaryWrappers/MUMPS_seq_jll.jl.git#commit=$_commit"
         jll.toml)
-sha256sums=('84d03d1e2f6d7695c1711f9ce832344119d2c2fcdcdb30f13b5be3668399f703'
+sha256sums=('e3a7f31c446eba9729903e48048feca6aa821a39ecc90e9a372c51125643ac30'
             'b71e388b1841d377c371c54fbf1cfc2ad7a8327f8dffbc9eb2ae7f8b220ce471')
 
 build() {
