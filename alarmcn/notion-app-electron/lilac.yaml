@@ -21,4 +21,4 @@ update_on:
       grep -aoE 'Notion-(arm64-)?[0-9.]+[0-9]\.flatpak' | grep -oE '[0-9]+(\.[0-9]+)+'; };
       a=$(v aarch64) && b=$(v x86_64) && [ -n "$a" ] && [ "$a" = "$b" ] && echo "$a"
   - source: manual
-    manual: 2
+    manual: 3
