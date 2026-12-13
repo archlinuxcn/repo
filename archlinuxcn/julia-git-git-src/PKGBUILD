@@ -1,7 +1,7 @@
 pkgname=julia-git-git-src
-pkgver=1.5.0
-_commit=eb038049fdc4fc7da8410d3e8d5af5bfbe235248
-pkgrel=3
+pkgver=1.6.0
+_commit=96362c49a5ae21e3a8b178ed3ebd9e771f36e125
+pkgrel=1
 pkgdesc="Git.jl"
 url="https://github.com/JuliaVersionControl/Git.jl.git"
 arch=('any')
@@ -10,7 +10,7 @@ makedepends=(git julia-pkg-scripts)
 depends=(julia-git)
 source=("git+https://github.com/JuliaVersionControl/Git.jl.git#commit=$_commit"
         0001-Hardcode-git-path.patch)
-sha256sums=('deeb5be2952a0dfc5fcf792b3167e5e1ccc4ff6ec2acd82759cadcd757d99688'
+sha256sums=('15e0c5e9f218aea61ca7a27cd6acc33b9ce6db930515e303d5a9ca1b8df8815a'
             '0dda4bb1315b6435463fe86aaec865c1a94865ba8e49501c11a5ba4a9a7bd11f')
 
 prepare() {
