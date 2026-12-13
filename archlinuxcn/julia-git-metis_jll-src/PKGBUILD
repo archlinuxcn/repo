@@ -1,6 +1,6 @@
 pkgname=julia-git-metis_jll-src
-pkgver=5.1.4+0
-_commit=454911f24ef1832ccb07d0c6f481c2e12382be7f
+pkgver=5.1.4+1
+_commit=ff40fee97a5f9dde63795a8a8b6da8618799ee6a
 pkgrel=1
 pkgdesc="METIS_jll.jl"
 url="https://github.com/JuliaBinaryWrappers/METIS_jll.jl.git"
@@ -10,7 +10,7 @@ makedepends=(git julia-pkg-scripts)
 depends=(julia-git)
 source=("git+https://github.com/JuliaBinaryWrappers/METIS_jll.jl.git#commit=$_commit"
         jll.toml)
-sha256sums=('586514e5d730fa0982a9bab82d6fdf000d0746a3e8956be263d10a508ebca510'
+sha256sums=('838f94a28ce7ab52c71e4dd79b03c3573954a892b81cdf3a6cd869fe922ebf64'
             'eef4595fe9a68459b0ab7cec086725071fcaf3fb4c9c902e451e040114e0c08d')
 
 build() {
