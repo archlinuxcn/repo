@@ -1,7 +1,7 @@
 pkgname=julia-git-sundials_jll-src
 epoch=1
-pkgver=7.5.1+0
-_commit=ea92e34148997e76238be943eb68ede5e103c21b
+pkgver=7.9.0+0
+_commit=71418a9cccc9cd928998a44492747b063eefdc79
 pkgrel=1
 pkgdesc="Sundials_jll.jl"
 url="https://github.com/JuliaBinaryWrappers/Sundials_jll.jl.git"
@@ -11,7 +11,7 @@ makedepends=(git julia-pkg-scripts)
 depends=(julia-git sundials-lapack)
 source=("git+https://github.com/JuliaBinaryWrappers/Sundials_jll.jl.git#commit=$_commit"
         jll.toml)
-sha256sums=('b9e19e4afe7311e89f0e334b0f024527d9332c5190ac6a9d9eb5de33e7ac5bd1'
+sha256sums=('eb733c93a450b74a6f649345bb11013709f3960b66a811cfc5e544f4ccf08c3a'
             'ad555269e5a8316b139ce0eb3a8f751990c4e69162d0fbe718cc857ecab44e55')
 
 build() {
