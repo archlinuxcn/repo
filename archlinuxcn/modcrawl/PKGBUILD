@@ -1,6 +1,6 @@
 # Maintainer: Jax Young <jaxvanyang@gmail.com>
 pkgname=modcrawl
-pkgver=0.15.0
+pkgver=1.0.0
 pkgrel=1
 pkgdesc="Detect, inspect, and analyze Minecraft mods and plugins from JARs"
 arch=('x86_64')
@@ -10,7 +10,7 @@ depends=(libgcc glibc)
 makedepends=(cargo zstd)
 options=(!lto)
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('f746cf2130635e8c0f248a7719b33ab83cf03eb515d9f18a6ba40338c4504a9d')
+sha256sums=('ae2cdd47f93d531439f00de428b63a8d12097ec48ba740a6e4c727a61d9339bc')
 
 prepare() {
 	cd "$pkgname-$pkgver"
