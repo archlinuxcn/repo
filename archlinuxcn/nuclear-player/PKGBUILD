@@ -4,8 +4,8 @@
 
 pkgname=nuclear-player
 _appid=com.nuclearplayer.Nuclear
-pkgver=1.58.0
-pkgrel=2
+pkgver=1.59.0
+pkgrel=1
 pkgdesc='Streaming music player that finds free music for you'
 arch=('x86_64')
 url='https://nuclearplayer.com/'
@@ -42,7 +42,7 @@ options=('!lto')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/nukeop/nuclear/archive/refs/tags/player@${pkgver}.tar.gz"
         '0001-Prefer-system-yt-dlp-binary-when-available-in-PATH.patch'
         '0002-Set-Wayland-app-ID-and-audio-stream-icon-on-Linux.patch')
-sha256sums=('c2ee8bcd7cd43c62e28974e25afc93e2dfd299b20563d05ef6f4379786d22f47'
+sha256sums=('37ad6c4fb877b32dd041d84ca5d224e4cc3294bc80f6dd063d772aab7ab91e97'
             'd82ef1242c6e2ed9bb20c1bcae3f9df8a66f61dc56f3ff7c5c4e87bb6a646f16'
             'dd2afb15c734de893a315b170097bf11d8471d17e7a28c36cf1aac4412197782')
 
