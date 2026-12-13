@@ -7,11 +7,11 @@ url="https://github.com/JuliaBinaryWrappers/SPIRV_LLVM_Backend_jll.jl.git"
 arch=('any')
 license=('MIT')
 makedepends=(git julia-pkg-scripts)
-depends=(julia-git) # Provided by llvm-julia-git package
+depends=(julia-git libspirv-julia)
 source=("git+https://github.com/JuliaBinaryWrappers/SPIRV_LLVM_Backend_jll.jl.git#commit=$_commit"
         jll.toml)
 sha256sums=('1346ddbefd7fb8ffaf56db90044e20dabc9c4ab26e08385c1a465ef51747920c'
-            '6d49ad2857793d91d92965ebcda09864529fa038b9603aadcfc4a78d94e9e762')
+            '3e4b7670d63dbb136ceb6bbb57bff6aea4908042701d28ac49c7393794cf9d89')
 
 build() {
   cd SPIRV_LLVM_Backend_jll.jl

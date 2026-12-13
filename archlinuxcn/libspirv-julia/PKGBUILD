@@ -1,0 +1,102 @@
+# libspirv from SPIRV_LLVM_Backend_jll: a small C API over LLVM's SPIR-V back-end,
+# used by GPUCompiler.jl/OpenCL.jl. Upstream (Yggdrasil S/SPIRV_LLVM_Backend) links
+# a private, symbol-hidden static LLVM; here it is linked dynamically to the LLVM
+# Julia uses (llvm-libs-julia-git). The SPIR-V back-end fixes Yggdrasil carries,
+# and the export of the back-end functions libspirv needs, are in the archcn LLVM
+# branch. libspirv uses the back-end's private headers (C++ ABI of SPIRVSubtarget
+# and friends), so it is rebuilt with every llvm-julia-git build and depends on
+# the exact LLVM it was built against.
+# The _ygg_commit and _llvm_tag values are updated by lilac.py.
+pkgname=libspirv-julia
+pkgver=23.1.4+7
+pkgrel=1
+_ygg_commit=270bf3fe55dca4e1b129b5e15c7660aea5866689
+_llvm_tag=23.1.7-2
+pkgdesc="C API for the LLVM SPIR-V back-end from SPIRV_LLVM_Backend_jll, built against Julia's LLVM"
+arch=(aarch64 x86_64)
+url="https://github.com/JuliaPackaging/Yggdrasil/tree/master/S/SPIRV_LLVM_Backend"
+license=('Apache-2.0 WITH LLVM-exception' 'MIT')
+makedepends=(llvm-julia-git)
+_ygg_url=https://raw.githubusercontent.com/JuliaPackaging/Yggdrasil/$_ygg_commit/S/SPIRV_LLVM_Backend/bundled
+source=("llvm-project-archcn-$_llvm_tag.tar.gz::https://github.com/yuyichao/llvm-project/archive/refs/tags/archcn-$_llvm_tag.tar.gz"
+        "libspirv-$_ygg_commit.cpp::$_ygg_url/libspirv.cpp"
+        "libspirv-$_ygg_commit.h::$_ygg_url/libspirv.h")
+# Only the SPIR-V back-end headers and table definitions are needed
+noextract=("llvm-project-archcn-$_llvm_tag.tar.gz")
+sha256sums=('30ee900351f0a912fb5c7ded3ef4e1b386a33d789496421cb9e2dd6b3f8f95e3'
+            'abf46cdffcf39cd679873b40840cd3672493b9bdeb7e5935ea6e903a32af5d7f'
+            'e7624734f433c5ac81cc72523c70fe903b35a7706557007b21cb511a5836fb64')
+
+_llvmdir=llvm-project-archcn-$_llvm_tag
+
+prepare() {
+  # The back-end headers must match the installed LLVM
+  local _installed=$(pacman -Q llvm-libs-julia-git | cut -d' ' -f2)
+  if [[ ${_installed%-*} != ${_llvm_tag%-*} ]]; then
+    echo "llvm-libs-julia-git $_installed does not match LLVM source $_llvm_tag" >&2
+    return 1
+  fi
+
+  rm -rf "$_llvmdir"
+  bsdtar -xf "llvm-project-archcn-$_llvm_tag.tar.gz" \
+         "$_llvmdir/LICENSE.TXT" "$_llvmdir/llvm/lib/Target/SPIRV"
+
+  mkdir -p libspirv
+  cp "libspirv-$_ygg_commit.cpp" libspirv/libspirv.cpp
+  cp "libspirv-$_ygg_commit.h" libspirv/libspirv.h
+}
+
+build() {
+  local _spirvdir="$srcdir/$_llvmdir/llvm/lib/Target/SPIRV"
+
+  cd libspirv
+
+  # Generate the tables included by the back-end headers
+  mkdir -p gen
+  local _gen
+  for _gen in Tables:searchable-tables RegisterInfo:register-info \
+                     InstrInfo:instr-info SubtargetInfo:subtarget \
+                     RegisterBank:register-bank; do
+    llvm-tblgen -gen-${_gen#*:} -I "$_spirvdir" -I /usr/include \
+                "$_spirvdir/SPIRV.td" -o "gen/SPIRVGen${_gen%%:*}.inc"
+  done
+
+  # The functions declared in the header are exactly what gets exported
+  local _api=$(sed -n 's/.*\b\(SPIRV[A-Za-z0-9]*\)(.*/\1/p' libspirv.h | sort -u)
+  echo "{ global: $(printf '%s; ' ${_api}) local: *; };" > libspirv.map
+
+  # LLVM is built with RTTI but without exceptions. libspirv turns fatal errors
+  # into C++ exceptions thrown through LLVM frames, as upstream does.
+  ${CXX:-c++} ${CPPFLAGS} ${CXXFLAGS} -std=c++17 -fPIC -fexceptions \
+              -fvisibility=hidden -fvisibility-inlines-hidden \
+              -D_GNU_SOURCE -D__STDC_CONSTANT_MACROS -D__STDC_FORMAT_MACROS \
+              -D__STDC_LIMIT_MACROS \
+              -I "$_spirvdir" -I gen \
+              -shared -o libspirv.so libspirv.cpp \
+              ${LDFLAGS} -Wl,-soname,libspirv.so -Wl,--version-script=libspirv.map \
+              -Wl,-Bsymbolic -Wl,-z,defs -lLLVM
+}
+
+check() {
+  cd libspirv
+
+  local _api=$(sed -n 's/.*\b\(SPIRV[A-Za-z0-9]*\)(.*/\1/p' libspirv.h | sort -u)
+  local _exported=$(nm -D --defined-only libspirv.so | awk '{print $3}' | sort -u)
+  if [[ "$_api" != "$_exported" ]]; then
+    echo "Exported symbols do not match the API:" >&2
+    diff <(echo "$_api") <(echo "$_exported") >&2
+    return 1
+  fi
+}
+
+package() {
+  # Private C++ ABI of the SPIR-V back-end, see above
+  depends=("llvm-libs-julia-git=$(pacman -Q llvm-libs-julia-git | cut -d' ' -f2)"
+           gcc-libs glibc)
+
+  cd libspirv
+
+  install -Dm755 libspirv.so -t "$pkgdir/usr/lib/julia"
+  install -Dm644 libspirv.h -t "$pkgdir/usr/include/libspirv-julia"
+  install -Dm644 "$srcdir/$_llvmdir/LICENSE.TXT" -t "$pkgdir/usr/share/licenses/$pkgname"
+}
