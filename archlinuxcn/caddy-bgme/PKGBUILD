@@ -46,11 +46,6 @@ pkgver() {
 }
 
 prepare() {
-  # Fix build failed on caddy v2.11.7
-  pushd forwardproxy
-  git revert -n e747854e78743dba85c039b38ed185fb11d93667
-  popd
-
   mkdir ${_pkgname}
   cd ${_pkgname}
   cp ../main.go .
