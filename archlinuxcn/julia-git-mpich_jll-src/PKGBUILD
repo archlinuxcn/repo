@@ -1,6 +1,6 @@
 pkgname=julia-git-mpich_jll-src
-pkgver=4.3.2+0
-_commit=a5ee98be46a505db1d2047a0e656e8a9934958e8
+pkgver=5.0.3+0
+_commit=ab3f7e1a7893ed0a2e2530f7a8ad2495fc7cf5c8
 pkgrel=1
 pkgdesc="MPICH_jll.jl"
 url="https://github.com/JuliaBinaryWrappers/MPICH_jll.jl.git"
@@ -10,7 +10,7 @@ makedepends=(git julia-pkg-scripts)
 depends=(julia-git mpich)
 source=("git+https://github.com/JuliaBinaryWrappers/MPICH_jll.jl.git#commit=$_commit"
         jll.toml)
-sha256sums=('18f46885cac06e0a78a30b1eb5aec2a0ffa01985706f72a11a9b33737a9c4d7b'
+sha256sums=('46e6b809ca46da6cbc8b2b896cdb019601c7de81eeb6437aed3f38a5dd08e30c'
             '8599c2836892967f70e7b4f07b8da4cb294808c11e83e1ef41573ad68c51eebf')
 
 build() {
