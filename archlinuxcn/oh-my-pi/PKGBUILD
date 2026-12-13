@@ -135,17 +135,16 @@ _build_native() {
     # 19.4.x loader still probes the -modern/-baseline names first, then falls
     # back to the unsuffixed pi_natives.linux-x64.node next to the executable.
     #
-    # The patched opus copy lives outside the workspace, so rustc records its
-    # absolute `$srcdir` path in panic locations; strip that prefix. Cargo
-    # splits RUSTFLAGS on whitespace, so pass the flags 0x1f-separated.
-    #
     # Upstream's .cargo/config.toml sets `trim-paths` on the dev and release
-    # profiles (since 19.3.0). Their nightly Cargo accepts it as stable; stable
-    # Cargo rejects the whole config unless -Ztrim-paths opts in, which
-    # RUSTC_BOOTSTRAP=1 permits (as it does rustc's -Ztune-cpu).
+    # profiles (since 19.3.0), and `ci` inherits it. That keeps `$srcdir` out
+    # of every path rustc records: workspace crates map to `.`, the patched
+    # opus copy outside the workspace to `/cargo/deps/opus-<version>`, and
+    # build-script output to `/cargo/build-dir`. Their nightly Cargo accepts
+    # it as stable; stable Cargo rejects the whole config unless -Ztrim-paths
+    # opts in, which RUSTC_BOOTSTRAP=1 permits (as it does rustc's -Ztune-cpu).
     RUSTC_BOOTSTRAP=1 \
     CARGO_TARGET_DIR="${_target_dir}" \
-    CARGO_ENCODED_RUSTFLAGS="-Ctarget-cpu=x86-64-v2"$'\x1f'"-Ztune-cpu=generic"$'\x1f'"--remap-path-prefix=${srcdir}/=" \
+    RUSTFLAGS="-Ctarget-cpu=x86-64-v2 -Ztune-cpu=generic" \
     CC="${srcdir}/cc-tree-sitter" \
     PCRE2_SYS_STATIC=0 \
     ZSTD_SYS_USE_PKG_CONFIG=1 \
