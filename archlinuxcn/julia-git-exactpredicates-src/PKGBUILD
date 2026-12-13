@@ -1,6 +1,6 @@
 pkgname=julia-git-exactpredicates-src
-pkgver=2.2.9
-_commit=8588a3a508b0c22f5b6e6e65fd832b942d11ebf9
+pkgver=2.3.0
+_commit=fe5617b38bec4d95e78dd0bbc9236ff6707477e9
 pkgrel=1
 pkgdesc="ExactPredicates.jl"
 url="https://github.com/lairez/ExactPredicates.jl.git"
@@ -9,7 +9,7 @@ license=('MIT')
 makedepends=(git julia-pkg-scripts)
 depends=(julia-git)
 source=("git+https://github.com/lairez/ExactPredicates.jl.git#commit=$_commit")
-sha256sums=('ea42c9e7bb5a58a1d21ec3abda9029b1bb2ec2679c3ae9ccbe12ee8165483d88')
+sha256sums=('a0031a982e9560e510e1bea077860512e829711ae80413fb0519b4bf2fd78224')
 
 package() {
   cd ExactPredicates.jl
