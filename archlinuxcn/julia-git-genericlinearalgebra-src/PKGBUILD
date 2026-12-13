@@ -8,8 +8,16 @@ arch=('any')
 license=('MIT')
 makedepends=(git julia-pkg-scripts)
 depends=(julia-git)
-source=("git+https://github.com/JuliaLinearAlgebra/GenericLinearAlgebra.jl.git#commit=$_commit")
-sha256sums=('5d09e4c807f2d7176b6e88ceaa1a9dcb187c8f2de29e93ab62a8cf9892418ffe')
+source=("git+https://github.com/JuliaLinearAlgebra/GenericLinearAlgebra.jl.git#commit=$_commit"
+        e6b2f0e0596ee8512f137196a9219278d07c3e90.patch)
+sha256sums=('5d09e4c807f2d7176b6e88ceaa1a9dcb187c8f2de29e93ab62a8cf9892418ffe'
+            'b852f14390a7cad651ec70ec5f54358f6ca02e34cd8eee2147552a91e7a9ffc2')
+
+prepare() {
+  cd GenericLinearAlgebra.jl
+
+  patch -Np1 --no-backup-if-mismatch < ../e6b2f0e0596ee8512f137196a9219278d07c3e90.patch
+}
 
 package() {
   cd GenericLinearAlgebra.jl

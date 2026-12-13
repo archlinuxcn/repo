@@ -1,0 +1,34 @@
+From 0ab8ca4a5c9c55df488601bd327c7f25bcded25e Mon Sep 17 00:00:00 2001
+From: Yichao Yu <yyc1992@gmail.com>
+Date: Sun, 13 Dec 2026 10:07:18 -0500
+Subject: [PATCH] Allocate reconstructed mutable structs with
+ jl_new_struct_uninit
+
+Julia now checks the number of values passed to `new` in generated code too
+(JuliaLang/julia#65581), so `new(T)` throws "invalid struct allocation" for a
+mutable type whose inner constructors initialize any field, e.g.
+`SerializedDict` in the precompile workload.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ src/data/reconstructing_datatypes.jl | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/src/data/reconstructing_datatypes.jl b/src/data/reconstructing_datatypes.jl
+index dc68438..a953bc3 100644
+--- a/src/data/reconstructing_datatypes.jl
++++ b/src/data/reconstructing_datatypes.jl
+@@ -667,7 +667,9 @@ jlconvert(::ReadRepresentation{T, S}, f::JLDFile, ptr::Ptr, header_offset::RelOf
+ 
+     if ismutabletype(T)
+         blk = quote
+-            obj = $(Expr(:new, T))
++            # `new` with fewer field values than every inner constructor
++            # initializes throws since JuliaLang/julia#65581.
++            obj = newstruct($T)::$T
+             track_weakref_if_untracked!(f, header_offset, obj)
+         end
+         for i = 1:length(types)
+-- 
+2.56.1
+

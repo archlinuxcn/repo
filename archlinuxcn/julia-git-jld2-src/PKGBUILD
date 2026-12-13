@@ -8,8 +8,16 @@ arch=('any')
 license=('MIT')
 makedepends=(git julia-pkg-scripts)
 depends=(julia-git)
-source=("git+https://github.com/JuliaIO/JLD2.jl.git#commit=$_commit")
-sha256sums=('71c3363b315998ef225c0f036858cfbaf0fe9ed35b163a60ebda026695240acd')
+source=("git+https://github.com/JuliaIO/JLD2.jl.git#commit=$_commit"
+        0001-Allocate-reconstructed-mutable-structs-with-jl_new_s.patch)
+sha256sums=('71c3363b315998ef225c0f036858cfbaf0fe9ed35b163a60ebda026695240acd'
+            'a3dd84e96ec38b545388c2c39e109dfebb2955210fa05387b816e1136bb26731')
+
+prepare() {
+  cd JLD2.jl
+
+  patch -Np1 --no-backup-if-mismatch < ../0001-Allocate-reconstructed-mutable-structs-with-jl_new_s.patch
+}
 
 package() {
   cd JLD2.jl
