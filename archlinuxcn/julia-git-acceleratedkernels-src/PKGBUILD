@@ -1,7 +1,7 @@
 pkgname=julia-git-acceleratedkernels-src
 pkgver=0.5.15
 _commit=60fb7ce38a33fa58dc7937f0540de0764376fa8b
-pkgrel=1
+pkgrel=2
 pkgdesc="AcceleratedKernels.jl"
 url="https://github.com/JuliaGPU/AcceleratedKernels.jl.git"
 arch=('any')
@@ -9,7 +9,7 @@ license=('MIT')
 makedepends=(git julia-pkg-scripts)
 depends=(julia-git)
 source=("git+https://github.com/JuliaGPU/AcceleratedKernels.jl.git#commit=$_commit")
-sha256sums=('SKIP')
+sha256sums=('c0152fc26230cc073fef73ab52e643ff0027501706feb8a3b4f9a1d5a8c9d340')
 
 package() {
   cd AcceleratedKernels.jl
