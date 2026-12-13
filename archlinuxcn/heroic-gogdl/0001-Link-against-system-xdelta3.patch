@@ -1,0 +1,45 @@
+From 2b6b720cbfaec7ad6b98c314b04f8060713632d6 Mon Sep 17 00:00:00 2001
+From: DeepChirp <DeepChirp@outlook.com>
+Date: Sun, 13 Dec 2026 20:42:04 +0800
+Subject: [PATCH] Link against system xdelta3
+
+Signed-off-by: DeepChirp <DeepChirp@outlook.com>
+---
+ gogdl_xdelta3.c | 2 +-
+ pyproject.toml  | 6 +++---
+ 2 files changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/gogdl_xdelta3.c b/gogdl_xdelta3.c
+index b12238b..a0f2857 100644
+--- a/gogdl_xdelta3.c
++++ b/gogdl_xdelta3.c
+@@ -6,7 +6,7 @@
+ #ifdef _LARGEFILE_SOURCE
+ #undef _LARGEFILE_SOURCE
+ #endif
+-#include <xdelta3/xdelta3.h>
++#include <xdelta3.h>
+ 
+ #define BLOCK_SIZE 1 << 23
+ #define BLOCK_CACHE_SIZE 32
+diff --git a/pyproject.toml b/pyproject.toml
+index 87da587..ebaebf4 100644
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -48,10 +48,10 @@ test = ["pytest"]
+ 
+ [[tool.setuptools.ext-modules]]
+ name = "gogdl_xdelta3"
+-sources = ["gogdl_xdelta3.c", "xdelta3/xdelta3/xdelta3.c"]
+-include-dirs = ["xdelta3"]
++sources = ["gogdl_xdelta3.c"]
++libraries = ["xdelta3"]
+ py-limited-api = true
+-extra-compile-args = ["-DPy_LIMITED_API=0x30a0000", "-DSIZEOF_SIZE_T=8", "-DSIZEOF_UNSIGNED_INT=4", "-DSIZEOF_UNSIGNED_LONG=8", "-DSIZEOF_UNSIGNED_LONG_LONG=8", "-DXD3_USE_LARGEFILE64=1", "-DXD3_ENCODER=0", "-DSECONDARY_DJW=0", "-DSECONDARY_LZMA=0", "-DSHELL_TESTS=0"]
++extra-compile-args = ["-DPy_LIMITED_API=0x30a0000"]
+ 
+ [tool.setuptools.dynamic]
+ version = {attr = "gogdl.version"}
+-- 
+2.56.1
+

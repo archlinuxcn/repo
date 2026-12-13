@@ -1,0 +1,60 @@
+# Maintainer: DeepChirp <deepchirp@archlinuxcn.org>
+# Contributor: StaticNullException <aurcontact@teto.party>
+
+pkgname=heroic-gogdl
+pkgver=1.4.1
+pkgrel=1
+pkgdesc='GOG Downloading module for Heroic Games Launcher'
+arch=('x86_64')
+url='https://github.com/Heroic-Games-Launcher/heroic-gogdl'
+license=('GPL-3.0-only')
+depends=(
+    'glibc'
+    'python'
+    'python-requests'
+    'xdelta3'
+)
+makedepends=(
+    'python-build'
+    'python-installer'
+    'python-setuptools'
+    'python-wheel'
+)
+checkdepends=(
+    'python-pytest'
+)
+source=(
+    "${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz"
+    '0001-Link-against-system-xdelta3.patch'
+)
+sha256sums=(
+    '860f21edc9e6debfeb49d6075bdfbf7f1fb7407d73b1cedc6b55be058a81a351'
+    '6d2b46eb63f5d12e8fc78c29476a495e8e1bdf3f6789c1fa95f0034f5437e90a'
+)
+
+prepare() {
+    cd "${pkgname}-${pkgver}"
+
+    patch -Np1 -i "${srcdir}/0001-Link-against-system-xdelta3.patch"
+}
+
+build() {
+    cd "${pkgname}-${pkgver}"
+
+    export CFLAGS+=" $(pkg-config --cflags xdelta3)"
+    python -m build --wheel --no-isolation
+}
+
+check() {
+    cd "${pkgname}-${pkgver}"
+
+    python -m venv --system-site-packages test-env
+    test-env/bin/python -m installer dist/*.whl
+    test-env/bin/python -P -m pytest -o addopts=""
+}
+
+package() {
+    cd "${pkgname}-${pkgver}"
+
+    python -m installer --destdir="${pkgdir}" dist/*.whl
+}
