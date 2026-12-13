@@ -1,7 +1,7 @@
 pkgname=julia-git-kernelinterface-src
 pkgver=0.4.7
 _commit=2b0e90c0e0c217d9bb7346183c853b7558a7ba80
-pkgrel=1
+pkgrel=2
 pkgdesc="KernelInterface.jl"
 url="https://github.com/JuliaGPU/KernelAbstractions.jl.git"
 arch=('any')
@@ -9,7 +9,7 @@ license=('MIT')
 makedepends=(git julia-pkg-scripts)
 depends=(julia-git)
 source=("git+https://github.com/JuliaGPU/KernelAbstractions.jl.git#commit=$_commit")
-sha256sums=('SKIP')
+sha256sums=('9b2cf2c2c4c61ba996836d5080dd11149fba6b531110a0cb0fb97dca08a31023')
 
 package() {
   cd KernelAbstractions.jl/lib/KernelInterface
