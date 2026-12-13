@@ -1,6 +1,6 @@
 pkgname=julia-git-spirvintrinsics-src
-pkgver=1.1.4
-_commit=d8ec2ca649491758cf8f16700a28b4113c2cce29
+pkgver=1.6.2
+_commit=6aa75c33c239b48cf279aae8342eb1427c99e04c
 pkgrel=1
 pkgdesc="SPIRVIntrinsics.jl"
 url="https://github.com/JuliaGPU/OpenCL.jl.git"
@@ -9,7 +9,7 @@ license=('MIT')
 makedepends=(git julia-pkg-scripts)
 depends=(julia-git)
 source=("git+https://github.com/JuliaGPU/OpenCL.jl.git#commit=$_commit")
-sha256sums=('a15a9b837068c6cf78fd427234fba3c287a4a0c1a25dd6d25ba0a89597fa3423')
+sha256sums=('854ab215ff9fb959f013e0bc6e9c6de94240f324c58c9d9f9a0a6538e0ba1d1f')
 
 package() {
   cd OpenCL.jl/lib/intrinsics
