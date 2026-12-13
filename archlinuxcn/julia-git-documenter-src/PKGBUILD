@@ -1,6 +1,6 @@
 pkgname=julia-git-documenter-src
-pkgver=1.19.0
-_commit=4a8287436f861099d5ca375df0358ffd4e6be6e6
+pkgver=1.20.0
+_commit=785d219105849224911315767d9a0e91550e73d1
 pkgrel=1
 pkgdesc="Documenter.jl"
 url="https://github.com/JuliaDocs/Documenter.jl.git"
@@ -9,7 +9,7 @@ license=('MIT')
 makedepends=(git julia-pkg-scripts)
 depends=(julia-git)
 source=("git+https://github.com/JuliaDocs/Documenter.jl.git#commit=$_commit")
-sha256sums=('e3205322df3927d84951c5e78381886dfbc4c8f2082b30001c42b0b6cd404b0e')
+sha256sums=('2348917aa2324ff44dd6f0c78ec2be10b32a0f4be6dcd50476f02d1e23dae5c8')
 
 package() {
   cd Documenter.jl
