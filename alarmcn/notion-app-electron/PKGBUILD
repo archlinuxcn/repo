@@ -9,7 +9,7 @@
 
 pkgname=notion-app-electron
 pkgver=7.46.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Your connected workspace for wiki, docs & projects"
 arch=(x86_64 aarch64)
 url=https://www.notion.com/desktop
@@ -202,6 +202,23 @@ prepare() {
 
 	asar extract "$srcdir/notion/app.asar" "$srcdir/asar_patched"
 	python "$srcdir/patch-notion.py" "$srcdir/asar_patched" "$pkgver"
+	# archlinuxcn: treat the app as packaged under system Electron.
+	python - "$srcdir/asar_patched" <<'PY'
+import re, sys
+from pathlib import Path
+pat = re.compile(r'(?<![\w$.])[A-Za-z_$][\w$]*\.app\.isPackaged(?![\w$])')
+count = 0
+for entry in Path(sys.argv[1], ".webpack/main").glob("*.js"):
+    text, n = pat.subn("!0", entry.read_text())
+    if ".app.isPackaged" in text:
+        sys.exit(f"{entry.name}: unhandled app.isPackaged use. Check the patch.")
+    if n:
+        entry.write_text(text)
+        count += n
+if count == 0:
+    sys.exit("No app.isPackaged use found. Check the patch.")
+print(f"Replaced {count} app.isPackaged use(s)")
+PY
 	# Discard platform stubs that Linux does not load.
 	rm -rf "$srcdir/asar_patched/node_modules/@vscode/windows-registry" \
 		"$srcdir/asar_patched/node_modules/cf-prefs"
