@@ -2,7 +2,7 @@
 
 pkg_identifier="io.github.dongfengweixiao.calculator"
 pkgname="calculator"
-pkgver=0.0.2
+pkgver=1.0.2
 pkgrel=1
 pkgdesc="Implemented with Flutter, using Microsoft's calculation engine as the core."
 url="https://github.com/dongfengweixiao/calculator"
@@ -16,11 +16,15 @@ depends=(
   'glib2'
   'glibc'
   'gtk3'
+  'harfbuzz'
   'libepoxy'
   'libgcc'
-  'libkeybinder3'
   'libstdc++'
+  'libx11'
+  'libxi'
   'pango'
+  'wayland'
+  'zlib'
 )
 makedepends=(
   'clang'
@@ -34,19 +38,19 @@ makedepends=(
   'rustup'
 )
 
-options=('!lto')
+options=('!lto' '!strip' '!debug')
 
 _pkgsrc="$pkgname-$pkgver"
 _pkgext="tar.gz"
 source=("$_pkgsrc.$_pkgext"::"$url/archive/refs/tags/v$pkgver.$_pkgext" "io.github.dongfengweixiao.calculator.desktop")
-sha256sums=('8068cc3e8410af93e3298eb91e44397264210bdd33c335fd306d25b6ecd1b52d'
+sha256sums=('cbaecffdb8bb1441f44eea11d37da2383882527e2389cffc85fe5a4ec31e3ac7'
             'c99258b18af737736f7afd60a474a7cd4a347255fe9c76ae6e87b3a0bddf841e')
 
 build() {
   export FVM_CACHE_PATH="$SRCDEST/fvm-cache"
 
   cd "$_pkgsrc"
-  fvm install 3.38.10
+  fvm use stable
 
   fvm flutter --disable-analytics
   #fvm flutter pub upgrade --major-versions
