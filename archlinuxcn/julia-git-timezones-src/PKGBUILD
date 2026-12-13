@@ -1,6 +1,6 @@
 pkgname=julia-git-timezones-src
-pkgver=1.22.5
-_commit=a8d5d8f72a03f6620b9398fe42b8f8ebc0e3b846
+pkgver=1.23.0
+_commit=917656c1beab29a0981ea445692abd1b4bcbcfc2
 pkgrel=1
 pkgdesc="TimeZones.jl"
 url="https://github.com/JuliaTime/TimeZones.jl.git"
@@ -9,7 +9,7 @@ license=('MIT')
 makedepends=(git julia-pkg-scripts)
 depends=(julia-git)
 source=("git+https://github.com/JuliaTime/TimeZones.jl.git#commit=$_commit")
-sha256sums=('3d42edc4d48aed87482a2fdbb9f20cb58a521f6fa9946a8167f0f9292de92d35')
+sha256sums=('df1d30b58bca6af3adaf29994797089c1492c5ea586f8ea95ebe342898b4ee1c')
 
 package() {
   cd TimeZones.jl
