@@ -1,7 +1,7 @@
 pkgname=julia-git-llvm-src
-pkgver=9.13.2
-_commit=856cfb0da3fa9d7b8229f831f040bcf75f4a4f3e
-pkgrel=2
+pkgver=10.11.0
+_commit=6895f73a58a897a314642db2997eebf9fa402b2b
+pkgrel=1
 pkgdesc="LLVM.jl"
 url="https://github.com/maleadt/LLVM.jl.git"
 arch=('any')
@@ -9,7 +9,7 @@ license=('MIT')
 makedepends=(git julia-pkg-scripts)
 depends=(julia-git)
 source=("git+https://github.com/maleadt/LLVM.jl.git#commit=$_commit")
-sha256sums=('c0b35f53b5066ef26f0b19050d40f63cabc57ec6f46abf88ccd1f1216b09848b')
+sha256sums=('053109b9618f554a41b4a50d4ec833f05280ae51bbff576dbb058bbcdf35bc49')
 
 prepare() {
   cd LLVM.jl
