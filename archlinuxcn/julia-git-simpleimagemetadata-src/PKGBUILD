@@ -1,7 +1,7 @@
 pkgname=julia-git-simpleimagemetadata-src
 pkgver=0.1.0
 _commit=7390da68e4879ac9292cb76967c0a30b01114449
-pkgrel=1
+pkgrel=2
 pkgdesc="SimpleImageMetadata.jl"
 url="https://github.com/jkrumbiegel/SimpleImageMetadata.jl.git"
 arch=('any')
@@ -9,7 +9,7 @@ license=('MIT')
 makedepends=(git julia-pkg-scripts)
 depends=(julia-git)
 source=("git+https://github.com/jkrumbiegel/SimpleImageMetadata.jl.git#commit=$_commit")
-sha256sums=('SKIP')
+sha256sums=('624b914e2299768575895b619dd49824b28c8a9fdc770064e307e8c4011fa815')
 
 package() {
   cd SimpleImageMetadata.jl
