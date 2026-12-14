@@ -1,12 +1,20 @@
 diff --git a/crates/shell/src/bash/vm/proc.rs b/crates/shell/src/bash/vm/proc.rs
 --- a/crates/shell/src/bash/vm/proc.rs
 +++ b/crates/shell/src/bash/vm/proc.rs
-@@ -757,7 +757,7 @@
- 		})
+@@ -823,14 +823,14 @@
  	}
  
+ 	/// Code left to run: a run or a frame.
+-	pub const fn has_code(&self) -> bool {
++	pub fn has_code(&self) -> bool {
+ 		!self.runs.is_empty() || !self.frames.is_empty()
+ 	}
+ 
+ 	/// Code or queued output left to settle. A fatal error can unwind every
+ 	/// frame while its diagnostic still waits for a writable descriptor, so
+ 	/// the vproc must keep getting turns until that output is out.
 -	pub const fn has_work(&self) -> bool {
 +	pub fn has_work(&self) -> bool {
- 		!self.runs.is_empty() || !self.frames.is_empty()
+ 		self.has_code() || !self.out.is_empty()
  	}
  
