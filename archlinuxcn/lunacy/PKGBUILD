@@ -4,7 +4,7 @@
 # https://github.com/icons8/lunacy-docs/issues/84#issuecomment-2302582626
 
 pkgname=lunacy
-pkgver=15.0
+pkgver=16.0
 pkgrel=1
 pkgdesc="Free design software that keeps your flow with AI tools and built-in graphics"
 arch=('x86_64')
@@ -20,8 +20,8 @@ source=("mime.xml"
 source_x86_64=("lunacy_x86_64_${pkgver}.deb::https://lcdn.icons8.com/setup/Lunacy_${pkgver}.deb")
 
 sha256sums=('be1683401bdd1d39df283e8bdceb01704566a753fef3e4da7717827e8ebe2c55'
-            '3b5cc79cb27f77f77ab95de27a6a42135369ba43697c4c8d07a5b383aecd5eac')
-sha256sums_x86_64=('cbfd7c376eeacd1515d940d42509972338065ee084e94842210ad0d1ea6859f2')
+            '796c7e6bdac50bb94b32c5ca658e794ee5b2a5748f466cbcd9ccbeb068111f73')
+sha256sums_x86_64=('b742f6af86f48b383d15128bd49bee9c23ca4d77f31443378bcf844940a9e7e3')
 
 package() {
   dpkg -x lunacy_x86_64_${pkgver}.deb "${pkgdir}/"
