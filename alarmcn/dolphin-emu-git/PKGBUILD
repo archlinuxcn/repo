@@ -9,7 +9,7 @@ _noguipkgname="$_projectname-emu-nogui"
 _toolpkgname="$_projectname-emu-tool"
 pkgbase="$_mainpkgname-git"
 pkgname=("$pkgbase" "$_noguipkgname-git" "$_toolpkgname-git")
-pkgver=2609.r374.g0678b22da6
+pkgver=2609.r380.g17a99746a9
 pkgrel=1
 pkgdesc='A Gamecube / Wii emulator'
 _pkgdescappend=' - git version'
@@ -68,7 +68,6 @@ prepare() {
 		[cppipc]='cpp-ipc/cpp-ipc'
 		[cppoptparse]='cpp-optparse/cpp-optparse'
 		[implot]='implot/implot'
-		[mgba]='mGBA/mgba'
 		[rcheevos]='rcheevos/rcheevos'
 		[tinygltf]='tinygltf/tinygltf'
 		[vh]='Vulkan-Headers'
@@ -82,6 +81,9 @@ prepare() {
 		git config "submodule.$_path.url" "$srcdir/$pkgbase-$_submod/"
 		git -c protocol.file.allow=always submodule update "$_path"
 	done
+
+	# mGBA now uses FetchContent; provide the revision requested by upstream.
+	git -C "$srcdir/$pkgbase-mgba" checkout "$(sed -n 's/^[[:space:]]*GIT_TAG //p' Externals/mGBA/CMakeLists.txt)"
 
 	# Get rid of glslang version, as it's used as an exact match (ABI v16 is compatible, see https://github.com/dolphin-emu/dolphin/pull/13974/files/cdfb389509b560b4a70661571d12edcebfb77fdf#r2384216168)
     sed -i 's/15.0/16.0/g' "$srcdir/$_sourcedirectory/CMakeLists.txt"
@@ -102,7 +104,7 @@ build() {
 	# CMAKE_BUILD_TYPE - the dolphin-emu package in the repos uses 'None' for some reason, so we use it as well
 	# CMAKE_SKIP_RPATH - do not add run time path information (the package in the repos does it, presumably because of reproducible builds)
 	# USE_SYSTEM_LIBS - we want to use system libs where possible
-	# USE_SYSTEM_LIBMGBA - the current version of mgba in the repos is not compatible with Dolphin
+	# FETCHCONTENT_SOURCE_DIR_MGBA - use the mGBA revision prepared above without downloading
 	cmake -S '.' -B 'build/' -G Ninja \
 		-DCMAKE_BUILD_TYPE=None \
 		-DCMAKE_SKIP_RPATH=ON \
@@ -111,7 +113,7 @@ build() {
 		-DENABLE_AUTOUPDATE=OFF \
 		-DENABLE_NOGUI=ON \
 		-DUSE_SYSTEM_LIBS=ON \
-		-DUSE_SYSTEM_LIBMGBA=OFF \
+		-DFETCHCONTENT_SOURCE_DIR_MGBA="$srcdir/$pkgbase-mgba" \
 		-Wno-dev
 	cmake --build 'build/'
 }
