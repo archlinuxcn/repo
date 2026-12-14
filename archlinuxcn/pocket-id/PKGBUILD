@@ -33,12 +33,14 @@ function build() {
 	mkdir -p .bin
 	pocket_id_version=$(cat ../.version | sed 's/^\s*\|\s*$//g')
 	export GOFLAGS="-buildmode=pie -trimpath -mod=readonly -modcacherw"
-	go build -o build ./cmd/...
+	go build \
+		-o build/pocket-id \
+		./cmd
 }
 
 function package() {
 	cd "$srcdir/${_pkgname}"
 	pnpm --filter pocket-id-frontend install
-	install -vDm755 "${srcdir}/pocket-id/backend/build" "${pkgdir}/usr/bin/pocket-id"
+	install -vDm755 "${srcdir}/pocket-id/backend/build/pocket-id" "${pkgdir}/usr/bin/pocket-id"
 	install -vDm644 "${srcdir}/pocket-id/LICENSE" -t "${pkgdir}/usr/share/licenses/${pkgname}"
 }
