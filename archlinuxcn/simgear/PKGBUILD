@@ -4,7 +4,7 @@
 # Contributor: Hans Janssen <hans@janserv.xs4all.nl>
 
 pkgname=simgear
-pkgver=2024.1.7
+pkgver=2024.1.8
 pkgrel=1
 pkgdesc="A set of open-source libraries designed to be used as building blocks for quickly assembling 3d simulations, games, and visualization applications."
 arch=(armv7h aarch64 x86_64)
@@ -17,7 +17,7 @@ url="http://www.flightgear.org/"
 options=('makeflags' 'staticlibs')
 source=(
   https://gitlab.com/flightgear/simgear/-/archive/${pkgver}/simgear-${pkgver}.tar.gz)
-sha256sums=('a776ac03e7a03f1c5f43a2db85a7e5b1041ae766a9bfd9212f7e3461c9271c8f')
+sha256sums=('c863f3d93ba116aeb7e7c05b0b62a1101de3fbb1ee23615a8c36740168510ba0')
 
 prepare() {
   cd simgear-$pkgver
