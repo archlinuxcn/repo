@@ -10,9 +10,9 @@ pkgname=(
   'dotnet-targeting-pack-bin'
   'aspnet-targeting-pack-bin'
  )
-pkgver=11.0.0.sdk100
-_runtimever=11.0.0
-_sdkver=11.0.100
+pkgver=11.0.1.sdk101
+_runtimever=11.0.1
+_sdkver=11.0.101
 _short_ver=11.0
 pkgrel=1
 arch=('x86_64' 'armv7h' 'aarch64')
@@ -30,9 +30,9 @@ source_x86_64=("https://builds.dotnet.microsoft.com/dotnet/Sdk/${_sdkver}/dotnet
 sha512sums=('768151c7179fb6a126b3de9cae01e363e8894f6fab384b1e2c5066c2adca4578638983b1b62aea10dd18045e6d6e8f8ea13280481134de94f004a118919b2c06'
             '9f977e0bd12abc0dda4d914f369c58fce502b4030cf91d4248b32242d98fe5a2bbd8446502feeb914561f310dfd3c113bb6da19bfd5dfa6233109e62d22fa966'
             '3a7f3572a09ea93b2c4512fd1af76eae8b1d7572974ad710b45d46663e031971ab617598da94e6280300c147cea41071a65a10991faca56a29904466a6769668')
-sha512sums_armv7h=('2830e5cccf152a2b2a726580f1d99799b01ba413798f362eecaea1cd0a10535da6f5a68b3477db8972564e63f7fad350bb940ba345041fd037e9a6e0e0f94351')
-sha512sums_aarch64=('cfa248bb1377606e868602fb5b4d66fa16b7546156593937d1982f7f2142e6ded76d71c4a26efdab99f87c46ab40c3c672ab1b57ef7fa25449efe5b140a55af4')
-sha512sums_x86_64=('1bec9cca2ec689b1e80245b84f2b53c9441d1aa6daccf2ceb27490768bffa95954fa585bd275def31069d874d543d9ba9e6591fe9ade2dbd9f34ec5c0fd0050c')
+sha512sums_armv7h=('e83324045efc055751d97580e5d698feb954ebc8ef0c2b47493f2988200881c11f5d5c77cba16589c78d1089212e48d7be8821a3e72886f9f256109ce010889d')
+sha512sums_aarch64=('cb8d2352cd729ecfdbf77df0f4fcd35304913bf4a6ad446c07a83b88190a51ec95a643372deca51e5d5ae24a7e539f347daefb7f8b3a20daf7c84d7d6847de7e')
+sha512sums_x86_64=('295c0ef8402bc44557afca3ec502aae5cff0fd3b0311e3aa617b15b04d5346bec039012c109fc27f116ab4db2b96f3af0846d72b38dfc5fd7d1aa2c0fc2d6c06')
 
 package_dotnet-host-bin() {
   pkgdesc='A generic driver for the .NET Core Command Line Interface (binary)'
