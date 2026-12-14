@@ -25,7 +25,8 @@ function prepare() {
 	cd "${srcdir}/${_pkgname}"
 	git reset --hard
 	git clean -fdx
-	pnpm --filter pocket-id-frontend install --frozen-lockfile
+	pnpm --filter pocket-id-frontend add tw-animate-css
+	pnpm install
 }
 
 function build() {
@@ -37,7 +38,9 @@ function build() {
 	mkdir -p .bin
 	pocket_id_version=$(cat ../.version | sed 's/^\s*\|\s*$//g')
 	export GOFLAGS="-buildmode=pie -trimpath -mod=readonly -modcacherw"
-	go build -o build ./cmd/...
+	go build \
+		-o build/pocket-id \
+		./cmd
 }
 
 function package() {
