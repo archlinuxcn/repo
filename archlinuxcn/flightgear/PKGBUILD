@@ -4,7 +4,7 @@
 # Contributor: Hans Janssen <hans@janserv.xs4all.nl>
 
 pkgname=flightgear
-pkgver=2024.1.7
+pkgver=2024.1.8
 pkgrel=1
 pkgdesc="An open-source, multi-platform flight simulator"
 arch=(armv7h aarch64 x86_64)
@@ -19,7 +19,7 @@ optdepends=('qt6-base: fgfs --launcher'
 license=("GPL")
 url="http://www.flightgear.org/"
 source=("https://gitlab.com/flightgear/flightgear/-/archive/${pkgver}/flightgear-${pkgver}.tar.gz")
-sha256sums=('b1e6d621c93e00a9374dcaca0260006f80731191c3195f3077de7f80a5e65b96')
+sha256sums=('93d79285d9e2f832797cd34c5c87ebf862e536d2656db26a82a301c6136182c1')
 
 prepare() {
   cd flightgear-$pkgver
