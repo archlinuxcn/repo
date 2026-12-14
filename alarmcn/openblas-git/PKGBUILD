@@ -14,8 +14,12 @@ url="https://www.openblas.net/"
 license=('BSD')
 makedepends=('git' 'perl' 'gcc-fortran')
 options=(!emptydirs debug strip '!lto')
-source=("git+https://github.com/xianyi/OpenBLAS")
-md5sums=('SKIP')
+source=("git+https://github.com/xianyi/OpenBLAS"
+        # arm64: check FEAT_SME_F64F64 before using the double precision SME kernels
+        # https://github.com/OpenMathLib/OpenBLAS/pull/6347
+        6347.patch)
+md5sums=('SKIP'
+         'cb4953aa159d854b4574418c86bcd086')
 
 pkgver() {
   cd OpenBLAS
@@ -33,6 +37,8 @@ pkgver() {
 }
 
 prepare() {
+  patch -d OpenBLAS -Np1 < 6347.patch
+
   rm -rf OpenBLAS-64
   cp -a OpenBLAS OpenBLAS-64
 }
