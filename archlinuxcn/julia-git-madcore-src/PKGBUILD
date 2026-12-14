@@ -8,16 +8,8 @@ arch=('any')
 license=('MIT')
 makedepends=(git julia-pkg-scripts)
 depends=(julia-git)
-source=("git+https://github.com/madsuite-org/MadNLP.jl.git#commit=$_commit"
-        391c9ef953b449d1eda7a22b2a9656304472d05a.patch)
-sha256sums=('e0544a3d05b9072fac9e03df9ffa564352feaae25d2d9c7cfa792b9f65b320ff'
-            '1ce37577fa1d2665e0a3b3b60822d387e6461b818e61eb9ab8751086f9597528')
-
-prepare() {
-  cd MadNLP.jl
-
-  patch -Np1 --no-backup-if-mismatch < ../391c9ef953b449d1eda7a22b2a9656304472d05a.patch
-}
+source=("git+https://github.com/madsuite-org/MadNLP.jl.git#commit=$_commit")
+sha256sums=('e0544a3d05b9072fac9e03df9ffa564352feaae25d2d9c7cfa792b9f65b320ff')
 
 package() {
   cd MadNLP.jl/MadCore
