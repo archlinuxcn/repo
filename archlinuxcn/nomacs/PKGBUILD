@@ -3,7 +3,7 @@
 # Contributor: speps <speps at aur dot archlinux dot org>
 
 pkgname=nomacs
-pkgver=3.23.4
+pkgver=3.23.5
 pkgrel=1
 epoch=1
 pkgdesc="A Qt image viewer"
@@ -39,7 +39,7 @@ optdepends=(
     'qt6-imageformats: support additional image formats'
     )
 source=("git+https://github.com/nomacs/nomacs.git#tag=${pkgver}")
-b2sums=('2ed939c692e5b6b74e87c4b5ac260d57f1b13447a28d00fdda960984fcb4327f80d26ccfcba9b204a489a3457230f1a98e7df0b576ecf139d3201cf60ed482b0')
+b2sums=('d25c76787756c554ea2be9a5896b129f5e13df9604910067abc48c2d4af5841b0b8a0b4906d5a15fab52cfd6f89cbc65db3a24f8a155a0b0ba1a525abc93db16')
 
 build() {
   # Disable warning Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
