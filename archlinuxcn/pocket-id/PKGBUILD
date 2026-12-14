@@ -20,7 +20,8 @@ function prepare() {
 	cd "${srcdir}/${_pkgname}"
 	git reset --hard
 	git clean -fdx
-	pnpm --filter pocket-id-frontend install --frozen-lockfile
+	pnpm --filter pocket-id-frontend add tw-animate-css
+	pnpm install
 }
 
 function build() {
