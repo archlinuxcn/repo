@@ -1,28 +1,25 @@
-From e2f335cbc1b610d551ffb1473780f680b1e55c74 Mon Sep 17 00:00:00 2001
+From a3bd73d529098bf922fd5bd9526502c70fc44073 Mon Sep 17 00:00:00 2001
 From: Yichao Yu <yyc1992@gmail.com>
 Date: Sun, 17 May 2020 00:06:19 -0400
 Subject: [PATCH] Log gunicorn output.
 
 ---
- wsgidav/server/server_cli.py | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ wsgidav/server/server_cli.py | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/wsgidav/server/server_cli.py b/wsgidav/server/server_cli.py
-index dae4e37..535ff5b 100644
+index e4ace97..f047b71 100644
 --- a/wsgidav/server/server_cli.py
 +++ b/wsgidav/server/server_cli.py
-@@ -501,9 +501,11 @@ class GunicornApplication(gunicorn.app.base.BaseApplication):
- def _run_gunicorn(app, config, mode):
-     options = {
-         'bind': '%s:%s' % (config.get('host'), config.get('port')),
+@@ -688,6 +688,8 @@ def _run_gunicorn(app, config, server):
          'threads': config.get('workers'),
+         "timeout": config.get('timeout'),
          "pidfile": config.get('pidfile'),
 +        "errorlog": config.get('log_file'),
 +        "accesslog": config.get('log_file'),
-         "timeout": config.get('timeout')
      }
- 
-     GunicornApplication(app, options).run()
+     if info["use_ssl"]:
+         server_args.update(
 -- 
-2.26.2
+2.56.1
 
