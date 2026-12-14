@@ -5,7 +5,7 @@
 # Contributor: Hans Janssen <hans@janserv.xs4all.nl>
 
 pkgname=flightgear-data
-pkgver=2024.1.7
+pkgver=2024.1.8
 _pkgver=${pkgver%.*}
 pkgrel=1
 pkgdesc="Base-Data for the opensource flight-simulator."
@@ -14,7 +14,7 @@ license=('GPL')
 url="http://www.flightgear.org/"
 options=('!strip')
 source=("https://gitlab.com/flightgear/fgdata/-/archive/${pkgver}/fgdata-${pkgver}.tar.gz")
-sha256sums=('9637b3c3c3de86835dd7aa08a2e8d727e35993d99271e9bab74099d4cf6d3e66')
+sha256sums=('a4ac9dfa930516dc2b75d6467883d8d716e424859842c691b2211f1f29d2a70a')
 
 package() {
   mkdir -p "$pkgdir"/usr/share/flightgear
