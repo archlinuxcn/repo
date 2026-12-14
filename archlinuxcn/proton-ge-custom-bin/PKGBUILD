@@ -7,7 +7,7 @@
 pkgname=proton-ge-custom-bin
 pkgdesc='A fancy custom distribution of Valves Proton with various patches'
 url='https://github.com/GloriousEggroll/proton-ge-custom'
-pkgver=11.18
+pkgver=11.19
 pkgrel=1
 arch=('x86_64')
 _tag="GE-Proton${pkgver//./-}"
@@ -44,7 +44,7 @@ source=(
   "${pkgname}_${_tag}-x86_64.tar.gz::${url}/releases/download/${_tag}/${_tag}-x86_64.tar.gz"
   'deversionized.py'
 )
-b2sums=('6c34c440a5a203b115cc58fa42a6a0604d9c45fddb9502f5a591aa0ed336572e8fca1f11349dcff6af05084ebf5f228f09a868569a0b10e7f43fbc170f5a68f3'
+b2sums=('8a81e84e075513e69bd09d2f45b59f0d4e63f1ef4ecadb59800813c635c31b6c69a4d24c7560874f150655c6020750043f8fa33e4c48c056e2c67a962c286444'
         'a07fd87e91df85ca5441396b1e94c94474526bf932389aca9edc60fcd0e8343dc42159577172d66f37e39f6b5fa6efe0929165742f6c4fafb49c3da8112884c1')
 
 build() {
