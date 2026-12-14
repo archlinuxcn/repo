@@ -1,3 +1,60 @@
+## GE-Proton11-19
+
+**Hotfix release.** GE-Proton11-18 was accidentally built without some of its patches applied: lsteamclient, the steam and umu helpers, the Wayland overlay's controller focus handling, and the NVIDIA descriptor heap default. This release has them applied again and adds the fixes made since. Entries marked "Restored" worked before or were announced for 11-18, and were missing from that build.
+
+Changes since GE-Proton11-18.
+
+## Controllers
+
+- Restored: the Steam Input fallback, including the automatic PlayStation controller identity and prompts. On 11-18, God of War Ragnarök with a DualSense and Steam Input off showed Xbox prompts or took no input ([#1122](https://github.com/GloriousEggroll/proton-ge-custom/issues/1122)).
+
+## Steam Overlay
+
+- Wine-Wayland, OpenGL games started from Steam: the overlay is now drawn into the game's own frame instead of a separate window above the game, so it is in the right place over windowed games. The overlay and its mouse cursor are confirmed in a game. This should also let Steam's F12 screenshots capture the game. `PROTON_WAYLAND_GL_OVERLAY_WINDOW=1` goes back to the overlay window; umu launches keep that window.
+- Wine-Wayland, OpenGL: the overlay and MangoHud stay at screen resolution when the game runs at a lower resolution, as with Vulkan since 11-18. `WINE_DISABLE_OPENGL_FULLSCREEN_HACK=1` restores the old scaling. 
+- Wine-Wayland, 64-bit OpenGL games: the overlay has the game's size the first time it is opened. Not confirmed in a game yet.
+- Restored: the controller focus handling for the Steam overlay on Wine-Wayland.
+
+## Wayland and Windowing
+
+- The Finals on Wine-Wayland: no longer crashes after about a minute while its window is hidden or on another workspace with vsync on, seen on Sway ([#1120](https://github.com/GloriousEggroll/proton-ge-custom/issues/1120)). Confirmed by the reporter.
+- The Finals: no longer stays frozen for seconds after its window comes back with AMD Anti-Lag on RADV ([#1120](https://github.com/GloriousEggroll/proton-ge-custom/issues/1120)).
+- The Finals: the main menu no longer ignores mouse clicks ([#1126](https://github.com/GloriousEggroll/proton-ge-custom/issues/1126)). Confirmed by the reporter.
+- Autodesk Fusion on Wine-Wayland: the New Design dialog no longer opens behind a black window; Fusion is dimmed behind it instead ([#1129](https://github.com/GloriousEggroll/proton-ge-custom/issues/1129)). Confirmed by the reporter. Tooltips that are open while the dialog is up are not dimmed.
+- Wine-Wayland: translucent windows with a constant alpha are no longer opaque on compositors with `wp_alpha_modifier_v1` ([#1129](https://github.com/GloriousEggroll/proton-ge-custom/issues/1129)).
+
+## Video Playback
+
+- VRChat video players ([#1119](https://github.com/GloriousEggroll/proton-ge-custom/issues/1119)), confirmed by the reporters:
+  - Live HLS streams no longer hang while loading.
+  - Live MPEG-TS streams over HTTP start playing.
+  - AES-128 encrypted HLS streams play.
+  - HLS streams with several qualities play the best one (1080p instead of 360p or 240p) and open in under a second instead of 5 to 10.
+  - The Unity video player no longer stalls for about 15 seconds when a stream starts.
+- RTMP streams play (`rtmp://`, `rtmps://`). Media Foundation on Windows has no RTMP support; this is an addition for VRChat stream players.
+
+## Rendering and HDR
+
+- Low latency layer (`LOW_LATENCY_LAYER=1`): fixed a GPU hang on AMD with RADV in Monster Hunter Wilds ([#1118](https://github.com/GloriousEggroll/proton-ge-custom/issues/1118), [low_latency_layer#39](https://github.com/Korthos-Software/low_latency_layer/issues/39)). The fix comes from oynqr's fork of the layer. Verified in Monster Hunter Wilds on an RX 9070 XT.
+- Restored: `VK_EXT_descriptor_heap` is off on NVIDIA's proprietary driver, against black scenes with only the HUD visible in DX12 games ([#1075](https://github.com/GloriousEggroll/proton-ge-custom/issues/1075)). `PROTON_VKD3D_DESCRIPTOR_HEAP=1` keeps it on.
+
+## Protonfixes
+
+- VRChat: YouTube links play again in video players. When VRChat's own yt-dlp finds nothing playable, a fallback asks YouTube through another client. Verified with iwaSync3 and ProTV in their AVPro and Unity modes. `PROTON_VRCHAT_YOUTUBE_FALLBACK=0` turns it off.
+- The "Installing Game-Specific fixes" dialog is only shown when the fixes take more than a second. This removes a stuck "Untitled" task bar entry on openbox with tint2 ([#1128](https://github.com/GloriousEggroll/proton-ge-custom/issues/1128)). 
+
+## Other Changes
+
+- Restored: programs start again when no Steam client is reachable (umu launchers such as Faugus). On 11-18 they stopped with a `steam.exe` assertion ([#1124](https://github.com/GloriousEggroll/proton-ge-custom/issues/1124)).
+- Restored: Ubisoft Connect closes after the game exits ([#1083](https://github.com/GloriousEggroll/proton-ge-custom/issues/1083)), and the steam and umu helpers start the Discord RPC bridge.
+- Folder selection dialogs: the Open button works again. It did nothing in 11-18, for example in Battle.net's "Change" and "Locate the game" dialogs ([#1130](https://github.com/GloriousEggroll/proton-ge-custom/issues/1130)).
+- File dialogs remember the last view mode ([#1123](https://github.com/GloriousEggroll/proton-ge-custom/pull/1123)).
+- Assetto Corsa: No Hesi Launcher updates no longer fail publisher verification. RFC 3161 signature timestamps are now recorded ([#1121](https://github.com/GloriousEggroll/proton-ge-custom/pull/1121)).
+- Atelier Yumia: fixed the crash before the menu or when entering the game ([#1127](https://github.com/GloriousEggroll/proton-ge-custom/issues/1127)). Verified in the game.
+- Rayman Legends Retold: starts again on CPUs with many cores; the game is limited to 16 logical CPUs ([#1107](https://github.com/GloriousEggroll/proton-ge-custom/issues/1107)).
+- VR, with SteamVR installed: the first launch of a game after a Proton update no longer stays at "Running install script", and SteamVR's server is no longer started in the background by every game launch ([#942](https://github.com/GloriousEggroll/proton-ge-custom/issues/942)). 
+- VR: games start again when xrizer is the OpenVR runtime and the headset software is not running (VRChat in desktop mode). Tested with a stand-in library, not with xrizer itself.
+
 ## GE-Proton11-18
 
 Changes since GE-Proton11-17.
