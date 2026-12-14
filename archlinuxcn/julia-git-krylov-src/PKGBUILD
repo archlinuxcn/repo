@@ -1,6 +1,6 @@
 pkgname=julia-git-krylov-src
-pkgver=0.10.12
-_commit=7e1090882295d4d6f6c769150e6d07ed04a88edf
+pkgver=0.10.13
+_commit=cf62fd2086c2e56a7e54ba305c10cf289af25680
 pkgrel=1
 pkgdesc="Krylov.jl"
 url="https://github.com/JuliaSmoothOptimizers/Krylov.jl.git"
@@ -9,7 +9,7 @@ license=('MIT')
 makedepends=(git julia-pkg-scripts)
 depends=(julia-git)
 source=("git+https://github.com/JuliaSmoothOptimizers/Krylov.jl.git#commit=$_commit")
-sha256sums=('1d21fc6ccfc100e1d8d2346024b4af5983b0f17edd0a57aee71b8901c6cf35ee')
+sha256sums=('fc3586d5b1fe83039be388c650d52fdc56c6bb836172fd46b48ffc3a97be3048')
 
 package() {
   cd Krylov.jl
