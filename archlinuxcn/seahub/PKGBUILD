@@ -21,6 +21,7 @@ source=("$pkgname-$pkgver-server.tar.gz::$url/archive/v$pkgver-server.tar.gz"
         0002-Migrate-old-pids-directory.patch
         0003-Fix-gunicorn-binary-path.patch
         0004-Add-support-for-more-media-formats-in-the-frontend.patch
+        0005-Read-seafdav-enabled-host-port-from-seafdav.conf.patch
         collectstatic_settings.py)
 sha256sums=('19ef93cb05dc22dc75c3f302493d8a5977fa26e5017e3ba75277d99c75b74c81'
             '58a63ba841662e5c686b57ba1fec52ddd68c0b93bd96ac3029d55728f00bf8a2'
@@ -29,6 +30,7 @@ sha256sums=('19ef93cb05dc22dc75c3f302493d8a5977fa26e5017e3ba75277d99c75b74c81'
             'f84458ae8aed93874716b3c4121327be0e0958c627a6574f65c476e172aaa33b'
             '9a25c1d948ba8d9c4284d1ecaef322ee30b82af675ae36a5e4bfaa42e20877f8'
             '0eededbe35ae0a581cb3f520e2dbb4e6f9a1079b0a82d6b66eb831b8377593e7'
+            '20bddef3678c5d96dc0b4531f175a8e4d1596584a7614631459dd9a424064203'
             '1215ec2b5ff385ffb48fd7625ebb7e5505c7c9b8cbb8bad5f1ef4941c0ab87c4')
 options=('!strip')
 
@@ -39,6 +41,7 @@ prepare() {
   patch -Np1 --no-backup-if-mismatch < ../0002-Migrate-old-pids-directory.patch
   patch -Np1 --no-backup-if-mismatch < ../0003-Fix-gunicorn-binary-path.patch
   patch -Np1 --no-backup-if-mismatch < ../0004-Add-support-for-more-media-formats-in-the-frontend.patch
+  patch -Np1 --no-backup-if-mismatch < ../0005-Read-seafdav-enabled-host-port-from-seafdav.conf.patch
 
   # Remove useless files and directories
   rm -rf \

@@ -1,0 +1,68 @@
+From 63cb486078eff30c6972a80a74873f18bdb2cc81 Mon Sep 17 00:00:00 2001
+From: Yichao Yu <yyc1992@gmail.com>
+Date: Mon, 14 Dec 2026 00:28:28 -0500
+Subject: [PATCH 5/5] Read seafdav enabled/host/port from seafdav.conf
+
+seafile.sh no longer starts seafile-controller, which used to read these
+settings. seafile-monitor.sh hardcodes 0.0.0.0:8080 and only starts
+seafdav when ENABLE_SEAFDAV is set. Fall back to seafdav.conf for these
+settings, with environment variables taking precedence.
+---
+ scripts/seafile-monitor.sh | 30 ++++++++++++++++++++++++++++--
+ 1 file changed, 28 insertions(+), 2 deletions(-)
+
+diff --git a/scripts/seafile-monitor.sh b/scripts/seafile-monitor.sh
+index 5c5c48a..0e5f338 100755
+--- a/scripts/seafile-monitor.sh
++++ b/scripts/seafile-monitor.sh
+@@ -53,10 +53,34 @@ function check_python_executable() {
+     fi
+ }
+ 
++# Print the value of a key in the [WEBDAV] section of seafdav.conf
++function get_seafdav_conf () {
++    [ -f "${SEAFDAV_CONF}" ] || return 0
++    awk -v key="$1" '
++        /^[[:space:]]*\[/ { in_sect = ($0 ~ /^[[:space:]]*\[WEBDAV\][[:space:]]*$/); next }
++        in_sect && index($0, "=") {
++            k = substr($0, 1, index($0, "=") - 1)
++            gsub(/[[:space:]]/, "", k)
++            if (k == key) {
++                v = substr($0, index($0, "=") + 1)
++                gsub(/^[[:space:]]+|[[:space:]]+$/, "", v)
++                print v
++                exit
++            }
++        }' "${SEAFDAV_CONF}"
++}
++
+ function set_file_config () {
+     if [ -z "${ENABLE_GO_FILESERVER}" ]; then
+         export ENABLE_GO_FILESERVER=`awk -F '=' '/\[fileserver\]/{a=1}a==1&&$1~/^use_go_fileserver/{print $2;exit}' ${SEAFILE_CENTRAL_CONF_DIR}/seafile.conf`
+     fi
++    if [ -z "${ENABLE_SEAFDAV}" ]; then
++        case "$(get_seafdav_conf enabled | tr '[:upper:]' '[:lower:]')" in
++            true|1)
++                export ENABLE_SEAFDAV=true
++                ;;
++        esac
++    fi
+ }
+ 
+ function set_env_config () {
+@@ -168,8 +192,10 @@ function start_seafevents() {
+ 
+ function start_seafdav() {
+     check_python_executable;
+-    SEAFDAV_HOST="0.0.0.0"
+-    SEAFDAV_PORT=8080
++    SEAFDAV_HOST=${SEAFDAV_HOST:-$(get_seafdav_conf host)}
++    SEAFDAV_HOST=${SEAFDAV_HOST:-0.0.0.0}
++    SEAFDAV_PORT=${SEAFDAV_PORT:-$(get_seafdav_conf port)}
++    SEAFDAV_PORT=${SEAFDAV_PORT:-8080}
+     $PYTHON -m wsgidav.server.server_cli \
+         --server gunicorn \
+         --root / \
+-- 
+2.56.1
+
