@@ -6,8 +6,8 @@
 
 pkgbase=linux-mainline
 #pkgbase=linux-custom       # Build kernel with a different name
-_tag=v7.4-rc6
-pkgver=7.4rc6
+_tag=v7.4-rc7
+pkgver=7.4rc7
 pkgrel=1
 pkgdesc="Linux Mainline"
 arch=(x86_64)
@@ -56,7 +56,7 @@ validpgpkeys=(
   647F28654894E3BD457199BE38DBBDC86092693E  # Greg Kroah-Hartman
   83BC8889351B5DEBBB68416EB8AC08600F108CDF  # Jan Alexander Steffens (heftig)
 )
-sha256sums=('6d2df4a2d09ed2573b4eb0d2a15af1fc3cf36ae36a42a1c0e16189890ad41bbe'
+sha256sums=('e87b02522b9385f54b0b838a726ff1cdff5c21ad79ae5e82e2e44c2031289126'
             'e8f340e4d83dd3cac6ac516a6d43919d325ec15895c8e63bb27e1db156eb0731')
 
 export KBUILD_BUILD_HOST=archlinux
