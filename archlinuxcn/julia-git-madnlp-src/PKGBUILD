@@ -1,6 +1,6 @@
 pkgname=julia-git-madnlp-src
-pkgver=0.12.0
-_commit=c2a438dfe5ce55789f45bbf76bac2194644f105c
+pkgver=0.12.1
+_commit=c5669dac0865b980a7bbe7990687a7d0bb34db41
 pkgrel=1
 pkgdesc="MadNLP.jl"
 url="https://github.com/madsuite-org/MadNLP.jl.git"
@@ -9,7 +9,7 @@ license=('MIT')
 makedepends=(git julia-pkg-scripts)
 depends=(julia-git)
 source=("git+https://github.com/madsuite-org/MadNLP.jl.git#commit=$_commit")
-sha256sums=('da0867808e8655311f04651075aa1045023c3b0d97e703bfc4353b5c03cdda4d')
+sha256sums=('7dabb636f83cc6fd80f97f89a1cf7ead7f3c707495597a7ebf2bf9e9cc417333')
 
 package() {
   cd MadNLP.jl/MadNLP
