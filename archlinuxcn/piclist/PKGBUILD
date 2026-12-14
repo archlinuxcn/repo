@@ -2,8 +2,8 @@
 
 pkgname=piclist
 _pkgname=PicList
-pkgver=3.7.0
-pkgrel=2
+pkgver=3.7.1
+pkgrel=1
 _electronversion=44
 pkgdesc="A powerful cloud storage and image hosting management tool"
 arch=('x86_64')
@@ -15,7 +15,7 @@ makedepends=('nodejs-lts-jod' 'pnpm' 'npm' 'git')
 source=("${pkgname}-${pkgver}.tar.gz::${_ghurl}/archive/refs/tags/v${pkgver}.tar.gz"
         "${pkgname}.desktop"
         "${pkgname}.sh")
-sha256sums=('87966bb182f4ebeaeda9eab87371084c2126919fe23bd0c1238435517890fd4c'
+sha256sums=('256f04ef6ba82b659e55e0daa0e21e353722ebb72dbf02da580fbf8933f6bf9d'
             '96792576ff904881c2d58e6b7a4aa06aff9d7fa07e950d603c45edda7c4b4de2'
             '4b1dc5f32f0295bd672ea0ff12ac63c98256e1e654d864401fb4f1a6d4b3d8f6')
 
