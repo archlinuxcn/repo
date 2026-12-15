@@ -35,6 +35,7 @@ package() {
 	cd "${_pkgname}/"
 	install -Dm755 "target/release/${_pkgname}" -t "${pkgdir}/usr/bin/"
 	install -Dm644 "assets/${_pkgname}.desktop" -t "${pkgdir}/usr/share/applications/"
+	install -Dm644 "assets/io.github.umio_yasuno.${_pkgname}.metainfo.xml" -t "${pkgdir}/usr/share/metainfo/"
 
 	install -d "${pkgdir}/usr/share/doc/${_pkgname}/"
 	cp -r docs/* "${pkgdir}/usr/share/doc/${_pkgname}/"
