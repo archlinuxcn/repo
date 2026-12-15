@@ -73,7 +73,7 @@ fi
 
 pkgbase=linux-xanmod-edge
 _major=7.3
-pkgver=${_major}.8
+pkgver=${_major}.9
 _branch=7.x
 xanmod=1
 _revision=
@@ -124,7 +124,7 @@ done
 
 sha256sums=('87363c24f10e06321eb362765521094e94471f6bff8bce2d6b3e40f39f004953'
             'SKIP'
-            'ebb6deabe3abfe2a1157d742540ade7220dab899650c1fffe2238e24613e9ad5'
+            '691b43200af30297700cc0eb579459bf36cc603ec4c2d7690587425ac5feb28f'
             'f4acc1760990c54348a029315d1505ccb7c7270cd70a9aeb728bffcced51e767')
 
 export KBUILD_BUILD_HOST=${KBUILD_BUILD_HOST:-archlinux}
