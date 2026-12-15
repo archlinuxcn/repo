@@ -10,7 +10,7 @@ _toolpkgname="$_projectname-emu-tool"
 pkgbase="$_mainpkgname-git"
 pkgname=("$pkgbase" "$_noguipkgname-git" "$_toolpkgname-git")
 pkgver=2609.r374.g0678b22da6
-pkgrel=1
+pkgrel=2
 pkgdesc='A Gamecube / Wii emulator'
 _pkgdescappend=' - git version'
 arch=('x86_64' 'aarch64')
@@ -44,7 +44,7 @@ source=(
 	"$pkgbase-cppoptparse::git+https://github.com/weisslj/cpp-optparse.git"
 	"$pkgbase-implot::git+https://github.com/epezent/implot.git"
 	"$pkgbase-imgui::git+https://github.com/ocornut/imgui.git"
-	"$pkgbase-mgba::git+https://github.com/mgba-emu/mgba.git"
+	"$pkgbase-mgba::git+https://github.com/mgba-emu/mgba.git#commit=0b40863f64d0940f333fa1c638e75f86f8a26a33"
 	"$pkgbase-rcheevos::git+https://github.com/RetroAchievements/rcheevos.git"
 	"$pkgbase-tinygltf::git+https://github.com/syoyo/tinygltf.git"
 	"$pkgbase-vh::git+https://github.com/KhronosGroup/Vulkan-Headers.git"
@@ -73,7 +73,6 @@ prepare() {
 		[cppipc]='cpp-ipc/cpp-ipc'
 		[cppoptparse]='cpp-optparse/cpp-optparse'
 		[implot]='implot/implot'
-		[mgba]='mGBA/mgba'
 		[rcheevos]='rcheevos/rcheevos'
 		[tinygltf]='tinygltf/tinygltf'
 		[vh]='Vulkan-Headers'
@@ -103,7 +102,7 @@ build() {
 	# CMAKE_BUILD_TYPE - the dolphin-emu package in the repos uses 'None' for some reason, so we use it as well
 	# CMAKE_SKIP_RPATH - do not add run time path information (the package in the repos does it, presumably because of reproducible builds)
 	# USE_SYSTEM_LIBS - we want to use system libs where possible
-	# USE_SYSTEM_LIBMGBA - the current version of mgba in the repos is not compatible with Dolphin
+	# FETCHCONTENT_SOURCE_DIR_MGBA - provide Dolphin's pinned mGBA source without downloading during build
 	cmake -S '.' -B 'build/' -G Ninja \
 		-DCMAKE_BUILD_TYPE=None \
 		-DCMAKE_SKIP_RPATH=ON \
@@ -112,7 +111,7 @@ build() {
 		-DENABLE_AUTOUPDATE=OFF \
 		-DENABLE_NOGUI=ON \
 		-DUSE_SYSTEM_LIBS=ON \
-		-DUSE_SYSTEM_LIBMGBA=OFF \
+		-DFETCHCONTENT_SOURCE_DIR_MGBA="$srcdir/$pkgbase-mgba" \
         -DUSE_SYSTEM_MBEDTLS=OFF \
 		-Wno-dev
 	cmake --build 'build/'
