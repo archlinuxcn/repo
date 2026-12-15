@@ -1,7 +1,8 @@
 # Maintainer: Dee.H.Y <dongfengweixiao at hotmail dot com>
 
 pkg_identifier="io.github.dongfengweixiao.calculator"
-pkgname="calculator"
+_pkgname="calculator"
+pkgname="${pkg_identifier}"
 pkgver=1.0.2
 pkgrel=1
 pkgdesc="Implemented with Flutter, using Microsoft's calculation engine as the core."
@@ -40,7 +41,7 @@ makedepends=(
 
 options=('!lto' '!strip' '!debug')
 
-_pkgsrc="$pkgname-$pkgver"
+_pkgsrc="$_pkgname-$pkgver"
 _pkgext="tar.gz"
 source=("$_pkgsrc.$_pkgext"::"$url/archive/refs/tags/v$pkgver.$_pkgext" "io.github.dongfengweixiao.calculator.desktop")
 sha256sums=('cbaecffdb8bb1441f44eea11d37da2383882527e2389cffc85fe5a4ec31e3ac7'
@@ -67,12 +68,12 @@ package() {
 
   cd "$_pkgsrc/build/linux/$FLUTTER_ARCH/release/bundle"
 
-  install -Dm755 "calculator" "$pkgdir/usr/lib/$pkg_identifier/$pkgname"
+  install -Dm755 "$_pkgname" "$pkgdir/usr/lib/$pkg_identifier/$_pkgname"
   cp --reflink=auto -r lib/ "$pkgdir/usr/lib/$pkg_identifier/"
   cp --reflink=auto -r data/ "$pkgdir/usr/lib/$pkg_identifier/"
 
   # runpath
-  patchelf --set-rpath '$ORIGIN/lib' "$pkgdir/usr/lib/$pkg_identifier/$pkgname"
+  patchelf --set-rpath '$ORIGIN/lib' "$pkgdir/usr/lib/$pkg_identifier/$_pkgname"
   for i in "$pkgdir/usr/lib/$pkg_identifier/lib"/*.so; do
     [ -z "$(patchelf --print-rpath "$i")" ] && continue
     patchelf --set-rpath '$ORIGIN' "$i"
@@ -80,7 +81,7 @@ package() {
 
   # symlink
   install -dm755 "${pkgdir}/usr/bin"
-  ln -sfr "$pkgdir/usr/lib/$pkg_identifier/$pkgname" "$pkgdir/usr/bin/${pkg_identifier}"
+  ln -sfr "$pkgdir/usr/lib/$pkg_identifier/$_pkgname" "$pkgdir/usr/bin/${pkg_identifier}"
 
   # icon
   install -Dm644 "$srcdir/$_pkgsrc/assets/logo.png" \
