@@ -6,7 +6,7 @@
 # Contributor: Justin Coffman <jcoffman at datasecu dot red>
 
 pkgname=byobu
-pkgver=7.24
+pkgver=7.25
 pkgrel=1
 pkgdesc='Enhanced tmux'
 arch=(any)
@@ -15,7 +15,7 @@ license=(GPL-3.0-only)
 depends=(libnewt python tmux)
 makedepends=(gettext git setconf)
 source=("git+https://github.com/dustinkirkland/byobu#tag=$pkgver")
-b2sums=('d118cca02ecccd9047a5779596577c20315b8ddcf438c88778a4237597b324441062fa4c2720b26703b89242c900680a65822af143f39d5655bcfd9a25f2e9e2')
+b2sums=('eb904d362ed409c8cd31a9bed3a70cc1717deb1f3b750fff78ad7d75f37a1e27b612ca438a4f94cf8fa2d0bd27c43d26ca65888d2e14b269232b4ee0251cefb6')
 
 prepare() {
   cd $pkgname
