@@ -92,15 +92,20 @@ pkgver() {
 }
 
 build() {
-	make -C Hyprland PREFIX=/usr all
+	cmake -B build \
+		-S Hyprland \
+		-G Ninja \
+		-D CMAKE_BUILD_TYPE=None \
+		-D CMAKE_INSTALL_PREFIX=/usr
+
+	cmake --build build
 }
 
 package() {
-	cd Hyprland
-	make DESTDIR="${pkgdir}" install
+	DESTDIR="${pkgdir}" cmake --install build
 
 	# Avoid conflict with xdg-desktop-portal-hyprland
 	rm -rfv "${pkgdir}/usr/share/xdg-desktop-portal"
 
-	install -Dm644 LICENSE -t "${pkgdir}/usr/share/licenses/${pkgname}"
+	install -Dm644 Hyprland/LICENSE -t "${pkgdir}/usr/share/licenses/${pkgname}"
 }
