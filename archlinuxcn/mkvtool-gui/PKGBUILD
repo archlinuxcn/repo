@@ -4,7 +4,7 @@
 pkgname=mkvtool-gui
 pkgver=5.6.4
 _harfbuzz_ver=10.0.1
-pkgrel=1
+pkgrel=2
 pkgdesc="GUI for mkvtool, an automatic fonts subset tool"
 arch=('x86_64')
 url="https://github.com/MkvAutoSubset/MkvAutoSubset"
@@ -31,11 +31,9 @@ source=(
 	"harfbuzz-${_harfbuzz_ver}.tar.xz::https://github.com/harfbuzz/harfbuzz/releases/download/${_harfbuzz_ver}/harfbuzz-${_harfbuzz_ver}.tar.xz"
 	'mkvtool-gui.desktop'
 )
-sha256sums=(
-	'355c77eaf145b41cc790f2a841e92b3fbcc0c93450bf89d91c26f2ccecdb85b6'
-	'b2cb13bd351904cb9038f907dc0dee0ae07127061242fe3556b2795c4e9748fc'
-	'99b0e211a6336243b28367d6b1ca2c4a4107bafbdb16235119c1a5f60cb50150'
-)
+sha256sums=('355c77eaf145b41cc790f2a841e92b3fbcc0c93450bf89d91c26f2ccecdb85b6'
+            'b2cb13bd351904cb9038f907dc0dee0ae07127061242fe3556b2795c4e9748fc'
+            '99b0e211a6336243b28367d6b1ca2c4a4107bafbdb16235119c1a5f60cb50150')
 
 prepare() {
 	cd "${srcdir}/MkvAutoSubset-${pkgver}/mkvlib"
