@@ -1,0 +1,118 @@
+# Maintainer: Levente Polyak <anthraxx[at]archlinux[dot]org>
+# Maintainer: Anatol Pomozov <anatol.pomozov@gmail.com>
+# Maintainer: Christian Heusel <gromit@archlinux.org>
+# Contributor: Allan McRae <allan@archlinux.org>
+# Contributor: Jan de Groot <jgc@archlinux.org>
+
+# gdb with fixes for AArch64 CPUs with SME but without SVE (e.g. Linux VMs on
+# Apple M4/M5), where the unpatched gdb fails on the first register access with
+# "Unable to fetch SVE/SSVE vector length: Invalid argument."
+# Only the gdb package is replaced; gdb-common comes from the official repo.
+
+pkgname=gdb-sme
+pkgver=18.1
+pkgrel=2
+pkgdesc='The GNU Debugger (with fixes for AArch64 SME without SVE)'
+arch=(aarch64)
+url='https://www.gnu.org/software/gdb/'
+license=(GPL-3.0-or-later LGPL-3.0-or-later)
+depends=(
+  bash
+  boost-libs
+  expat
+  libgcc
+  libstdc++
+  gdb-common=$pkgver
+  glibc
+  gmp
+  guile
+  libelf
+  liblzma.so
+  libmpfr.so
+  libncursesw.so
+  libreadline.so
+  libxxhash.so
+  libzstd.so
+  mpfr
+  ncurses
+  python
+  readline
+  source-highlight
+  xxhash
+  xz
+  zstd
+)
+makedepends=(
+  boost
+  texinfo
+)
+provides=("gdb=$pkgver")
+conflicts=(gdb)
+backup=(etc/gdb/gdbinit)
+source=(https://ftp.gnu.org/gnu/gdb/gdb-${pkgver}.tar.xz{,.sig}
+        gdb-18.1-fix-crashes.patch
+        0001-gdb-aarch64-fix-register-access-on-systems-with-SME-.patch
+        0002-gdb-aarch64-fix-sigframe-and-core-file-unwinding-wit.patch
+        0003-gdbserver-fix-AArch64-register-access-with-SME-but-w.patch)
+b2sums=('9cf68cd96ecd1b2f51235f80f30d4024eadea7e11fe8af1cde0103176c622b770d79fde2205739fad8fe314ffecddd450626976e1897b04899027d0d88f30e1d'
+        'SKIP'
+        'b9bf66a9d1c956c3f490a92f362f0dfa2ce03668417d28f3fb8a54a67c628690d3252fcaf7c17248d9d9791409548b28d89815ba006ec9d3540cb916d129f813'
+        '61d333622cddcfb106e1c0c7f5604983d9d51dd0c430a69b543fd3be7a24fe6c72473539761cde8700f913a9ab5b87263f71ff3d3c27362d18e81ae19d8b958e'
+        '8b17a3c30950f097e52bc7567e36c667ecfe6181ec6a53e1e1b32fb24983c5b81360d0bcb7f5e8974ceb19315770f19b4bdfa13b4283af49eb80e9f45d021391'
+        '3c2d44b14a66d01c82b04858743d9b725095f49bd2cc45ee382248f9eb9cc5c4fd3ae0055d0b86ff7fd8be27bdc1ed485a9bfea9a1af423103599fee2943d440')
+validpgpkeys=('F40ADB902B24264AA42E50BF92EDB04BFF325CF3') # Joel Brobecker
+
+prepare() {
+  cd gdb-$pkgver
+  # fix crashes whenusing debuginfod https://sourceware.org/bugzilla/show_bug.cgi?id=34707
+  patch -p1 -i ../gdb-18.1-fix-crashes.patch
+
+  # AArch64 with SME but without SVE
+  # https://sourceware.org/bugzilla/show_bug.cgi?id=34701
+  # 0001: register fetch/store took the SVE path whenever SME was present
+  # 0002: signal frames in streaming mode, SVCR in core files
+  # 0003: gdbserver attach in streaming mode; unchanged regsets were rewritten
+  #       (clobbering Z registers in streaming mode and enabling PSTATE.ZA)
+  local p
+  for p in ../000[1-3]-*.patch; do
+    patch -p1 -i "$p"
+  done
+}
+
+build() {
+  cd gdb-$pkgver
+
+  mkdir -p build && cd build
+  # With guile 3.0.12, compiling gdb/*.scm loads the (gdb) module from source
+  # and resolves its include of gdb/init.scm against the wrong directory
+  # ("gdb/gdb/init.scm"); let it pick up the already compiled gdb.go instead.
+  export GUILE_LOAD_COMPILED_PATH="$PWD/gdb/data-directory/guile"
+  ../configure \
+    --prefix=/usr \
+    --disable-nls \
+    --enable-source-highlight \
+    --enable-tui \
+    --enable-targets=all \
+    --enable-languages=all \
+    --enable-multilib \
+    --enable-interwork \
+    --with-system-readline \
+    --with-python=/usr/bin/python \
+    --with-system-gdbinit=/etc/gdb/gdbinit
+  make
+}
+
+package() {
+  cd gdb-$pkgver/build
+  make -C gdb DESTDIR="$pkgdir" install
+  make -C gdbserver DESTDIR="$pkgdir" install
+
+  # install "custom" system gdbinit
+  install -dm 755 "$pkgdir/etc/gdb"
+  touch "$pkgdir/etc/gdb/gdbinit"
+
+  # comes from gdb-common
+  rm -r "$pkgdir/usr/share/gdb/"
+}
+
+# vim: ts=2 sw=2 et:

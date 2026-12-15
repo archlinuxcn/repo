@@ -1,0 +1,81 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Yichao Yu <yyc1992@gmail.com>
+Date: Tue, 15 Dec 2026 02:10:46 -0500
+Subject: [PATCH] gdb/aarch64: fix sigframe and core file unwinding with SME
+ but without SVE
+
+Two problems on systems with SME but without SVE:
+
+1. aarch64_linux_sigframe_prev_arch built the previous frame's
+   architecture from the vector length in the signal frame's SVE
+   context.  For a signal taken in streaming mode, that is the
+   streaming vector length, so the previous frame got an architecture
+   with SVE registers, while the signal handler's frame (whose
+   architecture aarch64_linux_sigframe_init and the trad-frame cache
+   use for their register numbering) has none.  The interrupted
+   frame's registers were then read from the wrong slots (e.g. svcr
+   read as 0 and the V registers as 0 instead of their saved values).
+   Only update the vector lengths, without adding or removing the SVE
+   or SME registers.
+
+2. aarch64_linux_supply_za_regset read SVCR back from the regcache,
+   expecting the SSVE register set to have supplied it.  The SSVE
+   register set is only used if the architecture has SVE registers,
+   so for a core file of a process outside streaming mode, SVCR was
+   built from uninitialized memory (e.g. reported as 0x8c00000009 [ SM ]).
+   Start from zero if SVCR has not been supplied.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ gdb/aarch64-linux-tdep.c | 28 ++++++++++++++++++++++++----
+ 1 file changed, 24 insertions(+), 4 deletions(-)
+
+diff --git a/gdb/aarch64-linux-tdep.c b/gdb/aarch64-linux-tdep.c
+index f11eccc1bc1..d1d95d7ec14 100644
+--- a/gdb/aarch64-linux-tdep.c
++++ b/gdb/aarch64-linux-tdep.c
+@@ -824,8 +824,23 @@ aarch64_linux_sigframe_prev_arch (const frame_info_ptr &this_frame,
+   const struct target_desc *tdesc
+     = gdbarch_target_desc (get_frame_arch (this_frame));
+   aarch64_features features = aarch64_features_from_target_desc (tdesc);
+-  features.vq = sve_vq_from_vl (signal_frame.vl);
+-  features.svq = (uint8_t) sve_vq_from_vl (signal_frame.svl);
++
++  /* aarch64_linux_sigframe_init and the trad-frame cache use the register
++     numbering of THIS_FRAME's architecture, so the previous frame's
++     architecture must have the same set of registers.  Only update the
++     vector lengths, but never add or remove the SVE or SME registers.
++
++     This matters on a system with SME but without SVE, where the SVE
++     registers only exist in streaming mode: a signal taken in streaming
++     mode records the streaming vector length in the SVE context, while
++     the handler itself (and THIS_FRAME) runs outside streaming mode,
++     without SVE registers.  */
++  uint64_t vq = sve_vq_from_vl (signal_frame.vl);
++  if (features.vq != 0 && vq != 0)
++    features.vq = vq;
++  uint64_t svq = sve_vq_from_vl (signal_frame.svl);
++  if (features.svq != 0 && svq != 0)
++    features.svq = (uint8_t) svq;
+   features.fpmr = signal_frame.fpmr_available;
+ 
+   struct gdbarch_info info;
+@@ -1363,8 +1378,13 @@ aarch64_linux_supply_za_regset (const struct regset *regset,
+ 
+   /* Populate SVCR.  */
+   bool has_za_payload = (data_size > 0);
+-  ULONGEST svcr;
+-  regcache->raw_collect (tdep->sme_svcr_regnum, &svcr);
++
++  /* The SM bit of SVCR has been set up by the SSVE register set, if there
++     is one.  There is none on a system with SME but without SVE, unless
++     streaming mode was active, so SVCR starts out as zero in that case.  */
++  ULONGEST svcr = 0;
++  if (regcache->get_register_status (tdep->sme_svcr_regnum) == REG_VALID)
++    regcache->raw_collect (tdep->sme_svcr_regnum, &svcr);
+ 
+   /* If we have a ZA payload, enable bit 2 of SVCR, otherwise clear it.  This
+      register gets updated by the SVE/SSVE-handling functions as well, as they
+-- 
+2.56.1
+

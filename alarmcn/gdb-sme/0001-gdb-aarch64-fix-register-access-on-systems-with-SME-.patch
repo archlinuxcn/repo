@@ -1,0 +1,82 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Yichao Yu <yyc1992@gmail.com>
+Date: Tue, 15 Dec 2026 02:10:46 -0500
+Subject: [PATCH] gdb/aarch64: fix register access on systems with SME but
+ without SVE
+
+On a system with SME but without SVE, NT_ARM_SVE is never available,
+and the SVE registers only exist in streaming mode (as the SSVE state).
+Outside streaming mode, aarch64_linux_nat_target::read_description and
+thread_architecture compute vq == 0, so the target description only has
+the FPSIMD (V) registers, but aarch64_fetch_registers and
+aarch64_store_registers still went down the SVE path whenever SME was
+supported.  aarch64_fetch_sve_regset then failed, and GDB could not run
+or attach to any program:
+
+  Unable to fetch SVE/SSVE vector length: Invalid argument.
+
+Use the SVE path only if the current architecture has SVE registers,
+which is the case on systems with SVE, and in streaming mode on systems
+with only SME (tdep->vq is then the streaming vector length).
+Otherwise, use the FPSIMD path.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ gdb/aarch64-linux-nat.c | 20 ++++++++++----------
+ 1 file changed, 10 insertions(+), 10 deletions(-)
+
+diff --git a/gdb/aarch64-linux-nat.c b/gdb/aarch64-linux-nat.c
+index 52ace4aab41..3e9aed713c5 100644
+--- a/gdb/aarch64-linux-nat.c
++++ b/gdb/aarch64-linux-nat.c
+@@ -658,9 +658,12 @@ aarch64_fetch_registers (struct regcache *regcache, int regno)
+     {
+       fetch_gregs_from_thread (regcache);
+ 
+-      /* We attempt to fetch SVE registers if there is support for either
+-	 SVE or SME (due to the SSVE state of SME).  */
+-      if (tdep->has_sve () || tdep->has_sme ())
++      /* The SVE registers are present if either SVE is supported or the
++	 thread is in SME streaming mode (SSVE state), in which case
++	 tdep->vq holds the streaming vector length.  On a system with SME
++	 but no SVE, a thread outside streaming mode only has the FPSIMD
++	 registers, and NT_ARM_SVE is not available.  */
++      if (tdep->has_sve ())
+ 	fetch_sveregs_from_thread (regcache);
+       else
+ 	fetch_fpregs_from_thread (regcache);
+@@ -690,8 +693,7 @@ aarch64_fetch_registers (struct regcache *regcache, int regno)
+   else if (regno < AARCH64_V0_REGNUM)
+     fetch_gregs_from_thread (regcache);
+   /* SVE register?  */
+-  else if ((tdep->has_sve () || tdep->has_sme ())
+-	   && regno <= AARCH64_SVE_VG_REGNUM)
++  else if (tdep->has_sve () && regno <= AARCH64_SVE_VG_REGNUM)
+     fetch_sveregs_from_thread (regcache);
+   /* FPSIMD register?  */
+   else if (regno <= AARCH64_FPCR_REGNUM)
+@@ -778,9 +780,8 @@ aarch64_store_registers (struct regcache *regcache, int regno)
+     {
+       store_gregs_to_thread (regcache);
+ 
+-      /* We attempt to store SVE registers if there is support for either
+-	 SVE or SME (due to the SSVE state of SME).  */
+-      if (tdep->has_sve () || tdep->has_sme ())
++      /* See the comment in aarch64_fetch_registers.  */
++      if (tdep->has_sve ())
+ 	store_sveregs_to_thread (regcache);
+       else
+ 	store_fpregs_to_thread (regcache);
+@@ -807,8 +808,7 @@ aarch64_store_registers (struct regcache *regcache, int regno)
+   else if (regno < AARCH64_V0_REGNUM)
+     store_gregs_to_thread (regcache);
+   /* SVE register?  */
+-  else if ((tdep->has_sve () || tdep->has_sme ())
+-	   && regno <= AARCH64_SVE_VG_REGNUM)
++  else if (tdep->has_sve () && regno <= AARCH64_SVE_VG_REGNUM)
+     store_sveregs_to_thread (regcache);
+   /* FPSIMD register?  */
+   else if (regno <= AARCH64_FPCR_REGNUM)
+-- 
+2.56.1
+

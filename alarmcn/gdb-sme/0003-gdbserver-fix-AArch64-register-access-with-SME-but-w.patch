@@ -1,0 +1,91 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Yichao Yu <yyc1992@gmail.com>
+Date: Tue, 15 Dec 2026 02:10:46 -0500
+Subject: [PATCH] gdbserver: fix AArch64 register access with SME but without
+ SVE
+
+1. gdbserver/linux-aarch64-low.cc (low_arch_setup): when attaching to a
+   thread in streaming mode on a system with SME but without SVE,
+   aarch64_sve_get_vq returns the streaming vector length, which
+   enabled the NT_ARM_SVE register set; the kernel rejects that, and
+   fetching the registers failed with
+     ptrace(regsets_fetch_inferior_registers) PID=...: Invalid argument
+   Only use the SVE registers if NT_ARM_SVE is available.
+
+2. gdbserver/linux-low.cc (regsets_store_inferior_registers): every
+   register set was written back, even if nothing in it changed.  On
+   AArch64 Linux this is not free of side effects: writing NT_FPREGSET
+   in streaming mode zeroes the upper bits of the Z registers, and
+   writing the full-size NT_ARM_ZA register set enables PSTATE.ZA.  So
+   merely stopping at a breakpoint in streaming mode and continuing
+   clobbered the Z registers on a system with SME but without SVE, and
+   on any SME system, storing registers turned PSTATE.ZA on.  Skip the
+   write if the register set contents did not change.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ gdbserver/linux-aarch64-low.cc | 10 +++++++++-
+ gdbserver/linux-low.cc         | 20 ++++++++++++++++----
+ 2 files changed, 25 insertions(+), 5 deletions(-)
+
+diff --git a/gdbserver/linux-aarch64-low.cc b/gdbserver/linux-aarch64-low.cc
+index a2588a6e2a9..8eab1d8aed8 100644
+--- a/gdbserver/linux-aarch64-low.cc
++++ b/gdbserver/linux-aarch64-low.cc
+@@ -1002,7 +1002,15 @@ aarch64_target::low_arch_setup ()
+       struct aarch64_features features;
+       int pid = current_thread->id.pid ();
+ 
+-      features.vq = aarch64_sve_get_vq (tid);
++      /* On a system with SME but without SVE, the SVE registers only exist
++	 in streaming mode, and NT_ARM_SVE is never available.  Since
++	 gdbserver uses a single target description for the whole process,
++	 only use the SVE registers if NT_ARM_SVE is available.  Otherwise,
++	 attaching to a thread in streaming mode would enable the NT_ARM_SVE
++	 register set, and fetching the registers would fail.  */
++      struct user_sve_header sve_header;
++      if (read_sve_header (tid, sve_header))
++	features.vq = aarch64_sve_get_vq (tid);
+       /* A-profile PAC is 64-bit only.  */
+       features.pauth = linux_get_hwcap (pid, 8) & HWCAP_PACA;
+       /* A-profile MTE is 64-bit only.  */
+diff --git a/gdbserver/linux-low.cc b/gdbserver/linux-low.cc
+index f1be62225e2..fa129d1a18e 100644
+--- a/gdbserver/linux-low.cc
++++ b/gdbserver/linux-low.cc
+@@ -5130,16 +5130,28 @@ regsets_store_inferior_registers (struct regsets_info *regsets_info,
+ 
+       if (res == 0)
+ 	{
++	  /* Keep a copy of the current contents, so we can tell whether
++	     anything changed.  */
++	  gdb::byte_vector orig ((gdb_byte *) buf,
++				 (gdb_byte *) buf + regset->size);
++
+ 	  /* Then overlay our cached registers on that.  */
+ 	  regset->fill_function (regcache, buf);
+ 
+-	  /* Only now do we write the register set.  */
++	  /* Only now do we write the register set, unless nothing changed.
++	     Writing back a register set is not always free of side effects.
++	     For example, on AArch64, writing NT_FPREGSET in SME streaming
++	     mode clears the upper bits of the Z registers, and writing the
++	     full NT_ARM_ZA register set enables PSTATE.ZA.  */
++	  if (memcmp (orig.data (), buf, regset->size) != 0)
++	    {
+ #ifndef __sparc__
+-	  res = ptrace (regset->set_request, pid,
+-			(PTRACE_TYPE_ARG3) (long) nt_type, data);
++	      res = ptrace (regset->set_request, pid,
++			    (PTRACE_TYPE_ARG3) (long) nt_type, data);
+ #else
+-	  res = ptrace (regset->set_request, pid, data, nt_type);
++	      res = ptrace (regset->set_request, pid, data, nt_type);
+ #endif
++	    }
+ 	}
+ 
+       if (res < 0)
+-- 
+2.56.1
+
