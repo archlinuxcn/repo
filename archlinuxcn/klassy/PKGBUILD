@@ -5,7 +5,7 @@ _pkgname=klassy
 pkgbase="${_pkgname}"
 pkgname=("${_pkgname}"
          "${_pkgname}-qt5")
-pkgver=6.7.3
+pkgver=6.7.4
 pkgrel=1
 pkgdesc='Highly customizable binary Window Decoration, Application Style and Global Theme plugin for recent versions of the KDE Plasma desktop.'
 arch=(x86_64)
@@ -38,7 +38,7 @@ makedepends=(extra-cmake-modules
              kiconthemes5
              kwindowsystem5)
 source=("${_pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('a3e9b96723cda1b3c46d6f456d495e5e34d051940e6f71aa9a345e8fb850e1fb')
+sha256sums=('f46642ace2eb2642dce9eabfd04ad7673f2f06a16ee6dffb459a5bccaad1abe6')
 
 build() {
   cmake -B build -S "${_pkgname}-${pkgver}" \
