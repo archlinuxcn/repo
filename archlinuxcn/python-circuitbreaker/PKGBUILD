@@ -2,7 +2,7 @@
 
 _pyname=circuitbreaker
 pkgname=python-${_pyname}
-pkgver=2.2.0
+pkgver=2.3.0
 pkgrel=1
 pkgdesc='Python implementation of the Circuit Breaker pattern'
 arch=('x86_64')
@@ -11,7 +11,7 @@ license=('BSD-3-Clause')
 makedepends=('python-setuptools')
 depends=('python')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('92e9221affe8b447e84616b358299c397dc311ad769ac43828dd14e17c4678e6')
+sha256sums=('c619d4cc94a923260ab987c80dcd84d659f355c855f376c54d2a00afb6c2732f')
 
 build() {
   cd "${_pyname}-${pkgver}"
