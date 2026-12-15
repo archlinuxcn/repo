@@ -9,7 +9,7 @@ pkgdesc="Tool that shows AMD GPU utilization"
 arch=('i686' 'pentium4' 'x86_64' 'arm' 'armv7h' 'armv6h' 'aarch64')
 url="https://github.com/Umio-Yasuno/${_pkgname}"
 license=("MIT")
-depends=("libdrm")
+depends=('glibc' 'libdrm' 'libgcc')
 makedepends=("git" "cargo")
 conflicts=("${_pkgname}")
 provides=("${_pkgname}")
@@ -23,7 +23,7 @@ pkgver() {
 
 prepare() {
 	cd "${_pkgname}/"
-	cargo fetch --locked --target "$(rustc -vV | sed -n 's/host: //p')"
+	cargo fetch --locked --target host-tuple
 }
 
 build() {
@@ -34,7 +34,8 @@ build() {
 package() {
 	cd "${_pkgname}/"
 	install -Dm755 "target/release/${_pkgname}" -t "${pkgdir}/usr/bin/"
-	install -Dm644 assets/${_pkgname}{,-tui}.desktop -t "${pkgdir}/usr/share/applications/desktop/"
+	install -Dm644 "assets/${_pkgname}.desktop" -t "${pkgdir}/usr/share/applications/"
+	install -Dm644 "assets/io.github.umio_yasuno.${_pkgname}.metainfo.xml" -t "${pkgdir}/usr/share/metainfo/"
 
 	install -d "${pkgdir}/usr/share/doc/${_pkgname}/"
 	cp -r docs/* "${pkgdir}/usr/share/doc/${_pkgname}/"
