@@ -1,8 +1,8 @@
 # Maintainer: Kimiblock Moe
 pkgname=portable-unstable
 epoch=1
-pkgver=21.beta
-pkgrel=2
+pkgver=21.rc
+pkgrel=1
 epoch=1
 pkgdesc="Fast, private, efficient sandbox for Linux desktop. Unstable beta versions."
 arch=('x86_64' 'aarch64' 'loongarch64')
@@ -42,7 +42,7 @@ checkdepends=()
 
 source=(portable::git+https://github.com/Kraftland/portable.git#tag=${pkgver})
 
-md5sums=('ab7b23464b6c18444d736969f50edaa4')
+md5sums=('03524264b37364a4fccd78e0028310ec')
 
 function build() {
 	cd "${srcdir}/portable"
