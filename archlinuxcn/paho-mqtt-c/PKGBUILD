@@ -3,7 +3,7 @@
 _pkgbase=paho-mqtt-c
 pkgname=($_pkgbase $_pkgbase-docs)
 pkgver=1.3.17
-pkgrel=1
+pkgrel=2
 pkgdesc="Eclipse Paho C Client Library for the MQTT Protocol"
 arch=('x86_64')
 url="https://www.eclipse.org/paho/"
@@ -11,7 +11,7 @@ license=('EPL-2.0')
 depends=('openssl' 'glibc')
 makedepends=('git' 'cmake' 'ninja' 'doxygen')
 source=("$_pkgbase"::git+https://github.com/eclipse-paho/paho.mqtt.c.git#tag=v${pkgver}?signed)
-b2sums=('01638cfb353e2544101aad91167e8c3c221a86081809399e828fc13b484e79cc81831260bff8834c2e8274bba0264cd73785ba410ebb33d8948623de9b41f31f')
+b2sums=('03b54a8bf525e1056248d9b4baaf993e5958819092956414f75fc7bbf5d73f13b4ec28f898659bd970ef49eb0610ae41cdbe8dbe95377bfb9765f5d3427339dd')
 
 validpgpkeys=('0C3CFB4764727BB13196B0ABA7AE1A8F2CCAB186') # Ian Craggs
 
