@@ -3,7 +3,7 @@
 # Contributor: Gerhard Brauer <gerhard.brauer@web.de>
 
 pkgname=collectd
-pkgver=5.13.0
+pkgver=5.13.2
 pkgrel=1
 pkgdesc='Daemon which collects system performance statistics periodically'
 url='https://collectd.org/'
@@ -46,7 +46,7 @@ depends=('libltdl' 'iptables' 'libnsl')
 source=("https://github.com/collectd/collectd/archive/refs/tags/${pkgname}-${pkgver}.tar.gz"
         ansidecl.patch
         'service')
-sha256sums=('57c0d3b167930483c0345bfaa6d49dcc1b09c1ed8053f18d67e6aed6fe9ad22f'
+sha256sums=('a71a380eb3bdfb795c57e2b1be0ad0456c596ce4fc8be53549eacc84d79b4ae5'
             '74088adbd378fd2942ab3b9a959fae110a38b9c411b82557df2b4d1276b61d20'
             '83957b0b2cc7fa05a4d5f22e6c913ae2b0a4d7821f7b4e2d2e763054cc8c6c21')
 
