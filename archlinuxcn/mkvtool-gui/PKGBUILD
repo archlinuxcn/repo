@@ -1,0 +1,126 @@
+# Maintainer: nlsdt <nlsdt@archlinuxcn.org>
+# Contributor: Mineralwater Xu <mineralwater@m1neralwater.com>
+
+pkgname=mkvtool-gui
+pkgver=5.6.4
+_harfbuzz_ver=10.0.1
+pkgrel=1
+pkgdesc="GUI for mkvtool, an automatic fonts subset tool"
+arch=('x86_64')
+url="https://github.com/MkvAutoSubset/MkvAutoSubset"
+license=('GPL-3.0-only')
+depends=(
+	'mkvtoolnix-cli'
+	'libass'
+	'libpng'
+	'libx11'
+	'libice'
+	'libsm'
+	'libxcursor'
+	'libxi'
+	'libxrandr'
+	'libglvnd'
+	'fontconfig'
+	'freetype2'
+	'dotnet-runtime-8.0'
+)
+makedepends=('go' 'gcc' 'meson' 'ninja' 'dotnet-sdk-8.0')
+optdepends=('ffmpeg: generate test videos and burn subtitles')
+source=(
+	"MkvAutoSubset-${pkgver}.tar.gz::https://github.com/MkvAutoSubset/MkvAutoSubset/archive/refs/tags/v${pkgver}.tar.gz"
+	"harfbuzz-${_harfbuzz_ver}.tar.xz::https://github.com/harfbuzz/harfbuzz/releases/download/${_harfbuzz_ver}/harfbuzz-${_harfbuzz_ver}.tar.xz"
+	'mkvtool-gui.desktop'
+)
+sha256sums=(
+	'355c77eaf145b41cc790f2a841e92b3fbcc0c93450bf89d91c26f2ccecdb85b6'
+	'b2cb13bd351904cb9038f907dc0dee0ae07127061242fe3556b2795c4e9748fc'
+	'99b0e211a6336243b28367d6b1ca2c4a4107bafbdb16235119c1a5f60cb50150'
+)
+
+prepare() {
+	cd "${srcdir}/MkvAutoSubset-${pkgver}/mkvlib"
+	export GOCACHE="${srcdir}/go-build"
+	export GOPATH="${srcdir}/gopath"
+	go mod tidy
+	go mod download
+}
+
+_build_harfbuzz() {
+	# Arch's harfbuzz is built without the experimental API, which mkvtool
+	# needs for hb_subset_input_override_name_table.
+	cd "${srcdir}/harfbuzz-${_harfbuzz_ver}"
+	meson setup build \
+		--prefix=/usr \
+		--libdir=lib \
+		-Ddefault_library=static \
+		-Dexperimental_api=true \
+		-Dfreetype=disabled \
+		-Dglib=disabled \
+		-Dgobject=disabled \
+		-Dcairo=disabled \
+		-Dicu=disabled \
+		-Dgraphite2=disabled \
+		-Dchafa=disabled \
+		-Dtests=disabled \
+		-Ddocs=disabled \
+		-Dutilities=disabled \
+		-Dintrospection=disabled
+	meson compile -C build
+	DESTDIR="${srcdir}/hb" meson install -C build
+}
+
+build() {
+	_build_harfbuzz
+
+	cd "${srcdir}/MkvAutoSubset-${pkgver}/mkvlib/sdk"
+	export GOCACHE="${srcdir}/go-build"
+	export GOPATH="${srcdir}/gopath"
+	export CGO_ENABLED=1
+	export CGO_CFLAGS="${CFLAGS} -DHB_EXPERIMENTAL_API -I${srcdir}/hb/usr/include"
+	export CGO_LDFLAGS="${LDFLAGS} -L${srcdir}/hb/usr/lib -lharfbuzz-subset -lharfbuzz -lass -lpng -lm -lstdc++"
+	go build \
+		-buildmode=c-shared \
+		-trimpath \
+		-mod=readonly \
+		-o "${srcdir}/mkvlib.so" .
+
+	# .NET Avalonia GUI
+	cp "${srcdir}/mkvlib.so" "${srcdir}/MkvAutoSubset-${pkgver}/mkvtool-gui/mkvlib.so"
+	cd "${srcdir}/MkvAutoSubset-${pkgver}/mkvtool-gui"
+	export DOTNET_CLI_TELEMETRY_OPTOUT=1
+	export DOTNET_SKIP_FIRST_TIME_EXPERIENCE=1
+	export DOTNET_CLI_HOME="${srcdir}/dotnet-home"
+	export NUGET_PACKAGES="${srcdir}/nuget-packages"
+	dotnet publish \
+		-c Release \
+		-r linux-x64 \
+		--self-contained false \
+		/p:PublishSingleFile=false \
+		-p:AssemblyName=mkvtool-gui \
+		-p:DebugType=none \
+		-o "${srcdir}/gui-out"
+	dotnet build-server shutdown
+}
+
+package() {
+	cd "${srcdir}/MkvAutoSubset-${pkgver}"
+
+	install -d "${pkgdir}/usr/lib/${pkgname}"
+	cp -r "${srcdir}/gui-out/." "${pkgdir}/usr/lib/${pkgname}/"
+	find "${pkgdir}/usr/lib/${pkgname}" -type f -exec chmod 644 {} +
+	chmod 755 "${pkgdir}/usr/lib/${pkgname}/mkvtool-gui" "${pkgdir}/usr/lib/${pkgname}/"*.so
+
+	install -d "${pkgdir}/usr/bin"
+	cat > "${pkgdir}/usr/bin/${pkgname}" <<'EOF'
+#!/bin/sh
+exec env LD_LIBRARY_PATH="/usr/lib/mkvtool-gui${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}" /usr/lib/mkvtool-gui/mkvtool-gui "$@"
+EOF
+	chmod 755 "${pkgdir}/usr/bin/${pkgname}"
+
+	install -Dm644 "${srcdir}/mkvtool-gui.desktop" "${pkgdir}/usr/share/applications/${pkgname}.desktop"
+
+	install -Dm644 README.md "${pkgdir}/usr/share/doc/${pkgname}/README.md"
+	install -Dm644 LICENSE "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
+	install -Dm644 "${srcdir}/harfbuzz-${_harfbuzz_ver}/COPYING" \
+		"${pkgdir}/usr/share/licenses/${pkgname}/harfbuzz-COPYING"
+}
