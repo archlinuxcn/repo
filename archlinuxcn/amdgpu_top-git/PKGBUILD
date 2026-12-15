@@ -34,7 +34,7 @@ build() {
 package() {
 	cd "${_pkgname}/"
 	install -Dm755 "target/release/${_pkgname}" -t "${pkgdir}/usr/bin/"
-	install -Dm644 assets/${_pkgname}{,-tui}.desktop -t "${pkgdir}/usr/share/applications/desktop/"
+	install -Dm644 "assets/${_pkgname}.desktop" -t "${pkgdir}/usr/share/applications/"
 
 	install -d "${pkgdir}/usr/share/doc/${_pkgname}/"
 	cp -r docs/* "${pkgdir}/usr/share/doc/${_pkgname}/"
