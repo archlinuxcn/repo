@@ -3,7 +3,7 @@
 # Contributor: Sebastian Krämer <basti.kr@gmail.com>
 
 pkgname=python-qutip
-pkgver=5.3.1
+pkgver=5.4.0
 pkgrel=1
 pkgdesc="QuTiP is open-source software for simulating the dynamics of open quantum systems"
 arch=("aarch64" "x86_64")
@@ -21,7 +21,7 @@ optdepends=(
 )
 
 source=("https://github.com/qutip/qutip/archive/v$pkgver.tar.gz")
-sha256sums=('9bd6ace7dcbd4fda06b6ddc6e6f035bb17c9048b59db7cd9580610a99fb4cdcc')
+sha256sums=('34443820e61122fb54dc5db379295f2eacb6337e39740d74a2bd14291c344c91')
 
 build() {
   cd qutip-$pkgver
