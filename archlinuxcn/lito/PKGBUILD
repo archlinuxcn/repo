@@ -2,14 +2,14 @@
 # Contributor: Zhang Hua <zhanghua.00@qq.com>
 
 # Check deps.json
-_rstd_commit=da57277fad164d0d21f8f3b1e02d6f25cb620aa0
+_rstd_commit=1fa23d3865908894d1908d99571817a192a73f67
 _luato_commit=54e82be9a191dda866eeb6809b5081ca3af67c89
-_licrypto_commit=d02b90582663f2e1962714ae53fab2d3bc704571
+_licrypto_commit=678884350d35206b5a80a1fc1262168c18da6161
 _ligraph_commit=26cfca9b2306f1de389487cabfe37f16363ee24f
 _liresto_commit=f5edd2cd78f5efccee9ff68b0e89197cc8269d3c
 
 pkgname=lito
-pkgver=0.8.20
+pkgver=0.8.21
 pkgrel=1
 pkgdesc="Module-first C++ build tool with manifest"
 arch=('x86_64' 'aarch64' 'riscv64')
@@ -23,10 +23,10 @@ source=("git+${url}.git#tag=v${pkgver}"
 	"git+https://github.com/litocpp/licrypto.git#commit=${_licrypto_commit}"
 	"git+https://github.com/litocpp/ligraph.git#commit=${_ligraph_commit}"
 	"git+https://github.com/litocpp/liresto.git#commit=${_liresto_commit}")
-sha256sums=('9936705bae6f9d33ed8468af19375e7c431eb3bac1e79261a631fa0a02dabdbf'
-            '78c4b14c58c74e1b2043b0b12dbab575fa429ff35d2a6d0ca84ad9e3f05932fb'
+sha256sums=('e99d2e415bf2431499b6a685d1734413d1faa12f26ec7ba7379bd427cc443048'
+            '71097e850230ef6534ca425416442e3d8d35ff5feb91eda0bb33452cd9a1ecd4'
             '5fb52d1018d8817b50efc42a3048eca51a09d9e8a16f5d3f88d01b8c680d7668'
-            '9cb3ac2a364f41de34621953484a1672c7ec3f36cc847d7c091d9989a1a15e15'
+            'f5002c94b93fe342b6f7084303b550ad78aa8caea824a547988dc15ca5d5bddf'
             '90dd0eb2a90813149c0392cbb05ea74d6a23e2a0a76617713088a0bc2bd9f27b'
             'd77216fc7407acfb6d4abf119c575a29d639250fab45e8934f33e707b0226715')
 options=('!lto') # Linking fails with LLVM 23 when LTO is enabled
