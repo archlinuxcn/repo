@@ -3,7 +3,7 @@
 
 pkgname=katrain
 pkgver=1.20.1
-pkgrel=1
+pkgrel=2
 pkgdesc="Tool for analyzing and playing go with AI feedback from KataGo"
 arch=('i686' 'x86_64')
 url="https://github.com/sanderland/katrain"
@@ -41,7 +41,7 @@ source=(
 	"katrain.desktop"
 )
 sha256sums=('4c0470c9f5e3ef606457afdcddf46c0b34d92ef67bbc3c03ffd27b22c46067d7'
-	'f3fbcf752aeeb2d70fc3afd22b3cf5abfa3f6a77f483ef90d897f145a4092635')
+            'f3fbcf752aeeb2d70fc3afd22b3cf5abfa3f6a77f483ef90d897f145a4092635')
 
 prepare() {
 	# extract katago from AppImage to bypass FUSE issue
