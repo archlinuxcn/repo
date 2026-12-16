@@ -7,7 +7,7 @@ _projectname=electron
 _major=45
 _pkgname="${_projectname}${_major}"
 pkgname="${_pkgname}"-bin
-_subver="7.0"
+_subver="8.0"
 _pkgver="${_major}.${_subver}"
 pkgver="${_pkgver/-/.}"
 pkgrel=1
@@ -47,10 +47,10 @@ source_x86_64=(
     "${_pkgname}-chromedriver-${pkgver}-x86_64.zip::${_ghurl}/releases/download/v${_pkgver}/chromedriver-v${_pkgver}-linux-x64.zip"
     "${_pkgname}-${pkgver}-x86_64.zip::${_ghurl}/releases/download/v${_pkgver}/electron-v${_pkgver}-linux-x64.zip"
 )
-sha256sums_aarch64=('bd641a45cac5b26af02cdb29c342b2a0c97475735d0fd7b05e0d5e1000426a7a'
-                    '34f0aa414768e9703a00dc64fcd9e318ed4a65fa182e4ccac5e6b2e86c1121a8')
-sha256sums_x86_64=('afd74790134aa9b4b65b9dedae2af57a3d0f97a839577b05067e55d1f2486499'
-                   '12d485d751fd7b301898d7186704f8826e639d9d246be12edc7f3bb0090e768d')
+sha256sums_aarch64=('e1595293584d66db82dcae7b73b3087ef915c9442c6a33c2d24360697b8427b7'
+                    'a210f761cc141ddf817c4990c67bbef1c159f4bccc7e4137e65511128738e1b0')
+sha256sums_x86_64=('bcd0cd163394224a0a3bc86d95e496ed533b65bf5c364738ab902faf1af9bfe3'
+                   '3cd5f5ac6fceb1a79f4ec6c581ae533f254303836680a9a4144a1fafe889a9e3')
 package() {
     install -Dm755 -d "${pkgdir}/usr/"{bin,lib/"${_pkgname}"}
     find "${srcdir}" -mindepth 1 -maxdepth 1 -type f ! -name "*.zip" ! -name "LICENSE*" -exec cp -r --no-preserve=ownership --preserve=mode -t "${pkgdir}/usr/lib/${_pkgname}/." {} +
