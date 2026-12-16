@@ -9,8 +9,8 @@ pkgdesc="QuTiP is open-source software for simulating the dynamics of open quant
 arch=("aarch64" "x86_64")
 url="http://qutip.org/index.html"
 license=('BSD')
-depends=("python-numpy" "python-scipy" "python-matplotlib")
-makedepends=("gcc-fortran" "cython" "python-setuptools" "python-pip" "python-installer")
+depends=("python-numpy" "python-scipy" "python-matplotlib" "python-packaging")
+makedepends=("cython" "meson-python" "python-build" "python-installer")
 optdepends=(
   "blas: Needed for installing Fortran Monte Carlo solver."
   "mayavi: Needed for using the Bloch3d class."
@@ -30,12 +30,12 @@ build() {
   export CC=gcc
   export CXX=g++
 
-  python setup.py build
+  python -m build --wheel --no-isolation -Csetup-args=-Dannotate=false
 }
 
 package() {
   cd qutip-$pkgver
 
-  python setup.py install --prefix=/usr --root="$pkgdir" --optimize=1 --skip-build
+  python -m installer --destdir="$pkgdir" dist/*.whl
   install -D -m644 LICENSE.txt "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 }
