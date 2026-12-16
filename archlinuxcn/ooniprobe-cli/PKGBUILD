@@ -3,8 +3,8 @@
 
 _pkgname=probe-cli
 pkgname=ooniprobe-cli
-pkgver=3.31.1
-_pkgver=3.31.1
+pkgver=3.32.0
+_pkgver=3.32.0
 pkgrel=1
 pkgdesc='Next generation OONI Probe CLI'
 arch=('x86_64')
@@ -13,8 +13,8 @@ license=('GPL-3.0-or-later')
 depends=('glibc')
 makedepends=('go')
 source=("${_pkgname}-${_pkgver}.tar.gz::https://github.com/ooni/${_pkgname}/archive/refs/tags/v${_pkgver}.tar.gz")
-sha256sums=('3bea44234f620073ba2510001c06e5345e5f27ecea03e6750adbac00e9d82c88')
-sha512sums=('2be813d2367d87d579811cfc9cafa70e8f9c5cea2479d3119859813ef082592e77778f8b1c79b6d8f1be4b5ea7cafef3571fc26652cef35d08cabfd291f97bbb')
+sha256sums=('cd32c17fdf543f627c7eae8b9475d1606bb18b83850206e7ee9261e11a1ad23c')
+sha512sums=('bdac453326918eb330c6ad5ce04d9f5184c867dd6dcded0bc2881d1aea463a1be70d4812d9f6c864ee1f67774152cac6ec402d19eeb55214e68f7756b8b72d64')
 
 build() {
   cd "${_pkgname}-${_pkgver}"
