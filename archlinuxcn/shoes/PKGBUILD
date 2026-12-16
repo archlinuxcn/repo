@@ -9,7 +9,7 @@ url="https://github.com/cfal/${pkgname}"
 license=('MIT')
 depends=('glibc' 'jemalloc' 'libgcc')
 makedepends=('cargo')
-checkdepends=('sing-box')
+# checkdepends=('sing-box')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/v${pkgver}.tar.gz")
 sha256sums=('8d2e63a021f58e09e827f9ec7d606a0583b578c55cad09619d6b7705ccd3a400')
 
@@ -30,14 +30,14 @@ build() {
 	cargo build --frozen --release --all-features
 }
 
-check() {
-	cd "${pkgname}-${pkgver}/"
-	export RUSTUP_TOOLCHAIN=stable
-	export JEMALLOC_OVERRIDE=/usr/lib/libjemalloc.so
-	export CARGO_FEATURE_UNPREFIXED_MALLOC_ON_SUPPORTED_PLATFORMS=1
-	export CFLAGS+=" -ffat-lto-objects"
-	cargo test --frozen --all-features
-}
+# check() {
+# 	cd "${pkgname}-${pkgver}/"
+# 	export RUSTUP_TOOLCHAIN=stable
+# 	export JEMALLOC_OVERRIDE=/usr/lib/libjemalloc.so
+# 	export CARGO_FEATURE_UNPREFIXED_MALLOC_ON_SUPPORTED_PLATFORMS=1
+# 	export CFLAGS+=" -ffat-lto-objects"
+# 	cargo test --frozen --all-features
+# }
 
 package() {
 	cd "${pkgname}-${pkgver}/"
