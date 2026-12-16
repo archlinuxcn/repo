@@ -3,7 +3,7 @@
 # Prior Maintainer: David Birks <david@birks.dev>
 
 pkgname=opa
-pkgver=1.23.2
+pkgver=1.23.3
 pkgrel=1
 pkgdesc='Command-line utility and REPL for Open Policy Agent'
 arch=(x86_64)
@@ -11,7 +11,7 @@ url='https://github.com/open-policy-agent/opa'
 license=(Apache)
 makedepends=('go')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/open-policy-agent/opa/archive/v$pkgver.tar.gz")
-sha256sums=('6fe0c57e423a0b1ab01c2137de34aadf4615e06132d45d2eddf78b3c348e5321')
+sha256sums=('7bb693a6243252a5ebc02fa3e1e96defc4a53a4f2e2d17fdeec4241b5a21d0e8')
 
 build() {
   cd "$pkgname-$pkgver"
