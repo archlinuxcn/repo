@@ -1,0 +1,38 @@
+# Maintainer: RocketDev <ma2014119@outlook.com>
+
+pkgname=cc-switch-cli
+pkgver=5.13.0
+pkgrel=1
+pkgdesc='All-in-One assistant tool for Claude Code, Codex & Gemini CLI.'
+url='https://github.com/SaladDay/cc-switch-cli'
+license=(MIT)
+makedepends=('cargo')
+depends=(glibc zstd sqlite bzip2 xz libgcc)
+arch=(x86_64)
+# rust-lld cannot link GCC LTO objects from QuickJS and ring.
+options=(!lto)
+source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
+b2sums=('d312655f9ac4255567fce9b890e63e972df439e5397dc8d65318ecaec60a1a71730e2656d70bad6b2f99ae5dc842d3ceea1ff5181c04dda12daf2789f638db91')
+
+prepare() {
+    cd "$pkgname-$pkgver/src-tauri"
+    export RUSTUP_TOOLCHAIN=stable
+    cargo fetch --locked --target host-tuple
+}
+
+build() {
+    cd "$pkgname-$pkgver/src-tauri"
+    export LIBSQLITE3_SYS_USE_PKG_CONFIG=1
+    export ZSTD_SYS_USE_PKG_CONFIG=1
+    export RUSTUP_TOOLCHAIN=stable
+    export CARGO_TARGET_DIR=target
+    export CARGO_PROFILE_RELEASE_STRIP=none
+    export CARGO_PROFILE_RELEASE_DEBUG=2
+    cargo build --frozen --release --all-features
+}
+
+package() {
+    cd "$pkgname-$pkgver"
+    install -Dm755 src-tauri/target/release/cc-switch "$pkgdir/usr/bin/$pkgname"
+    install -Dm644 LICENSE "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
+}
