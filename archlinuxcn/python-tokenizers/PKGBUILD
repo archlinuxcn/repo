@@ -3,8 +3,8 @@
 _pkgname=tokenizers
 pkgname=python-tokenizers
 epoch=1
-pkgver=0.23.3
-pkgrel=2
+pkgver=1.0.0
+pkgrel=1
 pkgdesc='Fast State-of-the-Art Tokenizers optimized for Research and Production'
 arch=('x86_64')
 url='https://github.com/huggingface/tokenizers'
@@ -25,7 +25,7 @@ makedepends=(
 # ref https://bugs.gentoo.org/show_bug.cgi?id=860063
 options=(!lto)
 source=("${_pkgname}-${pkgver}.tar.gz::https://files.pythonhosted.org/packages/source/${_pkgname::1}/${_pkgname}/${_pkgname}-${pkgver}.tar.gz")
-sha512sums=('4998cbca36067942628555dd5906433ed59ad2e751a4c097f106c304570225ac096dacf805b8e96d4ee4ed5a3c7599c4ac0026b39af02d57d7361b0528990545')
+sha512sums=('8058dc073352dfc6db9f823b50c2da2c2a92b38e1b6b9216141d666e4ca34d23672391269f07cc7a25f4dc8430da9eec8549ee5ebcb92708e59215104004432b')
 
 build() {
   cd "${_pkgname}-${pkgver}"
