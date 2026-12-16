@@ -4,7 +4,7 @@
 
 pkgname=minecraft-launcher
 pkgver=2.1.3
-pkgrel=3
+pkgrel=4
 epoch=1
 pkgdesc="Official Minecraft Launcher"
 arch=('x86_64')
@@ -25,6 +25,7 @@ sha256sums=('695269281547bbbcf47fe74633027a0e4ddc13a61060c686a7217e85d314e45e'
             '35c2bcaeb09fa4b8864e9422fd66bf60847706f8b4400ec4a66ba6436b101f71'
             '83a89378cd17c1bbee173d12d14c13edae1b29770ee8411a534c5a547c164d4b'
             '09006f33be0d4540dfb1838db00ec6c5d3a542e8c8c58c8374f4f85479222e3f')
+options=(!debug)
 
 package() {
   install -Dm755 "minecraft-launcher.sh" "$pkgdir/usr/bin/minecraft-launcher.sh"
