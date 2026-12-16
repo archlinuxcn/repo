@@ -175,7 +175,7 @@ prepare() {
   cargo fetch --locked --manifest-path "$srcdir/wallet-engine/bindgen/cpp/bindgen/Cargo.toml" --target host-tuple
 
   install -Dm644 "$_patches"/tdesktop_rust/Cargo.{toml,lock} -t "$srcdir/tdesktop_rust/"
-  sed -i 's/1\.0\.229/1.0.230/' wallet-engine/Cargo.toml tdesktop_rust/Cargo.lock
+  sed -i 's/1\.0\.229/1.0.230/' "$srcdir/wallet-engine/Cargo.toml" "$srcdir/tdesktop_rust/Cargo.lock"
   install -Dm644 "$srcdir/tdesktop-rust.lib.rs" "$srcdir/tdesktop_rust/src/lib.rs"
 
   cd "$srcdir/tdesktop_rust"
