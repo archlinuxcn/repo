@@ -9,7 +9,7 @@ arch=(aarch64)
 license=(MIT)
 makedepends=(git cmake ninja clang lld llvm python-setuptools)
 depends=(qt6-declarative qt6-base squashfs-tools squashfuse
-         erofs-utils libxxhash.so)
+         erofs-utils libxxhash.so libfmt.so)
 source=("git+https://github.com/FEX-Emu/FEX#tag=FEX-$pkgver"
         "git+https://github.com/catchorg/Catch2"
         "git+https://github.com/KhronosGroup/Vulkan-Headers"
