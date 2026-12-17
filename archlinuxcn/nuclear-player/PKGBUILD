@@ -20,6 +20,7 @@ depends=(
     'gst-plugins-good'
     'gtk3'
     'hicolor-icon-theme'
+    'libcrypto-awslc'
     'libgcc'
     'libsoup3'
     'sqlite'
@@ -62,6 +63,7 @@ build() {
     cd "${pkgname}-${pkgver}"
 
     export CI=true
+    export AWS_LC_SYS_USE_SYSTEM=1
     export LIBSQLITE3_SYS_USE_PKG_CONFIG=1
     export ZSTD_SYS_USE_PKG_CONFIG=1
     export CARGO_PROFILE_RELEASE_LTO=true
@@ -75,6 +77,7 @@ check() {
     cd "${pkgname}-${pkgver}"
 
     export CI=true
+    export AWS_LC_SYS_USE_SYSTEM=1
     export LIBSQLITE3_SYS_USE_PKG_CONFIG=1
     export ZSTD_SYS_USE_PKG_CONFIG=1
 
