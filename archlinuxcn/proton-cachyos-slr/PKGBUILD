@@ -2,7 +2,7 @@
 # Maintainer: loathingkernel <loathingkernel _a_ gmail _d_ com>
 
 pkgname=proton-cachyos-slr
-_srctag=11.0-20261015
+_srctag=11.0-20261204
 pkgver=${_srctag//-/.}
 pkgrel=1
 epoch=1
@@ -71,8 +71,9 @@ makedepends=(
   rsync
 )
 optdepends=(
-  steam
-  umu-launcher
+  'steam'
+  'umu-launcher'
+  'vds-mango: Support cable-only features of Dualsense controllers over Bluetooth'
 )
 optdepends+=(
   NTSYNC-MODULE
@@ -106,6 +107,6 @@ package() {
     install -Dm644 "$srcdir/ntsync.conf" "$pkgdir/usr/lib/modules-load.d/10-$pkgname.conf"
 }
 
-b2sums=('11f639f5b48f06e8664f3bfe8f766cc166a66f2f9f612b62b52f7a0b88e58fe08a2acf34d7615916c39077da5c328381feff67bed1193b1ddb7b4979c6340f05'
+b2sums=('adc58ebcb40929478a09bc102d37bdd6f8576fc665ca4014c3ab2cb93d9f96775e4848d4451293a4d818938156d98d252e64cb715292e7ff0a3846ff642a6e90'
         'f0a81d83e644ca074a6bf54fc74ae12f5bd047e29d87fab528fba20e4b8d013547ad4b26e912c2b3218a75114f5c76b64aa84fdbc3054d3a1d9bf96635c6212b'
         '964a3ba277821e570aec2127f0d1ae9898da6976c360deb6b196345a50bd3c2c55cb399527507006d8fddef868069032a30b083f23987d5050f185c74dd9de35')
