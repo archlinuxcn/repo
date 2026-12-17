@@ -5,12 +5,12 @@ pkgdesc="Group calls powered by Matrix"
 url="https://github.com/element-hq/element-call"
 license=("Apache-2.0")
 arch=("any")
-pkgver=0.30.1
+pkgver=0.30.2
 pkgrel=1
 makedepends=("git" "pnpm" "nodejs-vite")
 depends=()
 source=("git+${url}#tag=v${pkgver}")
-md5sums=('0957671928f251bc4f4211d91c821f2b')
+md5sums=('bdda0087a41228726f9d903d2c72c37f')
 provides=("element-call")
 options=()
 backup=()
