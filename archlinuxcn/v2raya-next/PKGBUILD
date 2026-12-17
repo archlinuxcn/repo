@@ -2,7 +2,7 @@
 # Contributor: Dct Mei <dctxmei@yandex.com>
 
 pkgname=v2raya-next
-pkgver=2.5.17
+pkgver=2.5.18
 pkgrel=1
 pkgdesc="A web GUI client of Project V (with vibe-coded upstream updates)"
 arch=(x86_64)
@@ -12,7 +12,7 @@ depends=(glibc hicolor-icon-theme)
 makedepends=(git go nodejs yarn)
 source=("$pkgname::git+$url.git#tag=v$pkgver"
         "39-v2raya-restart.hook")
-b2sums=('5d8deecf30cd876a81d071af4b6177f4186ac7b6030b7621e5219c74990c7ab5a88f8d48b5790d150c8b6280937e88a01228e1c5d603ef80c67ec82d853f8c77'
+b2sums=('4445197a00cee72b6e108704608bdfe1eb643273b227e0504fe16a114f6442cbfb62582d12bfcccdb7c769bf53e73729065671c818c109487eb7401cea64dab6'
         '1e963c1d7b7865e6dc7897d1521420b20e13860632158824cc02ac0c8bd67b81c7cb45779b1f700eb31342b04326d76826507a86b9c4c99d89da720a71cf61aa')
 backup=("etc/default/v2raya")
 conflicts=(v2raya)
