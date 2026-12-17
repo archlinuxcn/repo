@@ -3,7 +3,7 @@
 
 pkgname=(cinny-web)
 pkgbase=cinny
-pkgver=5.0.2
+pkgver=5.0.3
 pkgrel=1
 pkgdesc='Yet another matrix client — web version'
 arch=(any)
@@ -16,7 +16,7 @@ makedepends=(npm yarn)
 source=(
 	cinny-${pkgver}.tar.gz::"https://github.com/cinnyapp/cinny/archive/refs/tags/v${pkgver}.tar.gz"
 )
-sha512sums=('1101f5f20d9a4e81025f7439e33d76871553aff5c1edc7e24bfc46db239beaf7c4068f5c7192413dc74d82b734e0d1c182cb098e27644750dc0293d112497d82')
+sha512sums=('361eb67ba64171e31395268c3d3589b37058c4bea8b3ac4d3a75e575643ba929ba01c6fe5e9d71c7fd801727289b9026ed43e296b76f87d732bd0d94777037fa')
 
 function prepare() {
 	NODE_OPTIONS="--max_old_space_size=4096"
