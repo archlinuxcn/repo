@@ -46,7 +46,7 @@ build() {
 	export RELEASE_TAG_NAME="v${pkgver}"
 	export LIBGIT2_NO_VENDOR=1
 	export OPENSSL_NO_VENDOR=1
-	cargo build --frozen --profile release-lto --all-features
+	cargo build -p lapce -p lapce-proxy --frozen --profile release-lto --all-features
 }
 
 package() {
