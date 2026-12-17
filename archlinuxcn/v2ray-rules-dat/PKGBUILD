@@ -5,7 +5,7 @@
 # Contributor: Felix Yan <felixonmars@archlinux.org>
 
 pkgname=v2ray-rules-dat
-pkgver=202612152204
+pkgver=202612162203
 pkgrel=1
 pkgdesc="Enhanced edition of V2Ray rules dat files."
 arch=('any')
@@ -17,7 +17,7 @@ conflicts=('v2ray-domain-list-community' 'v2ray-geoip' 'xray-geoip' 'xray-geosit
 source=("geoip-$pkgver.dat::${url}/releases/download/${pkgver}/geoip.dat"
         "geosite-$pkgver.dat::${url}/releases/download/${pkgver}/geosite.dat")
 sha256sums=('51f2d65dc6427334235b09e1477963c087241d25f0c16bbf9da744d1f4b51013'
-            '667ed5a15a2697a0202cd929505998cd735953a5e6d00cabce1fe687e5ea77c1')
+            'af10196111a0de56d070f39cc5eab6f8ae724f827ef4da226d74d4115cb930cc')
 
 package() {
     local d
