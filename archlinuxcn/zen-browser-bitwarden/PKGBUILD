@@ -1,7 +1,7 @@
 # Maintainer: Kimiblock Moe
 
 pkgname=zen-browser-bitwarden
-pkgver=2026.11.1
+pkgver=2026.11.2
 pkgrel=1
 pkgdesc='Bitwarden browser extension for Zen'
 arch=('any')
@@ -11,7 +11,7 @@ groups=('zen-browser-addons')
 pkgdesc='Bitwarden browser extension for Firefox'
 makedepends=('nodejs-lts-krypton' 'npm' 'unzip' 'zip' 'git' corepack)
 source=("${pkgname}::git+https://github.com/bitwarden/clients.git#tag=browser-v${pkgver}")
-b2sums=('b35695ca0f4a67ee7beb3be157326ad03b1bf2f86c331f6ea54bfb4af980ef0ac75dc67c5916f10468a2ed59b9b2a066f2f9e9e2b90c776e631831c61107cc6f')
+b2sums=('5812b29d29fda5b4b4e2dd1ae4533c2e9b5b37741c0c78a4095280f02796ed5de3bdb16312cf6b73a6a3e742f55f4e1bc21f8921bfcb728d341428c313f522f6')
 
 prepare() {
   cd "${srcdir}/zen-browser-bitwarden"
