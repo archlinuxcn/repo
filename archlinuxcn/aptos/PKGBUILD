@@ -1,7 +1,7 @@
 # Maintainer: Xeonacid <h.dwwwwww@gmail.com>
 
 pkgname=aptos
-pkgver=9.6.0
+pkgver=9.7.0
 pkgrel=1
 pkgdesc='Aptos is a layer 1 blockchain built to support the widespread use of blockchain through better technology and user experience.'
 url='https://aptos.dev'
@@ -10,7 +10,7 @@ license=(Apache-2.0)
 depends=(gcc-libs glibc libelf libssl.so libcrypto.so systemd-libs)
 makedepends=(git cargo clang)
 source=(git+https://github.com/aptos-labs/aptos-core#tag=aptos-cli-v$pkgver)
-sha512sums=('9e66f4c2e3753498a1f8b18d1edfee22e838ab6cae6f2310410f55e4f099f501dea99e5829dba7b3e19c84965a5fcb32271409a77782caa241a2b60ce0886636')
+sha512sums=('788060d4eae460741d294d13a2e1fadb7434f08ba8eef954e59ad88497f0ae122ae89b293b63e41aeb70d4aa5d6133407e1e1212aad000a873c8c0b080b009f4')
 # undefined reference to `git_repository_open'
 options=(!lto)
 
