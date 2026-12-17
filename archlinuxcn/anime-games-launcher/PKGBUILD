@@ -17,6 +17,7 @@ depends=(
     'gtk4'
     'hicolor-icon-theme'
     'libadwaita'
+    'libcrypto-awslc'
     'libgcc'
     'libstdc++'
     'pango'
@@ -47,6 +48,7 @@ build() {
 
     export CARGO_PROFILE_RELEASE_LTO=true
     export CARGO_PROFILE_RELEASE_CODEGEN_UNITS=1
+    export AWS_LC_SYS_USE_SYSTEM=1
     export LIBSQLITE3_SYS_USE_PKG_CONFIG=1
     export ZSTD_SYS_USE_PKG_CONFIG=1
 
@@ -56,6 +58,7 @@ build() {
 check() {
     cd "${pkgname}-${pkgver}"
 
+    export AWS_LC_SYS_USE_SYSTEM=1
     export LIBSQLITE3_SYS_USE_PKG_CONFIG=1
     export ZSTD_SYS_USE_PKG_CONFIG=1
 
