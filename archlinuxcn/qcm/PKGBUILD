@@ -14,7 +14,7 @@ _vvk_version=0.1.0
 _rstd_version=0.1.7
 
 pkgname=qcm
-pkgver=1.5.1
+pkgver=1.6.0
 pkgrel=1
 pkgdesc="Qt client for netease cloud music"
 arch=('x86_64')
