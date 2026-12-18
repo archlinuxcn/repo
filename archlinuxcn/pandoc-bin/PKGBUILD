@@ -1,5 +1,5 @@
 pkgname=pandoc-bin
-pkgver=3.14
+pkgver=3.15
 pkgrel=1
 pkgdesc="Conversion between documentation formats"
 url="https://pandoc.org"
@@ -25,9 +25,9 @@ source=("$pkgname-$pkgver.tar.gz::https://github.com/jgm/pandoc/archive/${pkgver
 source_x86_64=("https://github.com/jgm/pandoc/releases/download/${pkgver}/pandoc-${pkgver}-linux-amd64.tar.gz")
 source_aarch64=("https://github.com/jgm/pandoc/releases/download/${pkgver}/pandoc-${pkgver}-linux-arm64.tar.gz")
 
-sha256sums=('e4c4292642531b94793c2f5dea38f3b8d5424b2d048818a4d047f8b8320b999a')
-sha256sums_x86_64=('c5f4720cdefb3f7bdc5d07202ef579feef0d1370773c873804dd8fdaa8c4f1b8')
-sha256sums_aarch64=('c692f3d78a415741bbbac4cdbbbe26fa7edca1f43d2301b982fbf4009cc8cf7f')
+sha256sums=('c41e209961b9efa4323996253178e2f649920c780539de7f4625db49c31cbb50')
+sha256sums_x86_64=('b1b952cf00581713d9141f571b1855bc40fc766061ea97e51bba6f48efa0ddac')
+sha256sums_aarch64=('715e5137b7594c243c4f5462ebae6d62d9d3f5bfa826f4ae833ade5e40a07052')
 
 package() {
   cd "${srcdir}/pandoc-${pkgver}"
