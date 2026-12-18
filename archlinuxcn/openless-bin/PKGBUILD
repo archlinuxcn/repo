@@ -1,0 +1,51 @@
+# Maintainer: SongJiangZhou <hhsongjz@163.com>
+
+_pkgname=openless
+pkgname=${_pkgname}-bin
+pkgver=2.0.4
+_debname='OpenLess-Linux-egui-2.0.4-152-x86_64.deb'
+pkgrel=1
+pkgdesc='Hold a key, speak, release — AI-polished text appears at your cursor in any app'
+arch=('x86_64')
+url='https://github.com/Open-Less/openless'
+license=('AGPL-3.0-or-later')
+depends=(
+  'alsa-lib'
+  'dbus'
+  'fcitx5'
+  'gcc-libs'
+  'glibc'
+  'libffi'
+  'libpipewire'
+  'libpulse'
+  'libx11'
+  'libxcb'
+  'libxcursor'
+  'libxi'
+  'libxkbcommon'
+  'libxkbcommon-x11'
+  'systemd-libs'
+  'util-linux-libs'
+  'vulkan-icd-loader'
+  'wayland'
+)
+optdepends=(
+  'vulkan-driver: GPU hardware acceleration for the native UI'
+)
+provides=("${_pkgname}")
+conflicts=("${_pkgname}")
+options=('!strip' '!debug')
+install="${pkgname}.install"
+source=("${_debname}::https://github.com/Open-Less/openless/releases/download/v${pkgver}-tauri/${_debname}")
+sha256sums=('d489859f53761d49ff6a087e5d07ee4d78d27410ca82169f6baee80a75af9910')
+
+package() {
+  bsdtar -xf "${srcdir}/data.tar.zst" -C "${pkgdir}"
+
+  # Move Debian multiarch fcitx5 addon to Arch's /usr/lib/fcitx5
+  if [[ -d "${pkgdir}/usr/lib/x86_64-linux-gnu/fcitx5" ]]; then
+    install -d "${pkgdir}/usr/lib/fcitx5"
+    mv "${pkgdir}/usr/lib/x86_64-linux-gnu/fcitx5/"* "${pkgdir}/usr/lib/fcitx5/"
+    rm -rf "${pkgdir}/usr/lib/x86_64-linux-gnu"
+  fi
+}

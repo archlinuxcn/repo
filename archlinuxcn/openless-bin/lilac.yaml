@@ -1,0 +1,33 @@
+maintainers:
+  - github: songjiangzhou
+
+build_prefix: extra-x86_64
+
+pre_build_script: |
+  import re
+  from lilac2.api import s, edit_file, update_pkgver_and_pkgrel
+
+  tag = f"v{_G.newver}-tauri"
+  data = s.get(
+      f"https://api.github.com/repos/Open-Less/openless/releases/tags/{tag}"
+  ).json()
+  deb = next(
+      a["name"] for a in data["assets"]
+      if re.fullmatch(r"OpenLess-Linux-.*-x86_64\.deb", a["name"])
+  )
+  for line in edit_file("PKGBUILD"):
+      if line.startswith("_debname="):
+          line = f"_debname='{deb}'"
+      print(line)
+  update_pkgver_and_pkgrel(_G.newver)
+
+post_build_script: |
+  git_pkgbuild_commit()
+
+update_on:
+  - source: github
+    github: Open-Less/openless
+    use_latest_release: true
+    include_prereleases: false
+    from_pattern: '^v([0-9]+\.[0-9]+\.[0-9]+)-tauri$'
+    to_pattern: '\1'

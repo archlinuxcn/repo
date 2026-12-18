@@ -1,0 +1,27 @@
+_restart_fcitx5() {
+  for bus in /run/user/[0-9]*/bus; do
+    [ -S "$bus" ] || continue
+    runtime_dir=${bus%/bus}
+    uid=${runtime_dir##*/}
+    [ "$uid" != "0" ] || continue
+    user=$(getent passwd "$uid" | cut -d: -f1)
+    [ -n "$user" ] || continue
+    runuser -u "$user" -- env \
+      XDG_RUNTIME_DIR="$runtime_dir" \
+      DBUS_SESSION_BUS_ADDRESS="unix:path=$bus" \
+      timeout 5s dbus-send --session --dest=org.fcitx.Fcitx5 --type=method_call \
+      /controller org.fcitx.Fcitx.Controller1.Restart >/dev/null 2>&1 || true
+  done
+}
+
+post_install() {
+  _restart_fcitx5
+}
+
+post_upgrade() {
+  _restart_fcitx5
+}
+
+post_remove() {
+  _restart_fcitx5
+}
