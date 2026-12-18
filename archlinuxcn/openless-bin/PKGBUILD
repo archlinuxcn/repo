@@ -50,26 +50,44 @@ package() {
     rm -rf "${pkgdir}/usr/lib/x86_64-linux-gnu"
   fi
 
-  # Work around upstream egui fontconfig bug where variable font named-instance
-  # indices (upper 16 bits of fc-match %{index}) panic epaint on startup.
+  # Work around two upstream egui fontconfig bugs on Arch Linux:
+  # 1. Variable font named-instance indices (upper 16 bits of fc-match %{index})
+  #    panic epaint on startup.
+  # 2. User fontconfig prepend rules can cause `fc-match :lang=zh-cn` to return
+  #    a Latin-only primary font without zh-cn glyphs; pick the first font in
+  #    the fallback chain that actually covers the requested language.
   mv "${pkgdir}/usr/bin/openless" "${pkgdir}/usr/bin/openless-bin"
   install -d "${pkgdir}/usr/lib/openless/bin"
   cat <<'EOF' > "${pkgdir}/usr/lib/openless/bin/fc-match"
 #!/bin/sh
-out=$(/usr/bin/fc-match "$@") || exit $?
-case "$*" in
-  *"%{file}|%{index}"*)
-    file=${out%|*}
-    idx=${out##*|}
-    case "$idx" in
-      ''|*[!0-9]*) printf '%s' "$out" ;;
-      *) printf '%s|%d' "$file" $((idx & 65535)) ;;
-    esac
-    ;;
-  *)
-    printf '%s' "$out"
-    ;;
-esac
+if [ "$1" = "-f" ] && [ "$2" = "%{file}|%{index}" ] && [ $# -eq 3 ]; then
+  query=$3
+  case "$query" in
+    :lang=*)
+      want_lang=${query#:lang=}
+      matched=$(/usr/bin/fc-match -s -f '%{file}\t%{index}\t%{lang}\n' "$query" | \
+        awk -F'\t' -v lang="$want_lang" '
+          index("|" $3 "|", "|" lang "|") > 0 {
+            printf "%s|%d", $1, ($2 % 65536);
+            exit;
+          }
+        ')
+      if [ -n "$matched" ]; then
+        printf '%s' "$matched"
+        exit 0
+      fi
+      ;;
+  esac
+  out=$(/usr/bin/fc-match "$@") || exit $?
+  file=${out%|*}
+  idx=${out##*|}
+  case "$idx" in
+    ''|*[!0-9]*) printf '%s' "$out" ;;
+    *) printf '%s|%d' "$file" $((idx & 65535)) ;;
+  esac
+  exit 0
+fi
+exec /usr/bin/fc-match "$@"
 EOF
   chmod 755 "${pkgdir}/usr/lib/openless/bin/fc-match"
   cat <<'EOF' > "${pkgdir}/usr/bin/openless"
