@@ -1,21 +1,30 @@
-diff '--color=auto' -Naur xwayland-24.1.14-orig/hw/xwayland/xwayland-output.c xwayland-24.1.14/hw/xwayland/xwayland-output.c
---- xwayland-24.1.14-orig/hw/xwayland/xwayland-output.c	2026-10-07 09:40:58.000000000 +0800
-+++ xwayland-24.1.14/hw/xwayland/xwayland-output.c	2026-10-09 18:17:25.355809663 +0800
-@@ -192,6 +192,13 @@
+--- a/hw/xwayland/xwayland-output.c
++++ b/hw/xwayland/xwayland-output.c
+@@ -137,6 +137,9 @@
+         *width = xwl_output->logical_h;
+         *height = xwl_output->logical_w;
+     }
++
++    *width *= xwl_output->xwl_screen->global_surface_scale;
++    *height *= xwl_output->xwl_screen->global_surface_scale;
+ }
+ 
+ void
+@@ -222,6 +225,13 @@
+ 
      if (xwl_screen_get_height(xwl_screen) != height)
          xwl_screen->height = height;
- 
++
 +    /* In rootless mode, if global_surface_scale is set, we must scale accordingly here */
 +    /* This is because xscale is never set if we are not running rootful */
 +    if (xwl_screen->rootless && xwl_screen->global_surface_scale > 1) {
 +        width *= xwl_screen->global_surface_scale;
 +        height *= xwl_screen->global_surface_scale;
 +    }
-+
+ 
      if (xwl_screen->root_clip_mode == ROOT_CLIP_FULL)
          SetRootClip(xwl_screen->screen, ROOT_CLIP_NONE);
- 
-@@ -620,14 +627,15 @@
+@@ -705,14 +715,15 @@
      }
  }
  
@@ -26,29 +35,23 @@ diff '--color=auto' -Naur xwayland-24.1.14-orig/hw/xwayland/xwayland-output.c xw
  {
      struct xwl_screen *xwl_screen = xwl_output->xwl_screen;
      struct xwl_output *it;
-     int mode_width, mode_height, count;
-     int width = 0, height = 0, has_this_output = 0;
+     int logical_width, logical_height, count, has_this_output = 0;
      RRModePtr *randr_modes;
+     int logical_mode;
 +    int32_t scale = xwl_screen->global_surface_scale;
  
      /* Clear out the "done" received flags */
      xwl_output->wl_output_done = FALSE;
-@@ -646,12 +654,12 @@
-     }
-     if (xwl_output->randr_output) {
-         /* Build a fresh modes array using the current refresh rate */
--        randr_modes = output_get_rr_modes(xwl_output, mode_width, mode_height, &count);
-+        randr_modes = output_get_rr_modes(xwl_output, mode_width * scale, mode_height * scale, &count);
- 
+@@ -728,7 +739,7 @@
          if (count > 0) {
              RROutputSetModes(xwl_output->randr_output, randr_modes, count, 1);
-             RRCrtcNotify(xwl_output->randr_crtc, randr_modes[0],
--                         xwl_output->x, xwl_output->y,
-+                         xwl_output->x * scale, xwl_output->y * scale,
+             RRCrtcNotify(xwl_output->randr_crtc, randr_modes[logical_mode],
+-                         xwl_output->logical_x, xwl_output->logical_y,
++                         xwl_output->logical_x * scale, xwl_output->logical_y * scale,
                           xwl_output->rotation, NULL, 1, &xwl_output->randr_output);
          }
          /* RROutputSetModes takes ownership of the passed in modes, so we only
-@@ -746,7 +754,7 @@
+@@ -824,7 +835,7 @@
       */
      if (xwl_output->xdg_output_done || !xwl_output->xdg_output ||
          zxdg_output_v1_get_version(xwl_output->xdg_output) >= 3)
@@ -57,7 +60,7 @@ diff '--color=auto' -Naur xwayland-24.1.14-orig/hw/xwayland/xwayland-output.c xw
  }
  
  static void
-@@ -814,7 +822,7 @@
+@@ -892,7 +903,7 @@
  
      if (xwl_output->wl_output_done &&
          zxdg_output_v1_get_version(xdg_output) < 3)
@@ -66,29 +69,27 @@ diff '--color=auto' -Naur xwayland-24.1.14-orig/hw/xwayland/xwayland-output.c xw
  }
  
  static void
-@@ -952,6 +960,8 @@
+@@ -1028,6 +1039,8 @@
+     RROutputSetCrtcs(xwl_output->randr_output, &xwl_output->randr_crtc, 1);
      RROutputSetConnection(xwl_output->randr_output,
                            connected ? RR_Connected : RR_Disconnected);
- 
-+    xwl_output->scale = 1;
 +
++    xwl_output->scale = 1;
+ 
      /* We want the output to be in the list as soon as created so we can
       * use it when binding to the xdg-output protocol...
-      */
-diff '--color=auto' -Naur xwayland-24.1.14-orig/hw/xwayland/xwayland-output.h xwayland-24.1.14/hw/xwayland/xwayland-output.h
---- xwayland-24.1.14-orig/hw/xwayland/xwayland-output.h	2026-10-07 09:40:58.000000000 +0800
-+++ xwayland-24.1.14/hw/xwayland/xwayland-output.h	2026-10-09 18:16:18.329749624 +0800
-@@ -121,4 +121,6 @@
+--- a/hw/xwayland/xwayland-output.h
++++ b/hw/xwayland/xwayland-output.h
+@@ -123,4 +123,6 @@
  
  void xwl_screen_init_xdg_output(struct xwl_screen *xwl_screen);
  
 +void xwl_output_apply_changes(struct xwl_output *xwl_output);
 +
  #endif /* XWAYLAND_OUTPUT_H */
-diff '--color=auto' -Naur xwayland-24.1.14-orig/hw/xwayland/xwayland-present.c xwayland-24.1.14/hw/xwayland/xwayland-present.c
---- xwayland-24.1.14-orig/hw/xwayland/xwayland-present.c	2026-10-07 09:40:58.000000000 +0800
-+++ xwayland-24.1.14/hw/xwayland/xwayland-present.c	2026-10-09 18:16:18.329823414 +0800
-@@ -918,6 +918,7 @@
+--- a/hw/xwayland/xwayland-present.c
++++ b/hw/xwayland/xwayland-present.c
+@@ -917,6 +917,7 @@
  
      /* We can flip directly to the main surface (full screen window without clips) */
      wl_surface_attach(xwl_window->surface, buffer, 0, 0);
@@ -96,27 +97,9 @@ diff '--color=auto' -Naur xwayland-24.1.14-orig/hw/xwayland/xwayland-present.c x
  
      if (xorg_list_is_empty(&xwl_present_window->frame_callback_list)) {
          xorg_list_add(&xwl_present_window->frame_callback_list,
-diff '--color=auto' -Naur xwayland-24.1.14-orig/hw/xwayland/xwayland-screen.c xwayland-24.1.14/hw/xwayland/xwayland-screen.c
---- xwayland-24.1.14-orig/hw/xwayland/xwayland-screen.c	2026-10-07 09:40:58.000000000 +0800
-+++ xwayland-24.1.14/hw/xwayland/xwayland-screen.c	2026-10-09 18:16:18.329948355 +0800
-@@ -43,6 +43,8 @@
- #include <inputstr.h>
- #include <xacestr.h>
- #include <xserver_poll.h>
-+#include <xace.h>
-+#include <xacestr.h>
- 
- #include "xwayland-cursor.h"
- #include "xwayland-screen.h"
-@@ -52,6 +54,7 @@
- #include "xwayland-pixmap.h"
- #include "xwayland-present.h"
- #include "xwayland-shm.h"
-+#include "xwayland-window-buffers.h"
- #ifdef XWL_HAS_EI
- #include "xwayland-xtest.h"
- #endif
-@@ -120,6 +123,12 @@
+--- a/hw/xwayland/xwayland-screen.c
++++ b/hw/xwayland/xwayland-screen.c
+@@ -127,6 +127,12 @@
      return xwl_screen->rootless && xwl_screen_has_viewport_support(xwl_screen);
  }
  
@@ -129,7 +112,7 @@ diff '--color=auto' -Naur xwayland-24.1.14-orig/hw/xwayland/xwayland-screen.c xw
  /* Return the output @ 0x0, falling back to the first output in the list */
  struct xwl_output *
  xwl_screen_get_first_output(struct xwl_screen *xwl_screen)
-@@ -159,25 +168,62 @@
+@@ -166,25 +172,62 @@
  }
  
  static void
@@ -198,7 +181,7 @@ diff '--color=auto' -Naur xwayland-24.1.14-orig/hw/xwayland/xwayland-screen.c xw
  }
  
  #ifdef XACE
-@@ -725,8 +771,14 @@
+@@ -779,8 +822,14 @@
  {
      if (wl_surface_get_version(surface) >= WL_SURFACE_DAMAGE_BUFFER_SINCE_VERSION)
          wl_surface_damage_buffer(surface, x, y, width, height);
@@ -214,8 +197,8 @@ diff '--color=auto' -Naur xwayland-24.1.14-orig/hw/xwayland/xwayland-screen.c xw
  }
  
  void
-@@ -858,10 +910,34 @@
-     return (xwl_screen->global_surface_scale != old_scale);
+@@ -973,10 +1022,34 @@
+     return TRUE;
  }
  
 +void
@@ -249,15 +232,7 @@ diff '--color=auto' -Naur xwayland-24.1.14-orig/hw/xwayland/xwayland-screen.c xw
      struct xwl_screen *xwl_screen;
      Pixel red_mask, blue_mask, green_mask;
      int ret, bpc, green_bpc, i;
-@@ -898,6 +974,7 @@
- #ifdef XWL_HAS_GLAMOR
-     xwl_screen->glamor = XWL_GLAMOR_DEFAULT;
- #endif
-+    xwl_screen->global_surface_scale = 1;
- 
-     for (i = 1; i < argc; i++) {
-         if (strcmp(argv[i], "-rootless") == 0) {
-@@ -1168,6 +1245,12 @@
+@@ -1267,6 +1340,12 @@
      if (xwl_screen->allow_commits_prop == BAD_RESOURCE)
          return FALSE;
  
@@ -270,10 +245,9 @@ diff '--color=auto' -Naur xwayland-24.1.14-orig/hw/xwayland/xwayland-screen.c xw
      AddCallback(&PropertyStateCallback, xwl_property_callback, pScreen);
      AddCallback(&RootWindowFinalizeCallback, xwl_root_window_finalized_callback, pScreen);
  #ifdef XACE
-diff '--color=auto' -Naur xwayland-24.1.14-orig/hw/xwayland/xwayland-screen.h xwayland-24.1.14/hw/xwayland/xwayland-screen.h
---- xwayland-24.1.14-orig/hw/xwayland/xwayland-screen.h	2026-10-07 09:40:58.000000000 +0800
-+++ xwayland-24.1.14/hw/xwayland/xwayland-screen.h	2026-10-09 18:16:18.330069635 +0800
-@@ -140,6 +140,7 @@
+--- a/hw/xwayland/xwayland-screen.h
++++ b/hw/xwayland/xwayland-screen.h
+@@ -153,6 +153,7 @@
      struct glamor_context *glamor_ctx;
  
      Atom allow_commits_prop;
@@ -281,18 +255,18 @@ diff '--color=auto' -Naur xwayland-24.1.14-orig/hw/xwayland/xwayland-screen.h xw
  
      /* The preferred GLVND vendor. If NULL, "mesa" is assumed. */
      const char *glvnd_vendor;
-@@ -182,5 +183,7 @@
+@@ -196,6 +197,8 @@
  void xwl_screen_lost_focus(struct xwl_screen *xwl_screen);
  Bool xwl_screen_update_global_surface_scale(struct xwl_screen *xwl_screen);
  Bool xwl_screen_should_use_fractional_scale(struct xwl_screen *xwl_screen);
 +int xwl_scale_to(struct xwl_screen *xwl_screen, int value);
-+void xwl_screen_set_global_scale( struct xwl_screen *xwl_screen, int32_t scale);
++void xwl_screen_set_global_scale(struct xwl_screen *xwl_screen, int32_t scale);
+ Bool xwl_screen_validate_options(int argc, char **argv);
+ struct xwl_seat *xwl_screen_get_default_seat(struct xwl_screen *xwl_screen);
  
- #endif /* XWAYLAND_SCREEN_H */
-diff '--color=auto' -Naur xwayland-24.1.14-orig/hw/xwayland/xwayland-window.c xwayland-24.1.14/hw/xwayland/xwayland-window.c
---- xwayland-24.1.14-orig/hw/xwayland/xwayland-window.c	2026-10-07 09:40:58.000000000 +0800
-+++ xwayland-24.1.14/hw/xwayland/xwayland-window.c	2026-10-09 18:16:18.330196085 +0800
-@@ -1356,7 +1356,8 @@
+--- a/hw/xwayland/xwayland-window.c
++++ b/hw/xwayland/xwayland-window.c
+@@ -1394,7 +1394,8 @@
      }
  
      wl_region_add(region, 0, 0,
@@ -302,7 +276,7 @@ diff '--color=auto' -Naur xwayland-24.1.14-orig/hw/xwayland/xwayland-window.c xw
      wl_surface_set_opaque_region(xwl_window->surface, region);
      wl_region_destroy(region);
  
-@@ -2049,6 +2050,7 @@
+@@ -2088,6 +2089,7 @@
      }
  
      wl_surface_attach(xwl_window->surface, buffer, 0, 0);
