@@ -2,7 +2,7 @@
 # Maintainer: Angelo Theodorou <encelo at gmail dot com>
 
 pkgname=tracy
-pkgver=0.15.0
+pkgver=0.15.1
 pkgrel=1
 pkgdesc="Real-time, nanosecond resolution frame profiler"
 arch=('aarch64' 'i686' 'x86_64')
@@ -17,7 +17,7 @@ options=('!lto' 'staticlibs')
 provides=('tracy' "libTracyClient.so")
 conflicts=('tracy')
 source=("git+$url#tag=v$pkgver")
-sha256sums=('aa1de720f0e973b3548ee5cd0be29d26714987bbc97ae436771246b7887b9e5e')
+sha256sums=('87f1474dc53cfb66d8f64962eaa5df1c862f6cd226657a90686d838c5de181ee')
 
 build() {
   cd tracy
