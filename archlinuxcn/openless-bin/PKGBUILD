@@ -13,6 +13,7 @@ depends=(
   'alsa-lib'
   'dbus'
   'fcitx5'
+  'fontconfig'
   'gcc-libs'
   'glibc'
   'libffi'
@@ -48,4 +49,33 @@ package() {
     mv "${pkgdir}/usr/lib/x86_64-linux-gnu/fcitx5/"* "${pkgdir}/usr/lib/fcitx5/"
     rm -rf "${pkgdir}/usr/lib/x86_64-linux-gnu"
   fi
+
+  # Work around upstream egui fontconfig bug where variable font named-instance
+  # indices (upper 16 bits of fc-match %{index}) panic epaint on startup.
+  mv "${pkgdir}/usr/bin/openless" "${pkgdir}/usr/bin/openless-bin"
+  install -d "${pkgdir}/usr/lib/openless/bin"
+  cat <<'EOF' > "${pkgdir}/usr/lib/openless/bin/fc-match"
+#!/bin/sh
+out=$(/usr/bin/fc-match "$@") || exit $?
+case "$*" in
+  *"%{file}|%{index}"*)
+    file=${out%|*}
+    idx=${out##*|}
+    case "$idx" in
+      ''|*[!0-9]*) printf '%s' "$out" ;;
+      *) printf '%s|%d' "$file" $((idx & 65535)) ;;
+    esac
+    ;;
+  *)
+    printf '%s' "$out"
+    ;;
+esac
+EOF
+  chmod 755 "${pkgdir}/usr/lib/openless/bin/fc-match"
+  cat <<'EOF' > "${pkgdir}/usr/bin/openless"
+#!/bin/sh
+export PATH="/usr/lib/openless/bin:${PATH}"
+exec /usr/bin/openless-bin "$@"
+EOF
+  chmod 755 "${pkgdir}/usr/bin/openless"
 }
