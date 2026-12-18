@@ -2,7 +2,7 @@
 # Contributor: J. Nathanael Philipp (jnphilipp) <nathanael@philipp.land>
 
 pkgname=nitrokey-app2
-pkgver=2.7.1
+pkgver=2.8.0
 pkgrel=1
 pkgdesc="Nitrokey management application for Nitrokey 3 devices"
 arch=('any')
@@ -11,7 +11,7 @@ license=('Apache-2.0')
 depends=('python-nitrokey' 'pyside6' 'python-qt-material' 'qt6-svg' 'python-pyudev' 'hicolor-icon-theme' 'python-usb_monitor')
 makedepends=('python-poetry')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('8707423028f4bcfdb0ab4e1c04e1d1b17b33e6301159654c351ceeee82d45cec')
+sha256sums=('2dd7bee7e451e63a10159197423394346cbdcf2196fa152d23ad5712a05abe12')
 
 build() {
 	cd "${pkgname}-${pkgver}/"
