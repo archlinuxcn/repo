@@ -4,7 +4,7 @@
 # Contributor: Y7n05h <Y7n05h@y7n05h.dev>
 
 pkgname=ecapture
-pkgver=2.12.1
+pkgver=2.12.2
 pkgrel=1
 pkgdesc="Capture SSL/TLS plaintext with eBPF"
 arch=(x86_64)
@@ -13,7 +13,7 @@ license=("Apache-2.0")
 provides=("ecapture")
 conflicts=("ecapture-bin")
 source=("${pkgname}::git+https://github.com/gojue/ecapture.git#tag=v${pkgver}")
-b2sums=('1c16067666612a265d79c87b6c68277a4caeb5e193f7478baaf52f7ef5112ebdc3b033bebacd541a1d3f0d57c567281d90ef36f673a6d151b41951bda3625e99')
+b2sums=('5e0afbb73444779a9fbfaa044ff4af5947186e31dc8f3bc6c97a33cc6f36aa0196e45ddf46a437c94ff090a5c2a87a939c5f436d9d8354202e989018fc331f11')
 
 depends=(glibc)
 makedepends=(
