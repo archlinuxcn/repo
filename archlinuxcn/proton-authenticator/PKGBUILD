@@ -1,8 +1,8 @@
 # Maintainer: AlphaLynx <alphalynx at alphalynx dot dev>
 
 pkgname=proton-authenticator
-pkgver=1.1.6
-pkgrel=2
+pkgver=1.1.7
+pkgrel=1
 pkgdesc='2FA app from Proton to securely sync and backup 2FA codes'
 arch=(x86_64)
 url='https://proton.me/authenticator'
@@ -17,29 +17,25 @@ depends=(cairo
          libsoup3
          libgcc
          webkit2gtk-4.1)
-makedepends=(cargo git nodejs-lts-jod yarn)
+makedepends=(cargo git nodejs pnpm)
 source=($pkgname-$pkgver.tar.gz::https://github.com/ProtonMail/WebClients/archive/refs/tags/proton-authenticator@$pkgver.tar.gz
         $pkgname.desktop)
-b2sums=('cb59b76ac33608de888702d90680c3d39ed255b352906673311cba9d33a8d3079a48282ae65461b1e3b9f8b39e357a77acf868019db556c7fdef907046ffa065'
+b2sums=('97c46549c9faa752d33c5dad76789d22529e8acfbb696eea0fc91d07cdd86c821261803b36eb591200ed99ba192549cceb1ca9eb1bef425398ab12e0a9ba7caf'
         '2d31d11d97e4a8163b199eed52d920d6ef68bb51e91aa6270e00350a3f9f8f4d265a1dfc995eb6a6e3a4a7ba4a52c49dfe66da32c146f36a5c2c44b68bcda531')
 
 prepare() {
     cd WebClients-$pkgname-$pkgver
 
-    # Configure Yarn workspaces to build only authenticator instead of all applications
-    sed -i 's/"applications\/\*",/"applications\/authenticator",/' package.json
-
-    # sharp is a transitive dep (favicons-webpack-plugin) unused by authenticator's webpack
-    # config, skip its build so it doesn't try to compile against a system libvips.
-    sed -i '1a\    "dependenciesMeta": { "sharp": { "built": false } },' package.json
-
     # Modify tauri build script to use --frozen flag for reproducible builds
-    sed -i 's/tauri build -v --no-bundle/tauri build -v --no-bundle -- --frozen/g' \
+    sed -i 's/tauri build -v --no-bundle$/& -- --frozen/' \
         applications/authenticator/tools/build.sh
 
-    export YARN_CACHE_FOLDER="$srcdir/.yarn-cache"
+    sed -i '/"preinstall":/d' package.json
+    sed -i '/^@protontech:registry=/d' .npmrc
+
     export SENTRYCLI_SKIP_DOWNLOAD=1
-    yarn install
+    pnpm install --frozen-lockfile --trust-lockfile --pm-on-fail=ignore \
+        --store-dir "$srcdir/.pnpm-store" --filter 'proton-authenticator...'
 
     cd applications/authenticator/src-tauri
     export RUSTUP_TOOLCHAIN=stable
@@ -49,19 +45,18 @@ prepare() {
 build() {
     cd WebClients-$pkgname-$pkgver
 
-    # Fix ring crate LTO incompatibility with fat LTO objects
-    export CFLAGS="${CFLAGS} -ffat-lto-objects"
-    export CXXFLAGS="${CXXFLAGS} -ffat-lto-objects"
-
+    export CFLAGS+=" -ffat-lto-objects"
+    export CXXFLAGS+=" -ffat-lto-objects"
     export RUSTUP_TOOLCHAIN=stable
     export CARGO_TARGET_DIR=target
     export CARGO_PROFILE_RELEASE_DEBUG=true
-    yarn workspace proton-authenticator build:desktop
+    # build.sh adds devtools feature unless QA_BUILD=false
+    QA_BUILD=false pnpm --pm-on-fail=ignore --filter proton-authenticator run build:desktop
 }
 
 check() {
     cd WebClients-$pkgname-$pkgver
-    yarn workspace proton-authenticator test:ci
+    pnpm --pm-on-fail=ignore --filter proton-authenticator run test:ci
 }
 
 package() {
@@ -74,6 +69,6 @@ package() {
     install -Dm644 32x32.png "$pkgdir/usr/share/icons/hicolor/32x32/apps/$pkgname.png"
     install -Dm644 64x64.png "$pkgdir/usr/share/icons/hicolor/64x64/apps/$pkgname.png"
     install -Dm644 128x128.png "$pkgdir/usr/share/icons/hicolor/128x128/apps/$pkgname.png"
-    install -Dm644 128x128@2x.png "$pkgdir/usr/share/icons/hicolor/128x128@2/apps/$pkgname.png"
+    install -Dm644 128x128@2x.png "$pkgdir/usr/share/icons/hicolor/256x256/apps/$pkgname.png"
     install -Dm644 icon.png "$pkgdir/usr/share/icons/hicolor/512x512/apps/$pkgname.png"
 }
