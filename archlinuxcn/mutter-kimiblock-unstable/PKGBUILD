@@ -27,7 +27,6 @@ depends=(
   glib2
   glibc
   glycin
-  gnome-desktop-4
   gnome-settings-daemon
   graphene
   gsettings-desktop-schemas
@@ -90,8 +89,8 @@ source=(
 	"git+$url.git#tag=${pkgver}"
 	"git+https://gitlab.gnome.org/GNOME/gvdb.git#commit=b54bc5da25127ef416858a3ad92e57159ff565b3"
 
-	# Fall back to presentation times for timelines, bound for 51.2
-	#5386.patch::https://gitlab.gnome.org/GNOME/mutter/-/merge_requests/5386.patch
+	# Drop gnome-desktop-4, bound for 52.alpha
+	5530.patch::https://gitlab.gnome.org/GNOME/mutter/-/merge_requests/5530.patch
 
 	# ScreenCast performance, bound for 51.2
 	#5358.patch::https://gitlab.gnome.org/GNOME/mutter/-/merge_requests/5358.patch
@@ -106,8 +105,8 @@ b2sums=('b5d7a1cab2f2b244dd0e5383893dfb0a86652cccf3a3ec004d36636e4bdd9251dc30606
 prepare() {
 	cd mutter
 
-	#echo 5386
-	#git apply ../5386.patch
+	echo 5530
+	git apply ../5530.patch
 }
 
 build() {
