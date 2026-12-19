@@ -17,7 +17,7 @@ ENABLED_DICTIONARIES=(
 )
 
 pkgname=mozc-ut
-pkgver=3.34.6345.20261010
+pkgver=3.35.6354.20261219
 pkgrel=1
 pkgdesc='The Open Source edition of Google Japanese Input bundled with the UT dictionary'
 arch=('x86_64')
@@ -28,20 +28,20 @@ makedepends=('git' 'python')
 optdepends=('fcitx5-mozc-ut: Fcitx5 integration'
             'ibus-mozc: IBus integration'
             'emacs-mozc: Emacs integration')
-provides=('mozc=3.34.6345')
+provides=('mozc=3.35.6354')
 conflicts=('mozc')
-source=('git+https://github.com/google/mozc.git#commit=18e76511af9371a9a4409b1d13c3e30884b53e9c'
+source=('git+https://github.com/google/mozc.git#commit=0136c35782536cb43d710575c311cd4185982738'
         # UT dictionary
-        'git+https://github.com/utuhiro78/merge-ut-dictionaries.git#commit=6239884099ddc0c4d5bb1453b20441121d20593e'
+        'git+https://github.com/utuhiro78/merge-ut-dictionaries.git#commit=8c1cc74a9879c5bc63a3022c0a67f3b201a46c02'
         'git+https://github.com/utuhiro78/mozcdic-ut-alt-cannadic.git#commit=e7230d7f6d9b72cb656a1eb23d2ccdb7c70d141f'
         'git+https://github.com/utuhiro78/mozcdic-ut-edict2.git#commit=8fe8f7918baf513c3d7e243807dfcda2d5c30139'
-        'git+https://github.com/utuhiro78/mozcdic-ut-jawiki.git#commit=57af6adefedab262c295c4bfff71a89902cbe05c'
+        'git+https://github.com/utuhiro78/mozcdic-ut-jawiki.git#commit=365cfde5ccc60a9fd980a15d83d30572f4839e4b'
         'git+https://github.com/utuhiro78/mozcdic-ut-neologd.git#commit=d8307abf02b830b185c9320822cffa0d0787c54e'
-        'git+https://github.com/utuhiro78/mozcdic-ut-personal-names.git#commit=b557dd4c1548cc7c2164d5f8b14170c40cbb6f81'
-        'git+https://github.com/utuhiro78/mozcdic-ut-place-names.git#commit=98cf8e9d7731695a52e5bc72ed633933c71d1913'
+        'git+https://github.com/utuhiro78/mozcdic-ut-personal-names.git#commit=c2e80bb45d14fb546dc46c8b414662c1eeb73bf5'
+        'git+https://github.com/utuhiro78/mozcdic-ut-place-names.git#commit=e2383cdb232f5624db02be8f445f4f63f95ecc43'
         'git+https://github.com/utuhiro78/mozcdic-ut-skk-jisyo.git#commit=7c02e535bd6d999a715a53b58c3366f2401bfb7f'
-        'git+https://github.com/utuhiro78/mozcdic-ut-sudachidict.git#commit=c686771bada1d59e9b105c81b29e6ac1a239cb54'
-        'https://dumps.wikimedia.org/jawiki/20261001/jawiki-20261001-pages-articles-multistream-index.txt.bz2'
+        'git+https://github.com/utuhiro78/mozcdic-ut-sudachidict.git#commit=13129ddebe1cb8eabb63feccbe157adec4e1de01'
+        'https://dumps.wikimedia.org/jawiki/20261201/jawiki-20261201-pages-articles-multistream-index.txt.bz2'
         # Bazel module repo (copy of https://bcr.bazel.build/)
         'git+https://github.com/bazelbuild/bazel-central-registry.git#commit=b0cb0e8ec70689252e3b35f109ffa4a32329b900'
         # Bazel binary
@@ -77,7 +77,7 @@ source=('git+https://github.com/google/mozc.git#commit=18e76511af9371a9a4409b1d1
         'https://github.com/hiroyuki-komatsu/japanese-usage-dictionary/archive/refs/tags/2025-01-25.zip'
         'jigyosyo-20260403.zip::https://github.com/hiroyuki-komatsu/japanpost_zipcode/raw/621d059fbcbfae17bfca15b439692bae934268c3/jigyosyo.zip'
         'ken_all-20260403.zip::https://github.com/hiroyuki-komatsu/japanpost_zipcode/raw/621d059fbcbfae17bfca15b439692bae934268c3/ken_all.zip')
-noextract=('jawiki-20261001-pages-articles-multistream-index.txt.bz2'
+noextract=('jawiki-20261201-pages-articles-multistream-index.txt.bz2'
            'bazel-9.0.2-linux-x86_64'
            'abseil-cpp-20260107.1.tar.gz'
            'v2.1.0.tar.gz'
@@ -108,17 +108,17 @@ noextract=('jawiki-20261001-pages-articles-multistream-index.txt.bz2'
            '2025-01-25.zip'
            'jigyosyo-20260403.zip'
            'ken_all-20260403.zip')
-b2sums=('3a70979fb269fe21ae5bf4b2e614ada49be7132340e8cd4f2fdf0c1163d7223479b98e0e1193fde00ede88626353914ca0850deb00d52eb7eaf55c5f7d1ff4fd'
-        '33b59af8f62b51e8bdfb6eb993acab17778d77984eb2aef04592bc53e5f85775c49eae6f279b2a51ac5e35496856c40112692afeb2715b59538e611dbedbcd25'
+b2sums=('b17ab97b5fbef344fedc9d3e094705de01fcdaef39d2722d5868aab6020e8b91096632fed5b3c96b6319e9881b622a5a4608e75327ca7ee1a7299f390dce7a42'
+        'ee313dd2aa8334bb252e5a626389cf0bb77fbcc5f9d92a3a804794d0ad6ec21aa5ba0720746557139d69fc27844398e989dd2ea266dd9d7ac7e1835dae59d09d'
         'a910518b0de8764f2dfbcaa3495b7c7f3047ec85381e5905cd63ee88c3dec1f286844d057b9e3c679b9ec3fbc68e3336806e8ffeb2daad8c8899faef6929bf92'
         'b71a5f768eeaab515a94df468a16ea23458b52ae0c5879cd4f79b2132aee0fe1b34538f3dcd191882d5b590ef3388760cb302438b6e405ed3b2f1701889141b3'
-        '2dcb24900f9eb294251a6400601ff5773c11429c19d8c685a3d2a3c3b720e5ff345f42a62e6ae830ea2b65b5669450e23d3ed1424efa27400110c02185ccc153'
+        '4211406f0079e06a13c8ae98bc2768e8697b8e14a8bafdd840628df172bea6c799efafae36d95f5882ade426d24296292d574609720f29859c8f6c290fad0adf'
         '2eca0fd11c44091b2cf0a59de232a8d9b30e6c0a16cb4ece11d8a9f54457fe14b7ec9dd58aa1e67828df113d83a46b077a80b683333dc23a28617fbb3fe13fd0'
-        '06f9c928afc3770d9b7b9617cac9b8324716cecea84bfa129a5b81d721fdbc9623bce8fbe6e3d61ad9c56f95a9b0cd4168a1df36edd5912d8f87862d2b621cde'
-        '32ecefb38b332be3ff5b5952dda1131bcb9c4f5d9033951874f781da1f3db451dbb313144ad8caa48a0d1826d8dba0b8a191d6496be8e6fecbb1c3a4593a4869'
+        '15d4d62493948e342bc0a81a85b8dd0a707e6ebf007c3fc250e3ff0a0ed95083bce923e458ec03f72bb89fcebe475fd3127706b77353aaf2fd2dc07072d987a4'
+        '4ad88faf7a52c47b9eddf82b9656154ecd492619aa3ada0367e5cb9a3d82dc34eb32ec24b1845999118e4f5c3f69e073d050203339f76ad2cdcc588a5942067f'
         '1add7e57200df1899f48e0a0ba03351523c121eee95068aa7e332c3a3967089d78c4146ffd4528f0513b2228fbd2cfb72661b41427a6e3330b275edb83e23bbd'
-        'b47dd34b68ce2bfcd670dc4b74b055b9a6e40f8d6d5564d2ea4025d3a7e21556db81d7ed655db6f7a5cb83f017ba98d65b7b587c6b125d4de1216da3b17aaec0'
-        'f8cb97b22032d0d8f2b46f75370647c5bd0761407c731f8bd4669007a10a9b7ed212b70274067d620c7f77c5da0fd30a3e16534a6f8b8bbe386f61523119e240'
+        '15dbdcadc6ca8c85e09e189cedbf21d73cd71d95175d9a62f5925fc8a7b91a92aee8cd6cd9132ed7e87f90ff2fc378d95d71ff458e744772416ddb2c240e28e5'
+        '544987863bdb2005d041cff5b1a372ca69dce35a2eebe3bb722cf4605d0128bdb9508753e1649a15f4f0cb4ead85db77334ee9728a65611270f54ba9e26953bc'
         '0fa68a06d930796445f215ecb16a7dba7bf9cae1004318c766269fd403ba3a44bc46035672949fc3731cf9cf778630291a078fda98ef46dce1f1c27f08b02bbb'
         '83457d476468763e9e94ce6ea3ee7abf9ad123887e24c304067993922f0b4430786da797c27bf5b15acba57a30c5c7472fd0ff285089368b9b51ce085f33c254'
         '1c0814eefb6181a82437128c9d3c08dec0540c2353b8a317204c49b1510b311173897de4a737da6f0cc034bf1b23717dea54f0338e3794f6a56f7292f53937bc'
@@ -195,8 +195,8 @@ prepare() {
                86s|zip_ref\.|| ;
                96s|zip_ref\.namelist()|os\.listdir(path='${srcdir}/mozc/src/data/dictionary_oss')| ;
                104s|zip_ref\.|| ;
-               169s|jawiki_index_file = .*|jawiki_index_file = '${srcdir}/jawiki-20261001-pages-articles-multistream-index.txt.bz2'| ;
-               152,168d;89,90d;80,83d;67,79d ;
+               173s|jawiki_index_file = .*|jawiki_index_file = '${srcdir}/jawiki-20261201-pages-articles-multistream-index.txt.bz2'| ;
+               152,172d;89,90d;80,83d;67,79d ;
                7i import os" merge_dictionaries.py
 
     # Compile the UT dictionary
