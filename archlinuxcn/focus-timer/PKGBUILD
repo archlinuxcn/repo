@@ -1,7 +1,7 @@
 # Maintainer: Gavin Luo <lunt.luo@gmail.com>
 
 pkgname=focus-timer
-pkgver=1.1.6
+pkgver=1.1.7
 pkgrel=1
 pkgdesc='A time management utility for GNOME based on the pomodoro technique!'
 arch=('i686' 'x86_64')
@@ -29,7 +29,7 @@ depends=(
 optdepends=('gnome-shell-extension-focus-timer: GNOME Shell integration')
 makedepends=('meson' 'vala' 'gobject-introspection')
 source=("$pkgname-$pkgver.tar.gz::${url}/archive/$pkgver.tar.gz")
-sha256sums=('69c4bd67ffafb35153e56715e0d39211526a8070a7117fcbc13793ee7b3f4217')
+sha256sums=('aed386378a9ca3fe5ded0b0a87dcd26bff51b3f69e02f08fa432babd8633d940')
 
 prepare() {
     cd "$srcdir/FocusTimer-$pkgver"
