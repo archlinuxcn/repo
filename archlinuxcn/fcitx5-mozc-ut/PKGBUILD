@@ -4,18 +4,18 @@
 # Contributor: ponsfoot <cabezon dot hashimoto at gmail dot com>
 
 pkgname=fcitx5-mozc-ut
-pkgver=3.34.6345
-pkgrel=2
+pkgver=3.35.6354
+pkgrel=1
 pkgdesc='The Open Source edition of Google Japanese Input (Fcitx5 module)'
 arch=('x86_64')
 url='https://github.com/fcitx/mozc'
 license=('Apache-2.0 AND BSD-2-Clause AND BSD-3-Clause AND GPL-2.0-or-later AND MIT AND NAIST-2003 AND Unicode-3.0 AND LicenseRef-Okinawa-Dictionary')
-depends=('fcitx5' 'mozc>=3.34.6345' 'qt6-base')
+depends=('fcitx5' 'mozc>=3.35.6354' 'qt6-base')
 makedepends=('git')
 optdepends=('fcitx5-configtool: configuration applet')
-provides=('fcitx5-mozc=3.34.6345' 'mozc-engine-module')
+provides=('fcitx5-mozc=3.35.6354' 'mozc-engine-module')
 conflicts=('fcitx5-mozc')
-source=('mozc-fcitx::git+https://github.com/fcitx/mozc.git#commit=13ef96d765703805f57f7b1e6cd238e959640282'
+source=('mozc-fcitx::git+https://github.com/fcitx/mozc.git#commit=a74b67127d710da4dc6fdbbd17320d04741174de'
         # Bazel module repo (copy of https://bcr.bazel.build/)
         'git+https://github.com/bazelbuild/bazel-central-registry.git#commit=b0cb0e8ec70689252e3b35f109ffa4a32329b900'
         # Bazel binary
@@ -81,7 +81,7 @@ noextract=('bazel-9.0.2-linux-x86_64'
            'rules_swift.3.5.0.tar.gz'
            'tar.bzl-v0.5.1.tar.gz'
            'zlib-1.3.1.tar.gz')
-b2sums=('2cb9b99382d6edb6c54742b7131ae97b97716f12653a71860797062ef2fcfd366ab0dffb0d0fb0d85a76d392f107569159c2a4a030747270c14fa2e8d4cb5f29'
+b2sums=('a22d85ca093237855e901ef72baf1b5a26684d791b9d97a5c22d13e9445ce22dcf7a5144cb1ad63d6f7a0317f574e3454e05c8200ffcd028a2458975fe9ef299'
         '0fa68a06d930796445f215ecb16a7dba7bf9cae1004318c766269fd403ba3a44bc46035672949fc3731cf9cf778630291a078fda98ef46dce1f1c27f08b02bbb'
         '83457d476468763e9e94ce6ea3ee7abf9ad123887e24c304067993922f0b4430786da797c27bf5b15acba57a30c5c7472fd0ff285089368b9b51ce085f33c254'
         '1c0814eefb6181a82437128c9d3c08dec0540c2353b8a317204c49b1510b311173897de4a737da6f0cc034bf1b23717dea54f0338e3794f6a56f7292f53937bc'
