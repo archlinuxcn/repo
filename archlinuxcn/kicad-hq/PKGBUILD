@@ -2,8 +2,8 @@
 
 pkgname=kicad-hq
 _name=${pkgname%-hq}
-pkgver=10.0.8
-pkgrel=3
+pkgver=10.0.9
+pkgrel=1
 pkgdesc="Electronic schematic and printed circuit board (PCB) design tools"
 arch=('x86_64')
 url="https://gitlab.com/${pkgname}/${_name}"
@@ -60,7 +60,7 @@ optdepends=(
 	'kicad-library-3d: KiCad 3D model libraries'
 )
 source=("${url}/-/archive/${pkgver}/${_name}-${pkgver}.tar.gz")
-sha256sums=('79ba2e3fd5bc75b3a24c57708554811db3586e25238e463f14a68c1be3e953bd')
+sha256sums=('3136290e6a9effcc631170bbc010ad0031b1aa09ffdc4e785661f8941599fc4d')
 
 build() {
 	cmake -B build \
