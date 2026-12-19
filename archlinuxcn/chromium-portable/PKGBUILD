@@ -1,0 +1,89 @@
+# Maintainer: Kimiblock Moe
+
+pkgname=chromium-portable
+pkgver=159.0.8154.112
+pkgrel=1
+epoch=1
+pkgdesc="A web browser built for speed, simplicity, and security. Sandboxed by portable"
+arch=('x86_64')
+url="https://github.com/Kraftland/portable"
+license=('BSD-3-Clause')
+groups=()
+provides=(chromium)
+options=(!debug !strip)
+conflicts=(chromium)
+
+optdepends=()
+
+makedepends+=(chromium portable-packer)
+
+checkdepends=()
+
+source=(
+	config.toml
+	desktop.file
+)
+
+depends=(
+	'alsa-lib'
+	'at-spi2-core'
+	'cairo'
+	'dbus'
+	'expat'
+	'glib2'
+	'glibc'
+	'gtk3'
+	'hicolor-icon-theme'
+	libcups'
+	'libffi'
+	'libgcc'
+	'libgcrypt'
+	'libpulse'
+	'libstdc++'
+	'libva'
+	'libx11'
+	'libxcb'
+	'libxcomposite'
+	'libxdamage'
+	'libxext'
+	'libxfixes'
+	'libxkbcommon'
+	'libxrandr'
+	'libxss'
+	'mesa'
+	'nspr'
+	'nss'
+	'pango'
+	'pciutils'
+	'systemd'
+	'systemd-libs'
+	'ttf-liberation'
+	'xdg-utils'
+	'zlib'
+)
+
+
+md5sums=(
+	'SKIP'
+	'SKIP'
+)
+
+function pkgver() {
+	export LC_ALL=C
+	pacman -Si chromium | grep Version | awk '{print $NF}' | cut -d'-' -f1
+}
+
+function package() {
+	depends+=("portable")
+
+	export pkgdir
+	export pkgname
+	export srcdir
+	portable-packer \
+		-v \
+		--distro arch \
+		--mode copy chromium \
+		--hash true \
+		--config-ng "${srcdir}/config.toml" \
+		--desktop-file "${srcdir}/desktop.file"
+}
