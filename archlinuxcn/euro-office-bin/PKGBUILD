@@ -3,7 +3,7 @@
 # https://github.com/Felitendo/PKGBUILDS
 
 pkgname=euro-office-bin
-pkgver=9.3.9
+pkgver=9.3.10
 pkgrel=1
 pkgdesc="Office suite for documents, spreadsheets, presentations and PDFs, forked from ONLYOFFICE (upstream binary)"
 arch=('x86_64' 'aarch64')
@@ -33,12 +33,12 @@ options=('!strip' '!debug' '!emptydirs')
 # it after an underscore. The .deb always has one (9.3.6-0 under v9.3.6), so
 # its version is read from the release into _debver; see pkg.sh.
 _tag="v${pkgver/_/-}"
-_debver="9.3.9-0"
+_debver="9.3.10-0"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.deb::${url}/releases/download/${_tag}/euro-office-euro-office_${_debver}_amd64.deb")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.deb::${url}/releases/download/${_tag}/euro-office-euro-office_${_debver}_arm64.deb")
 noextract=("${pkgname}-${pkgver}-x86_64.deb" "${pkgname}-${pkgver}-aarch64.deb")
-sha256sums_x86_64=('c9b78c3a452761b627592e956b56aecbf88d6485273cc525532bbdf73cd66003')
-sha256sums_aarch64=('90377edba7f899e852ee87c79b24bb6ab382c812c119eb58ad2fa93a177e19c2')
+sha256sums_x86_64=('dc335d7579d6d4a01c2b55e9abbcf14e29ab4810b1f857af8e57a4a2ee4aeb2b')
+sha256sums_aarch64=('ff425d1b02e4fb634e96501433806cefb0509adf166ea472cd84f389e7c91735')
 
 package() {
   # the app in /opt/euro-office plus the launcher, desktop entry, icons and
