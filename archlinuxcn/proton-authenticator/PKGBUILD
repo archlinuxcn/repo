@@ -51,12 +51,11 @@ prepare() {
 build() {
     cd "WebClients-${pkgname}-${pkgver}"
 
-    # build.sh adds devtools feature unless QA_BUILD=false
-    export QA_BUILD=false
     export CARGO_NET_OFFLINE=true
     export CARGO_PROFILE_RELEASE_LTO=true
     export CARGO_PROFILE_RELEASE_CODEGEN_UNITS=1
-    pnpm --pm-on-fail=ignore --filter proton-authenticator run build:desktop
+    # build.sh adds devtools feature unless QA_BUILD=false
+    QA_BUILD=false pnpm --pm-on-fail=ignore --filter proton-authenticator run build:desktop
 }
 
 check() {
