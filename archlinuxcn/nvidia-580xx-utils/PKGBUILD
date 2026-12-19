@@ -8,7 +8,7 @@
 pkgbase=nvidia-580xx-utils
 pkgname=('nvidia-580xx-utils' 'opencl-nvidia-580xx' 'nvidia-580xx-dkms')
 pkgver=580.196.11
-pkgrel=1
+pkgrel=2
 arch=('x86_64')
 url="http://www.nvidia.com/"
 license=('custom')
@@ -16,6 +16,7 @@ options=('!strip')
 _pkg="NVIDIA-Linux-x86_64-${pkgver}"
 _pkg_open="NVIDIA-kernel-module-source-${pkgver}"
 source=('nvidia-drm-outputclass.conf'
+        'nvidia-ignore-abi.conf'
         'nvidia-utils.sysusers'
         'nvidia.rules'
         'systemd-homed-override.conf'
@@ -30,6 +31,7 @@ source=('nvidia-drm-outputclass.conf'
 
 sha256sums=(
     'be99ff3def641bb900c2486cce96530394c5dc60548fc4642f19d3a4c784134d'
+    '60188b81ada67344f252b4c9347606192035e114a344ac1fded69a44add8165c'
     'f77a5247a3ba63e9fad3a3b2822d0fcfa51e0f79b5a90bd79bf08ea34b64ab07'
     'e30714f9b473d810c28763d067e0b85c75f86f23618d968b49b9d1fced9a1dd6'
     'c5aa7b8abe69e72bfdc6b9ee8afbfd350bcc557e894558f2e6e4087fa9aa0dd8'
@@ -295,6 +297,7 @@ package_nvidia-580xx-utils() {
 
     # distro specific files must be installed in /usr/share/X11/xorg.conf.d
     install -Dm644 "${srcdir}/nvidia-drm-outputclass.conf" "${pkgdir}/usr/share/X11/xorg.conf.d/10-nvidia-drm-outputclass.conf"
+    install -Dm644 "${srcdir}/nvidia-ignore-abi.conf" "${pkgdir}/usr/share/X11/xorg.conf.d/20-nvidia-ignore-abi.conf"
 
     install -Dm644 "${srcdir}/nvidia-utils.sysusers" "${pkgdir}/usr/lib/sysusers.d/$pkgname.conf"
 
@@ -310,6 +313,7 @@ package_nvidia-580xx-utils() {
     # Fix plasmashell crash caused by FD leak
     # See: https://github.com/NVIDIA/egl-wayland/issues/196
     install -Dm644 "${srcdir}/kwin-580xx-override.conf" "${pkgdir}/usr/lib/systemd/user/plasma-kwin_wayland.service.d/kwin-580xx-override.conf"
+    install -Dm644 "${srcdir}/kwin-580xx-override.conf" "${pkgdir}/usr/lib/systemd/user/plasma-plasmashell.service.d/kwin-580xx-override.conf"
 
     create_links
 }
