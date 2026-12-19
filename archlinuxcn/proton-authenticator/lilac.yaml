@@ -2,9 +2,10 @@ maintainers:
   - github: DeepChirp
     email: DeepChirp <deepchirp@archlinuxcn.org>
 
-pre_build_script: aur_pre_build(maintainers=['AlphaLynx'])
-post_build: aur_post_build
+pre_build_script: update_pkgver_and_pkgrel(_G.newver)
+post_build_script: git_pkgbuild_commit()
 
 update_on:
-  - source: aur
-    aur: proton-authenticator
+  - source: jq
+    url: https://proton.me/download/authenticator/linux/version.json
+    filter: '.Releases[] | select(.CategoryName=="Stable") | .Version'
