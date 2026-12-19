@@ -1,7 +1,7 @@
 # Maintainer: Kimiblock Moe
 pkgname=portable
 epoch=1
-pkgver=21.0.1
+pkgver=21.1
 pkgrel=1
 epoch=1
 pkgdesc="Fast, private, efficient sandbox for Linux desktop."
@@ -42,7 +42,7 @@ checkdepends=()
 
 source=(portable::git+https://github.com/Kraftland/portable.git#tag=${pkgver})
 
-md5sums=('6c0f8a20e635b9a3dcf3f85cf718be08')
+md5sums=('efc87b6466dc492e0ce6767fb238c00a')
 
 function build() {
 	cd "${srcdir}/portable"
