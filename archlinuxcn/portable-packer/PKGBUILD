@@ -1,7 +1,7 @@
 # Maintainer: Kimiblock Moe
 
 pkgname=portable-packer
-pkgver=1.1.0
+pkgver=1.1.1
 pkgrel=1
 pkgdesc="Packaging utility for Portable"
 arch=("x86_64")
@@ -13,7 +13,7 @@ makedepends=('rust' 'git')
 checkdepends=(portable)
 backup=()
 source=("source::git+https://github.com/Kimiblock/portable-packer.git#tag=${pkgver}")
-sha256sums=('ff0139096220aff34ea1f77ea7cfacebc1bf40ab341a27fa65df1f4a1d1e91ff')
+sha256sums=('f0804a3fdce464ed59bf271b118092358dae30c9957ee58470a280c07f8ab684')
 
 conflicts+=("portable<14.99")
 
