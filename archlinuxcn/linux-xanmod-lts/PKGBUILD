@@ -75,7 +75,7 @@ pkgbase=linux-xanmod-lts
 _major=6.18
 pkgver=${_major}.69
 _branch=6.x
-xanmod=1
+xanmod=2
 _revision=
 pkgrel=${xanmod}
 pkgdesc='Linux Xanmod - Long Term Support [LTS]'
@@ -123,7 +123,7 @@ done
 
 sha256sums=('9106a4605da9e31ff17659d958782b815f9591ab308d03b0ee21aad6c7dced4b'
             'SKIP'
-            '0c7137c9e250e24f08e169e1fb088fddb9f62d6f3188278062a58dc3d912d044'
+            '98ef74008306708d7fc0658ea9012da2c42bb20b5757dda0058554bc6a4b7351'
             'f4acc1760990c54348a029315d1505ccb7c7270cd70a9aeb728bffcced51e767')
 
 export KBUILD_BUILD_HOST=${KBUILD_BUILD_HOST:-archlinux}
