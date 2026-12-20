@@ -2,14 +2,14 @@
 
 pkgname="ddns-go"
 pkgver=6.18.3
-pkgrel=1
+pkgrel=2
 pkgdesc="A simple, easy-to-use ddns service"
 license=('MIT')
 arch=('i686' 'pentium4' 'x86_64' 'arm' 'armv7h' 'armv6h' 'aarch64' 'riscv64')
 url="https://github.com/jeessy2/${pkgname}"
 provides=("${pkgname}")
 conflicts=("${pkgname}")
-backup=("etc/${pkgname}/${pkgname}.env" "etc/${pkgname}/config.yml")
+backup=("etc/${pkgname}/${pkgname}.env")
 install="${pkgname}.install"
 license=("MIT")
 makedepends=("go")
@@ -20,11 +20,11 @@ source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz
         "${pkgname}.sysusers"
         "${pkgname}.tmpfiles")
 sha256sums=('3c5fbf0470ffb38f8503a955a1bb7f656cacb701ba9114f9e1e7d6a568e3095d'
-            'adc5116f5b965e642a826dd2ac5680a112b85b89963658dae18242cffb9224dc'
+            '588c80f2100b80978552b8160180724452ac99e1e95cd965ef1cb3c0c1a20d61'
             'f73ab3874cc61c7a23c9acfa3efc807dd64955ab3ac48351d1c05a15792e11b3'
             'd65103549ed5dd14f58ce84fba873afc3cc9ea46e679c79c48397d018adacf87'
             '558a170cae11f423591c5487dfe5f5e72f4aa88aaf62055f79a6656b6a98235a'
-            '1d8bffaf2683e72d13d18e4208b91ac96e440159069a94f34068c42ec98ed5c2')
+            '43ddc001f802f3e5d70d56f2c46a384d231a8ff393bec1869cbfe1c0a2d3ffa0')
 
 build() {
     cd "${pkgname}-${pkgver}"
