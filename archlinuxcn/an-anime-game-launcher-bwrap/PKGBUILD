@@ -25,7 +25,7 @@ sha256sums=('SKIP'
 prepare() {
 	cd "$srcdir/an-anime-game-launcher"
 	export RUSTUP_TOOLCHAIN=stable
-	cargo fetch --locked --target "host-tuple"
+	cargo fetch --target "host-tuple"
 }
 
 build() {
