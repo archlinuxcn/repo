@@ -1,6 +1,6 @@
 pkgname=julia-git-filepathsbase-src
-pkgver=0.9.24
-_commit=c06abf3637b716a2a7a7e3178d9c676969ff9238
+pkgver=0.9.25
+_commit=4d2663374c5c46f3db9534a71f34728704a6a697
 pkgrel=1
 pkgdesc="FilePathsBase.jl"
 url="https://github.com/rofinn/FilePathsBase.jl.git"
@@ -9,7 +9,7 @@ license=('MIT')
 makedepends=(git julia-pkg-scripts)
 depends=(julia-git)
 source=("git+https://github.com/rofinn/FilePathsBase.jl.git#commit=$_commit")
-sha256sums=('d55444584718a5d2f66762f1252e0f31306f77b062e4d326539cc51edecbcfaf')
+sha256sums=('ef12e5e339b3480f14cde6a5e508b87239ec1a0746cad34b0b44f2925a10e9b7')
 
 package() {
   cd FilePathsBase.jl
