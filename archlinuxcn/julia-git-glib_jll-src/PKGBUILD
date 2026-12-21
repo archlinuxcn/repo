@@ -1,6 +1,6 @@
 pkgname=julia-git-glib_jll-src
-pkgver=2.90.2+0
-_commit=1ca5db9e567ef5545d422a76e657eb4d13ad5508
+pkgver=2.90.3+0
+_commit=b3cabf7614c99be19025e2df55af3e3d330153d2
 pkgrel=1
 pkgdesc="Glib_jll.jl"
 url="https://github.com/JuliaBinaryWrappers/Glib_jll.jl.git"
@@ -10,7 +10,7 @@ makedepends=(git julia-pkg-scripts)
 depends=(julia-git glib2)
 source=("git+https://github.com/JuliaBinaryWrappers/Glib_jll.jl.git#commit=$_commit"
         jll.toml)
-sha256sums=('856209af68fe80b53491135ecf587cc64f16e9895118915d7fa2202fa77f0114'
+sha256sums=('4d35906dd10775af9bea2971c1d230e920bcc47fe9117ab6c2c099b67c2da52e'
             'd6fdb2eefd2d9534e549d7e9868d7be88fe4455dcd1463fd7ba46811a28c65d5')
 
 build() {
