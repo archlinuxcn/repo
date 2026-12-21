@@ -7,9 +7,9 @@
 # version crashes. Vectorized math builtins use glibc's libmvec.
 # The _*commit and _patches values are updated by lilac.py from the JLL / Yggdrasil.
 pkgname=pocl-standalone
-pkgver=7.2.3+9
-pkgrel=2
-_ygg_commit=f7eb238a6d339fb2fb50e5a6d16cb5d53311c6e3
+pkgver=7.2.3+10
+pkgrel=1
+_ygg_commit=bf8c0fbc1da15254a41a538abbfe50a0a1b0e7a6
 _pocl_commit=0a8861d1b989a926dcdf506aeed69d0de2394274
 _ygg_patchdir=P/pocl/pocl_next/bundled/patches
 _patches=(
@@ -66,6 +66,12 @@ _patches=(
   0051-CBS-widen-allocas-whose-address-escapes-the-analysis.patch
   0051-Drop-tune-cpu-when-unifying-function-attributes.patch
   0052-Give-the-loop-vectorizer-the-vector-math-library-of-.patch
+  0053-Fix-min-legal-vector-width-of-kernels-compiled-by-Cl.patch
+  0054-SLEEF-fix-premature-overflow-in-double-exp-and-pow.patch
+  0055-SLEEF-compute-pownf-with-the-exact-exponent.patch
+  0056-SLEEF-widen-the-right-lanes-in-the-128-bit-vgt-veq_c.patch
+  0057-SLEEF-keep-the-float-to-int-conversions-of-pow-in-ra.patch
+  0058-Use-SLEEF-s-pow-and-pown-when-builtins-are-not-vecto.patch
 )
 pkgdesc="Standalone PoCL (renamed PO* OpenCL entry points) for KernelAbstractions.jl"
 arch=('x86_64' 'aarch64')
@@ -133,7 +139,13 @@ sha256sums=('2e2ae3fb2c0dc8694b30274b1643997db9a14d605f5947c78e89ac75a92cf103'
             'd21a6ed5882efa4b16e263dddda2fde840d7a807a5dd687e1a671c6a6d0e2933'
             'a7eef8e041feea39ed45e3216000b16aad79bd21fc285965aa085227410dca87'
             'a9f3a41a0a13ec1244d8d092109c34bd46ac5d56b1ebee6ab8f2556a038fbbc2'
-            'd542e9d0a93c0eadcd49b08d305fefe625f338105641dda568fd30938859aba4')
+            'd542e9d0a93c0eadcd49b08d305fefe625f338105641dda568fd30938859aba4'
+            '65ffaaa5b5b865313b0c26e689d66f4cd78ebb5cbb42af6e1d89a1533f2bee0e'
+            'c095cb6a0ed8c59e412a1e472d5dfd3e88f19d06fc960dd08438eeb77a9e6e87'
+            '87c64620dfdc164d0cb13f606b68cb6c7ea042c0adce8867578053cedba16275'
+            'e5dcccfb1c8981e742fa1f5471e1dcf059f20c01276ec3371a66715546617d50'
+            'a971d92ce20ebb902014e15163949677adb57bb607702f6a80279278440db4ea'
+            '6f2df47e8bca5a8fdfcc5ae6eaeb98e5751e285b1d796e7d1b2aa835b11ed728')
 
 prepare() {
   local _p
