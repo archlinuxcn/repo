@@ -1,0 +1,80 @@
+# Maintainer: Xeonacid <h.dwwwwww@gmail.com>
+
+pkgname=trufflehog
+pkgver=3.100.2
+pkgrel=1
+pkgdesc="Find, verify, and analyze leaked credentials"
+arch=(x86_64)
+url="https://github.com/trufflesecurity/$pkgname"
+license=(AGPL-3.0-only)
+depends=(glibc)
+makedepends=(git go)
+checkdepends=(zip)
+optdepends=(
+  'git: scan git, GitHub, and GitLab repositories'
+  'openssh: scan git repositories over SSH'
+)
+options=(!lto)
+source=(git+$url.git#tag=v$pkgver)
+sha512sums=('dae9edcd591b9ddd99517e1f3f2fcfaac767aba261f58eec10f7d37e0f455b85bd8194830e60b62dd47d35a5e2ef99df091809bd958d4fc5219dcaf985e2705d')
+
+prepare() {
+  cd $pkgname
+  mkdir -p build
+
+  # Disable built-in self-updater (updates are managed by pacman)
+  grep -q 'noUpdate.*cli\.Flag("no-update".*\.Bool()$' main.go
+  sed -i '/noUpdate/s/\.Bool()$/.Default("true").Bool()/' main.go
+
+  export GOPATH="$srcdir"
+  go mod download -modcacherw
+}
+
+build() {
+  cd $pkgname
+  export CGO_CPPFLAGS="$CPPFLAGS"
+  export CGO_CFLAGS="$CFLAGS"
+  export CGO_CXXFLAGS="$CXXFLAGS"
+  export CGO_LDFLAGS="$LDFLAGS"
+  export GOPATH="$srcdir"
+  export GOFLAGS="-buildmode=pie -mod=readonly -modcacherw"
+
+  local ld_flags=" \
+    -compressdwarf=false \
+    -linkmode=external \
+    -X github.com/trufflesecurity/trufflehog/v3/pkg/version.BuildVersion=$pkgver \
+  "
+  go build -v -ldflags="$ld_flags" -o build/$pkgname .
+
+  ./build/$pkgname --generate-man-page > build/$pkgname.1
+  ./build/$pkgname --completion-script-bash > build/$pkgname.bash
+  ./build/$pkgname --completion-script-zsh > build/$pkgname.zsh
+}
+
+check() {
+  cd $pkgname
+  export CGO_CPPFLAGS="$CPPFLAGS"
+  export CGO_CFLAGS="$CFLAGS"
+  export CGO_CXXFLAGS="$CXXFLAGS"
+  export CGO_LDFLAGS="$LDFLAGS"
+  export GOPATH="$srcdir"
+  export GOFLAGS="-buildmode=pie -mod=readonly -modcacherw"
+
+  test "$(./build/$pkgname --version 2>&1)" = "trufflehog $pkgver"
+
+  # Run offline core unit tests (exclude tests needing network, Docker/testcontainers,
+  # cloud credentials, or linking ~1000 individual detector test binaries).
+  local unit_tests
+  unit_tests=$(go list ./pkg/... | grep -Ev '/pkg/(analyzer/analyzers|detectors|engine$|sources)')
+  # shellcheck disable=SC2086
+  go test $unit_tests
+}
+
+package() {
+  cd $pkgname
+  install -Dm755 build/$pkgname -t "$pkgdir/usr/bin"
+  install -Dm644 build/$pkgname.1 -t "$pkgdir/usr/share/man/man1"
+  install -Dm644 build/$pkgname.bash "$pkgdir/usr/share/bash-completion/completions/$pkgname"
+  install -Dm644 build/$pkgname.zsh "$pkgdir/usr/share/zsh/site-functions/_$pkgname"
+  install -Dm644 README.md -t "$pkgdir/usr/share/doc/$pkgname"
+}
