@@ -1,6 +1,6 @@
 pkgname=julia-git-montecarlomeasurements-src
-pkgver=1.5.3
-_commit=5fbcda4d14e2c3d5e882988e0ecfb854631ca1fd
+pkgver=1.5.5
+_commit=21d9da82a6188093299a6b86cfb9b8f2272544ab
 pkgrel=1
 pkgdesc="MonteCarloMeasurements.jl"
 url="https://github.com/baggepinnen/MonteCarloMeasurements.jl.git"
@@ -9,7 +9,7 @@ license=('MIT')
 makedepends=(git julia-pkg-scripts)
 depends=(julia-git)
 source=("git+https://github.com/baggepinnen/MonteCarloMeasurements.jl.git#commit=$_commit")
-sha256sums=('2807bf4eae6c0149af118a57423873b4da54485746f6625046e8981d9818c663')
+sha256sums=('ff13db2905b3e28775270ceb1b3777ef73b02ebf358c38a68cb40c186a67dd1b')
 
 package() {
   cd MonteCarloMeasurements.jl
