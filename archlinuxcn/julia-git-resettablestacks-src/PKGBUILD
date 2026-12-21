@@ -1,6 +1,6 @@
 pkgname=julia-git-resettablestacks-src
-pkgver=1.4.0
-_commit=2864d38b811e2b74506e2dfb3cf9050cbcf06e5d
+pkgver=1.4.1
+_commit=1e8ab5416f99e1939631a67d3be9d054c4efa7b9
 pkgrel=1
 pkgdesc="ResettableStacks.jl"
 url="https://github.com/SciML/ResettableStacks.jl.git"
@@ -9,7 +9,7 @@ license=('MIT')
 makedepends=(git julia-pkg-scripts)
 depends=(julia-git)
 source=("git+https://github.com/SciML/ResettableStacks.jl.git#commit=$_commit")
-sha256sums=('6b9b637a76a10f4ce2deac3b50a64b1c793aa2271ab5e7da6e79d8188d8c35ed')
+sha256sums=('270954ede6c33ef950c1c06de5bc10364efd693411cb52e2ea21b888ac1fea39')
 
 package() {
   cd ResettableStacks.jl
