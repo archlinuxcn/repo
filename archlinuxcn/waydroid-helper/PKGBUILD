@@ -33,6 +33,10 @@ conflicts=("${pkgname}")
 source=("git+${url}.git#tag=v${pkgver}")
 sha256sums=('763275140254c4c19a4cd7703f132f4418d3a17cf6dc3870ddf0fc3710eea4ac')
 
+prepare() {
+	meson subprojects download --sourcedir="${pkgname}"
+}
+
 build() {
 	arch-meson "${pkgname}" build
 	meson compile -C build
