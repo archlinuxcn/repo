@@ -1,4 +1,4 @@
-From e62671cdfbdbe198e2b2cda3b4a6304fdaa35c96 Mon Sep 17 00:00:00 2001
+From 71b681758c7150f969c145bf81852ccbb7b929da Mon Sep 17 00:00:00 2001
 From: Yichao Yu <yyc1992@gmail.com>
 Date: Wed, 5 Aug 2026 00:49:20 -0400
 Subject: [PATCH 09/13] Fix gcc_s search
@@ -8,10 +8,10 @@ Subject: [PATCH 09/13] Fix gcc_s search
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/base/linking.jl b/base/linking.jl
-index 157f9c8351..2d97c1eeb6 100644
+index e1f1f3e234..f8f10bb1db 100644
 --- a/base/linking.jl
 +++ b/base/linking.jl
-@@ -231,7 +231,7 @@ function link_image_cmd(path, out; is_sysimage::Bool = false, debug_runtime::Boo
+@@ -233,7 +233,7 @@ function link_image_cmd(path, out; is_sysimage::Bool = false, debug_runtime::Boo
          libc           = _find_loaded(r"/(?:libc|ld-musl-[^/]+)\.so\.\d+$")     # system libc
          ld_linux       = _find_loaded(r"/ld-(?:linux|musl|elf)[^/]*\.so\.\d+$") # system ld
          libc_nonshared = _find_static("libc_nonshared.a")

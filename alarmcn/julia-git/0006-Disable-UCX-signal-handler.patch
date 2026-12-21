@@ -1,4 +1,4 @@
-From 3eccfe63d3af780a9a74c1221d7318115e755e09 Mon Sep 17 00:00:00 2001
+From 034016d3767380ddcab013264ada9cda338c8d7c Mon Sep 17 00:00:00 2001
 From: Yichao Yu <yyc1992@gmail.com>
 Date: Mon, 26 May 2025 23:20:16 -0400
 Subject: [PATCH 06/13] Disable UCX signal handler
@@ -8,10 +8,10 @@ Subject: [PATCH 06/13] Disable UCX signal handler
  1 file changed, 2 insertions(+)
 
 diff --git a/src/init.c b/src/init.c
-index fa614b7d9c..eba3561c56 100644
+index 300ce98a22..bfe3aeaa51 100644
 --- a/src/init.c
 +++ b/src/init.c
-@@ -699,6 +699,8 @@ static void init_global_mutexes(void) JL_NOTSAFEPOINT {
+@@ -710,6 +710,8 @@ static void init_global_mutexes(void) JL_NOTSAFEPOINT {
  
  JL_DLLEXPORT void jl_init_(jl_image_buf_t sysimage)
  {

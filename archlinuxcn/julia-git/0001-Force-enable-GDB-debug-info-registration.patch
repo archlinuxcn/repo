@@ -1,4 +1,4 @@
-From 30eee97c76f01a48258b2e14e04390b601d56e40 Mon Sep 17 00:00:00 2001
+From ff670994a2fdfe14edb6bd222a980d84532c5687 Mon Sep 17 00:00:00 2001
 From: Yichao Yu <yyc1992@gmail.com>
 Date: Sat, 3 Oct 2020 08:45:51 -0400
 Subject: [PATCH 01/13] Force enable GDB debug info registration
@@ -8,10 +8,10 @@ Subject: [PATCH 01/13] Force enable GDB debug info registration
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/src/codegen.cpp b/src/codegen.cpp
-index c74483abb8..fbe7c01ff8 100644
+index cf535dddee..db03398818 100644
 --- a/src/codegen.cpp
 +++ b/src/codegen.cpp
-@@ -11794,7 +11794,7 @@ extern "C" void jl_init_llvm(void)
+@@ -11795,7 +11795,7 @@ extern "C" void jl_init_llvm(void)
  
      bool jl_using_gdb_jitevents = false;
      // Register GDB event listener

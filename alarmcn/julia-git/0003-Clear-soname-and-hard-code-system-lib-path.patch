@@ -1,22 +1,25 @@
-From bf6e56bf4aebc944038641a100d80507d2886eab Mon Sep 17 00:00:00 2001
+From ca01db3356b794dec2dda5f805259ad459cc5f8c Mon Sep 17 00:00:00 2001
 From: Yichao Yu <yyc1992@gmail.com>
 Date: Tue, 22 Jun 2021 10:35:16 -0400
 Subject: [PATCH 03/13] Clear soname and hard code system lib path
 
 ---
+ base/gmp.jl                                   |   2 +-
+ base/mpfr.jl                                  |   2 +-
+ base/pcre.jl                                  |   2 +-
  .../src/CompilerSupportLibraries_jll.jl       | 157 ++---------
- stdlib/GMP_jll/src/GMP_jll.jl                 |  50 +---
+ stdlib/GMP_jll/src/GMP_jll.jl                 |  35 +--
  stdlib/LLD_jll/src/LLD_jll.jl                 |  63 +----
  .../src/LLVMLibUnwind_jll.jl                  |  17 +-
  stdlib/LibCURL_jll/src/LibCURL_jll.jl         |  36 +--
  stdlib/LibGit2_jll/src/LibGit2_jll.jl         |  38 +--
  stdlib/LibSSH2_jll/src/LibSSH2_jll.jl         |  38 +--
  stdlib/LibUnwind_jll/src/LibUnwind_jll.jl     |  20 +-
- stdlib/MPFR_jll/src/MPFR_jll.jl               |  32 +--
+ stdlib/MPFR_jll/src/MPFR_jll.jl               |  15 +-
  .../src/MozillaCACerts_jll.jl                 |  11 +-
  stdlib/OpenBLAS_jll/src/OpenBLAS_jll.jl       |  38 +--
  stdlib/OpenSSL_jll/src/OpenSSL_jll.jl         |  51 +---
- stdlib/PCRE2_jll/src/PCRE2_jll.jl             |  29 +-
+ stdlib/PCRE2_jll/src/PCRE2_jll.jl             |  15 +-
  stdlib/SuiteSparse_jll/src/SuiteSparse_jll.jl | 253 ++----------------
  stdlib/Zlib_jll/src/Zlib_jll.jl               |  29 +-
  stdlib/Zstd_jll/src/Zstd_jll.jl               |  53 +---
@@ -24,8 +27,47 @@ Subject: [PATCH 03/13] Clear soname and hard code system lib path
  .../src/libblastrampoline_jll.jl              |  24 +-
  stdlib/nghttp2_jll/src/nghttp2_jll.jl         |  30 +--
  stdlib/p7zip_jll/src/p7zip_jll.jl             |  30 +--
- 20 files changed, 146 insertions(+), 887 deletions(-)
+ 23 files changed, 145 insertions(+), 848 deletions(-)
 
+diff --git a/base/gmp.jl b/base/gmp.jl
+index 2b84215f34..55ed951b69 100644
+--- a/base/gmp.jl
++++ b/base/gmp.jl
+@@ -43,7 +43,7 @@ const libgmp = LazyLibrary(
+     elseif Sys.isapple()
+         BundledLazyLibraryPath("libgmp.10.dylib")
+     else
+-        BundledLazyLibraryPath("libgmp.so.10")
++        "/usr/lib/libgmp.so"
+     end,
+     dependencies = if Sys.iswindows() && Sys.WORD_SIZE == 32
+         LazyLibrary[libgcc_s]
+diff --git a/base/mpfr.jl b/base/mpfr.jl
+index 15e74cf7f9..2ba18feeca 100644
+--- a/base/mpfr.jl
++++ b/base/mpfr.jl
+@@ -41,7 +41,7 @@ const libmpfr = LazyLibrary(
+     elseif Sys.isapple()
+         BundledLazyLibraryPath("libmpfr.6.dylib")
+     else
+-        BundledLazyLibraryPath("libmpfr.so.6")
++        "/usr/lib/libmpfr.so"
+     end;
+     dependencies = Sys.iswindows() ? LazyLibrary[libgmp, libgcc_s] : LazyLibrary[libgmp]
+ )
+diff --git a/base/pcre.jl b/base/pcre.jl
+index fbe470087f..15d095a747 100644
+--- a/base/pcre.jl
++++ b/base/pcre.jl
+@@ -16,7 +16,7 @@ const PCRE_LIB = LazyLibrary(
+     elseif Sys.isapple()
+         BundledLazyLibraryPath("libpcre2-8.0.dylib")
+     else
+-        BundledLazyLibraryPath("libpcre2-8.so.0")
++        "/usr/lib/libpcre2-8.so"
+     end
+ )
+ 
 diff --git a/stdlib/CompilerSupportLibraries_jll/src/CompilerSupportLibraries_jll.jl b/stdlib/CompilerSupportLibraries_jll/src/CompilerSupportLibraries_jll.jl
 index b7ca0a2e0e..78e6f7e1a8 100644
 --- a/stdlib/CompilerSupportLibraries_jll/src/CompilerSupportLibraries_jll.jl
@@ -205,10 +247,10 @@ index b7ca0a2e0e..78e6f7e1a8 100644
      precompile(eager_mode, ())
      precompile(is_available, ())
 diff --git a/stdlib/GMP_jll/src/GMP_jll.jl b/stdlib/GMP_jll/src/GMP_jll.jl
-index 8f704fcef8..00a03e70c4 100644
+index d8e5824884..0eac28036d 100644
 --- a/stdlib/GMP_jll/src/GMP_jll.jl
 +++ b/stdlib/GMP_jll/src/GMP_jll.jl
-@@ -12,43 +12,15 @@ export libgmp, libgmpxx
+@@ -12,31 +12,16 @@ export libgmp, libgmpxx
  # These get calculated in __init__()
  const PATH = Ref("")
  const PATH_list = String[]
@@ -220,22 +262,9 @@ index 8f704fcef8..00a03e70c4 100644
 +artifact_dir::String = "/usr"
  
 -libgmp_path::String = ""
--const libgmp = LazyLibrary(
--    if Sys.iswindows()
--        BundledLazyLibraryPath("libgmp-10.dll")
--    elseif Sys.isapple()
--        BundledLazyLibraryPath("libgmp.10.dylib")
--    else
--        BundledLazyLibraryPath("libgmp.so.10")
--    end;
--    dependencies = if Sys.iswindows() && Sys.WORD_SIZE == 32
--        LazyLibrary[libgcc_s]
--    else
--        LazyLibrary[]
--    end
--)
 +const libgmp_path = "/usr/lib/libgmp.so"
-+const libgmp = LazyLibrary(libgmp_path)
+ # Base's library, so that GMP is set up for Julia however it is first loaded
+ const libgmp = Base.GMP.libgmp
  
 -libgmpxx_path::String = ""
 -const libgmpxx = LazyLibrary(
@@ -259,7 +288,7 @@ index 8f704fcef8..00a03e70c4 100644
  
  function eager_mode()
      @static if @isdefined CompilerSupportLibraries_jll
-@@ -63,14 +35,6 @@ is_available() = true
+@@ -51,14 +36,6 @@ is_available() = true
  get_libgmp_path() = libgmp_path
  get_libgmpxx_path() = libgmpxx_path
  
@@ -612,10 +641,10 @@ index 5224c77ac9..c69c25950b 100644
      precompile(eager_mode, ())
      precompile(is_available, ())
 diff --git a/stdlib/MPFR_jll/src/MPFR_jll.jl b/stdlib/MPFR_jll/src/MPFR_jll.jl
-index 21d5e1517a..6f015f892d 100644
+index 56a1338a3f..7ea667581e 100644
 --- a/stdlib/MPFR_jll/src/MPFR_jll.jl
 +++ b/stdlib/MPFR_jll/src/MPFR_jll.jl
-@@ -12,27 +12,12 @@ export libmpfr
+@@ -12,11 +12,11 @@ export libmpfr
  # These get calculated in __init__()
  const PATH = Ref("")
  const PATH_list = String[]
@@ -627,28 +656,11 @@ index 21d5e1517a..6f015f892d 100644
 +artifact_dir::String = "/usr"
  
 -libmpfr_path::String = ""
--const libmpfr = LazyLibrary(
--    if Sys.iswindows()
--        BundledLazyLibraryPath("libmpfr-6.dll")
--    elseif Sys.isapple()
--        BundledLazyLibraryPath("libmpfr.6.dylib")
--    elseif Sys.islinux() || Sys.isfreebsd()
--        BundledLazyLibraryPath("libmpfr.so.6")
--    else
--        error("MPFR_jll: Library 'libmpfr' is not available for $(Sys.KERNEL)")
--    end,
--    dependencies = if Sys.iswindows()
--        LazyLibrary[libgmp, libgcc_s]
--    else
--        LazyLibrary[libgmp]
--    end
--)
 +const libmpfr_path = "/usr/lib/libmpfr.so"
-+const libmpfr = LazyLibrary(libmpfr_path)
+ # Base's library, so that Julia has one object for this file
+ const libmpfr = Base.MPFR.libmpfr
  
- function eager_mode()
-     GMP_jll.eager_mode()
-@@ -46,11 +31,4 @@ is_available() = true
+@@ -32,11 +32,4 @@ is_available() = true
  # JLLWrappers path compatibility accessor
  get_libmpfr_path() = libmpfr_path
  
@@ -824,39 +836,26 @@ index 3cce4dc638..8f5b36ac62 100644
      precompile(eager_mode, ())
      precompile(is_available, ())
 diff --git a/stdlib/PCRE2_jll/src/PCRE2_jll.jl b/stdlib/PCRE2_jll/src/PCRE2_jll.jl
-index 3734c5424a..d6b40cac0f 100644
+index c7f1c06760..b108c7751d 100644
 --- a/stdlib/PCRE2_jll/src/PCRE2_jll.jl
 +++ b/stdlib/PCRE2_jll/src/PCRE2_jll.jl
-@@ -9,22 +9,12 @@ export libpcre2_8
+@@ -9,11 +9,11 @@ export libpcre2_8
  # These get calculated in __init__()
  const PATH = Ref("")
  const PATH_list = String[]
 -const LIBPATH = Ref("")
 -const LIBPATH_list = String[]
 -artifact_dir::String = ""
--
--libpcre2_8_path::String = ""
--const libpcre2_8 = LazyLibrary(
--    if Sys.iswindows()
--        BundledLazyLibraryPath("libpcre2-8-0.dll")
--    elseif Sys.isapple()
--        BundledLazyLibraryPath("libpcre2-8.0.dylib")
--    elseif Sys.islinux() || Sys.isfreebsd()
--        BundledLazyLibraryPath("libpcre2-8.so.0")
--    else
--        error("PCRE2_jll: Library 'libpcre2_8' is not available for $(Sys.KERNEL)")
--    end
--)
 +const LIBPATH = Ref("/usr/lib")
 +const LIBPATH_list = String["/usr/lib"]
 +artifact_dir::String = "/usr"
-+
-+const libpcre2_8_path = "/usr/lib/libpcre2-8.so"
-+const libpcre2_8 = LazyLibrary(libpcre2_8_path)
  
- function eager_mode()
-     dlopen(libpcre2_8)
-@@ -34,13 +24,6 @@ is_available() = true
+-libpcre2_8_path::String = ""
++const libpcre2_8_path = "/usr/lib/libpcre2-8.so"
+ # Base's library, so that Julia has one object for this file
+ const libpcre2_8 = Base.PCRE.PCRE_LIB
+ 
+@@ -25,13 +25,6 @@ is_available() = true
  # JLLWrappers path compatibility accessor
  get_libpcre2_8_path() = libpcre2_8_path
  

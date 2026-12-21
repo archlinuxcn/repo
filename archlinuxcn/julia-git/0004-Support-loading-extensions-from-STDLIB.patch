@@ -1,4 +1,4 @@
-From b09bf4f09dca5ad78593c25eb36ae68d999b791d Mon Sep 17 00:00:00 2001
+From 4efdfb6b53731f58bb252260f98449f2f52db242 Mon Sep 17 00:00:00 2001
 From: Yichao Yu <yyc1992@gmail.com>
 Date: Wed, 30 Aug 2023 09:28:03 -0400
 Subject: [PATCH 04/13] Support loading extensions from STDLIB
@@ -8,7 +8,7 @@ Subject: [PATCH 04/13] Support loading extensions from STDLIB
  1 file changed, 51 insertions(+)
 
 diff --git a/base/loading.jl b/base/loading.jl
-index 797de0a887..dd461cc529 100644
+index adfdf48b3c..0d36c337a7 100644
 --- a/base/loading.jl
 +++ b/base/loading.jl
 @@ -1425,6 +1425,34 @@ end

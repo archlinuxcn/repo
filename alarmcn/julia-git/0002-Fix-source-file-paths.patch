@@ -1,4 +1,4 @@
-From 1121582d25f35dec132746b82daa4c622d28445e Mon Sep 17 00:00:00 2001
+From b3eeb43734d0a73f90a0b9c011172153b7cc3278 Mon Sep 17 00:00:00 2001
 From: Yichao Yu <yyc1992@gmail.com>
 Date: Sun, 19 Jul 2020 09:40:32 -0400
 Subject: [PATCH 02/13] Fix source file paths
@@ -11,7 +11,7 @@ Subject: [PATCH 02/13] Fix source file paths
  4 files changed, 26 insertions(+), 2 deletions(-)
 
 diff --git a/base/sysimg.jl b/base/sysimg.jl
-index f83e231f4a..818b9b12ab 100644
+index 37d29daf6b..8afb622427 100644
 --- a/base/sysimg.jl
 +++ b/base/sysimg.jl
 @@ -126,6 +126,13 @@ let
@@ -29,7 +29,7 @@ index f83e231f4a..818b9b12ab 100644
      ccall(:jl_clear_implicit_imports, Cvoid, (Any,), Main)
  
 diff --git a/base/sysinfo.jl b/base/sysinfo.jl
-index 0b2f37051b..e235dada23 100644
+index eff9704643..75d57883a0 100644
 --- a/base/sysinfo.jl
 +++ b/base/sysinfo.jl
 @@ -49,7 +49,7 @@ A string containing the full path to the directory containing the `stdlib` packa

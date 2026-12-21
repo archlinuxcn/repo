@@ -1,4 +1,4 @@
-From 04f374f81134683666b70c568dbe9ba99a04aa49 Mon Sep 17 00:00:00 2001
+From 14feba4957202a729590e7da788c75b635c2b892 Mon Sep 17 00:00:00 2001
 From: Yichao Yu <yyc1992@gmail.com>
 Date: Fri, 15 Aug 2025 12:24:38 -0400
 Subject: [PATCH 07/13] [julia-git] Better support for loading packages from
@@ -9,7 +9,7 @@ Subject: [PATCH 07/13] [julia-git] Better support for loading packages from
  1 file changed, 5 insertions(+)
 
 diff --git a/base/loading.jl b/base/loading.jl
-index dd461cc529..c07fed2e4c 100644
+index 0d36c337a7..7d18882d00 100644
 --- a/base/loading.jl
 +++ b/base/loading.jl
 @@ -1396,6 +1396,11 @@ function find_installed_tree(pkg::PkgId, hash::SHA1)
