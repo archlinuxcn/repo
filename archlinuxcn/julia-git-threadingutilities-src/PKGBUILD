@@ -1,6 +1,6 @@
 pkgname=julia-git-threadingutilities-src
-pkgver=0.5.7
-_commit=fcaea13551259b8820559ad7a77bac3d32fd6e65
+pkgver=0.5.8
+_commit=a5804f9a6b8f7ab39f79ceae66a7bec48edd4601
 pkgrel=1
 pkgdesc="ThreadingUtilities.jl"
 url="https://github.com/JuliaSIMD/ThreadingUtilities.jl.git"
@@ -9,7 +9,7 @@ license=('MIT')
 makedepends=(git julia-pkg-scripts)
 depends=(julia-git)
 source=("git+https://github.com/JuliaSIMD/ThreadingUtilities.jl.git#commit=$_commit")
-sha256sums=('4fdf572dbab3730629df118cf77d6fdc4ccf6ca74a32eda7d1167bbe7e6b5d08')
+sha256sums=('4b55573adcaf34d79e37e6a786d0323e765fdb4ecf3376cc0cd2486b6c482cc8')
 
 package() {
   cd ThreadingUtilities.jl
