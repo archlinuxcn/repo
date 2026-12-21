@@ -1,6 +1,6 @@
 pkgname=julia-git-static-src
-pkgver=1.4.6
-_commit=ab590a78d9a8f0f2a6db04bb9e0afe6f18bd390f
+pkgver=1.4.7
+_commit=87e414d44a46b3bec2038b215831bd057c93fd44
 pkgrel=1
 pkgdesc="Static.jl"
 url="https://github.com/SciML/Static.jl.git"
@@ -9,7 +9,7 @@ license=('MIT')
 makedepends=(git julia-pkg-scripts)
 depends=(julia-git)
 source=("git+https://github.com/SciML/Static.jl.git#commit=$_commit")
-sha256sums=('14fb6c6c8de578c5f134b3c730950e02399d0e8de8b0b4d1b40e6dc0818f9027')
+sha256sums=('eff922cf93b9f3622b71f650e616337b5b246a785bfc0a64592ee470a6f594ec')
 
 package() {
   cd Static.jl
