@@ -4,15 +4,15 @@
 ENABLE_FAKE_GNOME_SOFTWARE=0
 
 pkgname=pamac-aur
-pkgver=12.0.0
+pkgver=12.0.1
 pkgrel=1
 _pkgfixver=$pkgver
-_pkgfixvercli=12.0.0
+_pkgfixvercli=12.0.1
 _pkgrelcli=1
 
-_commit='f527a9e9b5ce871e61d5e6b00a1d5e7ffde5dc36'
+_commit='1fc70446ce9f45abf041630335d864b683b4558a'
 _commitcli='424b2affeb18006f8be2918e7d036ab8d5733f05'
-sha256sums=('e4f467e94dc521fb95688095bbf280880e74ff0bee173f615a8c332649954d89'
+sha256sums=('c31d4bfa614a1c893b99138898fffbda586b1587626b96dcbef50841a7862f74'
             '04b142ba8332f5c60d52fe97099adf2e6e18d8521c514943490e818a058737ce')
 
 pkgdesc="A Gtk frontend, Package Manager based on libalpm with AUR and Appstream support"
