@@ -1,7 +1,7 @@
 pkgname=julia-git-jld2-src
-pkgver=0.6.7
-_commit=1907776a87fbfa4dc0730284d3e33db063ac0966
-pkgrel=2
+pkgver=0.6.8
+_commit=440c46c2ccaa35012ac9eb42e3812a92d4660511
+pkgrel=1
 pkgdesc="JLD2.jl"
 url="https://github.com/JuliaIO/JLD2.jl.git"
 arch=('any')
@@ -10,7 +10,7 @@ makedepends=(git julia-pkg-scripts)
 depends=(julia-git)
 source=("git+https://github.com/JuliaIO/JLD2.jl.git#commit=$_commit"
         0001-Allocate-reconstructed-mutable-structs-with-jl_new_s.patch)
-sha256sums=('71c3363b315998ef225c0f036858cfbaf0fe9ed35b163a60ebda026695240acd'
+sha256sums=('29cc4a79f213543693f8d59aae3bf55f655f2549607792808ba7f55c332fec6d'
             'a3dd84e96ec38b545388c2c39e109dfebb2955210fa05387b816e1136bb26731')
 
 prepare() {
