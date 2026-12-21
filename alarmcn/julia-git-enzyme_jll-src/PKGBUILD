@@ -1,6 +1,6 @@
 pkgname=julia-git-enzyme_jll-src
-pkgver=0.0.317+0
-_commit=1d1a331e98cc0aea575159c106311e1937a3c0f1
+pkgver=0.0.320+0
+_commit=73a6b97a0df076267b205658d520d9362e230ff6
 pkgrel=1
 pkgdesc="Enzyme_jll.jl"
 url="https://github.com/JuliaBinaryWrappers/Enzyme_jll.jl.git"
@@ -10,7 +10,7 @@ makedepends=(git julia-pkg-scripts llvm)
 depends=(julia-git enzyme-julia)
 source=("git+https://github.com/JuliaBinaryWrappers/Enzyme_jll.jl.git#commit=$_commit"
         jll.toml.in)
-sha256sums=('33ac0fef48eaa0fa8919ded8e0f0884cbd1d5eaae4d3306530e1bd77445bfb06'
+sha256sums=('1277dfa6f93fc17e58a0b14c2d6e3f369293ff6288bfbde2b5d2405a46d11c46'
             '7fe88d60082a7d6de7f775f36bef4247c04be3c9bd3f3c923851ebcf5ef86a84')
 
 build() {
