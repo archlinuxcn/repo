@@ -5,12 +5,12 @@ ENABLE_FLATPAK=0
 ENABLE_SNAPD=0
 
 pkgname=libpamac-aur
-pkgver=12.0.0
+pkgver=12.0.1
 pkgrel=1
 _pkgfixver=$pkgver
 
-_commit='c53f36b3ea1bdc0571b1139c9b3dc9a6de793c33'
-sha256sums=('825119253120a41bc65ba8f59fd311d0a851ad50c567fae1158b7a413a5eca39'
+_commit='8e543b2d27a09304f686095392fcb87f98116562'
+sha256sums=('0f12079dac26fca430baf2251d9cfcfdce9bd0b14aec52a8b0393f80e870a83d'
             '6e0c25f0fcb0076ce78845b037e32925fcc3f1cd1670062c48ed35f564a10244'
             'b5236af02c25cd7de4b2c9c2d0f064dac3c2f54da5cc72bf72fc6236a34bd9c4')
 
