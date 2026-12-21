@@ -1,7 +1,7 @@
 # Maintainer: heavysink <winstonwu91 at gmail>
 
 pkgname=quarto-cli-bin
-pkgver=1.11.9
+pkgver=1.11.10
 pkgrel=1
 pkgdesc="An open-source scientific and technical publishing system built on Pandoc  (binary from official repo)"
 arch=('x86_64')
@@ -20,5 +20,5 @@ package() {
     ln -s /opt/quarto/bin/quarto "${pkgdir}/usr/bin"
 }
 
-sha256sums=('64078d1623d9ab89da766591f3410a0756f3737a37efb0897c7e84b863bf092a')
+sha256sums=('30b1e4bda36aa55571c29c8d325f427d632e3a26108a017832e6a72ffc7b9d37')
 
