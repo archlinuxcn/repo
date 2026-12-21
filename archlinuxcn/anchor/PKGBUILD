@@ -2,7 +2,7 @@
 
 pkgname=anchor
 pkgver=1.2.2
-pkgrel=1
+pkgrel=2
 pkgdesc='⚓ Solana Sealevel Framework'
 arch=(x86_64)
 url='https://www.anchor-lang.com'
@@ -35,6 +35,5 @@ check() {
 package() {
     cd $pkgname
     install -Dm0755 -t "$pkgdir/usr/bin/" "target/release/$pkgname"
-    install -Dm644 LICENSE -t "$pkgdir/usr/share/licenses/$pkgname"
     install -Dm644 README.md -t "$pkgdir/usr/share/doc/$pkgname"
 }

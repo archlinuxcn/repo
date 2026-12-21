@@ -2,7 +2,7 @@
 
 pkgname=vyper
 pkgver=0.4.3
-pkgrel=2
+pkgrel=3
 pkgdesc="Pythonic Smart Contract Language for the EVM"
 arch=(any)
 url="https://github.com/vyperlang/$pkgname"
@@ -28,6 +28,5 @@ package() {
   python -m installer --destdir="$pkgdir" dist/*.whl
   rm -f "$pkgdir/usr/vyper_git_commithash.txt"
   install -Dm644 docs/_build/man/vyper.1 -t "$pkgdir/usr/share/man/man1"
-  install -Dm644 LICENSE -t "$pkgdir/usr/share/licenses/$pkgname"
   install -Dm644 README.md -t "$pkgdir/usr/share/doc/$pkgname"
 }
