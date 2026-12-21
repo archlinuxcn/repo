@@ -26,7 +26,7 @@ pkgname=(
   qemu-vmsr-helper
   qemu-{base,desktop,emulators-full,full}
 )
-pkgver=11.1.4
+pkgver=11.2.0
 pkgrel=1
 pkgdesc="A generic and open source machine emulator and virtualizer"
 arch=(aarch64 x86_64)
@@ -133,13 +133,13 @@ source=(
   qemu-sysusers.conf
   99-qemu-guest-agent.rules
 )
-sha512sums=('40102a009a539f9e7836d7aa9d26a2b31bd796531fd684fc9d8a88aee1cfe3f4ed50e43c4e9fa5968465e3762fbc3e7e946120b4471c32a5941fdd224368cc6b'
+sha512sums=('81fba40ce491f8f1078a76214936af2e3973cc124264800a26e0dd0b6fb2321e8127fea3e1176dd7b3fdedb109deb06c315e696f711f9496bf9bd9135b574fd1'
             'SKIP'
             '7b412ffa5dcda47b0a4ec9e2c5e5e1d9eaaaf0a087b7ea3ead3e706ba4c9cafb919beadd088a0299b6f7aab753b81a5eafb545b4842ee5f26646d16544dd02a7'
             '6e838773d63ae0ffdffe2b891bf611d8f5f3c67a9bc4cbbedf8363c150c2c9971c8e44d92270bc581af40eb0ece02192760bcdd6aee229fff55635f3a4825afa'
             '87c3175aeecbb84852f9aea91fd775af13c21340eef8047520d78550ef72d3d1935a396bb843fc571db8fcb5ca2154d8a135dcca04ca0dfeba3191b16a5a402c'
             '93b905046fcea8a0a89513b9259c222494ab3b91319dde23baebcb40dc17376a56661b159b99785d6e816831974a0f3cbd7b2f7d89e5fc3c258f88f4492f3839')
-b2sums=('1a028a2b616fcebec0b9835071624b5305327ddaa4b04ee6e73bcdc970bf428987d5f8af2070b97698e9c6e6eacfd189652d235c7d0b10528cc7e4d42b820037'
+b2sums=('ccec78b6fe628e1ac97b5d29a2bb884bb53571a035dd403cc596f6a5917046e3a9bb45d6ce1c5e5e85a1c8ddcfa4087411dd0429b8f8daed061b4551db6e8d05'
         'SKIP'
         'b1eca364aa60f130ff5e649f5d004d3fcb75356d3421a4542efdfc410d39b40d9434d15e1dd7bbdbd315cb72b5290d3ea5f77f9c41961a5601cd28ef7bbe72e8'
         '2102e4a34e11e406e9606c97e026e7b92e887e296a7f77b9cede1b37119d0df33735f3588628167b2b8e32244c196c491bfab623e2caddac9014d445aa2a6d98'
@@ -502,10 +502,6 @@ package_qemu-common() {
     _pick qemu-system-arm usr/share/man/man1/qemu-system-arm.1*
 
     _pick qemu-system-arm-firmware usr/share/qemu/{ast27x0,npcm{7,8}xx}_bootrom.bin
-    # NOTE: These used to belong to edk2-arm, but upstream edk2 removed support for 32bit ARM.
-    # We will track them here for as long as QEMU upstream provides them prebuilt.
-    _pick qemu-system-arm-firmware usr/share/qemu/edk2-arm-{code,vars}.fd
-    _pick qemu-system-arm-firmware usr/share/qemu/firmware/60-edk2-arm.json
 
     _pick qemu-system-avr usr/bin/qemu-system-avr
     _pick qemu-system-avr usr/share/man/man1/qemu-system-avr.1*
@@ -648,7 +644,7 @@ package_qemu-audio-oss() {
 
 package_qemu-audio-pa() {
   pkgdesc="QEMU PulseAudio audio driver"
-  depends=(glibc libpulse libpulse.so qemu-common=$pkgver-$pkgrel)
+  depends=(glibc libgcc libpulse libpulse.so qemu-common=$pkgver-$pkgrel)
   mv -v $pkgname/* "$pkgdir"
   _install_licenses
 }
@@ -755,7 +751,7 @@ package_qemu-hw-display-qxl() {
 
 package_qemu-hw-display-virtio-gpu() {
   pkgdesc="QEMU virtio-gpu display device"
-  depends=(glibc pixman libpixman-1.so qemu-common=$pkgver-$pkgrel)
+  depends=(glibc pixman libgcc libpixman-1.so qemu-common=$pkgver-$pkgrel)
   mv -v $pkgname/* "$pkgdir"
   _install_licenses
 }
@@ -1107,7 +1103,7 @@ package_qemu-ui-dbus() {
 
 package_qemu-ui-egl-headless() {
   pkgdesc="QEMU EGL headless UI driver"
-  depends=(glibc pixman libpixman-1.so qemu-common=$pkgver-$pkgrel qemu-ui-opengl=$pkgver-$pkgrel)
+  depends=(glibc pixman libepoxy libepoxy.so libpixman-1.so qemu-common=$pkgver-$pkgrel qemu-ui-opengl=$pkgver-$pkgrel)
   mv -v $pkgname/* "$pkgdir"
   _install_licenses
 }

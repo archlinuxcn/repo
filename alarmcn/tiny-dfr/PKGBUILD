@@ -2,7 +2,7 @@
 # Maintainer: Matthias Kurz <m.kurz@irregular.at>
 
 pkgname=tiny-dfr
-pkgver=0.3.8
+pkgver=0.3.9
 pkgrel=1
 pkgdesc='Apple silicon touch bar input / display daemon'
 arch=('aarch64')
@@ -11,7 +11,7 @@ license=('MIT' 'APACHE')
 makedepends=('rust')
 depends=('pango' 'libinput' 'gdk-pixbuf2' 'librsvg')
 source=("tiny-dfr-${pkgver}.tar.gz::https://static.crates.io/crates/tiny-dfr/tiny-dfr-${pkgver}.crate")
-sha512sums=('01f4f2cc9519f20225a5497dc01769c50000dcdc64f41f7c170460405869eb1079fd99cbc508a7c0b87763f9c586168d6f249303103b7ceeb9099867cf61fcd3')
+sha512sums=('fd2271c1e8a99ecf2bf24ca7d16813f25de45de540aabbb1551669584e20b24f1b8aa3a65ebaa051f1d14cd104bd910aef811af41b59faf6a4dba71a9008077f')
 
 prepare() {
   cd tiny-dfr-$pkgver
