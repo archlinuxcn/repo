@@ -1,6 +1,6 @@
 pkgname=julia-git-solvercore-src
-pkgver=0.3.10
-_commit=bb014a056e101ce6937bd4a7800a1a258ef8a5a8
+pkgver=0.3.11
+_commit=4197e14b85ecf4529fdc7669972dd15e8edcd7fe
 pkgrel=1
 pkgdesc="SolverCore.jl"
 url="https://github.com/JuliaSmoothOptimizers/SolverCore.jl.git"
@@ -9,7 +9,7 @@ license=('MIT')
 makedepends=(git julia-pkg-scripts)
 depends=(julia-git)
 source=("git+https://github.com/JuliaSmoothOptimizers/SolverCore.jl.git#commit=$_commit")
-sha256sums=('dcd177999c1973310bccfb61547317c57a44b18ba30ec3d562a6406f6feddf1c')
+sha256sums=('27ee4c0f331254fe7013db2b63ca980022cf4a67a653e39ceaa4703b27f5efd3')
 
 package() {
   cd SolverCore.jl
