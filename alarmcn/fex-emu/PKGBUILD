@@ -80,6 +80,11 @@ prepare() {
 }
 
 build() {
+  # FEX requires the crc extension, but since FEX-2612 it no longer adds
+  # -march=armv8-a+crc itself when CFLAGS already contains -march
+  CFLAGS+=" -mcrc"
+  CXXFLAGS+=" -mcrc"
+
   CC=clang \
   CXX=clang++ \
   cmake \
