@@ -1,6 +1,6 @@
 pkgname=julia-git-juliaformatter-src
-pkgver=2.14.12
-_commit=44aa861bd2e9a86af77556d5f187b3570b4e4c7c
+pkgver=2.15.0
+_commit=d59e579d4fb9b8514a9cc48756db8003eff5a0dd
 pkgrel=1
 pkgdesc="JuliaFormatter.jl"
 url="https://github.com/domluna/JuliaFormatter.jl.git"
@@ -9,7 +9,7 @@ license=('MIT')
 makedepends=(git julia-pkg-scripts)
 depends=(julia-git)
 source=("git+https://github.com/domluna/JuliaFormatter.jl.git#commit=$_commit")
-sha256sums=('f5b949905fa6800b2bbb7cde7d50a4c73b6cdaff39fb7a2cec86dbdd0b99faf4')
+sha256sums=('8f5cf003c3a8e3acbbee1dc2dd5cb9def0b258d519edeefcdd4cfb9a17bb316d')
 
 package() {
   cd JuliaFormatter.jl
