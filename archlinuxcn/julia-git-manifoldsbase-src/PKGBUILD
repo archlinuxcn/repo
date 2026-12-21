@@ -1,6 +1,6 @@
 pkgname=julia-git-manifoldsbase-src
-pkgver=2.6.5
-_commit=ea41711b170d41f01438c05e8f20f7e78c41010c
+pkgver=2.6.6
+_commit=200af5299b82d09c0e788acb19986a06944a29e7
 pkgrel=1
 pkgdesc="ManifoldsBase.jl"
 url="https://github.com/JuliaManifolds/ManifoldsBase.jl.git"
@@ -9,7 +9,7 @@ license=('MIT')
 makedepends=(git julia-pkg-scripts)
 depends=(julia-git)
 source=("git+https://github.com/JuliaManifolds/ManifoldsBase.jl.git#commit=$_commit")
-sha256sums=('5f9f70c3b68ed0cad7acf836173a0b306a9179342e25fa3023a9a812b5685db3')
+sha256sums=('f77e2b82754ee4ef1c13a86fb259b1d71467a14de54e6834b7196ee4b8410f95')
 
 package() {
   cd ManifoldsBase.jl
