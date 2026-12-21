@@ -9,5 +9,6 @@ update_on:
   - source: github
     github: bee-san/Name-That-Hash
     use_latest_release: true
+    exclude_regex: ".*(pre|a|alpha|b|beta|rc).*"
 
   - alias: python
