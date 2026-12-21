@@ -9,7 +9,7 @@
 # Contributor (Parabola): Luke R. <g4jc@openmailbox.org>
 
 pkgbase=linux-libre
-pkgver=7.3.8
+pkgver=7.3.10
 pkgrel=1
 pkgdesc='Linux Libre'
 url='https://linux-libre.fsfla.org/'
@@ -45,7 +45,7 @@ source=("https://linux-libre.fsfla.org/pub/linux-libre/releases/${_basever}-gnu/
 source_x86_64=('config.x86_64')
 sha256sums=('dbaced78a58dc365a171923077f322dad36f7439615dd5b6e7fb8e0aa1d88740'
             'SKIP'
-            'ab891ff27be5983ec01bd8adff4452416f9ecc7b806649002c72d3a6fe73feea'
+            '1095151ea467acf0309593c4fbac6c25b1cba164b944004f44e2805a6f784085'
             'SKIP'
             'bfd4a7f61febe63c880534dcb7c31c5b932dde6acf991810b41a939a93535494'
             'SKIP'
@@ -53,10 +53,10 @@ sha256sums=('dbaced78a58dc365a171923077f322dad36f7439615dd5b6e7fb8e0aa1d88740'
             'SKIP'
             '13bd7a8d9ed6b6bc971e4cd162262c5a20448a83796af39ce394d827b0e5de74'
             'SKIP')
-sha256sums_x86_64=('89e14e7c065bc9886f9824c4082f052b8e3fa7cc386a411ee27e06a3e74bbb47')
+sha256sums_x86_64=('0c0d7940a4f1708b7229dba1010fd7bed028f3d6013fdd50eee5c10a9182791a')
 b2sums=('c66833d630abd7caae4ee8c0496b31ebb05ccd4629d42eab0b30996d3a622af010ebf9985922d152f078d63116867334a35efc10293d76b147564fb3efcb18fb'
         'SKIP'
-        '0f83f6b8bf0134c732dc8d28e1344170aa85ea248455c0f1b8ab869f02af1e2e8eda1ba0c32623d7103e8a914ccbd12b3516a742b28ad155f73b13cc93356647'
+        '38674b050989d01239ab218ed2fc97c4c455ed2e0fa2ff6331000bf8b0e52c116b95171148184ba27ea4e8ae3575fcb57d15589f1e289d9bd1eba115aef7a223'
         'SKIP'
         '73fee2ae5cb1ffd3e6584e56da86a8b1ff6c713aae54d77c0dab113890fc673dc5f300eb9ed93fb367b045ece8fa80304ff277fe61665eccf7b7ce24f0c045eb'
         'SKIP'
@@ -64,7 +64,7 @@ b2sums=('c66833d630abd7caae4ee8c0496b31ebb05ccd4629d42eab0b30996d3a622af010ebf99
         'SKIP'
         '580911af9431c066bbc072fd22d5e2ef65f12d8358cec5ff5a4f1b7deebb86cef6b5c1ad631f42350af72c51d44d2093c71f761234fb224a8b9dbb3b64b8201d'
         'SKIP')
-b2sums_x86_64=('c2d5447e3407f8d60935474402eb0dc43210510edc878d1a0000e2645b769c32c0b5074503397b1966afd281f0b220acd08592139c7c03ed20048047350464c2')
+b2sums_x86_64=('918f1cc52ddd86a4e85392e9b7723c812fc6d1b4bc63cfeceaca557103a60c3909a6bf7dae25102cf4996c56b7b0be98350a26688db2befcf997ccb6ec3206a6')
 validpgpkeys=('474402C8C582DAFBE389C427BCB7CF877E7D47A7'  # Alexandre Oliva
               '6DB9C4B4F0D8C0DC432CF6E4227CA7C556B2BA78') # David P.
 
