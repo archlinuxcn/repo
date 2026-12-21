@@ -225,17 +225,17 @@ _patch_suitesparse() {
     if [[ -z $cholmod_maj_ver ]]; then
       cholmod_maj_ver=${BASH_REMATCH[1]}
       cholmod_min_ver=${BASH_REMATCH[2]}
-      cholmod_patch_ver=${BASH_REMATCH[2]}
+      cholmod_patch_ver=${BASH_REMATCH[3]}
     else
       echo "WARNING: Multiple versions of cholmod libraries found" >&2
     fi
   done
-  for d in usr/share/julia/stdlib/v*/SparseArrays; do
+  for d in usr/share/julia/stdlib/v*/SuiteSparse; do
     (
       cd "$d"
       # Patch the code to assume newer cholmod version. This is generally unsafe
       # but should be fine for 3->4 according to the suitesparse changelog.
-      for f in src/solvers/wrappers.jl; do
+      for f in src/wrappers.jl; do
         echo "Updating $d/$f"
         sed -i -e "s/\(CHOLMOD_MAIN_VERSION *= *\)[0-9]*/\1${cholmod_maj_ver}/" "$f"
         sed -i -e "s/\(CHOLMOD_SUB_VERSION *= *\)[0-9]*/\1${cholmod_min_ver}/" "$f"
