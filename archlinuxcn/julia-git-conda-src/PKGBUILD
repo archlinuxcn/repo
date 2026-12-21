@@ -1,6 +1,6 @@
 pkgname=julia-git-conda-src
-pkgver=1.10.3
-_commit=8514926c60fa6fb49932b83f3f18290ecb2ba942
+pkgver=1.10.4
+_commit=3f2efedfea40a80d76a1897e57d14febd272e71d
 pkgrel=1
 pkgdesc="Conda.jl"
 url="https://github.com/JuliaPy/Conda.jl.git"
@@ -9,7 +9,7 @@ license=('MIT')
 makedepends=(git julia-pkg-scripts)
 depends=(julia-git)
 source=("git+https://github.com/JuliaPy/Conda.jl.git#commit=$_commit")
-sha256sums=('d70e8b046bdc4c1b36a9a96b168acf136f7ff2b3cabca166b1ae1f40192cc90d')
+sha256sums=('62e8888db96db5650f18677cfcec65edbe204978f67061ba6b97934af70e9572')
 
 build() {
   cd Conda.jl
