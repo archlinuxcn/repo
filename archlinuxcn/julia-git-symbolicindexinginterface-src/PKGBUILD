@@ -1,6 +1,6 @@
 pkgname=julia-git-symbolicindexinginterface-src
-pkgver=0.3.56
-_commit=47bdb5b51a877a675fd8ed43e957cd4672065bd8
+pkgver=0.3.57
+_commit=188660eb57863d1b9defdfabdec9634183710d4e
 pkgrel=1
 pkgdesc="SymbolicIndexingInterface.jl"
 url="https://github.com/SciML/SymbolicIndexingInterface.jl.git"
@@ -9,7 +9,7 @@ license=('MIT')
 makedepends=(git julia-pkg-scripts)
 depends=(julia-git)
 source=("git+https://github.com/SciML/SymbolicIndexingInterface.jl.git#commit=$_commit")
-sha256sums=('6dbf8bc478b877bf24fcbbe50a1a552b69de851dedc1c81033f71f199c728fa5')
+sha256sums=('14328aee238c37c1544d9af6d70b7054c3e0bcbf681f5605ec95baf2c2719858')
 
 package() {
   cd SymbolicIndexingInterface.jl
