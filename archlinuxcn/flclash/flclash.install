@@ -1,0 +1,13 @@
+post_install() {
+  systemctl try-restart flclash-helper.service >/dev/null 2>&1 || true
+}
+
+post_upgrade() {
+  systemctl try-restart flclash-helper.service >/dev/null 2>&1 || true
+}
+
+post_remove() {
+  systemctl disable --now flclash-helper.service >/dev/null 2>&1 || true
+  rm -f /etc/systemd/system/flclash-helper.service
+  systemctl daemon-reload >/dev/null 2>&1 || true
+}
