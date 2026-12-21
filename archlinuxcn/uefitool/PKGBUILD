@@ -5,7 +5,7 @@
 
 pkgname=uefitool
 _pkgname=UEFITool
-pkgver=A78
+pkgver=0.40.0
 pkgrel=1
 epoch=2
 pkgdesc="UEFI firmware image viewer and editor and utilities"
@@ -18,7 +18,7 @@ provides=('uefipatch')
 conflicts=('uefipatch')
 replaces=('uefipatch')
 source=("${_pkgname}-${pkgver}.tar.gz::${url}/archive/${pkgver}.tar.gz")
-sha256sums=('7c8b98e2407b7483147ec96c840c291f5515d42e33c19b652b1185648f0b04c6')
+sha256sums=('042d3ce93e45d0b3204388885a2a85c311a512c10e96c6f07a5d3248a759942f')
 
 build() {
 	cmake -B build \
