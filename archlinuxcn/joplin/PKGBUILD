@@ -8,7 +8,7 @@
 pkgbase=joplin
 pkgname=('joplin' 'joplin-desktop')
 pkgdesc="A note taking and to-do application with synchronization capabilities"
-pkgver=3.7.24
+pkgver=3.7.27
 groups=('joplin')
 pkgrel=1
 _electronVersion=42
@@ -25,7 +25,7 @@ source=(
 )
 sha256sums=('3f87fe0167806c86495fab78483cce83d60262bc2289e5ff24a9a9039e8454b2'
             'fb9a5185e3b523a5f52b0eeec6def781782ad0e6b64e5db13300396b835a55b4'
-            '8d9de9ef14528259f182883a90f63f3ad4d7d44011e2c278496f958cb73cdf4d')
+            'fff3a077a8e1309a87c87c3da2128ed815206e8363c524a986d1338f94387823')
 
 _setup_env() {
     export YARN_CACHE_FOLDER="${srcdir}/yarn-cache"
