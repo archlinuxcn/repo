@@ -1,14 +1,15 @@
-# Maintainer: Tércio Martins <echo dGVyY2lvd2VuZGVsQGdtYWlsLmNvbQo= | base64 -d>
+# Maintainer: Caleb Maclennan <caleb@alerque.com>
+# Contributor: Tércio Martins <echo dGVyY2lvd2VuZGVsQGdtYWlsLmNvbQo= | base64 -d>
 
 _pkgname=olive
 pkgname=$_pkgname-git
 pkgver=r6646.7e0e94a
-pkgrel=1
+pkgrel=2
 arch=('x86_64')
 pkgdesc="Free non-linear video editor"
 url="https://www.olivevideoeditor.org/"
 license=('GPL-3.0-or-later')
-depends=('ffmpeg4.4' 'openimageio' 'opentimelineio' 'portaudio' 'qt5-x11extras')
+depends=('ffmpeg4.4' fmt 'openimageio' 'opentimelineio' 'portaudio' 'qt5-x11extras')
 makedepends=('cmake' 'git' 'ninja' 'qt5-svg' 'qt5-tools')
 
 # Temporarily, the "olive-git" package is incompatible
@@ -22,11 +23,13 @@ conflicts=('olive')
 source=('git+https://github.com/olive-editor/olive.git'
         'olive-core::git+https://github.com/olive-editor/core.git'
         'olive-KDDockWidgets::git+https://github.com/olive-editor/KDDockWidgets.git'
-        'support_ocio_2_3.patch')
+        'support_ocio_2_3.patch'
+        'openimageio3-compat.patch::https://github.com/olive-editor/olive/pull/2393.patch')
 b2sums=('SKIP'
         'SKIP'
         'SKIP'
-        '05d81f99409d78ae51a1200a14d07d29a830b53343d92d988e7ad8a2994b86d46f42ed0ec2c430829f8282e1284f067cc24ce78e8bd4233a40e09b5c179941df')
+        '05d81f99409d78ae51a1200a14d07d29a830b53343d92d988e7ad8a2994b86d46f42ed0ec2c430829f8282e1284f067cc24ce78e8bd4233a40e09b5c179941df'
+        'f7b55080cdba1b110cead5bf4ca2aa90893862565561100d75236d07a8d3374b042d89e810e8e29f6a266b3c11e0c455bb16bb466ba3ccc564705a45df05af01')
 
 pkgver() {
   cd $_pkgname
@@ -42,6 +45,9 @@ prepare(){
 
   # Add support for OpenColorIO version 2.3
   patch --forward --strip=1 --input="$srcdir"/support_ocio_2_3.patch
+
+  # Use non-deprecated read_image() version for OIIO 3.0
+  patch -Np1 -i ../openimageio3-compat.patch
 }
 
 build() {
