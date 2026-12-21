@@ -4,7 +4,7 @@
 # Before executing makepkg, you can set FVM_CACHE_PATH to $HOME/fvm or the path specified by the cachePath field in the $HOME/.config/fvm/.fvmrc file.
 
 pkgname=flclash
-pkgver=0.9.6
+pkgver=0.9.7
 pkgrel=1
 pkgdesc="A multi-platform proxy client based on ClashMeta,simple and easy to use, open-source and ad-free."
 url="https://github.com/chen08209/FlClash"
@@ -51,7 +51,7 @@ source=(
   "prism_ui::git+https://github.com/chen08209/prism_ui.git"
   "concord::git+https://github.com/concord-net/concord.git"
 )
-sha256sums=('48724b916e9d99e5c1118db5642e59aa6354bbbbb95332cf834b4030bc1a3bb1'
+sha256sums=('0d0edcbc70781aaf912202bd72e1947d30338989eb2e98e7d2f762c9ba7c899b'
             'b551c46a1577758c13bdd07868d41e4de817c6184114e1b10d39e04ae572a76a'
             '0601176d0b5df7aafb3c949417b7f0d98ab17d21b6fcc89c6f83a7e031bbe45d'
             'SKIP'
@@ -67,8 +67,8 @@ prepare() {
   git submodule init
   git config submodule.plugins/prism_ui.url "$srcdir/prism_ui"
   git config submodule.concord.url "$srcdir/concord"
-  git -c protocol.file.allow=always submodule update
-  patch -p1 -i "${srcdir}/0001-fix-build-error.patch"
+  git -c protocol.file.allow=always submodule update --force
+  patch -Np1 -i "${srcdir}/0001-fix-build-error.patch"
 
   # Provide the system CA bundle expected by Concord and Flutter assets
   cp /etc/ssl/certs/ca-certificates.crt "$srcdir/$pkgname/concord/assets/ca-certificates.crt"
@@ -81,15 +81,15 @@ prepare() {
   # while still satisfying native_toolchain_rust's toolchain.targets check
   for _tc in \
     "$srcdir/$pkgname/concord/rust-toolchain.toml" \
-    "$srcdir/$pkgname/plugins/rust_api/rust/rust-toolchain.toml"; do
+    "$srcdir/$pkgname/plugins/native/rust/rust-toolchain.toml"; do
     sed -i '/^components = /d; /^targets = \[/,/^\]/c\targets = ["'"$CARCH"'-unknown-linux-gnu"]' "$_tc"
   done
 
   _concord_rust_version=$(sed -n 's/^channel = "\([^"]*\)"/\1/p' "$srcdir/$pkgname/concord/rust-toolchain.toml")
-  _rust_api_version=$(sed -n 's/^channel = "\([^"]*\)"/\1/p' "$srcdir/$pkgname/plugins/rust_api/rust/rust-toolchain.toml")
+  _native_rust_version=$(sed -n 's/^channel = "\([^"]*\)"/\1/p' "$srcdir/$pkgname/plugins/native/rust/rust-toolchain.toml")
   rustup toolchain install "$_concord_rust_version" --profile minimal
-  if [ -n "$_rust_api_version" ] && [ "$_rust_api_version" != "$_concord_rust_version" ]; then
-    rustup toolchain install "$_rust_api_version" --profile minimal
+  if [ -n "$_native_rust_version" ] && [ "$_native_rust_version" != "$_concord_rust_version" ]; then
+    rustup toolchain install "$_native_rust_version" --profile minimal
   fi
   rustup default "$_concord_rust_version"
 
