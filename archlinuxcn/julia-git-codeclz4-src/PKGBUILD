@@ -1,6 +1,6 @@
 pkgname=julia-git-codeclz4-src
-pkgver=0.4.6
-_commit=f697a3e6a67469a370b270dd3e75d9e535ad279a
+pkgver=0.4.7
+_commit=57181eb8da1f298f4cc9c6229b3383ab73bbf538
 pkgrel=1
 pkgdesc="CodecLz4.jl"
 url="https://github.com/JuliaIO/CodecLz4.jl.git"
@@ -9,7 +9,7 @@ license=('MIT')
 makedepends=(git julia-pkg-scripts)
 depends=(julia-git)
 source=("git+https://github.com/JuliaIO/CodecLz4.jl.git#commit=$_commit")
-sha256sums=('fb4c64faf7a9edab6f6d9c0f0d094531d027018b637c0cd29c06ce75325f4bdf')
+sha256sums=('d805e4e6243afe31cb08959d6928fab2e735577b5fa79cfe7bedd6aa8a121825')
 
 package() {
   cd CodecLz4.jl
