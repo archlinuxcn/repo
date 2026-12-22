@@ -2,7 +2,7 @@
 # Contributor: Andrea Mazzoleni <amadvance@gmail.com>
 
 pkgname=snapraid-daemon
-pkgver=2.2
+pkgver=2.3
 pkgrel=1
 pkgdesc="A background service with a built-in Web UI that automates SnapRAID operations"
 arch=('x86_64')
@@ -12,7 +12,7 @@ depends=('glibc' 'zlib' 'zstd' 'snapraid>=14.1')
 makedepends=('zip')
 backup=('etc/snapraidd.conf')
 source=("https://github.com/amadvance/$pkgname/releases/download/v$pkgver/$pkgname-$pkgver.tar.gz")
-b2sums=('f54dba9c80f0da33235e125816a50586b2181eaada9c422d85b42d0580301ac2a4f07640bf3a98c55a665b4fbfa91ed54f032aae4c3e73676962eb619a5015dc')
+b2sums=('c118a4cc53c4ecf7fa8bde70c09933417347677b5e914ed8d80fe35abb10d3a9de8f46eb5fb2b989e0c36b3a0c6121a3d966a54a9e23681a83ae24982b4f81a0')
 
 build() {
   cd "$pkgname-$pkgver"
