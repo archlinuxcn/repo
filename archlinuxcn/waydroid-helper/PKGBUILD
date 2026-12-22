@@ -2,18 +2,21 @@
 # Contributor: Rikka <ayasa0520@gmail.com>
 
 pkgname=waydroid-helper
-pkgver=0.2.9
-pkgrel=3
+pkgver=0.3.5
+pkgrel=1
 pkgdesc="A GUI application for Waydroid configuration and extension installation"
-arch=('any')
+arch=('x86_64' 'aarch64')
 url="https://github.com/${pkgname}/${pkgname}"
 license=('GPL-3.0-or-later')
 depends=(
 	'dconf'
 	'glib2'
 	'gtk4'
+	'hidapi'
 	'hicolor-icon-theme'
 	'libadwaita'
+	'libevdev'
+	'libgudev'
 	'waydroid'
 	'pango'
 	'python'
@@ -27,11 +30,11 @@ depends=(
 	'vte4'
 	'wlroots0.20'
 )
-makedepends=('git' 'meson')
+makedepends=('git' 'gobject-introspection' 'meson')
 provides=("${pkgname}")
 conflicts=("${pkgname}")
 source=("git+${url}.git#tag=v${pkgver}")
-sha256sums=('763275140254c4c19a4cd7703f132f4418d3a17cf6dc3870ddf0fc3710eea4ac')
+sha256sums=('76fcdedac471fe30220252bf9cacf8858ce52a3ae48d94f1274cc0fbdd36d7ea')
 
 prepare() {
 	meson subprojects download --sourcedir="${pkgname}"
@@ -44,4 +47,7 @@ build() {
 
 package() {
 	meson install -C build --destdir "${pkgdir}"
+
+	bash "${pkgname}/packaging/obs/install-private-casilda.sh" "${pkgdir}" /usr/lib
+	rmdir ${pkgdir}/usr/{include,lib/{girepository-1.0,pkgconfig},share/gir-1.0}
 }
