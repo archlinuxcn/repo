@@ -1,7 +1,7 @@
 # Maintainer: Gavin Luo <lunt.luo@gmail.com>
 
 pkgname=rime-wanxiang-gram-zh-hans
-pkgver=20261213.225530
+pkgver=20261222.170509
 pkgrel=1
 epoch=2
 pkgdesc="万象词库中文语法模型"
@@ -9,7 +9,7 @@ arch=(any)
 license=('CC-BY-4.0')
 url="https://github.com/amzxyz/RIME-LMDG"
 source=("wanxiang-lts-zh-hans.${pkgver}.gram::${url}/releases/download/LTS/wanxiang-lts-zh-hans.gram")
-sha256sums=('8faf066988a00fdd31e0d80f231e0b8db8ea78f3412b3214c700fd3ebb53af0e')
+sha256sums=('f524299e34277883f36068ec2cd036bac91d16656c39f66279c91408aa0a742b')
 
 package_rime-wanxiang-gram-zh-hans() {
     replaces=(rime-lmdg)
