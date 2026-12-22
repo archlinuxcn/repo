@@ -2,12 +2,13 @@ maintainers:
 - github: lilydjwg
 
 update_on:
-# - source: github
-#   github: collectd/collectd
-#   prefix: collectd-
-#   use_latest_release: true
-- source: manual
-  manual: 5.13.2
+- source: github
+  github: collectd/collectd
+  prefix: collectd-
+  use_latest_tag: true
+  query: collectd-5.13
+# - source: manual
+#   manual: 5.13.2
 - alias: perl
 - alias: python
 - alias: libssl
