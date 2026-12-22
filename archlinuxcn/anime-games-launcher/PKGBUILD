@@ -3,8 +3,8 @@
 
 pkgname=anime-games-launcher
 _appid=moe.launcher.${pkgname}
-pkgver=2.3.1
-pkgrel=3
+pkgver=2.4.0
+pkgrel=1
 pkgdesc="Universal linux launcher for anime games"
 arch=('x86_64')
 url="https://github.com/an-anime-team/${pkgname}"
@@ -35,7 +35,7 @@ optdepends=(
     'mangohud: FPS Overlay'
 )
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('935bd260849e8faab653e8e5557ff4ca97e6369edb317ae52ef9ae98df797f47')
+sha256sums=('440a59d879a78ea51e1b55658a96865c03d22f46e2203d5a2c51cbdbd633184e')
 
 prepare() {
     cd "${pkgname}-${pkgver}"
