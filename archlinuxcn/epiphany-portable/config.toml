@@ -36,6 +36,11 @@ enable = true
 
 # The privacy section defines several device exposure preference. By default, Portable does not allow apps to see physical devices. This includes discrete GPUs when gameMode is off, input devices, cameras, and all other PCI devices.
 [privacy]
+# When enabled, transparently forwards files specified on the command line to
+# the application.
+# Path must be absolute for file forwarding to work.
+# Requires the XDG Desktop Portal to be functional.
+file_forwarding = true
 # Lockdown is a set of rules
 # 	that aims to reduce the attack surface within a sandbox.
 # It enables many additional protections, including:
