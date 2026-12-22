@@ -5,7 +5,7 @@
 
 _pkgname="mindustry"
 pkgbase="$_pkgname"
-pkgver=160.8
+pkgver=160.9
 pkgrel=1
 pkgdesc="A sandbox tower defense game"
 url="https://github.com/Anuken/Mindustry"
@@ -25,8 +25,8 @@ source=(
   "$_pkgname-$_build.$_pkgext"::"https://github.com/Anuken/Mindustry/archive/v$_build.$_pkgext"
   "$_pkgname-arc-$_build.$_pkgext"::"https://github.com/Anuken/Arc/archive/refs/tags/v$_build.$_pkgext"
 )
-sha256sums=('6f016f560d2a9798ea3394fa5480290576c3d93f48fb5f87f7c9a03ed43e478b'
-  '54dc6f324d14e61d23bcfe599e6b559728bee991032a12471d4a6b5004fb0781')
+sha256sums=('93ac5d18c26e285fbeb5dc72cd6713cc168c60b60e6522020c2886ca35d53395'
+  '12181b330037c92f3495967ff9f564b84b26747e0b28271edc212d34a0ae6252')
 
 prepare() {
   ln -sf "$_pkgsrc_arc" Arc
