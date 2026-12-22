@@ -2,19 +2,19 @@
 # Contributor: Metal A-wing <1 at 233 dot email>
 
 pkgname=deno
-pkgver=2.9.9
-pkgrel=2
+pkgver=2.9.10
+pkgrel=1
 _rusty_v8_ver=158.0.0
 pkgdesc="A secure runtime for JavaScript and TypeScript"
 arch=(aarch64 x86_64)
 url="https://deno.com"
 license=('MIT')
-depends=('dbus' 'lcms2' 'libffi' 'libgcc' 'sqlite' 'wayland' 'zlib' 'zstd')
+depends=('dbus' 'lcms2' 'libffi' 'libgcc' 'sqlite' 'wayland' 'xz' 'zlib' 'zstd')
 makedepends=('git' 'python' 'rust' 'rust-bindgen' 'nodejs' 'gn' 'ninja' 'clang' 'lld' 'cmake' 'protobuf')
 source=("git+https://github.com/denoland/deno.git#tag=v$pkgver"
         "git+https://github.com/denoland/rusty_v8.git#tag=v$_rusty_v8_ver"
         "compiler-rt-adjust-paths.patch")
-sha512sums=('cb34eef58988eb4f425554cb603653e0fd269bd0b282a47194aa2b26a9efd7e9aadc1f04cf027aa938ec58eb03f3f28458244258c19ee810daa287bfab7af76c'
+sha512sums=('7a1ef77a2d9482c004048658754ed605c8ecea57706f37a426f581d06bb6c261d724c43afe4653800c7bc17450ac4c40f40a1b7daa24cefa9721992287a0ed31'
             '170f03283c1a6c01b0d543fd37618394ddaf05433ab3f38641d147e4a3db461b479bc7b8d47750181571f6e2b7f29c1e456861682cda3453562e592592fd3800'
             '8a782d68a6140f739f00d3eb341d742584ee0be80e85e89bc1540a21d15ad8b75274672ebd02e1e4fd1925ed9ca68b05142388e795dff81b0a864d38f5514253')
 
@@ -31,6 +31,10 @@ prepare() {
 
   cd ../deno
   echo -e "\n[patch.crates-io]\nv8 = { path = '../rusty_v8' }" >> Cargo.toml
+
+  # Remove vendored liblzma
+  sed -i '/^liblzma =/s/"static"//' Cargo.toml
+
   # Keep the V8 backend while disabling Deno's self-upgrade and vendored zlib-ng.
   sed -i \
     -e '/^v8 = \[/s/"__runtime_defaults", //' \
