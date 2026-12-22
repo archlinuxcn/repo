@@ -124,7 +124,6 @@ source=(
   "0003-Add-support-for-setting-font-weight-via-TELEGRAM_DES.patch"
   "0001-add-TDESKTOP_DISABLE_REGISTER_CUSTOM_SCHEME-back.patch"
   "0002-make-blockquote-markup-less-distractive.patch"
-  "0003-make-animated-avatar-follow-power-settings.patch"
   "0004-don-t-ask-which-program-to-use-when-opening-a-file-w.patch"
   "hide_proxy_icon_byenv.patch"
 )
@@ -145,7 +144,6 @@ sha512sums=('5b535f8daf4c05942846492f01518f4d2f5047c68dfe93538750bcf1575a076567e
             '16aef52aa9cb0b08600137e6ed199b298df1a35d7cccb3cddd7910c555024dd0cab13a74b603bfba23feb610b0ec649103e413cdd4355294ed756bcf0b6ea54a'
             'fea0dc0d46aec5308e81e95482f09a945c83bd23c5c112e2aa7b0a19ce4b5c36c37cdfa55b018b2a3a78f22930d3ac773c05d78e03f342d2625404f6ebac710e'
             '09295581619facd47f9b75c5f782ca28b9913e28417f9af78ef8732bf9037d91c5de368b1725026c038cd1eb39b94510b6497e15a7b5652a08245719968e8ef2'
-            '6de8e0e7be9d5422c41c3fa86e3afb8875fad39d4cb168655692ca529ab20dadf50094311470d197d03c9a6232555b052c40aac40d8075042201b463ae590734'
             '87f02f63c7412e8cc0516706c29d60333bfe0a6d279f7b314b1dd222ddf561cb8b786637f71c2428ca305f38f6c29abe8d2a6b8d050e981d78fdf574406d0a63'
             '4cea9f3e8f93c607811f89f3569ce7e0df3af7bb96c8a8f71b15cb2efd2dfac0455126a5e87e81798ac714f3d3c969966df3a89280ac179f65a79e6420e454b8')
 options=(!debug)
@@ -156,7 +154,6 @@ prepare() {
   patch -b -l -d tdesktop-$pkgver-full/Telegram/lib_ui -Np1 -i ${srcdir}/0003-Add-support-for-setting-font-weight-via-TELEGRAM_DES.patch
   patch -b -l -d tdesktop-$pkgver-full/ -Np1 -i ${srcdir}/0001-add-TDESKTOP_DISABLE_REGISTER_CUSTOM_SCHEME-back.patch
   patch -b -l -d tdesktop-$pkgver-full/ -Np1 -i ${srcdir}/0002-make-blockquote-markup-less-distractive.patch
-  patch -b -l -d tdesktop-$pkgver-full/ -Np1 -i ${srcdir}/0003-make-animated-avatar-follow-power-settings.patch
   patch -b -l -d tdesktop-$pkgver-full/ -Np1 -i ${srcdir}/0004-don-t-ask-which-program-to-use-when-opening-a-file-w.patch
   patch -b -l -d tdesktop-$pkgver-full/ -Np0 -i ${srcdir}/hide_proxy_icon_byenv.patch
 
