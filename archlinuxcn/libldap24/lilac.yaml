@@ -3,7 +3,18 @@
 maintainers:
   - github: yuyichao
 
-pre_build_script: aur_pre_build(maintainers=['thrasibule'])
+pre_build_script: |
+  aur_pre_build(maintainers=['thrasibule'])
+  # OpenSSL 4 made ASN1_STRING opaque, use the accessors instead.
+  patched = False
+  for line in edit_file('PKGBUILD'):
+    print(line)
+    if line.strip() == 'patch -p1 -i ../libldap-symbol-versions.patch':
+      print('  # OpenSSL 4 made ASN1_STRING opaque')
+      print(r"  sed -i -e 's/\bcn->length\b/ASN1_STRING_length(cn)/g' -e 's/\bcn->data\b/ASN1_STRING_get0_data(cn)/g' libraries/libldap/tls_o.c")
+      patched = True
+  if not patched:
+    raise RuntimeError('failed to add OpenSSL 4 fix to PKGBUILD')
 
 post_build: aur_post_build
 
@@ -12,4 +23,4 @@ update_on:
     aur: libldap24
   - alias: libssl
   - source: manual
-    manual: 2
+    manual: 3
