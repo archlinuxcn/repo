@@ -15,7 +15,6 @@ def pre_build():
   hashes = get_hashes()
   pkgver = _G.newver.lstrip('v').lstrip()
   qt_ver = _G.newvers[2].split('-')[0]
-  update_pkgver_and_pkgrel(pkgver)
 
   qt_re = re.compile(r"'qt6-base=[^']+'")
   commit_hash_re = re.compile(r'^_([^=]+?)_commit=.*')
@@ -32,6 +31,8 @@ def pre_build():
     line = commit_hash_re.sub(update_hash, line)
     print(line)
 
+  update_pkgver_and_pkgrel(pkgver)
+
 def get_hashes():
   import yaml
   data = s.get('https://github.com/telegramdesktop/tdesktop/raw/dev/snap/snapcraft.yaml', follow_redirects=True).text
@@ -45,7 +46,7 @@ def get_hashes():
   r['tinyasr'] = re.findall(
     r'\b[0-9a-f]{40}\b',
     snapcraft['parts']['tinyasr']['override-pull'],
-  )
+  )[0]
   r['tinylid'] = snapcraft['parts']['tinylid']['source-commit']
   r['tmath'] = snapcraft['parts']['tmath']['source-commit']
   r['tmarkdown'] = snapcraft['parts']['tmarkdown']['source-commit']
