@@ -1,6 +1,6 @@
 --- a/src/CMakeLists.txt
 +++ b/src/CMakeLists.txt
-@@ -300,7 +300,7 @@
+@@ -262,7 +262,7 @@
  
  if(YUZU_CMD)
      add_subdirectory(yuzu_cmd)
@@ -11,7 +11,7 @@
  if(ENABLE_QT)
 --- a/dist/dev.eglantine.eglantine.metainfo.xml
 +++ b/dist/dev.eglantine.eglantine.metainfo.xml
-@@ -38,7 +38,7 @@
+@@ -36,7 +36,7 @@
    <launchable type="desktop-id">dev.eglantine.eglantine.desktop</launchable>
    <provides>
      <binary>eglantine</binary>
@@ -39,18 +39,18 @@
 +    return "eglantine-cli runs the game given on its command line; relaunch it with another game";
  }
  
- /// Queues fn for the main thread and waits up to 30 s for its result.
+ std::string CliMcpHost::RunOnMain(std::function<std::string()> fn) {
 --- a/src/yuzu/main.cpp
 +++ b/src/yuzu/main.cpp
-@@ -205,7 +205,7 @@
+@@ -256,7 +256,7 @@
+     Breakpad::InstallCrashHandler();
  #endif
  
-     // Init settings params
 -    QCoreApplication::setOrganizationName(QStringLiteral("eden"));
 +    QCoreApplication::setOrganizationName(QStringLiteral("eglantine"));
      QCoreApplication::setApplicationName(QStringLiteral("Eglantine"));
  
-     // Increases the maximum open file limit.
+ #ifdef _WIN32
 --- a/src/qt_common/util/content.cpp
 +++ b/src/qt_common/util/content.cpp
 @@ -6,6 +6,7 @@
@@ -61,7 +61,7 @@
  #include "core/hle/service/acc/profile_manager.h"
  #include "frontend_common/content_manager.h"
  #include "frontend_common/data_manager.h"
-@@ -181,7 +182,7 @@
+@@ -175,7 +176,7 @@
  
  QString UnzipFirmwareToTmp(const QString& location) {
      namespace fs = std::filesystem;
@@ -70,7 +70,7 @@
      std::error_code ec;
      fs::remove_all(tmp, ec);
      if (!fs::create_directories(tmp, ec)) {
-@@ -533,7 +534,7 @@
+@@ -509,7 +510,7 @@
      if (!qCacheDir.isEmpty()) {
          QtCommon::Content::InstallFirmware(qCacheDir, true);
          std::error_code ec;
@@ -81,7 +81,7 @@
          if (ec) {
 --- a/src/qt_common/util/mod.cpp
 +++ b/src/qt_common/util/mod.cpp
-@@ -4,7 +4,8 @@
+@@ -4,6 +4,7 @@
  #include <filesystem>
  #include <system_error>
  #include <JlCompress.h>
@@ -89,18 +89,16 @@
  #include "common/fs/fs_util.h"
  #include "frontend_common/mod_manager.h"
  #include "mod.h"
- #include "qt_common/abstract/frontend.h"
-@@ -85,7 +86,7 @@
+@@ -76,7 +77,7 @@
+                 return {};
              }
  
-             // now make a temp directory...
 -            const auto mod_dir = fs::temp_directory_path() / "eden" / "mod" / name.toStdU16String();
 +            const auto mod_dir = fs::temp_directory_path() / EDEN_DIR / "mod" / name.toStdU16String();
              const auto tmp = mod_dir / to_make;
              std::error_code ec;
              fs::remove_all(mod_dir, ec);
-@@ -120,7 +121,7 @@
- // TODO(crueter): Make this a common extract_to_tmp func
+@@ -110,6 +111,6 @@
  const QString ExtractMod(const QString& path) {
      namespace fs = std::filesystem;
 -    fs::path tmp{fs::temp_directory_path() / "eden" / "unzip_mod"};
