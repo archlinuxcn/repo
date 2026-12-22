@@ -1,7 +1,7 @@
 # Maintainer: Vladislav Grechannik <vgrechannik@gmail.com>
 
 pkgname=xbyak
-pkgver=7.48
+pkgver=7.49
 pkgrel=1
 pkgdesc='A C++ JIT assembler for x86 (IA32), x64 (AMD64, x86-64)'
 arch=('any')
@@ -14,7 +14,7 @@ makedepends=(
 # tests require multilib repository
 #checkdepends=('nasm' 'yasm' 'boost')
 source=("$pkgname-$pkgver::$url/archive/refs/tags/v$pkgver.tar.gz")
-b2sums=('0efe06b398b80e12a595be5b23d3edb32d4906ad94d2429f293d4c0cde7218260207913203452e3158ec0ec72922629f70b99f26b470a7a1209cbe7ff520d765')
+b2sums=('fba165967de725b2c60cb538333709838f790a862c1e18b48ea9467a165c1e3ed775fdc6030d415f010b871537c8964ce748cbcfda23ea52ccc8e20d74141754')
 
 # pkgver() {
 #   cd "$pkgname"
