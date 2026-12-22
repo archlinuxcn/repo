@@ -2,7 +2,7 @@
 
 pkgname=libldap24
 pkgver=2.4.59
-pkgrel=5
+pkgrel=6
 pkgdesc="Lightweight Directory Access Protocol (LDAP) client libraries"
 arch=('x86_64')
 url="https://www.openldap.org/"
@@ -25,6 +25,8 @@ prepare() {
   sed -i 's|-$(MKDIR) $(DESTDIR)$(localstatedir)/run|-$(MKDIR) $(DESTDIR)/run/openldap|' servers/slapd/Makefile.in
   patch -p1 -i ../macro.patch
   patch -p1 -i ../libldap-symbol-versions.patch
+  # OpenSSL 4 made ASN1_STRING opaque
+  sed -i -e 's/\bcn->length\b/ASN1_STRING_length(cn)/g' -e 's/\bcn->data\b/ASN1_STRING_get0_data(cn)/g' libraries/libldap/tls_o.c
 }
 
 build() {
