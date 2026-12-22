@@ -58,8 +58,17 @@ check() {
   export GALLIUM_DRIVER=softpipe
   # Some GUI tests start worker scripts that import optiland_gui.
   export PYTHONPATH="$PWD"
-  # Make sure nothing loads the full `vtk` module anymore.
-  local novtk='import sys; sys.modules["vtk"] = None'
+  # Make sure nothing uses the full `vtk` module anymore. A stub with a spec
+  # (rather than sys.modules["vtk"] = None) keeps
+  # importlib.util.find_spec("vtk") working, and stops a test from leaving a
+  # MagicMock in its place.
+  local novtk='import sys, types
+from importlib.machinery import ModuleSpec
+class NoVTK(types.ModuleType):
+    def __getattr__(self, name):
+        raise AttributeError(f"vtk.{name}: the full vtk module must not be used")
+sys.modules["vtk"] = NoVTK("vtk")
+sys.modules["vtk"].__spec__ = ModuleSpec("vtk", None)'
 
   # Import every module using the VTK subset.
   python -c "$novtk
@@ -69,10 +78,12 @@ for path in sorted(pathlib.Path().glob('optiland*/**/*.py')):
         parts = path.with_suffix('').parts
         importlib.import_module('.'.join(parts[:-1] if parts[-1] == '__init__' else parts))
 "
-  # Tests exercising VTK
+  # Tests exercising VTK. Without a display VTK can only render offscreen.
   python -c "$novtk
 import pytest
-sys.exit(pytest.main(['-o', 'addopts=', 'tests/visualization',
+sys.exit(pytest.main(['-o', 'addopts=',
+                      '--deselect', 'tests/visualization/test_viewer_3d_camera_and_export.py::TestOpticViewer3DSaveImage::test_view_after_save_image_renders_onscreen',
+                      'tests/visualization',
                       'tests/gui/test_layout_highlighting_3d.py',
                       'tests/gui/test_layout_jobs.py',
                       'tests/gui/test_planar_layout_mesh.py']))
