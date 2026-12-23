@@ -2,7 +2,7 @@
 
 pkgname=python-oci
 _pyname=oci-python-sdk
-pkgver=2.195.0
+pkgver=2.195.1
 pkgrel=1
 pkgdesc='Python SDK for Oracle Cloud Infrastructure'
 arch=('any')
@@ -12,7 +12,7 @@ license=('Apache-2.0 OR UPL-1.0')
 depends=('python' 'python-aiohttp' 'python-dateutil' 'python-certifi' 'python-circuitbreaker' 'python-crc32c' 'python-cryptography' 'python-pyjwt' 'python-pyopenssl' 'python-pytz' 'python-urllib3')
 makedepends=('python-setuptools' 'python-wheel')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/v${pkgver}.tar.gz")
-sha256sums=('a59dae21d8a350fdc14fa0c95a2f1daf2ef8cf1f89d4a04cf3faa0c829812d2f')
+sha256sums=('1b3e650d17418b598e62858c8e8229bb89005c419bd9df32e65d39e12c6b3eda')
 
 prepare() {
   cd "${_pyname}-${pkgver}"
