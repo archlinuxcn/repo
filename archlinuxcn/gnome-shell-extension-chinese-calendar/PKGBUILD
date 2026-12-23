@@ -2,7 +2,7 @@
 
 pkgname=gnome-shell-extension-chinese-calendar
 _shortname=${pkgname#gnome-shell-extension-}
-pkgver=1.8
+pkgver=1.9
 pkgrel=1
 pkgdesc='展示中国农历和节假日信息的gnome-shell扩展'
 arch=('any')
@@ -16,7 +16,7 @@ _get_uuid() {
 }
 
 source=("${pkgver}.tar.gz"::"${url}/archive/refs/tags/v${pkgver}.tar.gz")
-b2sums=('6a30c40dc170902407718a30ce2065e155c01194e1fe00bcc7806b3cf194593c6a4e7c55bb169a46d952c71fedf05f8957fcfe66baf8de210ac77171b8883dc6')
+b2sums=('b0ee5773162a03dd281dd7bd9999aea44f543ddec48dafbf2bdfd798e01309dc5519bd92093b62893546fd85013f8ea2e3576df99141963b2918c431125ce7eb')
 
 build() {
     cd "${_shortname}-${pkgver}"
