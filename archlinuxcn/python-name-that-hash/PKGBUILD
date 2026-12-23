@@ -3,17 +3,21 @@
 
 pkgname=python-name-that-hash
 _srcname=Name-That-Hash
-pkgver=1.11.0
-pkgrel=3
+pkgver=2.0.0
+pkgrel=1
 pkgdesc="The Modern Hash Identification System"
-arch=('any')
+arch=('x86_64')
 url="https://github.com/bee-san/${_srcname}"
 license=('GPL-3.0-or-later')
-depends=("python" "python-click" "python-rich")
-makedepends=("python-build" "python-installer" "python-poetry-core" "python-wheel")
-checkdepends=("python-pytest")
+depends=("glibc" "libgcc" "python")
+makedepends=("cargo" "python-build" "python-installer" "python-maturin" "python-wheel")
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('2f8dd4beaf7326d2f664f18205c024848dcb627ff29ceffb22ab410fbef2d761')
+sha256sums=('1988ddcc22fb6afa34419ea904b0208849b9b9fd0bf3c82b151ff790dac26ffa')
+
+prepare() {
+	cd "${_srcname}-${pkgver}/"
+	cargo fetch --locked
+}
 
 build() {
 	cd "${_srcname}-${pkgver}/"
@@ -22,7 +26,7 @@ build() {
 
 check() {
 	cd "${_srcname}-${pkgver}/"
-	pytest
+	cargo test --frozen --all-features --workspace
 }
 
 package() {
