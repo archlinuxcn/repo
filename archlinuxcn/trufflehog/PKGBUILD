@@ -1,8 +1,8 @@
 # Maintainer: Xeonacid <h.dwwwwww@gmail.com>
 
 pkgname=trufflehog
-pkgver=3.100.2
-pkgrel=2
+pkgver=3.101.0
+pkgrel=1
 pkgdesc="Find, verify, and analyze leaked credentials"
 arch=(x86_64)
 url="https://github.com/trufflesecurity/$pkgname"
@@ -16,7 +16,7 @@ optdepends=(
 )
 options=(!lto)
 source=(git+$url.git#tag=v$pkgver)
-sha512sums=('dae9edcd591b9ddd99517e1f3f2fcfaac767aba261f58eec10f7d37e0f455b85bd8194830e60b62dd47d35a5e2ef99df091809bd958d4fc5219dcaf985e2705d')
+sha512sums=('a1a08b05fdcee73b55ac27467877f601fd654545f8fd8ba51b0a492feb767f124656463028fa34a0604f007d67d9f425c3460f4503711361fcc4ce4200b71d1b')
 
 prepare() {
   cd $pkgname
