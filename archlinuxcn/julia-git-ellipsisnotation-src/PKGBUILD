@@ -1,6 +1,6 @@
 pkgname=julia-git-ellipsisnotation-src
-pkgver=1.12.0
-_commit=65fda2b20367ebd8baa6bc1dd1d4f772dd6def12
+pkgver=1.12.1
+_commit=770f65c5cc60bbe754e2708b03df7344dd29213f
 pkgrel=1
 pkgdesc="EllipsisNotation.jl"
 url="https://github.com/SciML/EllipsisNotation.jl.git"
@@ -9,7 +9,7 @@ license=('MIT')
 makedepends=(git julia-pkg-scripts)
 depends=(julia-git)
 source=("git+https://github.com/SciML/EllipsisNotation.jl.git#commit=$_commit")
-sha256sums=('ad993362a4559b6d075be19efd032129c5c520ea6706cf8b2c004b60d382dbf3')
+sha256sums=('de1ef822524af004ff2877e1d57b9166e37e8e98a2e054e4df6c199c3de99b14')
 
 package() {
   cd EllipsisNotation.jl
