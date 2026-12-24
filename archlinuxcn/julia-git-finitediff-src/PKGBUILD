@@ -1,6 +1,6 @@
 pkgname=julia-git-finitediff-src
-pkgver=2.33.0
-_commit=b7a79e9b8003b77ff55c42bed06d7a8666779477
+pkgver=2.33.1
+_commit=c14dc9f7ea459ffa47a1b201b1eac63e2698de31
 pkgrel=1
 pkgdesc="FiniteDiff.jl"
 url="https://github.com/JuliaDiff/FiniteDiff.jl.git"
@@ -9,7 +9,7 @@ license=('MIT')
 makedepends=(git julia-pkg-scripts)
 depends=(julia-git)
 source=("git+https://github.com/JuliaDiff/FiniteDiff.jl.git#commit=$_commit")
-sha256sums=('9d4ad4b9cf836418fa6b5b0225fb81f75634f0c3b3f6179e022f59b4227ffe1c')
+sha256sums=('03aa4842295bb5ea5809e26b5997c6dc1c85e79aaa960aa7a9fd223e96ed87d0')
 
 package() {
   cd FiniteDiff.jl
