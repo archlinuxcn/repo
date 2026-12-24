@@ -1,6 +1,6 @@
 pkgname=julia-git-fastalmostbandedmatrices-src
-pkgver=0.1.14
-_commit=578e7f2ce0ce1af8f416445fd34aed5206020488
+pkgver=0.1.15
+_commit=4050539b6066e9e1e555805378bacdd2ba600b68
 pkgrel=1
 pkgdesc="FastAlmostBandedMatrices.jl"
 url="https://github.com/avik-pal/FastAlmostBandedMatrices.jl.git"
@@ -9,7 +9,7 @@ license=('MIT')
 makedepends=(git julia-pkg-scripts)
 depends=(julia-git)
 source=("git+https://github.com/avik-pal/FastAlmostBandedMatrices.jl.git#commit=$_commit")
-sha256sums=('28ed049749936104e8fe822b3534745b6427561556f5daca4b4de8f1dd9e0654')
+sha256sums=('bd82e0be411d75082e089b8d533eadc4a33cfa411e7b2018910ada5950a79ddd')
 
 package() {
   cd FastAlmostBandedMatrices.jl
