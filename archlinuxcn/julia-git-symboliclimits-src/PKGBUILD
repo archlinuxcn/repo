@@ -1,6 +1,6 @@
 pkgname=julia-git-symboliclimits-src
-pkgver=1.3.0
-_commit=8503a10b41c0f13c6f476ecc27f37bcd98d46997
+pkgver=1.3.6
+_commit=002296312ecb77601c0858660a45ff2865683625
 pkgrel=1
 pkgdesc="SymbolicLimits.jl"
 url="https://github.com/SciML/SymbolicLimits.jl.git"
@@ -9,7 +9,7 @@ license=('MIT')
 makedepends=(git julia-pkg-scripts)
 depends=(julia-git)
 source=("git+https://github.com/SciML/SymbolicLimits.jl.git#commit=$_commit")
-sha256sums=('47a4cc279d6b58e761cb8aaeba6c247e50b0984cd32968f27db7fbbd6aee0170')
+sha256sums=('7f50aed9091996ff17c5bac7f2bf6584c13bcb844497171ebc038d8666cdedae')
 
 package() {
   cd SymbolicLimits.jl
