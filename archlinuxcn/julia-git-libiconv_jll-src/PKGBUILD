@@ -1,6 +1,6 @@
 pkgname=julia-git-libiconv_jll-src
-pkgver=1.18.1
-_commit=bbdf9a0b7d8facc7967cd12741089d01527f1cf1
+pkgver=1.18.2
+_commit=4bfe91a3d09ba8ae08c0c62f4d532a3b91266611
 pkgrel=1
 pkgdesc="Libiconv_jll.jl"
 url="https://github.com/JuliaBinaryWrappers/Libiconv_jll.jl.git"
@@ -10,7 +10,7 @@ makedepends=(git julia-pkg-scripts)
 depends=(julia-git libiconv)
 source=("git+https://github.com/JuliaBinaryWrappers/Libiconv_jll.jl.git#commit=$_commit"
         jll.toml)
-sha256sums=('5e23891c0b11ee0b814c75e54e241c3f676355e13e3fb522f4f61314ed6df391'
+sha256sums=('28754295a9564a2b25e63ab978e2a30862b235dc3a0a68de2c7ebb7a8f288819'
             '3c5424f408833b376ed0aa78599b9ca18a46a8fc0fcca70192fc567028ae4501')
 
 build() {
