@@ -5,7 +5,7 @@
 
 pkgname=pokerth
 pkgver=2.1.12
-pkgrel=4
+pkgrel=5
 pkgdesc="Client to online Poker game written in C++/Qt"
 arch=('x86_64')
 url="http://www.pokerth.net/"
