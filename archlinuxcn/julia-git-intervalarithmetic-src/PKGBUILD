@@ -1,6 +1,6 @@
 pkgname=julia-git-intervalarithmetic-src
-pkgver=1.0.15
-_commit=9c24d14a0417e0accef12579855c8fc180796085
+pkgver=1.0.16
+_commit=ab90b5f16934ff6119b0c7ee4eec433eebdd8238
 pkgrel=1
 pkgdesc="IntervalArithmetic.jl"
 url="https://github.com/JuliaIntervals/IntervalArithmetic.jl.git"
@@ -9,7 +9,7 @@ license=('MIT')
 makedepends=(git julia-pkg-scripts)
 depends=(julia-git)
 source=("git+https://github.com/JuliaIntervals/IntervalArithmetic.jl.git#commit=$_commit")
-sha256sums=('26e8b581bf2db360d2ff85bf6e5d5e4366166f677f94eebda50679bf3ff375d5')
+sha256sums=('0502e13a0ff91d414afde0044f1b4b8cd57f552b8f12f407f9eb1582c134edf8')
 
 package() {
   cd IntervalArithmetic.jl
