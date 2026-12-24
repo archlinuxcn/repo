@@ -1,0 +1,47 @@
+# Maintainer: heavysink <winstonwu91@gmail.com>
+# Contributor: Lili1228 <aur at lili dot lgbt>
+pkgname=86box-super-git
+pkgver=7.0.r30574.gecd98ce4e
+pkgrel=1
+pkgdesc='86Box fork with Roland MIDI emulation and interactive synthesizer panels'
+arch=('pentium4' 'x86_64' 'armv7h' 'aarch64')
+url='https://github.com/heavysink/86box-super'
+license=('GPL-2.0-or-later')
+depends=('fluidsynth' 'hicolor-icon-theme' 'libarchive' 'libslirp' 'libsndfile' 'openal' 'qt6-base' 'rtmidi' 'sdl3' # explicit
+'freetype2' 'gcc-libs' 'glib2' 'glibc' 'libevdev' 'libglvnd' 'libpng' 'libx11' 'libxcb' 'libxext' 'libxi' 'libxkbcommon-x11' 'libxkbcommon' 'wayland' 'zlib' 'zstd') # implicit
+makedepends=('git' 'cmake>=3.21' 'extra-cmake-modules' 'ninja' 'qt6-tools' 'vde2' 'vulkan-headers')
+optdepends=(
+    '86box-roms-git: ROM files'
+    'discord-game-sdk: Discord Rich Presence'
+    'ghostscript: Printing with Generic PostScript Printer'
+    'libpcap: Networking not limited to TCP/IP'
+)
+provides=('86box')
+conflicts=('86box' '86box-git')
+options=('!buildflags')
+source=("${pkgname}::git+${url}.git"
+        "${pkgname}-assets::git+https://github.com/86Box/assets.git")
+sha512sums=('SKIP'
+            'SKIP')
+
+pkgver() {
+    cd "$pkgname"
+    local version
+    version=$(awk '$1 == "VERSION" {print $2; exit}' CMakeLists.txt)
+    printf '%s.r%s.g%s' "$version" "$(git rev-list --count HEAD)" "$(git rev-parse --short HEAD)"
+}
+
+build() {
+    LDFLAGS='-z now -z shstk' cmake -S "$pkgname" -B build --preset development \
+        -DCMAKE_INSTALL_PREFIX=/usr -DUSE_QT6=on \
+        -DCMAKE_CXX_FLAGS="-ffile-prefix-map=$srcdir/=" \
+        -DEMU_GIT_HASH="$(git -C "$pkgname" rev-parse --short HEAD)"
+    cmake --build build
+}
+
+package() {
+    DESTDIR="${pkgdir}" cmake --build "${srcdir}/build" --target install
+    install -Dm644 "$srcdir/$pkgname"/doc/hardware/roland-*.md -t "$pkgdir/usr/share/doc/$pkgname"
+    install -d "$pkgdir/usr/share/86Box/assets"
+    cp -a "$srcdir/${pkgname}-assets/sounds" "$pkgdir/usr/share/86Box/assets"
+}
