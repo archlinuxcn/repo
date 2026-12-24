@@ -2,8 +2,8 @@ pkgbase=julia-git-gpuarrays-src
 _subpkgs=(GPUArraysCore
           JLArrays)
 pkgname=(julia-git-gpuarrays-src)
-pkgver=12.4.0
-_commit=31f928b06171a8fe41e4c718f88639b95535cefe
+pkgver=12.5.0
+_commit=5ae2007f271a4f283985fa1f07eb06f44eba7e1d
 pkgrel=1
 pkgdesc="GPUArrays.jl"
 url="https://github.com/JuliaGPU/GPUArrays.jl.git"
@@ -12,7 +12,7 @@ license=('MIT')
 makedepends=(git julia-pkg-scripts)
 depends=(julia-git)
 source=("git+https://github.com/JuliaGPU/GPUArrays.jl.git#commit=$_commit")
-sha256sums=('086d55ecc229334cb3bd6e181a11e1723f74652538be7b877c53e8730ccfc486')
+sha256sums=('ae1070b09dc0f07fd65488638c588e2b0d845a5f4d7e67b0a598a9dccc6fe2dd')
 
 package_julia-git-gpuarrays-src() {
   cd GPUArrays.jl
