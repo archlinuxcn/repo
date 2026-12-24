@@ -1,6 +1,6 @@
 pkgname=julia-git-pureklu-src
-pkgver=1.7.1
-_commit=ce71ef04aba04cb60347fe5a38b3ceef3f3f1c67
+pkgver=1.8.0
+_commit=898d15eeb7d2eb12921161453d9e89267007e296
 pkgrel=1
 pkgdesc="PureKLU.jl"
 url="https://github.com/SciML/PureKLU.jl.git"
@@ -9,7 +9,7 @@ license=('MIT')
 makedepends=(git julia-pkg-scripts)
 depends=(julia-git)
 source=("git+https://github.com/SciML/PureKLU.jl.git#commit=$_commit")
-sha256sums=('d0fe9aab65a174dae68a2b1eaf7076d2ebf29da1cf5ef9f72f4167c2d1d6b884')
+sha256sums=('442791d8eee0ae85e8a4f72a20fa2de6127975eb54504b44aa2fedcffd9f013c')
 
 package() {
   cd PureKLU.jl
