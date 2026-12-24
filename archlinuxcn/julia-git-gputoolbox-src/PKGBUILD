@@ -1,6 +1,6 @@
 pkgname=julia-git-gputoolbox-src
-pkgver=3.10.0
-_commit=ded7bbde8df76c907746a489dcd17328ec5da7e3
+pkgver=3.11.0
+_commit=cb8ecbe53ee9c9dddb95acbb58cd5b4737f76f8f
 pkgrel=1
 pkgdesc="GPUToolbox.jl"
 url="https://github.com/JuliaGPU/GPUToolbox.jl.git"
@@ -9,7 +9,7 @@ license=('MIT')
 makedepends=(git julia-pkg-scripts)
 depends=(julia-git)
 source=("git+https://github.com/JuliaGPU/GPUToolbox.jl.git#commit=$_commit")
-sha256sums=('e2d136c49e0c44e87c6dd7110829145789d998ea8e35268c4979ea86b645c2e0')
+sha256sums=('55191161765bdfb9ace4777b160dc9ccba3d899aa764e798deffbeec99664f6e')
 
 package() {
   cd GPUToolbox.jl
