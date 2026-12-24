@@ -1,6 +1,6 @@
 pkgname=julia-git-reversediff-src
-pkgver=1.18.15
-_commit=283a0b1e43be5bb1b42bfe44175b0e11ade0dcfd
+pkgver=1.18.16
+_commit=043e140608fc1d42da599f9b3d204dc1e54c0575
 pkgrel=1
 pkgdesc="ReverseDiff.jl"
 url="https://github.com/JuliaDiff/ReverseDiff.jl.git"
@@ -9,7 +9,7 @@ license=('MIT')
 makedepends=(git julia-pkg-scripts)
 depends=(julia-git)
 source=("git+https://github.com/JuliaDiff/ReverseDiff.jl.git#commit=$_commit")
-sha256sums=('46d9e25ce0d99a011c77c5a6f34716503f6895c3126f2d0a019a67fd79611316')
+sha256sums=('dfc8f63341ebdfc25ae2474450f1a9b87ffee22d63388e8d6743591dc7c95fb3')
 
 package() {
   cd ReverseDiff.jl
