@@ -2,7 +2,7 @@
 
 pkgname=pilinara
 _pkgname=pilinara
-pkgver=2.2.1
+pkgver=2.2.2
 pkgrel=1
 epoch=1
 url="https://github.com/Starfallan/PiliNara"
@@ -17,7 +17,7 @@ options=('!debug')
 
 source_x86_64=("${_pkgname}::git+${url}.git#tag=${pkgver}"
                "0001-fix-refresh-layout-semantics.patch")
-sha256sums_x86_64=('7eefc242e0f5844fd17355ec258beec1c9e34bed26b1f75cf02ab408733a3cf2'
+sha256sums_x86_64=('676e5de85be3fe103e00fa0809170a5df6a5958dc2ab59d8d676d0157cee3392'
                    '75d7a11411bbb713665e0c3eb1ed6a666b1641bb95fe3dd5c4b89aaeebe08906')
 
 prepare() {
