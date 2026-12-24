@@ -1,6 +1,6 @@
 pkgname=julia-git-dispatchdoctor-src
-pkgver=0.4.29
-_commit=0ab66922efcb363ac84bd058dac35e08e9fefaeb
+pkgver=0.4.30
+_commit=48f462c7c7abb0e9169e9e3fc5e7f2dbea0eb85d
 pkgrel=1
 pkgdesc="DispatchDoctor.jl"
 url="https://github.com/MilesCranmer/DispatchDoctor.jl.git"
@@ -9,7 +9,7 @@ license=('MIT')
 makedepends=(git julia-pkg-scripts)
 depends=(julia-git)
 source=("git+https://github.com/MilesCranmer/DispatchDoctor.jl.git#commit=$_commit")
-sha256sums=('3d97ae78b3aa0b57eed63faf762bc9d55776a682c107c620c6c1234b04690a7b')
+sha256sums=('16b33f65091e6024f46284bcfb58865b185aaf5741942c900f5fac6426b40368')
 
 package() {
   cd DispatchDoctor.jl
