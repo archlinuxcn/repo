@@ -1,6 +1,6 @@
 pkgname=julia-git-strided-src
-pkgver=2.7.2
-_commit=a522d37daa9affbd9263d82b466105b82409fde1
+pkgver=2.7.3
+_commit=d4eca91b8611274a82ffd65f7072a8168268b9ac
 pkgrel=1
 pkgdesc="Strided.jl"
 url="https://github.com/Jutho/Strided.jl.git"
@@ -9,7 +9,7 @@ license=('MIT')
 makedepends=(git julia-pkg-scripts)
 depends=(julia-git)
 source=("git+https://github.com/Jutho/Strided.jl.git#commit=$_commit")
-sha256sums=('76c512f42bf8730328e14b98a5c1117521c25e2d64b90310471d8f3abab49d34')
+sha256sums=('cc4c313530789f6cc1a989255c5fd39349befb3ef36053537ecdc93db0bc7915')
 
 package() {
   cd Strided.jl
