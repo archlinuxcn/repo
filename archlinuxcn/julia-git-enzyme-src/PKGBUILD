@@ -1,6 +1,6 @@
 pkgname=julia-git-enzyme-src
-pkgver=0.13.227
-_commit=2d319ac72aa5fdd712594a33a5669c63ca4dfa09
+pkgver=0.13.229
+_commit=05f94d472332d332c659ee8fc6db3e73d875f207
 pkgrel=1
 pkgdesc="Enzyme.jl"
 url="https://github.com/EnzymeAD/Enzyme.jl.git"
@@ -9,7 +9,7 @@ license=('MIT')
 makedepends=(git julia-pkg-scripts)
 depends=(julia-git)
 source=("git+https://github.com/EnzymeAD/Enzyme.jl.git#commit=$_commit")
-sha256sums=('2d3562b92104986aea22d5414a9d4bd89680830272dc6ecaf00dfdcdd8bedda8')
+sha256sums=('957d9e0bc8ebcd9fe72d0184615048ad97baee462a20f3bfcc33278b9a9f8ae2')
 
 prepare() {
   cd Enzyme.jl
