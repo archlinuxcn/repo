@@ -1,6 +1,6 @@
 pkgname=julia-git-runtimegeneratedfunctions-src
-pkgver=0.5.27
-_commit=e071c71c52a27cd6ba7ae7f64ccadd08e0cb087f
+pkgver=0.5.28
+_commit=3570d17a19eb5d944b4eda1d1ac0d359f964a9f6
 pkgrel=1
 pkgdesc="RuntimeGeneratedFunctions.jl"
 url="https://github.com/SciML/RuntimeGeneratedFunctions.jl.git"
@@ -9,7 +9,7 @@ license=('MIT')
 makedepends=(git julia-pkg-scripts)
 depends=(julia-git)
 source=("git+https://github.com/SciML/RuntimeGeneratedFunctions.jl.git#commit=$_commit")
-sha256sums=('2b9ed5ea8d78a49047613a61ef58cfacef5f9dcf1e68cdb97b599d845d0b6fc3')
+sha256sums=('6dd68289b644720644d81e7f681de653eb5970a552ea4d68210a1355f2c18e47')
 
 package() {
   cd RuntimeGeneratedFunctions.jl
