@@ -1,6 +1,6 @@
 pkgname=julia-git-commonworldinvalidations-src
-pkgver=1.2.2
-_commit=8f864cafe73e94f213d783bf3f58ca663e30418e
+pkgver=1.2.3
+_commit=c4821ebd06d46e2644b3b70600a7f5e13c7f8572
 pkgrel=1
 pkgdesc="CommonWorldInvalidations.jl"
 url="https://github.com/SciML/CommonWorldInvalidations.jl.git"
@@ -9,7 +9,7 @@ license=('MIT')
 makedepends=(git julia-pkg-scripts)
 depends=(julia-git)
 source=("git+https://github.com/SciML/CommonWorldInvalidations.jl.git#commit=$_commit")
-sha256sums=('1b0e7984422d49f10d3ad0c956459ba17e544c35866258b6feee4924a3cff8c4')
+sha256sums=('905c46707a7a2d42e4651db8667bc9f309da56b190928ac4fb2de120f9a5f694')
 
 package() {
   cd CommonWorldInvalidations.jl
