@@ -1,12 +1,6 @@
 maintainers:
 - github: lilydjwg
-pre_build_script: |
-  aur_pre_build(maintainers=['dlin'])
-  for line in edit_file('PKGBUILD'):
-    if "'gcc-libs'" in line:
-      line = line.replace("'gcc-libs'", "'libgcc' 'libstdc++'")
-    print(line)
-post_build: aur_post_build
+post_build: git_pkgbuild_commit
 update_on:
-- source: aur
-  aur: ccal
+- source: manual
+  manual: 1

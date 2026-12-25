@@ -1,16 +1,17 @@
-# Maintainer: Daniel YC Lin <dlin at gmail>
+# Maintainer: lilydjwg <lilydjwg at gmail.com>
+# Contributor: Daniel YC Lin <dlin at gmail>
 # Contributor: sssslang <xofyarg at gmail>
 # Contributor: kumkee <kumkee at gmail>
 pkgname=ccal
 pkgver=2.5.3
 pkgrel=3
 pkgdesc="A console program which writes a calendar together with Chinese calendar to standard output."
-arch=('i686' 'x86_64' sh4)
-url="http://ccal.chinesebay.com/ccal/ccal.htm"
-license=("GPL")
-depends=('gcc-libs' 'bash')
+arch=('i686' 'x86_64')
+url="https://web.archive.org/web/20250919083147/http://ccal.chinesebay.com/ccal/ccal.htm"
+license=('GPL-2.0-or-later'  'LGPL-2.0-or-later')
+depends=('libgcc' 'libstdc++' 'bash')
 makedepends=('gcc')
-source=(http://ccal.chinesebay.com/ccal/$pkgname-$pkgver.tar.gz)
+source=(https://web.archive.org/web/20250919083147/http://ccal.chinesebay.com/ccal/$pkgname-$pkgver.tar.gz)
 
 build() {
   cd $srcdir/$pkgname-$pkgver
