@@ -9,7 +9,8 @@ arch=('x86_64')
 url='https://github.com/google/crc32c'
 license=('BSD-3-clause')
 depends=(
-  gcc-libs
+  libgcc
+  libstdc++
 )
 makedepends=(
   cmake
@@ -24,7 +25,8 @@ build() {
     -DCMAKE_INSTALL_PREFIX="/usr" \
     -DCRC32C_BUILD_BENCHMARKS=OFF \
     -DCRC32C_BUILD_TESTS=OFF \
-    -DCRC32C_USE_GLOG=OFF
+    -DCRC32C_USE_GLOG=OFF \
+    -DCMAKE_POLICY_VERSION_MINIMUM=3.5
   make -C build
 }
 
