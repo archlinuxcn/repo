@@ -10,7 +10,8 @@ arch=('x86_64')
 url='https://github.com/huggingface/tokenizers'
 license=('Apache-2.0')
 depends=(
-  gcc-libs
+  libgcc
+  libstdc++
   glibc
   python
 )
