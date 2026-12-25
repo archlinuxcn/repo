@@ -15,8 +15,8 @@ replaces=(classik)
 depends=(breeze-icons
          hicolor-icon-theme
          frameworkintegration
-         gcc-libs
          glibc
+         libstdc++
          kcmutils
          kcolorscheme
          kconfig
@@ -61,8 +61,8 @@ package_klassy() {
 package_klassy-qt5() {
   depends=("${_pkgname}"
            breeze-icons
-           gcc-libs
            glibc
+           libstdc++
            frameworkintegration5
            kconfig5
            kconfigwidgets5
