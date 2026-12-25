@@ -2,7 +2,7 @@
 
 _pkgname=QuPath
 pkgname=qupath
-pkgver=0.7.0
+pkgver=0.7.1
 pkgrel=1
 pkgdesc='Bioimage analysis & digital pathology'
 arch=('x86_64')
@@ -32,7 +32,7 @@ source=(
   "${pkgname}-${pkgver}.tar.gz::https://github.com/qupath/qupath/archive/v${pkgver}.tar.gz"
   "0001-fix-maven-repo.patch"
 )
-sha512sums=('b12636444c64c44786f32d913471b993ec2a566fff678e46b4bd555025110ca6c0625c90321265fd94d2da05fefc895da280bcf523f7a30cc7284eb979a1f578'
+sha512sums=('377c9ddd8565821042c1773d3498ff29611bd0bee02e3fbcd0b6b1b6bdf8dc45bf7e5aa1662003ac411392e5824cd0ad8b4a8eb8b7369201e29191b7fcb950c9'
             '178d2960668c246bc8d3c1cc7c13dad5f7b423e5928f19e45452511016cd89333fac44646554ce40aa12e7a50029164f4707f553e6e05770db2e440bb239828d')
 
 prepare() {
