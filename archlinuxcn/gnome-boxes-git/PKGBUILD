@@ -1,0 +1,69 @@
+pkgname=gnome-boxes-git
+pkgver=1
+pkgrel=1
+pkgdesc='Simple GNOME application to access virtual systems (Felipe Borges GTK 4 fork)'
+arch=(x86_64)
+url='https://gitlab.gnome.org/felipeborges/boxes'
+license=(GPL-3.0-or-later)
+depends=(
+	dconf
+	glib2
+	glibc
+	gtk4
+	gtksourceview5
+	hicolor-icon-theme
+	libadwaita
+	libdex
+	libmks
+	libosinfo
+	libvirt-glib-fb
+	passt
+	qemu-desktop
+	spice-gtk
+	vte4
+	swtpm
+	pipewire-pulse
+)
+makedepends=(
+	blueprint-compiler
+	desktop-file-utils
+	git
+	glib2-devel
+	meson
+	vala
+)
+checkdepends=(appstream)
+optdepends=(
+	'qemu-full: full set of QEMU emulators and drivers'
+)
+provides=(
+	gnome-boxes
+)
+conflicts=(gnome-boxes)
+source=("git+$url.git")
+sha256sums=('SKIP')
+
+pkgver() {
+	cd boxes
+	echo $(git rev-list --count HEAD).$(git rev-parse --short HEAD)
+}
+
+prepare() {
+	arch-meson \
+		boxes \
+		build \
+		-D profile=default \
+		-D docs=disabled
+}
+
+build() {
+	meson compile -C build
+}
+
+check() {
+	meson test -C build
+}
+
+package() {
+	meson install -C build --destdir "${pkgdir}"
+}
