@@ -16,7 +16,6 @@ depends=(breeze-icons
          hicolor-icon-theme
          frameworkintegration
          glibc
-         libstdc++
          kcmutils
          kcolorscheme
          kconfig
@@ -27,6 +26,7 @@ depends=(breeze-icons
          kiconthemes
          kwidgetsaddons
          kwindowsystem
+         libstdc++
          qt6-base
          qt6-declarative
          qt6-svg
@@ -77,13 +77,13 @@ package_klassy-qt5-git() {
   depends=("${_pkgname}-git"
            breeze-icons
            glibc
-           libstdc++
            frameworkintegration5
            kconfig5
            kconfigwidgets5
            kguiaddons5
            kiconthemes5
            kwindowsystem5
+           libstdc++
            qt5-base
            qt5-declarative
            qt5-svg)
