@@ -7,7 +7,7 @@ pkgdesc="A platform for LTL and ω-automata manipulation (C++ library, CLI tools
 arch=('x86_64')
 url="https://spot.lre.epita.fr/"
 license=('GPL-3.0-only')
-depends=('gcc-libs' 'sh' 'libtool' 'python')
+depends=('libgcc' 'libstdc++' 'sh' 'libtool' 'python')
 makedepends=('gcc' 'make' 'swig' 'python')
 optdepends=(
   'graphviz: for displaying automata with dot/xdot'
