@@ -14,7 +14,7 @@ pkgdesc="Magical shell history (lilydjwg's fork)"
 arch=('x86_64' 'aarch64')
 url="https://github.com/lilydjwg/atuin"
 license=('MIT')
-depends=('gcc-libs' 'sqlite3')
+depends=('libgcc' 'sqlite3')
 makedepends=('cargo' 'git' 'protobuf')
 # alarm is slow to update its rust toolchain
 makedepends_aarch64=('rustup')
