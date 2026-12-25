@@ -7,7 +7,7 @@ pkgdesc="A pacman -F alternative that runs blazingly fast"
 url="https://github.com/lilydjwg/${pkgname}"
 license=('GPL-2.0-only')
 arch=('x86_64' 'aarch64' 'riscv64')
-depends=('libarchive' 'gcc-libs' 'plocate' 'pacman')
+depends=('libarchive' 'libgcc' 'plocate' 'pacman')
 makedepends=('cargo')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
 sha256sums=('87094bc8c6b88a840fc8e997bc1cb867c9f7bcbc88419765aa55ab29ae33af47')
@@ -15,7 +15,7 @@ sha256sums=('87094bc8c6b88a840fc8e997bc1cb867c9f7bcbc88419765aa55ab29ae33af47')
 prepare() {
 	cd "${pkgname}-${pkgver}/"
 	export RUSTUP_TOOLCHAIN=stable
-	cargo fetch --locked --target "$(rustc -vV | sed -n 's/host: //p')"
+	cargo fetch --locked --target host-tuple
 }
 
 build() {
