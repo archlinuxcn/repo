@@ -1,0 +1,51 @@
+pkgname=libmks-git
+pkgver=1
+pkgrel=1
+pkgdesc='Mouse, Keyboard and Screen widget library for the QEMU DBus display'
+arch=(x86_64)
+url='https://gitlab.gnome.org/GNOME/libmks'
+license=(LGPL-2.1-or-later)
+depends=(
+	cairo
+	glib2
+	glibc
+	gst-plugins-base-libs
+	gstreamer
+	gtk4
+	libdex
+	libgcc
+	vte4
+)
+
+provides=(libmks)
+conflicts=(libmks)
+
+makedepends=(git glib2-devel gobject-introspection meson vala)
+source=("git+$url.git")
+sha256sums=('SKIP')
+
+pkgver() {
+	cd libmks
+	echo $(git rev-list --count HEAD).$(git rev-parse --short HEAD)
+}
+
+prepare() {
+	arch-meson \
+		libmks \
+		build \
+		-D introspection=enabled \
+		-D vapi=true \
+		-D tests=false \
+		-D sysprof=disabled \
+		-D docs=false \
+		-D install-tools=false
+}
+
+build() {
+	meson compile -C build
+}
+
+package() {
+	meson install -C build --destdir "${pkgdir}"
+}
+
