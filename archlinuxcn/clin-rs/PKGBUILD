@@ -1,7 +1,7 @@
 # Maintainer: Integral <integral@archlinuxcn.org>
 
 pkgname=clin-rs
-pkgver=1.0.1
+pkgver=1.0.2
 pkgrel=1
 pkgdesc="Feature-packed TUI note management app inspired by Obsidian"
 arch=('x86_64' 'aarch64' 'riscv64')
@@ -10,7 +10,7 @@ license=('GPL-3.0-only')
 depends=('glibc' 'hicolor-icon-theme' 'libgcc' 'libgit2')
 makedepends=('cargo')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/v${pkgver}.tar.gz")
-sha256sums=('f4293ec92dc593632d0fc0977634e0ed4caa47c1530f9a4d9d2de60125466137')
+sha256sums=('1fc5a5ebbfa704ab2df535fec492410c4216878c0934cabc0c416ee73642e552')
 options=('!lto')
 
 prepare() {
