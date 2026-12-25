@@ -12,13 +12,13 @@
 
 pkgname=stockfish
 pkgver=19
-pkgrel=1
+pkgrel=2
 epoch=1
 pkgdesc="A strong UCI chess engine"
 arch=('x86_64' 'i686' 'armv7h' 'aarch64')
 url="https://stockfishchess.org/"
 license=('GPL-3.0')
-depends=('glibc' 'gcc-libs')
+depends=('glibc' 'libgcc' 'libstdc++')
 _net_name="nn-1a298aa575a0.nnue" # From EvalFileDefaultName in src/evaluate.h
 source=("$pkgname-$pkgver.zip::https://github.com/official-stockfish/Stockfish/archive/sf_$pkgver.zip"
         "https://tests.stockfishchess.org/api/nn/${_net_name}")
