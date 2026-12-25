@@ -1,3 +1,4 @@
+# Maintainer: SunshineStream
 # Edit on github: https://github.com/LizardByte/Sunshine/blob/master/packaging/linux/Arch/PKGBUILD
 # Reference: https://wiki.archlinux.org/title/PKGBUILD
 
@@ -10,7 +11,7 @@ _use_cuda=true
 
 pkgname='sunshine'
 pkgver=2026.914.233613
-pkgrel=4
+pkgrel=5
 pkgdesc="Self-hosted game stream host for Moonlight"
 arch=('x86_64' 'aarch64')
 url=https://app.lizardbyte.dev/Sunshine
@@ -31,7 +32,6 @@ fi
 depends=(
   'avahi'
   'curl'
-  'gcc-libs'
   'gtk3'
   'hicolor-icon-theme'
   'libayatana-appindicator'
@@ -41,6 +41,7 @@ depends=(
   'libmfx'
   'libpipewire'
   'libpulse'
+  'libstdc++'
   'libva'
   'libx11'
   'libxcb'
@@ -86,9 +87,9 @@ conflicts=()
 
 source=(
   "$pkgname::git+https://github.com/LizardByte/Sunshine.git#commit=${_commit}"
-  '2026.914.233613-dac66dfd-openssl-4.1-signature-length.patch'
-  '2026.914.233613-6005-openssl-crypto-tests.patch'
-  '2026.914.233613-357bd98c-update-metainfo-urls.patch'
+  'sunshine-2026.914.233613-dac66dfd-openssl-4.1-signature-length.patch'
+  'sunshine-2026.914.233613-6005-openssl-crypto-tests.patch'
+  'sunshine-2026.914.233613-357bd98c-update-metainfo-urls.patch'
   'https://github.com/boostorg/boost/releases/download/boost-1.89.0/boost-1.89.0-cmake.tar.xz'
   'boost-1.89.0-locale-cmake-4.5.patch'
 )
@@ -118,13 +119,7 @@ if [[ "${_support_headless_testing::1}" == "t" ]]; then
   )
 fi
 
-# Ensure makedepends, checkdepends, optdepends are sorted
-if [ -n "${makedepends+x}" ]; then
-  mapfile -t tmp_array < <(printf '%s\n' "${makedepends[@]}" | sort)
-  makedepends=("${tmp_array[@]}" "cuda")
-  unset tmp_array
-fi
-
+# Keep generated optional dependencies sorted.
 if [ -n "${optdepends+x}" ]; then
   mapfile -t tmp_array < <(printf '%s\n' "${optdepends[@]}" | sort)
   optdepends=("${tmp_array[@]}")
@@ -136,15 +131,15 @@ prepare() {
     git submodule update --recursive --init --depth 1
 
     # Backport https://github.com/SunshineStream/Sunshine/commit/dac66dfdd200c5f1bb4b31b4e34227690ca8c565
-    patch -Np1 -i "${srcdir}/2026.914.233613-dac66dfd-openssl-4.1-signature-length.patch"
+    patch -Np1 -i "${srcdir}/sunshine-2026.914.233613-dac66dfd-openssl-4.1-signature-length.patch"
 
     # Backport the regression test and supported subject-name API from:
     # https://github.com/SunshineStream/Sunshine/pull/6005
-    patch -Np1 -i "${srcdir}/2026.914.233613-6005-openssl-crypto-tests.patch"
+    patch -Np1 -i "${srcdir}/sunshine-2026.914.233613-6005-openssl-crypto-tests.patch"
 
     # Backport the metainfo changes from:
     # https://github.com/SunshineStream/Sunshine/commit/357bd98cb1e203dbacbd831dbc6ddfac76d22ac0
-    patch -Np1 -i "${srcdir}/2026.914.233613-357bd98c-update-metainfo-urls.patch"
+    patch -Np1 -i "${srcdir}/sunshine-2026.914.233613-357bd98c-update-metainfo-urls.patch"
 
     # Backport Boost.Locale's CMake 4.5 source grouping fixes:
     # https://github.com/boostorg/locale/commit/1d070743d98469809a92c5bb3fca4720bd2bd782
