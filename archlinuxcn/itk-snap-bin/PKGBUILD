@@ -10,9 +10,10 @@ arch=('x86_64')
 url="https://www.itksnap.org"
 license=('GPL-3.0-or-later')
 depends=(
-  gcc-libs
   glib2
   glibc
+  libgcc
+  libstdc++
 )
 makedepends=(
   gendesk
