@@ -11,7 +11,7 @@ url="https://github.com/iovisor/bcc"
 license=('Apache-2.0')
 conflicts=('bcc')
 makedepends=('cmake' 'clang>=3.7.0' 'llvm>=3.7.0' 'flex' 'bison' 'python'
-             'python-setuptools' 'git' 'libelf' 'zlib' 'ncurses' 'gcc-libs')
+             'python-setuptools' 'git' 'libelf' 'zlib' 'xz' 'ncurses' 'libgcc' 'libstdc++')
 source=('bcc-git::git+https://github.com/iovisor/bcc'
         'libbpf::git+https://github.com/libbpf/libbpf'
         'bcc'
@@ -54,7 +54,7 @@ package_bcc-git() {
   pkgdesc="BPF Compiler Collection  - C library and examples"
   provides=('bcc' 'libbcc')
   conflicts=('bcc' 'libbcc')
-  depends=('libelf' 'zlib' 'ncurses' 'gcc-libs' 'clang')
+  depends=('libelf' 'zlib' 'xz' 'ncurses' 'libgcc' 'libstdc++' 'clang-libs' 'llvm-libs')
   optdepends=('bcc-tools-git: Python utilites using the BCC library'
               'python-bcc-git: Python 3 bindings for BCC'
               'linux-headers: kernel header files')
