@@ -1,63 +1,52 @@
 pkgname=hyprlogin
 pkgver=0.4.1
-pkgrel=1
-pkgdesc='Work-in-progress greetd greeter forked from hyprlock'
+pkgrel=1.1
+pkgdesc='GPU-accelerated greetd greeter for Hyprland, forked from hyprlock'
 arch=('x86_64')
 url='https://github.com/AuthenticSm1les/hyprlogin'
 license=('BSD-3-Clause')
 depends=(
   'cairo'
-  'gcc-libs'
   'glibc'
+  'greetd'
   'hyprgraphics'
   'hyprlang'
   'hyprutils'
-  'libdrm'
-  'mesa'
-  'pango'
-  'pam'
-  'sdbus-cpp'
-  'wayland'
-  'wayland-protocols'
+  'libegl'
+  'libgcc'
+  'libgles'
+  'libstdc++'
   'libxkbcommon'
+  'wayland'
 )
 makedepends=(
   'cmake'
   'hyprwayland-scanner'
+  'libdrm'
+  'pango'
   'pkgconf'
+  'wayland-protocols'
 )
 optdepends=(
-  'greetd: login manager integration'
   'hyprland: greeter compositor session'
 )
 backup=('etc/hyprlogin/hyprlogin.conf')
 options=(!debug)
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
 sha256sums=('0684b25b1921e59b2c2049bc501d0ee18020cad7565bf653fc3d0b7946259a1e')
-prepare() {
-  local staged_src="$srcdir/hyprlogin-src"
-  rm -rf "$staged_src"
-  mkdir -p "$staged_src"
-  tar -xf "$srcdir/$pkgname-$pkgver.tar.gz" -C "$staged_src" --strip-components=1
-}
-build() {
-  local staged_src="$srcdir/hyprlogin-src"
-  local build_dir="$srcdir/hyprlogin-build"
 
-  cmake -S "$staged_src" -B "$build_dir" \
-    -DCMAKE_BUILD_TYPE=Release \
-    -DCMAKE_INSTALL_PREFIX=/usr
-  cmake --build "$build_dir" --target hyprlogin -j"$(nproc)"
+build() {
+  cmake -S "$pkgname-$pkgver" -B build \
+    -DCMAKE_BUILD_TYPE=None \
+    -DCMAKE_INSTALL_PREFIX=/usr \
+    -DHYPRLOGIN_COMMIT="v$pkgver" \
+    -DHYPRLOGIN_VERSION_COMMIT="v$pkgver"
+  cmake --build build --target hyprlogin
 }
 
 package() {
-  local staged_src="$srcdir/hyprlogin-src"
-  local build_dir="$srcdir/hyprlogin-build"
+  DESTDIR="$pkgdir" cmake --install build
 
-  DESTDIR="$pkgdir" cmake --install "$build_dir"
-
-  install -Dm644 "$staged_src/LICENSE" \
-    "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
-  install -Dm644 "$staged_src/assets/example.conf" \
-    "$pkgdir/etc/hyprlogin/hyprlogin.conf"
+  install -Dm644 "$pkgname-$pkgver/LICENSE" -t "$pkgdir/usr/share/licenses/$pkgname"
+  install -Dm644 "$pkgname-$pkgver/assets/example.conf" "$pkgdir/etc/hyprlogin/hyprlogin.conf"
 }
