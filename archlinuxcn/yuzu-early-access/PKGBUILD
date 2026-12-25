@@ -74,6 +74,8 @@ prepare() {
     fi
   done
   cp -rf tzdb_to_nx $srcdir/yuzu/externals/nx_tzdb/
+  # Vulkan headers 1.4.370 dropped the macro for this optional extension.
+  sed -i 's/VK_KHR_PORTABILITY_SUBSET_EXTENSION_NAME/"VK_KHR_portability_subset"/' ffmpeg/libavutil/hwcontext_vulkan.c
   cp -rf ffmpeg/* $srcdir/yuzu/externals/ffmpeg/ffmpeg
 
   cd $srcdir/yuzu
