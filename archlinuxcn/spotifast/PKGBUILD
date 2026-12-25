@@ -1,6 +1,6 @@
 # Maintainer: Carmine Paolino <carmine@paolino.me>
 pkgname=spotifast
-pkgver=0.18.0
+pkgver=0.19.0
 pkgrel=1
 pkgdesc="Native Spotify client"
 arch=('x86_64' 'aarch64')
@@ -19,7 +19,7 @@ conflicts=('spotifast-bin' 'spotifast-git')
 # undefined ring_core_* symbols.
 options=('!debug' '!lto')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/releases/download/v${pkgver}/spotifast-v${pkgver}-source.tar.gz")
-sha256sums=('8343411b9b5fb1fbbecc95aeccf3ef751298dd5764dd4db8818df27bfc165c51')
+sha256sums=('7ddc223ed6a8eecec7c80c3c2239c58a59d7d35901587e572831daadc2770187')
 
 _source_dir() {
   printf '%s\n' "${srcdir}/spotifast-${pkgver}"
