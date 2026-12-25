@@ -10,8 +10,9 @@ arch=('x86_64')
 url='https://github.com/pydicom/pylibjpeg-libjpeg'
 license=('GPL-3.0-or-later')
 depends=(
-  gcc-libs
   glibc
+  libgcc
+  libstdc++
   python-numpy
 )
 makedepends=(
