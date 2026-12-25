@@ -13,7 +13,7 @@ license=('MIT')
 # See Arch Rust package guidelines: "disable the lto option" for crates that
 # bundle C/C++ code such as ring.
 options=('!lto')
-depends=('glibc' 'gcc-libs')
+depends=('glibc' 'libgcc')
 makedepends=('cargo')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/Tencent/BrowserSkill/archive/refs/tags/cli-v${pkgver}.tar.gz")
 b2sums=('d19a7bbf8fca2a6cb6dde2af38746dd29a9fd1e8eb3a84096fc267554b0422955b70af2f46b6a23a20f355e8479d9456a3f9a8c3b8534f45b8769f5c8741c940')

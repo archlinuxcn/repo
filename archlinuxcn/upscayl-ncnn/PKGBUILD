@@ -10,7 +10,7 @@ pkgdesc="Fork of the NCNN implementation of Real-ESRGAN"
 arch=(x86_64)
 url="https://github.com/upscayl/upscayl-ncnn"
 license=(AGPL-3.0-only)
-depends=(libwebp gcc-libs glibc ncnn)
+depends=(libwebp libstdc++ libgcc glibc ncnn)
 makedepends=(git cmake vulkan-headers glslang shaderc)
 source=("git+https://github.com/upscayl/upscayl-ncnn.git#tag=${_pkgver}"
         cmake.patch
