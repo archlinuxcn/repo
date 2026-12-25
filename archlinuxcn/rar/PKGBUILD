@@ -7,12 +7,12 @@
 pkgname=rar
 pkgver=7.30
 __pkgver=730
-pkgrel=1
+pkgrel=2
 pkgdesc="A command-line port of the rar compression utility."
 url="https://www.rarlab.com"
 arch=('x86_64')
 license=('custom')
-depends=('gcc-libs')
+depends=('libgcc' 'libstdc++')
 backup=('etc/rarfiles.lst')
 conflicts=('rar-beta' 'unrar')
 provides=('unrar')
