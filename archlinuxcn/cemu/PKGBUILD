@@ -65,6 +65,15 @@ prepare() {
 	sed -i '/set/s/"glslang"/"glslang::glslang"/' src/Cafe/CMakeLists.txt
 	# https://github.com/cemu-project/Cemu/pull/1474
 	sed -i 's/fmt::format("{}", v)/fmt::format("{}", fmt::underlying(v))/' src/Cafe/GameProfile/GameProfile.cpp
+	# wxWidgets 3.4 requires literal translation IDs and explicit colour comparisons.
+	sed -i '/#include <wx\/sizer.h>/a #include <wx/button.h>' src/gui/GettingStartedDialog.cpp
+	sed -i 's/"Error Opening File: " + path.c_str()/"Error Opening File: " + path/' src/gui/EmulatedUSBDevices/EmulatedUSBDeviceFrame.cpp
+	sed -i 's/_(event.GetText())/wxGetTranslation(event.GetText())/' src/gui/TitleManager.cpp
+	sed -i 's/GetForegroundColour() != COLOR_BLACK/GetForegroundColour() != wxColour(COLOR_BLACK)/' src/gui/debugger/RegisterWindow.cpp
+	sed -Ei 's/_\(wxString::Format\(("[^"]+"), ([[:alnum:]_]+)\)\)/wxString::Format(_(\1), \2)/' \
+		src/gui/debugger/{DisasmCtrl,DumpCtrl,RegisterCtrl,RegisterWindow}.cpp
+	sed -i '/writerContext.totalFileCount.load()/c\			progressDialog.Update(0, wxString::Format(_("Collecting list of files... (%u)"), writerContext.totalFileCount.load()));' \
+		src/gui/components/wxTitleManagerList.cpp
 }
 
 build() {
