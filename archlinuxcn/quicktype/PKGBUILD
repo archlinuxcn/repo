@@ -2,7 +2,7 @@
 # Contributor: Davide Ferrero <bad.deid@gmail.com>
 
 pkgname=quicktype
-pkgver=26.1.1
+pkgver=27.0.0
 pkgrel=1
 pkgdesc="Generate types and converters from JSON, Schema, and GraphQL"
 arch=(any)
@@ -11,7 +11,7 @@ license=(Apache-2.0)
 depends=(nodejs)
 makedepends=(npm)
 source=("https://registry.npmjs.org/${pkgname}/-/${pkgname}-${pkgver}.tgz")
-sha256sums=('b49bdc257263679a553de29a436318ff116b510a5a46fc79b8faf565a2600b16')
+sha256sums=('34f8504f7e12bbc1f5068404b8bdf58d47d7418086b6b76ed26238f9740593a8')
 noextract=("${pkgname}-${pkgver}.tgz")
 
 package() {
