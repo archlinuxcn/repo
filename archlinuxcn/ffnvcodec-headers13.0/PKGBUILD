@@ -8,12 +8,12 @@ pkgver=13.0.19.1
 pkgrel=2
 pkgdesc='FFmpeg version of headers required to interface with Nvidias codec APIs (version 13.0)'
 arch=(any)
-url=https://git.videolan.org/?p=ffmpeg/nv-codec-headers.git
+url=https://code.ffmpeg.org/FFmpeg/nv-codec-headers
 license=(MIT)
 makedepends=(git)
 conflicts=('ffnvcodec-headers')
 provides=('ffnvcodec-headers')
-source=(git+https://git.videolan.org/git/ffmpeg/nv-codec-headers.git#tag=n${pkgver})
+source=(git+https://code.ffmpeg.org/FFmpeg/nv-codec-headers.git#tag=n${pkgver})
 sha256sums=('7016462c5bc737fdb4ac0fce51249447c48be59edfdf0f8bb0c668b357d38da6')
 
 build() {
