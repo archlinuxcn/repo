@@ -4,7 +4,7 @@
 # Contributor: Merrkry <merrkry@tsubasa.moe>
 
 pkgname=tsukimi
-pkgver=26.11.1
+pkgver=27.1.1
 pkgrel=1
 pkgdesc="A simple third-party GTK4 Emby/Jellyfin client"
 arch=('x86_64')
@@ -28,7 +28,7 @@ depends=(
 )
 makedepends=('cargo' 'meson' 'blueprint-compiler')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/v${pkgver}.tar.gz")
-sha256sums=('8ed1ff2c7276ac56f97996a0074ffd66e2704ca11876bd22ef97263f84ee0cda')
+sha256sums=('906986bde1a8e0348bba26ce1876ca31d0692babccb612e2ee710baaee0664ca')
 options=('!lto')
 
 build() {
