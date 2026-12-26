@@ -1,6 +1,6 @@
 # Maintainer: wszqkzqk <wszqkzqk@qq.com>
 pkgname=oh-my-posh
-pkgver=33.4.4
+pkgver=33.5.1
 pkgrel=1
 pkgdesc="A prompt theme engine for any shell."
 arch=('x86_64' 'armv7h' 'aarch64' 'riscv64' 'loong64')
@@ -9,7 +9,7 @@ license=('MIT')
 makedepends=('go' 'gcc')
 depends=('glibc')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha256sums=('7b1d1d32d0813a8f5dbd53aac584b9aac153bc06cf53c927ce6d7410174d3646')
+sha256sums=('9b87bb3012a770d4ee2248d33cc9407b8851e15a85121e3d269be5c7ace87aa8')
 
 build() {
     export CGO_CPPFLAGS="${CPPFLAGS}"
