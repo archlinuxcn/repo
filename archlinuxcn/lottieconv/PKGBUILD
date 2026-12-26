@@ -5,8 +5,8 @@ pkgdesc='Convert lottie files to WEBP or GIF'
 url='https://crates.io/crates/lottieconv'
 license=('MIT')
 
-depends=('gcc-libs' 'libwebp' 'rlottie')
-makedepends=('cargo' 'cargo-auditable' 'clang' git)
+depends=('libgcc' 'libwebp' 'rlottie')
+makedepends=('rust' 'cargo-auditable' 'clang' git)
 conflicts=('lottie2gif' 'lottie2webp')
 replaces=('lottie2gif' 'lottie2webp')
 
