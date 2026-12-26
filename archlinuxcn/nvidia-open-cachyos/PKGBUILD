@@ -5,7 +5,7 @@
 
 pkgname=nvidia-open-cachyos
 pkgver=620.85.02
-pkgrel=1
+pkgrel=2
 pkgdesc="NVIDIA open kernel modules for linux-cachyos"
 arch=('x86_64')
 url="https://github.com/NVIDIA/open-gpu-kernel-modules"
@@ -18,7 +18,7 @@ replaces=('nvidia<=580.119.02-2')
 provides=('NVIDIA-MODULE')
 
 source=('lilac.yaml')
-sha256sums=('157c4109e2793c5153fbdc95abe4999879f8ade989f5ca21f30390a7b0d6326c')
+sha256sums=('dd0ab10aa269b96daa98323d5d8c3daf9ec4de92724b78066474ddcdbc31cd07')
 
 build() {
     _kernver=$(</usr/src/linux-cachyos/version)
