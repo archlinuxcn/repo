@@ -2,7 +2,7 @@
 pkgname=cosmic-reader-git
 _name="${pkgname%-git}"
 pkgver=r166.8ce9c83
-pkgrel=1
+pkgrel=2
 pkgdesc='WIP COSMIC PDF reader'
 arch=('x86_64')
 url='https://github.com/pop-os/cosmic-reader'
@@ -12,7 +12,7 @@ depends=(
 	'cosmic-icon-theme'
 	'fontconfig'
 	'freetype2'
-	'gcc-libs'
+	'libgcc'
 	'glibc'
 	'gumbo-parser'
 	'harfbuzz'
