@@ -9,5 +9,6 @@ post_build_script: |
     update_aur_repo()
 
 update_on:
-  - source: aur
-    aur: utterly-nord-plasma
+  # Upstream has no release tags. Bump this with the pinned PKGBUILD.
+  - source: manual
+    manual: 3.3-4

@@ -4,7 +4,7 @@
 
 pkgname=utterly-nord-plasma
 pkgver=3.3
-pkgrel=3
+pkgrel=4
 pkgdesc='A Slick and Modern Global theme for KDE Plasma utilizing the Nord Color Palette with transparency and blur in UI '
 url='https://github.com/HimDek/Utterly-Nord-Plasma'
 _commit='ae0de9d555b518226627b2d10ee5df4a18073c60'
@@ -12,12 +12,12 @@ arch=('any')
 license=('GPL-2.0-or-later')
 depends=('bash' 'kirigami' 'libplasma' 'plasma-workspace' 'qt6-5compat' 'qt6-declarative')
 makedepends=('git')
-optdepends=('kvantum: kvantum application style',
+optdepends=('kvantum: kvantum application style'
             'konsole: konsole color scheme'
             'sddm: sddm login theme'
             'utterly-round-plasma-style: complementing kwin style')
 source=("${pkgname}::git+${url}.git#commit=${_commit}")
-sha256sums=('SKIP')
+sha256sums=('7a6b462227041cf8175a0228362d397796a4d7ab6f2e3db3e984da0380f47e0e')
 _theme_base='Utterly-Nord'
 
 _package_and_rename() {
