@@ -10,12 +10,15 @@ _pkgname=maa-assistant-arknights
 pkgname=(maa-assistant-arknights)
 _pkgver=6.23.5
 pkgver=${_pkgver//-/}
-pkgrel=1
+pkgrel=2
 _pkgdesc="An Arknights assistant"
 arch=(x86_64)
 url="https://github.com/MaaAssistantArknights/MaaAssistantArknights"
 license=('AGPL-3.0-only')
-depends=(opencv onnxruntime)
+depends=(glibc libgcc libstdc++ opencv onnxruntime zlib)
+optdepends=('android-tools: connect to Android devices with adb'
+            'python: use the Python bindings'
+            'python-requests: run the bundled Python sample')
 makedepends=(boost eigen git cmake nlohmann-json)
 _fastdeploy_ref=e11935e4595360e7038573db1a7ab08dd0e096ec
 source=("git+$url.git#tag=v${_pkgver}"

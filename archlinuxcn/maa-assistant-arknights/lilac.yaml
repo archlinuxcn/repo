@@ -26,4 +26,12 @@ update_on:
     github: MaaAssistantArknights/MaaAssistantArknights
     prefix: v
     use_max_tag: true
-    include_regex: 'v(\d+.\d+.\d+)(-beta.\d+)?'
+    include_regex: 'v\d+\.\d+\.\d+(-beta\.\d+)?'
+  # OrtGetApiBase is versioned even when the SONAME stays libonnxruntime.so.1.
+  - source: alpm
+    alpm: onnxruntime-cpu
+    strip_release: true
+  - source: alpmfiles
+    pkgname: opencv
+    strip_dir: true
+    filename: 'libopencv_core\.so\.\d+$'
