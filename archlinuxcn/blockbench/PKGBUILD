@@ -3,17 +3,17 @@
 
 pkgname=blockbench
 pkgver=5.2.4
-pkgrel=1
+pkgrel=2
 pkgdesc='A low-poly 3D model editor'
 arch=(x86_64 armv7h)
 url='https://blockbench.net'
 license=(GPL-3.0-or-later)
 _electron=electron
+_electronv=43
 depends=(
-  "${_electron}"
+  "${_electron}${_electronv}"
   bash
   glibc
-  imlib2
   libx11
 )
 makedepends=(git npm)
@@ -46,26 +46,27 @@ prepare() {
 build() {
   cd "${pkgname}"
 
-  _electronDist=/usr/lib/${_electron}
-  _electronVersion=$(cat ${_electronDist}/version)
-
   npm run build-electron
   npm run publish-linux -- --linux --x64 --dir
 }
 
 package() {
   _electronDist=/usr/lib/${_electron}
-  _electronVersion=$(cat ${_electronDist}/version)
-  _electronVersionMajor=${_electronVersion%%.*}
+  if [[ ! ${_electronv} =~ ^[0-9]+$ ]]; then
+    _electronVersion=$(cat ${_electronDist}/version)
+    _electronVersionMajor=${_electronVersion%%.*}
+  else
+    _electronVersionMajor=${_electronv}
+  fi
   _electronDir=${_electronDist}${_electronVersionMajor}
 
   install -d "${pkgdir}/usr/"{bin,share/{pixmaps,applications}}
-  install -d "${pkgdir}/${_electronDist}${_electronVersionMajor}/resources"
+  install -d "${pkgdir}/${_electronDir}/resources"
 
-  echo -e "#!/bin/bash\nexec ${_electron} ${_electronDist}${_electronVersionMajor}/resources/${pkgname}.asar \"\$@\"" > "${pkgdir}/usr/bin/${pkgname}"
+  echo -e "#!/bin/bash\nexec ${_electron}${_electronVersionMajor} ${_electronDir}/resources/${pkgname}.asar \"\$@\"" > "${pkgdir}/usr/bin/${pkgname}"
   chmod 755 "${pkgdir}/usr/bin/${pkgname}"
 
   install "${pkgname}/icon.png" "${pkgdir}/usr/share/pixmaps/${pkgname}.png"
   install "${pkgname}.desktop" "${pkgdir}/usr/share/applications/${pkgname}.desktop"
-  install "${pkgname}/dist-electron/linux-unpacked/resources/app.asar" "${pkgdir}${_electronDist}${_electronVersionMajor}/resources/${pkgname}.asar"
+  install "${pkgname}/dist-electron/linux-unpacked/resources/app.asar" "${pkgdir}${_electronDir}/resources/${pkgname}.asar"
 }
