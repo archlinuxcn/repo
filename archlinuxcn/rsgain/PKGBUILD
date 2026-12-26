@@ -7,7 +7,7 @@ pkgdesc="A simple, but powerful ReplayGain 2.0 tagging utility"
 arch=('x86_64')
 url="https://github.com/complexlogic/rsgain?tab=readme-ov-file"
 license=('LicenseRef-custom')
-depends=(libebur128 taglib ffmpeg fmt libinih gcc-libs)
+depends=(libebur128 taglib ffmpeg fmt libinih libgcc)
 source=(
 	"${pkgname}"::"git+https://github.com/complexlogic/rsgain.git#tag=v${pkgver}"
 )
