@@ -7,12 +7,12 @@
 pkgname=ncurses5-compat-libs
 _pkgname=ncurses
 pkgver=6.6
-pkgrel=4
+pkgrel=5
 pkgdesc='System V Release 4.0 curses emulation library, ABI 5'
 arch=(i686 x86_64)
 url='https://invisible-island.net/ncurses/ncurses.html'
 license=(MIT)
-depends=(glibc gcc-libs sh)
+depends=(glibc libgcc libstdc++ sh)
 provides=(libtinfo5)
 conflicts=(libtinfo5)
 source=(https://ftp.gnu.org/pub/gnu/ncurses/ncurses-$pkgver.tar.gz{,.sig})
