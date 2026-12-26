@@ -16,7 +16,7 @@ depends=(
 	libdex
 	libmks
 	libosinfo
-	libvirt-glib-fb
+	libvirt-glib-fb-git
 	passt
 	qemu-desktop
 	spice-gtk
@@ -52,6 +52,8 @@ prepare() {
 	arch-meson \
 		boxes \
 		build \
+		-D default_library=static \
+		-D prefer_static=true \
 		-D profile=default \
 		-D docs=disabled
 }
