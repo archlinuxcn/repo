@@ -1,7 +1,7 @@
 # Maintainer: Gavin Luo <lunt.luo@gmail.com>
 
 pkgname=gnome-shell-extension-focus-timer
-pkgver=6
+pkgver=7
 pkgrel=1
 pkgdesc='GNOME Shell integration for the Focus Timer app'
 arch=('any')
@@ -10,7 +10,7 @@ license=('GPL-3.0-only')
 depends=('gnome-shell>=48' 'dconf' 'focus-timer')
 makedepends=('meson')
 source=("${pkgver}.tar.gz"::"${url}/archive/refs/tags/${pkgver}.tar.gz")
-b2sums=('a95bc1a2eda1240df6930e919f844143721e7a5a93216f127a3145cff14c7b17a7b2a9ada7a1615974df2cfb2cfdd4b3e1a55ad421b0a9669800dccd53b1b76a')
+b2sums=('4ca9d952ff125fa1d1eed09ac945f026f0d694157e9e62c74257965f8b80a3f8db35661cebc5267e8c3cd5e09dc264273dca100ce79d6d832e11f6c1859099f9')
 
 build() {
     cd "${pkgname}-${pkgver}"
