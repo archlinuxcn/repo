@@ -6,7 +6,7 @@ arch=('x86_64')
 url="https://git.sr.ht/~iank/evhz"
 license=('GPL-3.0-or-later')
 makedepends=('git' 'gcc' linux-headers)
-depends=(gcc-libs glibc)
+depends=(libgcc glibc)
 source=('evhz-git::git+https://git.sr.ht/~iank/evhz')
 sha256sums=('SKIP')
 
