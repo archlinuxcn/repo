@@ -1,3 +1,77 @@
+## GE-Proton11-20
+
+Merry Christmas!
+
+Changes since GE-Proton11-19.
+
+## Component Updates
+
+- Updated Wine to Valve's latest bleeding-edge, and DXVK, VKD3D-Proton, DXVK-NVAPI, D7VK and FEX to latest git.
+- Updated protonfixes and winetricks.
+- Added [cnc-ddraw](https://github.com/FunkyFr3sh/cnc-ddraw) for 32-bit 2D DirectDraw games. It is used by default for Diablo (`umu-drtl`), Diablo: Hellfire (`umu-drtl2`), Warcraft II: Battle.net Edition (`umu-w2bn`) and Warcraft: Orcs & Humans (`umu-war1`). `PROTON_USE_CNC_DDRAW=1` turns it on for other games, `PROTON_USE_CNC_DDRAW=0` turns it off.
+
+## Controllers
+
+- DualSense and DualSense Edge: `PROTON_DUALSENSE_SPEAKER=0` mutes the controller's speaker over USB and Bluetooth, while haptics and headphones keep working ([#1148](https://github.com/GloriousEggroll/proton-ge-custom/issues/1148)). Headphones over USB need Linux 6.18 or newer.
+- Max Payne and other games with old DirectInput versions: the mouse camera no longer gets stuck at the edge of the screen, a regression since 11-15 ([#1151](https://github.com/GloriousEggroll/proton-ge-custom/issues/1151)).
+
+## Wayland and Windowing
+
+- X11: fixed random freezes in programs with several window threads, a regression since 11-15 ([#1146](https://github.com/GloriousEggroll/proton-ge-custom/issues/1146)). This also fixes similar hangs on Wine-Wayland.
+- X11: fixed the white window in NASCAR Team Racing, Need for Speed Carbon, Redline Rampage and Twisted: Nitro Stunt Racing (Global VR arcade versions), a regression since 11-15 ([#1139](https://github.com/GloriousEggroll/proton-ge-custom/pull/1139)).
+- X11 on labwc and Wayfire: keyboard input no longer keeps going to the previous program, seen with the Battle.net login window.
+- Hyprland: windows that can't be maximized no longer flicker endlessly, seen with EVE Online ([#1142](https://github.com/GloriousEggroll/proton-ge-custom/issues/1142)).
+- Niri: The Finals is no longer limited to the refresh rate of a slower second monitor ([#1136](https://github.com/GloriousEggroll/proton-ge-custom/issues/1136)). `PROTON_WAYLAND_MONITOR` still sets the monitor by hand.
+- Autodesk Fusion on Wine-Wayland: the Dynamic Input box in drawings no longer opens as a separate window that takes the focus ([#1137](https://github.com/GloriousEggroll/proton-ge-custom/issues/1137)). `WAYLANDDRV_COMPOSITE_OWNED_WINDOWS=0` restores the old behavior.
+- Wine-Wayland: games with vsync no longer hang when their window is hidden or closed on compositors without `fifo-v1`, such as labwc. 
+- Wine-Wayland: keys no longer stay pressed when a game replaces its window.
+- Transparent parts of overlay windows let mouse clicks through, as on Windows. This affects Foundation: Galactic Frontier ([#1140](https://github.com/GloriousEggroll/proton-ge-custom/pull/1140)).
+- Fixed a crash and a Wine-Wayland hang while the display mode changes.
+- Fixed a wineserver loop at 100% CPU that froze every program in the prefix.
+- Tray icons no longer crash budgie-panel ([#1174](https://github.com/GloriousEggroll/proton-ge-custom/issues/1174)).
+
+## Video Playback
+
+- VRChat and other games using the media engine: videos no longer stutter or stand still while the sound goes on, a regression since 11-2. Late video now also catches up with the sound ([#1166](https://github.com/GloriousEggroll/proton-ge-custom/issues/1166)).
+- KID A MNESIA Exhibition: fixed slow video opening that could leave rooms lit by videos dark at random. 720p, 1440p and 4K H.264 MP4 files open faster ([#1134](https://github.com/GloriousEggroll/proton-ge-custom/issues/1134)).
+
+## Rendering and HDR
+
+- The Finals: no longer freezes and glitches when the lsfg-vk frame generation layer is active ([#1133](https://github.com/GloriousEggroll/proton-ge-custom/issues/1133)).
+- ARC Raiders on Wine-Wayland: fixed a crash in `d3d12core.dll` ([#1141](https://github.com/GloriousEggroll/proton-ge-custom/issues/1141)).
+- London Racer: Police Madness: the window no longer stays white for several seconds around the intro video ([umu-protonfixes #716](https://github.com/Open-Wine-Components/umu-protonfixes/issues/716)). Other games using WineD3D can also change the display mode faster.
+- WineD3D: fixed a random crash while a game creates its graphics device, a regression since 11-15.
+- Diablo and Diablo: Hellfire: menus are no longer white or flickering and stay fullscreen.
+- Peggle Deluxe: fixed the enlarged picture on widescreen monitors and the black flicker with "Custom Cursors" on ([#1056](https://github.com/GloriousEggroll/proton-ge-custom/issues/1056)). The main fix is WinterSnowfall's [D7VK pull request 280](https://github.com/WinterSnowfall/d7vk/pull/280).
+- DOSBox games start in fullscreen instead of a small window. `PROTON_DOSBOX_WINDOWED=1` keeps the window.
+
+## Protonfixes
+
+- Dungeon Keeper Gold (Steam and GOG): the game now runs in [KeeperFX](https://keeperfx.net) instead of DOSBox, including The Deeper Dungeons under "Free Play Levels". The first launch downloads about 375 MB. Existing DOSBox saves are not carried over, and KeeperFX saves are not synced by Steam Cloud. `PROTON_USE_KEEPERFX=0` starts the original game in DOSBox.
+- Zenless Zone Zero (Steam): fixed the offset launcher ([#712](https://github.com/Open-Wine-Components/umu-protonfixes/pull/712)).
+- Space Engineers 2: the game starts on NVIDIA GPUs; the GPU is hidden from it for this ([#713](https://github.com/Open-Wine-Components/umu-protonfixes/pull/713)).
+- Assetto Corsa: Custom Shaders Patch can read the debug symbols it needs again ([#719](https://github.com/Open-Wine-Components/umu-protonfixes/pull/719)).
+- Lara Croft GO (GOG): no longer uses the outdated `steam_api64.dll` that comes with the game ([#718](https://github.com/Open-Wine-Components/umu-protonfixes/pull/718)).
+- Worms 2 (GOG): starts without the GOG launcher that hung, and uses cnc-ddraw ([#710](https://github.com/Open-Wine-Components/umu-protonfixes/pull/710)).
+- Worms Forts: Under Siege (GOG): skips the intro videos that crashed the game. They are moved to `data/FMV/protonfixes-disabled` ([#710](https://github.com/Open-Wine-Components/umu-protonfixes/pull/710)).
+- Local fixes in `~/.config/protonfixes/localfixes` are only loaded if you own the folder and other users can't write to it ([#708](https://github.com/Open-Wine-Components/umu-protonfixes/pull/708)). If yours stop working, run `chmod go-w ~/.config/protonfixes/localfixes`.
+
+## Other Changes
+
+- VR without SteamVR (WiVRn, Monado): D3D11 and D3D12 games no longer fail to create their graphics device, and OpenXR no longer fails at random during startup ([#1169](https://github.com/GloriousEggroll/proton-ge-custom/issues/1169)).
+- Fixed a wineserver memory leak on every opened file, present in all earlier 11.x releases ([#1152](https://github.com/GloriousEggroll/proton-ge-custom/issues/1152)).
+- Steam can move games to another library again. New prefixes had two copies of the driver store since 11-14, and existing prefixes are repaired ([#1163](https://github.com/GloriousEggroll/proton-ge-custom/issues/1163)).
+- World of Warcraft: Windows text to speech works with Proton's voices ([#1167](https://github.com/GloriousEggroll/proton-ge-custom/pull/1167)).
+- World of Warcraft: fixed a likely cause of the game staying open after its window is closed.
+- Call of Duty: Modern Warfare 2 Campaign Remastered, Modern Warfare Remastered and Infinite Warfare: fixed broken audio and wrong game speed on some Ryzen laptops ([#1168](https://github.com/GloriousEggroll/proton-ge-custom/pull/1168)). `WINE_AVOID_UNSYNCED_TSC_CPUS=1` turns this on for other games.
+- GTA V Enhanced: spatial audio plays on the right channels ([#1171](https://github.com/GloriousEggroll/proton-ge-custom/pull/1171)).
+- Corporate Clash: added the pipe queries its Discord Rich Presence needs ([#1135](https://github.com/GloriousEggroll/proton-ge-custom/pull/1135)).
+- umu: `steam2ea://` links are recognized as EA launcher links, like `link2ea://`.
+- Added fixes for games with SoftDenchi copy protection ([#1147](https://github.com/GloriousEggroll/proton-ge-custom/pull/1147)).
+- From Valve: heap workarounds for the Divinity: Original Sin games, UNO, King Arthur: Knight's Tale, Anno 1404 - History Edition and Trivia Tricks Friend Pass, and Wine workarounds for SlimeStorm, Star Mining Co. and the Mafia II Demo.
+- Prefixes without a `tracked_files` list get updated built-in DLLs again ([#1154](https://github.com/GloriousEggroll/proton-ge-custom/pull/1154)).
+- Batch files: `%TIME%` includes seconds and hundredths again ([#1157](https://github.com/GloriousEggroll/proton-ge-custom/pull/1157)).
+
 ## GE-Proton11-19
 
 **Hotfix release.** GE-Proton11-18 was accidentally built without some of its patches applied: lsteamclient, the steam and umu helpers, the Wayland overlay's controller focus handling, and the NVIDIA descriptor heap default. This release has them applied again and adds the fixes made since. Entries marked "Restored" worked before or were announced for 11-18, and were missing from that build.
