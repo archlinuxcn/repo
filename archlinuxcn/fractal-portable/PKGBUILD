@@ -21,7 +21,6 @@ checkdepends=()
 
 source=(
 	config.toml
-	fractal.sh
 	fractal.desktop
 )
 
@@ -32,7 +31,7 @@ md5sums=('430d2a4059979a008365bef6865eb624'
 
 function package() {
 	depends=("portable")
-	depends+=(dconf  fontconfig  gcc-libs  gdk-pixbuf2  glib2  glibc  	glycin-gtk4  graphene  gst-plugins-bad-libs  gst-plugins-base-libs  gst-plugin-gtk4  gstreamer
+	depends+=(dconf  fontconfig  libgcc  gdk-pixbuf2  glib2  glibc  	glycin-gtk4  graphene  gst-plugins-bad-libs  gst-plugins-base-libs  gst-plugin-gtk4  gstreamer
                   gtk4  gtksourceview5  hicolor-icon-theme  lcms2  libadwaita  libpipewire  libseccomp  libshumate  openssl  org.freedesktop.secrets  pango  sqlite)
 	export pkgdir
 	export pkgname
