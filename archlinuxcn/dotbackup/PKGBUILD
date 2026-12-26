@@ -2,12 +2,12 @@
 pkgname=dotbackup
 _name="$pkgname.rs"
 pkgver=2.3.0
-pkgrel=1
+pkgrel=2
 pkgdesc='Dotfile backup utility'
 arch=('x86_64')
 url='https://github.com/jaxvanyang/dotbackup.rs'
 license=('MIT')
-depends=('gcc-libs' 'glibc')
+depends=('libgcc' 'glibc')
 makedepends=('cargo' 'just' 'scdoc')
 source=("$_name-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
 sha256sums=('9778dbecdfbfa8e8334827deb37f8203575eaad3f92c7c2a3c1212ac3f1c8dfc')
