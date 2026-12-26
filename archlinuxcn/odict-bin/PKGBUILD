@@ -3,12 +3,12 @@
 pkgname=odict-bin
 _pkgname="${pkgname%-bin}"
 pkgver=3.3.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Lightning-fast dictionary file format and toolchain"
 arch=('x86_64')
 url="https://github.com/TheOpenDictionary/odict"
 license=('GPL-3.0-only')
-depends=('gcc-libs' 'glibc')
+depends=('libgcc' 'glibc')
 provides=("$_pkgname")
 conflicts=("$_pkgname")
 _tarball_name="$_pkgname-cli-x86_64-unknown-linux-gnu"
