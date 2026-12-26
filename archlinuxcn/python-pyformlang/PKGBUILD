@@ -2,7 +2,7 @@
 
 _name=pyformlang
 pkgname=python-${_name}
-pkgver=1.0.13
+pkgver=1.0.14
 pkgrel=1
 pkgdesc="A python library to manipulate formal languages and various automata"
 arch=(any)
@@ -11,7 +11,7 @@ license=(MIT)
 depends=(python python-networkx python-numpy python-pydot)
 makedepends=(python-build python-installer python-setuptools python-wheel)
 source=(https://files.pythonhosted.org/packages/source/${_name::1}/$_name/$_name-$pkgver.tar.gz)
-sha512sums=('d0f2fd3b3d8aa1e3ac7b176791f607dc61f1efb4e4caa26aa229950db06982425099cb9c9b00a69156fdb51c707d32ab2c479e2642ce45a1da61b343f4a642b8')
+sha512sums=('6eb90dbb289f77af9e9b51c70f5af2a174eaa4c251125f42d9e67bd441307a96b38c6c0c686587f60cfc914afab27d45b165df81da398078b5ac02dc503cc620')
 
 build() {
   cd $_name-$pkgver
