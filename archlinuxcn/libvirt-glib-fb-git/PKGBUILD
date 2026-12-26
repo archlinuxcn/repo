@@ -1,0 +1,39 @@
+pkgname=libvirt-glib-fb-git
+pkgver=1
+pkgrel=1
+pkgdesc='GLib bindings for libvirt (Felipe Borges fork)'
+arch=(x86_64 aarch64)
+url='https://gitlab.gnome.org/felipeborges/libvirt-glib'
+license=(LGPL-2.1-or-later)
+depends=(glib2 glibc libvirt libxml2)
+makedepends=(git glib2-devel gobject-introspection meson vala)
+provides=(libvirt-glib libvirt-glib-1.0.so=0-64 libvirt-gconfig-1.0.so=0-64 libvirt-gobject-1.0.so=0-64)
+conflicts=(libvirt-glib)
+source=("source::git+$url.git#branch=boxes")
+sha256sums=('SKIP')
+
+pkgver() {
+	cd source
+	echo $(git rev-list --count HEAD).$(git rev-parse --short HEAD)
+}
+
+prepare() {
+	arch-meson \
+		source \
+		build \
+		-D docs=disabled \
+		-D tests=disabled \
+		-D introspection=enabled \
+		-D vapi=enabled \
+		-D rpath=disabled \
+		-D git_werror=disabled
+}
+
+build() {
+	meson compile -C build
+}
+
+package() {
+	meson install -C build --destdir "$pkgdir"
+	provides+=($(ls "${pkgdir}/usr/lib" | grep 'libvirt' | grep '.so'))
+}
