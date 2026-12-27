@@ -3,7 +3,7 @@
 
 pkgname=lceda-pro
 _pkgname=lceda-pro
-pkgver=4.1.117
+pkgver=4.1.140
 pkgrel=1
 pkgdesc="免费、专业、强大的国产PCB设计工具"
 arch=("x86_64" "aarch64")
@@ -21,8 +21,8 @@ source_x86_64=("$_pkgname-x86_64-$pkgver.zip::https://image.lceda.cn/files/lceda
 source_aarch64=("$_pkgname-aarch64-$pkgver.zip::https://image.lceda.cn/files/lceda-pro-linux-arm64-$pkgver.zip")
 sha256sums=('afba3c6712227a37c08783b3cc1a97ae71e90dc2f575409213d2773372220697'
             '92fa6695112d40cdc746cf6e98a5e7696779c0140e6774373aa77941cb4d1e9e')
-sha256sums_x86_64=('1338a821b71f4f92246b87e5f470a3ff53d960a714e1d83fb8600df6d5548bdb')
-sha256sums_aarch64=('6a3790ee635083e1e22bfcdb05101ad0db645b8b8d7bed787b49574fb56b7fed')
+sha256sums_x86_64=('a8e0c03a841c1d53e7eaf963186b25ed46fb1491777fa084d2a8ce7dc559571f')
+sha256sums_aarch64=('425c0e46f9d5e8a4bd6e773ca5f346e7cd3bcce4cd94e7cc852683ef15f2f133')
 
 package() {
     install -Dm755 "$srcdir/$_pkgname.sh" "$pkgdir/usr/bin/$_pkgname"
