@@ -13,7 +13,7 @@ license=('AGPL-3.0-or-later')
 _abi=(${_studio_abi//./ })
 _studio_ver=$((10#${_abi[0]})).$((10#${_abi[1]})).$((10#${_abi[2]}))
 _studio_next=$((10#${_abi[0]})).$((10#${_abi[1]})).$((10#${_abi[2]} + 1))
-depends=('curl' 'gcc-libs' 'glibc' 'openssl' 'zlib'
+depends=('curl' 'libgcc' 'libstdc++' 'glibc' 'openssl' 'zlib'
          "bambu-studio>=$_studio_ver" "bambu-studio<$_studio_next")
 # cjson is only needed to configure mosquitto, the plugin does not use it.
 makedepends=('cjson' 'cmake' 'uthash')

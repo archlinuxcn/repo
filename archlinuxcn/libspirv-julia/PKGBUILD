@@ -92,7 +92,7 @@ check() {
 package() {
   # Private C++ ABI of the SPIR-V back-end, see above
   depends=("llvm-libs-julia-git=$(pacman -Q llvm-libs-julia-git | cut -d' ' -f2)"
-           gcc-libs glibc)
+           libgcc libstdc++ glibc)
 
   cd libspirv
 

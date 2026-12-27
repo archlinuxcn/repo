@@ -77,7 +77,7 @@ pkgdesc="Standalone PoCL (renamed PO* OpenCL entry points) for KernelAbstraction
 arch=('x86_64' 'aarch64')
 url="https://github.com/JuliaPackaging/Yggdrasil/tree/master/P/pocl"
 license=('MIT')
-depends=('llvm-libs-julia-git' 'clang-libs' 'lld' 'spirv-llvm-translator' 'hwloc' 'glibc' 'gcc-libs')
+depends=('llvm-libs-julia-git' 'clang-libs' 'lld' 'spirv-llvm-translator' 'hwloc' 'glibc' 'libgcc' 'libstdc++')
 makedepends=('llvm-julia-git' 'clang' 'lld' 'spirv-llvm-translator'
              'cmake' 'ninja' 'python' 'git')
 _pfx=/opt/pocl-standalone
