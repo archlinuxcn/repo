@@ -1,0 +1,19 @@
+maintainers:
+  - github: yuyichao
+
+# This package has makedepends on itself (dotnet-sdk and dotnet-source-built-artifacts)
+# so we need to get the previous version from the repo
+build_prefix: archlinuxcn-aarch64
+
+allowed_workers:
+  - yyc
+
+update_on:
+  # Note that we need to get the official package and not the archlinux arm package
+  # (which doesn't exist yet) in this case.
+  # Also note that dotnet-core is only the pkgbase so we need to use one of the packages.
+  - source: alpm
+    dbpath: /home/lilydjwg/.lilac/pacmandb-x86_64
+    alpm: dotnet-sdk
+  - source: manual
+    manual: 1

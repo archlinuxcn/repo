@@ -1,0 +1,211 @@
+# Maintainer: Maxime Gauduin <alucryd@archlinux.org>
+# Contributor: Kristian Mosegaard <kristian@mosen.me>
+# Contributor: Max Liebkies <mail@maxliebkies.de>
+# Contributor: Krzysztof Bogacki <krzysztof.bogacki@leancode.pl>
+
+pkgbase=dotnet-core
+pkgname=(
+ dotnet-host
+ dotnet-runtime
+ aspnet-runtime
+ dotnet-sdk
+ dotnet-targeting-pack
+ aspnet-targeting-pack
+ dotnet-source-built-artifacts
+)
+pkgver=11.0.1.sdk101
+pkgrel=1
+arch=(aarch64 x86_64)
+url=https://dotnet.microsoft.com
+license=(MIT)
+makedepends=(
+  bash
+  clang20
+  cmake
+  dotnet-sdk
+  dotnet-source-built-artifacts
+  git
+  icu
+  krb5
+  libgit2
+  libunwind
+  libxml2
+  lldb
+  llvm20
+  lttng-ust2.12
+  ninja
+  nodejs
+  openssl-3
+  systemd
+  zlib
+)
+optdepends=('bash-completion: Bash completion support')
+options=(
+  !lto
+  staticlibs
+)
+source=(git+https://github.com/dotnet/dotnet.git#tag=v${pkgver/.*.sdk/.0.})
+b2sums=('769268c3c6153e7b351d150e4056b2126f64f22cee4141f721c785c95608b707e966e3230c405fa2902e6aebd8d4d0725eec8b706431cea1d7644800f484747e')
+
+prepare() {
+  cd dotnet
+
+  # fix bootstrap
+  git remote set-url origin https://github.com/dotnet/dotnet.git
+
+  local _bootstrapver=$(xmllint --xpath "//*[local-name()='PrivateSourceBuiltSdkVersion']/text()" eng/Versions.props)
+  local _previousver=$(pacman -Q dotnet-source-built-artifacts | sed -r 's/.*([0-9]+\.[0-9]+)\.[0-9]+\.sdk([0-9]+)-.*/\1.\2/')
+
+  if [[ $_bootstrapver == $_previousver ]]; then
+    cp -r /usr/share/dotnet .dotnet
+    ln -sf /usr/share/dotnet/source-built-artifacts/Private.SourceBuilt.Artifacts.*.tar.gz prereqs/packages/archive/
+  fi
+  ./prep-source-build.sh
+}
+
+build() {
+  cd dotnet
+
+  export COMPlus_LTTng=0
+  export VERBOSE=1
+  export OPENSSL_ENABLE_SHA1_SIGNATURES=1
+
+  # Use OpenSSL 3 headers and libraries alongside the system OpenSSL.
+  export PKG_CONFIG_PATH="/usr/lib/openssl-3/pkgconfig${PKG_CONFIG_PATH:+:$PKG_CONFIG_PATH}"
+
+  export PATH="/usr/lib/llvm20/bin:$PATH"
+
+  # this uses malloc_usable_size, which is incompatible with fortification level 3
+  CFLAGS="${CFLAGS/_FORTIFY_SOURCE=3/_FORTIFY_SOURCE=2}"
+  CXXFLAGS="${CXXFLAGS/_FORTIFY_SOURCE=3/_FORTIFY_SOURCE=2}"
+
+  CFLAGS=$(echo $CFLAGS  | sed -e 's/-fstack-clash-protection//' )
+  CXXFLAGS=$(echo $CXXFLAGS  | sed -e 's/-fstack-clash-protection//' )
+  export EXTRA_CFLAGS="$CFLAGS"
+  export EXTRA_CXXFLAGS="$CXXFLAGS"
+  export EXTRA_LDFLAGS="$LDFLAGS"
+  unset CFLAGS
+  unset CXXFLAGS
+  unset LDFLAGS
+
+  # rtm branding strips out the "prerelease" tag from the version (see https://github.com/dotnet/dotnet/blob/b0f34d51fccc69fd334253924abd8d6853fad7aa/build.sh#L18)
+  ./build.sh --clean-while-building --online --source-build
+}
+
+package_dotnet-host() {
+  pkgdesc='A generic driver for the .NET Core Command Line Interface'
+  depends=(
+    glibc
+    libgcc
+    libstdc++
+  )
+  optdepends=('bash-completion: Bash completion support')
+
+  install -dm 755 "${pkgdir}"/usr/{bin,lib,share/{dotnet,licenses/dotnet-host}}
+  bsdtar -xf dotnet/artifacts/assets/Release/dotnet-sdk-${pkgver%.*.sdk*}.${pkgver#*sdk}-arch*-*.tar.gz -C "${pkgdir}"/usr/share/dotnet/ --no-same-owner dotnet host
+  bsdtar -xf dotnet/artifacts/assets/Release/dotnet-sdk-${pkgver%.*.sdk*}.${pkgver#*sdk}-arch*-*.tar.gz -C "${pkgdir}"/usr/share/licenses/dotnet-host/ --no-same-owner LICENSE.txt ThirdPartyNotices.txt
+  ln -s /usr/share/dotnet/dotnet "${pkgdir}"/usr/bin/dotnet
+  ln -s /usr/share/dotnet/host/fxr/${pkgver%.sdk*}/libhostfxr.so "${pkgdir}"/usr/lib/libhostfxr.so
+  install -Dm 644 dotnet/src/sdk/scripts/register-completions.bash "${pkgdir}"/usr/share/bash-completion/completions/dotnet
+  install -Dm 644 dotnet/src/sdk/scripts/register-completions.zsh "${pkgdir}"/usr/share/zsh/site-functions/_dotnet
+}
+
+package_dotnet-runtime() {
+  pkgdesc='The .NET Core runtime'
+  depends=(
+    dotnet-host
+    glibc
+    icu
+    krb5
+    libgcc
+    libstdc++
+    libunwind
+    zlib
+    openssl-3
+  )
+  optdepends=('lttng-ust2.12: CoreCLR tracing')
+  provides=(
+    dotnet-runtime=${pkgver%.*.sdk*}
+    dotnet-runtime-${pkgver%.*.sdk*}
+  )
+  conflicts=(dotnet-runtime-${pkgver%.*.sdk*})
+
+  install -dm 755 "${pkgdir}"/usr/share/{dotnet,licenses}
+  bsdtar -xf dotnet/artifacts/assets/Release/dotnet-sdk-${pkgver%.*.sdk*}.${pkgver#*sdk}-arch*-*.tar.gz -C "${pkgdir}"/usr/share/dotnet/ --no-same-owner shared/Microsoft.NETCore.App
+  ln -s dotnet-host "${pkgdir}"/usr/share/licenses/dotnet-runtime
+}
+
+package_aspnet-runtime() {
+  pkgdesc='The ASP.NET Core runtime'
+  depends=(dotnet-runtime)
+  provides=(
+    aspnet-runtime=${pkgver%.*.sdk*}
+    aspnet-runtime-${pkgver%.*.sdk*}
+  )
+  conflicts=(aspnet-runtime-${pkgver%.*.sdk*})
+
+  install -dm 755 "${pkgdir}"/usr/share/{dotnet,licenses}
+  bsdtar -xf dotnet/artifacts/assets/Release/dotnet-sdk-${pkgver%.*.sdk*}.${pkgver#*sdk}-arch*-*.tar.gz -C "${pkgdir}"/usr/share/dotnet/ --no-same-owner shared/Microsoft.AspNetCore.App
+  ln -s dotnet-host "${pkgdir}"/usr/share/licenses/aspnet-runtime
+}
+
+package_dotnet-sdk() {
+  pkgdesc='The .NET Core SDK'
+  depends=(
+    dotnet-runtime
+    dotnet-targeting-pack
+    glibc
+    libgcc
+    libstdc++
+  )
+  optdepends=('aspnet-targeting-pack: Build ASP.NET Core applications')
+  provides=(
+    dotnet-sdk=${pkgver%.*.sdk*}
+    dotnet-sdk-${pkgver%.*.sdk*}
+  )
+  conflicts=(dotnet-sdk-${pkgver%.*.sdk*})
+
+  install -dm 755 "${pkgdir}"/usr/share/{dotnet,licenses}
+  bsdtar -xf dotnet/artifacts/assets/Release/dotnet-sdk-${pkgver%.*.sdk*}.${pkgver#*sdk}-arch*-*.tar.gz -C "${pkgdir}"/usr/share/dotnet/ --no-same-owner sdk sdk-manifests templates
+  install -dm 755 "${pkgdir}"/usr/share/dotnet/metadata/workloads/${pkgver%.*.sdk*}.${pkgver#*.sdk}
+  touch "${pkgdir}"/usr/share/dotnet/metadata/workloads/${pkgver%.*.sdk*}.${pkgver#*.sdk}/userlocal
+  ln -s dotnet-host "${pkgdir}"/usr/share/licenses/dotnet-sdk
+}
+
+package_dotnet-targeting-pack() {
+  pkgdesc='The .NET Core targeting pack'
+  provides=(
+    dotnet-targeting-pack=${pkgver%.*.sdk*}
+    dotnet-targeting-pack-${pkgver%.*.sdk*}
+  )
+  conflicts=(dotnet-targeting-pack-${pkgver%.*.sdk*})
+
+  install -dm 755 "${pkgdir}"/usr/share/{dotnet,licenses}
+  bsdtar -xf dotnet/artifacts/assets/Release/dotnet-sdk-${pkgver%.*.sdk*}.${pkgver#*sdk}-arch*-*.tar.gz -C "${pkgdir}"/usr/share/dotnet/ --no-same-owner packs/Microsoft.NETCore.App.{Host.arch*-*,Ref}
+  ln -s dotnet-host "${pkgdir}"/usr/share/licenses/dotnet-targeting-pack
+}
+
+package_aspnet-targeting-pack() {
+  pkgdesc='The ASP.NET Core targeting pack'
+  depends=(dotnet-targeting-pack)
+  provides=(
+    aspnet-targeting-pack=${pkgver%.*.sdk*}
+    aspnet-targeting-pack-${pkgver%.*.sdk*}
+  )
+  conflicts=(aspnet-targeting-pack-${pkgver%.*.sdk*})
+
+  install -dm 755 "${pkgdir}"/usr/share/{dotnet,licenses}
+  bsdtar -xf dotnet/artifacts/assets/Release/dotnet-sdk-${pkgver%.*.sdk*}.${pkgver#*sdk}-arch*-*.tar.gz -C "${pkgdir}"/usr/share/dotnet/ --no-same-owner packs/Microsoft.AspNetCore.App.Ref
+  ln -s dotnet-host "${pkgdir}"/usr/share/licenses/aspnet-targeting-pack
+}
+
+package_dotnet-source-built-artifacts() {
+  pkgdesc='Internal package for building the .NET Core SDK'
+  provides=(
+    dotnet-source-built-artifacts=${pkgver%.*.sdk*}
+    dotnet-source-built-artifacts-${pkgver%.*.sdk*}
+  )
+  conflicts=(dotnet-source-built-artifacts-${pkgver%.*.sdk*})
+
+  install -Dm 644 dotnet/artifacts/assets/Release/Private.SourceBuilt.Artifacts.*.tar.gz -t "${pkgdir}"/usr/share/dotnet/source-built-artifacts/
+}
