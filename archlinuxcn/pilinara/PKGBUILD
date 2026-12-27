@@ -3,6 +3,7 @@
 pkgname=pilinara
 _pkgname=pilinara
 pkgver=2.2.2
+_tag=2.2.2
 pkgrel=2
 epoch=1
 url="https://github.com/Starfallan/PiliNara"
@@ -15,7 +16,7 @@ provides=('pilinara')
 conflicts=('pilinara-bin' 'pilinara-git')
 options=('!debug')
 
-source_x86_64=("${_pkgname}::git+${url}.git#tag=${pkgver}"
+source_x86_64=("${_pkgname}::git+${url}.git#tag=${_tag}"
                "0001-fix-refresh-layout-semantics.patch")
 sha256sums_x86_64=('676e5de85be3fe103e00fa0809170a5df6a5958dc2ab59d8d676d0157cee3392'
                    '75d7a11411bbb713665e0c3eb1ed6a666b1641bb95fe3dd5c4b89aaeebe08906')
