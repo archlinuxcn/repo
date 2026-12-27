@@ -4,9 +4,6 @@ maintainers:
 
 build_prefix: archlinuxcn-x86_64
 
-repo_depends:
-  - qmlmaterial
-
 repo_makedepends:
   - lito
 
@@ -18,7 +15,3 @@ update_on:
     github: waywallen/waywallen
     use_latest_release: true
     prefix: v
-  - source: alpm
-    alpm: qmlmaterial
-    provided: libqml_material.so
-    repo: archlinuxcn

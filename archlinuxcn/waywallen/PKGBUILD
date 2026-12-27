@@ -2,7 +2,7 @@
 
 
 pkgname=waywallen
-pkgver=0.6.3
+pkgver=0.7.2
 pkgrel=1
 pkgdesc='Wallpaper manager for Linux desktops'
 arch=(x86_64)
@@ -10,33 +10,41 @@ url='https://github.com/waywallen/waywallen'
 license=('MIT' 'Apache-2.0')
 
 depends=(
+    expat
     ffmpeg
+    fontconfig
+    freetype2
+    harfbuzz
     hicolor-icon-theme
-    libxml2
+    libglvnd
+    libjxl
+    libpulse
+    libx11
+    libxcb
+    libxext
+    libxkbcommon
+    libxrender
+    lua
     mesa
     openssl
-    qmlmaterial
-    qt6-base
-    qt6-declarative
-    qt6-grpc
-    qt6-svg
-    qt6-wayland
-    qt6-websockets
+    vulkan-icd-loader
+    wayland
 )
 
 makedepends=(
     clang
     cmake
     git
-    git-lfs
-    'lito>=0.8.5'
+    glslang
+    icu
+    'lito>=0.8.16'
     lld
     llvm
     ninja
-    qt6-shadertools
-    qt6-tools
+    protobuf
     rust
     vulkan-headers
+    wayland-protocols
 )
 
 optdepends=(
@@ -48,17 +56,10 @@ optdepends=(
 options=(!lto)
 
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('d12a87acd2aec7d72da72d4a4f6756d919f3476c5d731925f7c04fd6f76cf96e')
+sha256sums=('cf44cd3c877c6208e0a2c0f33a9c61d69cf7391deaecc06071ea9403044cc47e')
 
 prepare() {
     cd "${pkgname}-${pkgver}"
-
-    # 固定 commit 对应 qmlmaterial 0.7.0。
-    mkdir -p .lito
-    cat > .lito/config.toml <<'EOF'
-[tools.cmake.overrides.qml_material]
-source = "installed"
-EOF
 
     lito fetch --locked --no-default-features
 }
