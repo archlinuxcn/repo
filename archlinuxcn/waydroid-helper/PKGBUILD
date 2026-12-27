@@ -2,8 +2,8 @@
 # Contributor: Rikka <ayasa0520@gmail.com>
 
 pkgname=waydroid-helper
-pkgver=0.3.5
-pkgrel=2
+pkgver=0.3.6
+pkgrel=1
 pkgdesc="A GUI application for Waydroid configuration and extension installation"
 arch=('x86_64' 'aarch64')
 url="https://github.com/${pkgname}/${pkgname}"
@@ -45,7 +45,7 @@ makedepends=('git' 'gobject-introspection' 'meson')
 provides=("${pkgname}")
 conflicts=("${pkgname}")
 source=("git+${url}.git#tag=v${pkgver}")
-sha256sums=('76fcdedac471fe30220252bf9cacf8858ce52a3ae48d94f1274cc0fbdd36d7ea')
+sha256sums=('000780ced8bfa50a94162df25f0f989abe44c685e8cf897b354f2bc0c354a3cb')
 
 prepare() {
 	meson subprojects download --sourcedir="${pkgname}"
