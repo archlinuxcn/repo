@@ -3,12 +3,12 @@
 
 pkgname=uni-updater-git
 pkgver=0.3.0.r1.g9008d31
-pkgrel=2
+pkgrel=3
 pkgdesc='Helper program that updates everything on your system.'
 arch=('x86_64')
 url="https://codeberg.org/TTsdzb/uni-updater"
 license=('MIT')
-depends=('gcc-libs')
+depends=('glibc' 'libgcc')
 makedepends=('cargo' 'git')
 conflicts=('uni-updater')
 provides=("uni-updater=${pkgver}")
