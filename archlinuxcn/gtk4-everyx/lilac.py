@@ -14,6 +14,7 @@ _PATCHES = [
     'everyx-6005bdabfdb71939c25da030fcdbf9a50f50ee9c.patch::https://gitlab.gnome.org/everyx/gtk/-/commit/6005bdabfdb71939c25da030fcdbf9a50f50ee9c.patch',
     'everyx-64864b6c54297f9bbe1024d2daa936d4d8a03f54.patch::https://gitlab.gnome.org/everyx/gtk/-/commit/64864b6c54297f9bbe1024d2daa936d4d8a03f54.patch',
     'everyx-f3da36a366bb0465152e50e280ae54448ea4eb04.patch::https://gitlab.gnome.org/everyx/gtk/-/commit/f3da36a366bb0465152e50e280ae54448ea4eb04.patch',
+    'MR-10886.patch::https://gitlab.gnome.org/GNOME/gtk/-/merge_requests/10886.patch',
 ]
 
 
