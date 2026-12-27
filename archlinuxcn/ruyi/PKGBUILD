@@ -1,7 +1,7 @@
 # Maintainer: weilinfox <sakurakaze.fox at gmail.com>
 
 pkgname=ruyi
-pkgver=0.55.0
+pkgver=1.0.0
 pkgrel=1
 pkgdesc="RuyiSDK Package Manager"
 arch=(any)
@@ -56,7 +56,7 @@ source=(
   "config.toml"
   "ruyi-completion"
 )
-sha512sums=('b594e4fa8763e60d1475ebcb008d63ebd5b56ed0950392bfe6c00bbc4ce2680234c2c9a6de68e2faae30df960a2c4ef1538a646f267cb4178a0087c4f216914c'
+sha512sums=('2bb0caff39c20b62983ac99d873831158f91efe09eab2e087b7aa2bf5380ef8a06521d7f870a96a0eee3a4494ad89c0150cd8fd242226f622ed359185e6fae50'
             '03b9a18c495c37203e5c56518e1ab94118b3bf99e83c99924f3eeca7be64ac3b03d744c105ac99ab703c40e570195a7ed39785e5beef5f619bdf868bd6add6f6'
             '8fb7bdd45b70ee740fcf279037a62463e13da589221bb52793a074e4063bf8b7d306fef0879980a1be893d76a0536c4ab6b124aec576b96372a8898f5307d609')
 provides=(python-ruyi)
