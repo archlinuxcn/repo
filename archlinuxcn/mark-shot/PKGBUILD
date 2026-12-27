@@ -1,6 +1,6 @@
 # 【原生发布】【AUR源码包】固定源码提交，使用原生 Rust 与可重建媒体库
 pkgname=mark-shot
-pkgver=0.2.10
+pkgver=0.2.11
 pkgrel=1
 pkgdesc='Native screenshot, annotation and recording tool'
 arch=('x86_64' 'aarch64')
@@ -12,7 +12,7 @@ optdepends=('noto-fonts: fallback fonts' 'noto-fonts-cjk: CJK fonts' 'xdg-deskto
 conflicts=('mark-shot-bin')
 # 【原生发布】【媒体摘要】禁止调试包处理添加 .gnu_debuglink，保持已校验媒体库内容不变
 options=('!debug')
-_commit=6500e216d4b81b9e8dd7d55cea08ec1a91a53c50
+_commit=97f7d2dc7562a19312b10ca08ffabe86d7464e7b
 source=("mark-shot::git+https://github.com/jswysnemc/mark-shot.git#commit=$_commit")
 sha256sums=('SKIP')
 
