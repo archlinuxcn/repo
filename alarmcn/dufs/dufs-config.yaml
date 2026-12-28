@@ -14,7 +14,7 @@ allow-all: false
 allow-upload: true
 allow-delete: true
 allow-search: true
-allow-symlink: false
+external-symlinks: false
 allow-archive: true
 enable-cors: false
 render-index: true
@@ -24,5 +24,18 @@ render-spa: false
 # log-format: '$remote_addr "$request" $status $http_user_agent'
 # log-file: /var/log/dufs/dufs.log
 # compress: low
+# set:
+#   sort: name
+#   order: asc
+#   token-expiration: 3d
+#   digest-auth-timeout: 1h
+#   tokengen-secret: change-me-to-a-long-random-string
+#   nonce-secret: change-me-to-another-long-random-string
+#   upload-concurrency: 1
+#   edit-max-size: 4m
+#   resumable-upload-min-size: 20m
+#   search-max-results: 0
+#   search-max-entries: 0
+#   search-timeout: 0
 # tls-cert: tests/data/cert.pem
 # tls-key: tests/data/key_pkcs1.pem
