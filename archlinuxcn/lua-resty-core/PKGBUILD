@@ -5,7 +5,7 @@
 # match! rc[0-9]*$
 
 pkgname=lua-resty-core
-pkgver=0.1.35rc3
+pkgver=0.1.35rc4
 _upstream_ver=${pkgver/.r/R}
 pkgrel=1
 pkgdesc='Lua script engine for nginx lua module'
@@ -16,7 +16,7 @@ license=('BSD-2-Clause')
 
 source=("$pkgname-$pkgver.tar.gz::https://github.com/openresty/$pkgname/archive/v$_upstream_ver.tar.gz")
 
-sha256sums=('1f0ee96bd3a36786ab9b5f4b2d20a64708f411794577f7f742b83e3a1c7e2353')
+sha256sums=('13b1245c93c5dda0868adc79e2539e08f7deb318c7d8aefe00b4aefd93e50592')
 
 build() {
 	cd "$pkgname-$_upstream_ver"
