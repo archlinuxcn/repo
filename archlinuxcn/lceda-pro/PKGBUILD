@@ -3,8 +3,8 @@
 
 pkgname=lceda-pro
 _pkgname=lceda-pro
-pkgver=4.1.140
-pkgrel=2
+pkgver=4.1.148
+pkgrel=1
 pkgdesc="免费、专业、强大的国产PCB设计工具"
 arch=("x86_64" "aarch64")
 url="https://pro.lceda.cn/"
@@ -21,8 +21,8 @@ source_x86_64=("$_pkgname-x86_64-$pkgver.zip::https://image.lceda.cn/files/lceda
 source_aarch64=("$_pkgname-aarch64-$pkgver.zip::https://image.lceda.cn/files/lceda-pro-linux-arm64-$pkgver.zip")
 sha256sums=('afba3c6712227a37c08783b3cc1a97ae71e90dc2f575409213d2773372220697'
             '92fa6695112d40cdc746cf6e98a5e7696779c0140e6774373aa77941cb4d1e9e')
-sha256sums_x86_64=('a8e0c03a841c1d53e7eaf963186b25ed46fb1491777fa084d2a8ce7dc559571f')
-sha256sums_aarch64=('425c0e46f9d5e8a4bd6e773ca5f346e7cd3bcce4cd94e7cc852683ef15f2f133')
+sha256sums_x86_64=('432a3401880cb552292ed7f9e95b4b5efc20cfd297d406b7ac821aad4584fdfb')
+sha256sums_aarch64=('0f9655d2b6280d5c2653c1cc18be939ec45a4ca4f1f6390827df5bcd0ecc2c72')
 
 package() {
     install -Dm755 "$srcdir/$_pkgname.sh" "$pkgdir/usr/bin/$_pkgname"
