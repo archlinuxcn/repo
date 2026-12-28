@@ -1,7 +1,7 @@
 # Maintainer: Klemens Schölhorn <klemens@schoelhorn.eu>
 
 pkgname=python-seafdav
-pkgver=14.0.12
+pkgver=14.0.13
 pkgrel=1
 pkgdesc="Seafile webdav server"
 arch=('any')
@@ -22,7 +22,7 @@ optdepends=('python-lxml: faster XML processing'
 makedepends=('python-setuptools')
 source=("https://github.com/haiwen/seafdav/archive/v${pkgver}-server.tar.gz"
         0001-Log-gunicorn-output.patch)
-sha256sums=('7530b7487e365b6e4ce8342fa072429601de04b9a389a82d2a4c012d87544bfe'
+sha256sums=('6134b09c0fc96e2d8e176e34c553fc2c61af5c7664795f3af877dca9d61d4829'
             'a8f784bfc810a843666dcc2972dfdf8c31c8872a63bdfc08fc4ebc635327751c')
 
 prepare() {
