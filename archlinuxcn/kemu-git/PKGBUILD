@@ -1,7 +1,11 @@
 # Maintainer: VConet <v-conet@outlook.com>
 
 pkgbase=kemu-git
-pkgname=('kemu-git' 'kemu-agent-git' 'kemu-agent-bundle-git')
+pkgname=(
+    'kemu-git'
+    'kemu-agent-git'
+    #'kemu-agent-bundle-git' # 无docker环境
+)
 pkgver=r690.gfc76001
 pkgrel=1
 pkgdesc="A native KDE frontend for QEMU/KVM, bringing virtual machines seamlessly into the Linux desktop -- without libvirt."
@@ -10,26 +14,22 @@ url="https://invent.kde.org/marcon/kemu"
 license=('GPL-3.0-or-later')
 #options=(!lto)
 
-makedepends=(
-    'cmake'
-    'extra-cmake-modules'
-    'git'
-    'docker' # kemu-agent bundle
-    'krunner' # KRunner plugin
-    'wayland-protocols'
+depends=(
+    'krunner'
     'glib2'
     'libglvnd'
-    'hicolor-icon-theme'
-    'qemu-full'
     'qt6-base'
     'qt6-svg'
     'qt6-multimedia'
     'qt6-wayland'
+    'kcolorscheme'
     'kcoreaddons'
     'kconfig'
     'kconfigwidgets'
     'kcrash'
     'kdbusaddons'
+    'kguiaddons'
+    'hicolor-icon-theme'
     'ki18n'
     'kiconthemes'
     'kjobwidgets'
@@ -45,8 +45,16 @@ makedepends=(
     'libarchive'
     'libslirp'
     'libisofs'
+    'qemu-full'
     'systemd-libs'
     'wayland'
+)
+
+makedepends=(
+    'cmake'
+    'extra-cmake-modules'
+    'git'
+    'wayland-protocols'
 )
 
 source=(
@@ -76,51 +84,12 @@ build() {
     cmake -S agent -B build-agent -DCMAKE_INSTALL_PREFIX=/usr \
         -DBUILD_TESTING=OFF
 
-    # kemu-agent bundle
-    cmake -S agent/packaging/bundle -B build-bundle -DCMAKE_INSTALL_PREFIX=/usr    
-
     cmake --build build
     cmake --build build-agent
-    cmake --build build-bundle
 }
 
 package_kemu-git() {
     pkgdesc="A native KDE frontend for QEMU/KVM, bringing virtual machines seamlessly into the Linux desktop -- without libvirt."
-    depends=(
-        'glib2'
-        'kcolorscheme'
-        'kconfig'
-        'kconfigwidgets'
-        'kcoreaddons'
-        'kcrash'
-        'kdbusaddons'
-        'kguiaddons'
-        'hicolor-icon-theme'
-        'ki18n'
-        'kiconthemes'
-        'kjobwidgets'
-        'kio'
-        'knotifications'
-        'knotifyconfig'
-        'krunner'
-        'kstatusnotifieritem'
-        'ktexttemplate'
-        'kwallet'
-        'kwidgetsaddons'
-        'kwindowsystem'
-        'kxmlgui'
-        'libarchive'
-        'libglvnd'
-        'libisofs'
-        'libslirp'
-        'qemu-full'
-        'qt6-base'
-        'qt6-multimedia'
-        'qt6-svg'
-        'qt6-wayland'
-        'systemd-libs'
-        'wayland'
-    )
     optdepends=(
         'edk2-ovmf: UEFI and Secure Boot'
         'swtpm: TPM 2.0 and encrypted VMs with a TPM'
@@ -147,10 +116,3 @@ package_kemu-agent-git() {
     DESTDIR="$pkgdir" cmake --install build-agent
 }
 
-package_kemu-agent-bundle-git() {
-    pkgdesc="Portable kemu-agent bundle for KEMU guests"
-    options=('!lto' '!strip' '!debug')
-
-    cd "$pkgbase"
-    DESTDIR="$pkgdir" cmake --install build-bundle
-}
