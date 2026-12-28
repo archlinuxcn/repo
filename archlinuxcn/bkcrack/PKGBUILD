@@ -7,7 +7,7 @@ pkgdesc="Crack legacy zip encryption with Biham and Kocher's known plaintext att
 arch=(x86_64)
 url="https://github.com/kimci86/bkcrack"
 license=(Zlib)
-depends=(gcc-libs glibc)
+depends=(glibc libgcc libstdc++)
 makedepends=(cmake doxygen git)
 optdepends=('python: deflate/inflate tools')
 source=(git+$url.git#tag=v$pkgver)

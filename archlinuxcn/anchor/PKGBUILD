@@ -7,7 +7,7 @@ pkgdesc='⚓ Solana Sealevel Framework'
 arch=(x86_64)
 url='https://www.anchor-lang.com'
 license=(Apache-2.0)
-depends=(cargo gcc-libs glibc nodejs yarn)
+depends=(cargo glibc libgcc nodejs yarn)
 makedepends=(git)
 source=("git+https://github.com/solana-foundation/$pkgname.git#tag=v$pkgver")
 sha256sums=('34c2abaa677d60ebfb02f2ff78241583e3f213bc9e1640d8f63867db1582f171')

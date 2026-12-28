@@ -7,7 +7,7 @@ pkgdesc='Aptos is a layer 1 blockchain built to support the widespread use of bl
 url='https://aptos.dev'
 arch=(x86_64)
 license=(Apache-2.0)
-depends=(gcc-libs glibc libelf libssl.so libcrypto.so systemd-libs)
+depends=(glibc libelf libgcc libssl.so libcrypto.so libstdc++ systemd-libs)
 makedepends=(git cargo clang)
 source=(git+https://github.com/aptos-labs/aptos-core#tag=aptos-cli-v$pkgver)
 sha512sums=('788060d4eae460741d294d13a2e1fadb7434f08ba8eef954e59ad88497f0ae122ae89b293b63e41aeb70d4aa5d6133407e1e1212aad000a873c8c0b080b009f4')

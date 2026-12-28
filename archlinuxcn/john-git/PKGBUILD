@@ -12,7 +12,7 @@ pkgdesc="fast password cracker (using the git repository of the jumbo patch)"
 arch=('i686' 'x86_64' "aarch64")
 url="http://www.openwall.com/$_pkgname/"
 license=('GPL2' 'custom')
-depends=('openssl' 'gmp' 'libpcap' 'openmpi' 'gcc-libs' 'opencl-icd-loader')
+depends=('openssl' 'gmp' 'libpcap' 'openmpi' 'libgcc' 'libgomp' 'opencl-icd-loader')
 makedepends=('git' 'libgsf' 'libxml2' 'nss' 'opencl-headers' 'pkg-config')
 optdepends=("perl: for executing some of the scripts at /usr/share/john"
             "ruby: for executing some of the scripts at /usr/share/john"

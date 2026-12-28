@@ -7,7 +7,7 @@ pkgdesc="Fast Ethereum Virtual Machine implementation"
 arch=(x86_64)
 url="https://github.com/ethereum/$pkgname"
 license=(Apache-2.0)
-depends=(gcc-libs glibc)
+depends=(glibc libgcc libstdc++)
 makedepends=(cmake git)
 source=(git+$url.git#tag=v$pkgver
         git+https://github.com/ethereum/evmc.git

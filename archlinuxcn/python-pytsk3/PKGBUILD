@@ -8,7 +8,7 @@ pkgdesc="Python bindings for The Sleuth Kit (libtsk)"
 arch=(x86_64)
 url="https://github.com/py4n6/pytsk"
 license=(Apache-2.0)
-depends=(gcc-libs glibc python sleuthkit)
+depends=(glibc libgcc libstdc++ python sleuthkit)
 makedepends=(git python-build python-installer python-setuptools python-wheel)
 # Upstream git source is incomplete
 source=(https://files.pythonhosted.org/packages/source/${_name::1}/$_name/$_name-$pkgver.tar.gz)
