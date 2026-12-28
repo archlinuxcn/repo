@@ -8,9 +8,9 @@
 
 _pkgname=maa-assistant-arknights
 pkgname=(maa-assistant-arknights)
-_pkgver=6.23.5
+_pkgver=6.24.0-beta.1
 pkgver=${_pkgver//-/}
-pkgrel=3
+pkgrel=1
 _pkgdesc="An Arknights assistant"
 arch=(x86_64)
 url="https://github.com/MaaAssistantArknights/MaaAssistantArknights"
@@ -25,7 +25,7 @@ source=("git+$url.git#tag=v${_pkgver}"
 "git+https://github.com/MaaXYZ/MaaUtils.git"
 "FastDeploy-${_fastdeploy_ref}.tar.gz::https://github.com/MaaXYZ/FastDeploy/archive/$_fastdeploy_ref.tar.gz")
 install="${_pkgname}.install"
-md5sums=('8db363c2fac72eb8d5fb8ad638f792a5'
+md5sums=('df0d0582e4fcd0df15be413d4c8ecf75'
          'SKIP'
          '4d8a06e81d5f3ccfe12ddcdaed8bbfcf')
 
