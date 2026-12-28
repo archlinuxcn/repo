@@ -2,7 +2,7 @@
 
 _pkgname=pyvcd
 pkgname=python-$_pkgname
-pkgver=0.5.4
+pkgver=0.5.5
 pkgrel=1
 pkgdesc='Python package for writing Value Change Dump (VCD) files'
 arch=('any')
@@ -11,7 +11,7 @@ license=('MIT')
 depends=('python')
 makedepends=('python-build' 'python-installer' 'python-wheel' 'python-uv-build')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/$pkgver.tar.gz")
-sha512sums=('4c00c0d3a958da8838cc3c850f64cd91cd26b8a4efea3a03f88d7f6c946ce1022d387fb613c19f7cea3afe301aeffda69294c8867515b31618592151d5791279')
+sha512sums=('bf63ab45ddf2abfdd56d698fd86370e67bbf890a3f030901f14da3e2d717a1f1f26f8632e943e83cc732922a57fa30aabc7c6d188d9262bbbc2b7b8e2ffa6576')
 
 export SETUPTOOLS_SCM_PRETEND_VERSION=$pkgver
 
