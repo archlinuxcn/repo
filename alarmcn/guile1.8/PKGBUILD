@@ -34,7 +34,9 @@ prepare() {
 
 build() {
   cd guile-$pkgver
-  export CFLAGS+=" -O1"
+  # -std=gnu17: the code relies on unprototyped `SCM (*)()` function pointers,
+  # which mean `SCM (*)(void)` in C23 (the default since GCC 15)
+  export CFLAGS+=" -O1 -std=gnu17"
   export LANG=en_US.UTF-8 # suppress perl locale warning
   autoreconf -fi # For aarch64 support
   ./configure \
