@@ -3,17 +3,13 @@ maintainers:
     email: xeonacid@archlinuxcn.org
 
 pre_build_script: |
-  aur_pre_build(maintainers=['david_rysk'])
-  for line in edit_file('PKGBUILD'):
-    if "'gcc-libs'" in line:
-      line = line.replace("'gcc-libs'", "'libgcc' 'libgomp'")
-    print(line)
-post_build: aur_post_build
+  update_pkgrel()
+  vcs_update()
+
+post_build_script: git_pkgbuild_commit()
 
 update_on:
   - source: github
     github: openwall/john
-  - source: aur
-    aur: john-git
   - alias: libcrypto
   - alias: openmpi
