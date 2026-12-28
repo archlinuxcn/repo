@@ -2,7 +2,7 @@
 
 _pkgname=pocket-id
 pkgname="${_pkgname}"
-pkgver=3.4.0
+pkgver=3.5.0
 pkgrel=1
 pkgdesc="A simple and easy-to-use OIDC provider that allows users to authenticate with their passkeys to your services."
 arch=('x86_64')
@@ -14,7 +14,7 @@ conflicts=("${_pkgname}")
 source=(
 	"${_pkgname}::git+${url}.git#tag=v${pkgver}"
 )
-sha256sums=('a7a5ef7f2459ca33e682f0e5467da8eb037446e0086b9880ced0bfacd556c535')
+sha256sums=('d1cf49b2396f56e3f0fa3f266dd65fdf5430934dc64df1fd0c8a8d8701ca58ca')
 
 function prepare() {
 	cd "${srcdir}/${_pkgname}"
