@@ -4,7 +4,7 @@ pkgname=pilinara
 _pkgname=pilinara
 pkgver=2.2.2
 _tag=2.2.2
-pkgrel=2
+pkgrel=3
 epoch=1
 url="https://github.com/Starfallan/PiliNara"
 pkgdesc="PiliPlus 的第三方Fork版本，做了一些自用改动"
@@ -17,9 +17,11 @@ conflicts=('pilinara-bin' 'pilinara-git')
 options=('!debug')
 
 source_x86_64=("${_pkgname}::git+${url}.git#tag=${_tag}"
-               "0001-fix-refresh-layout-semantics.patch")
+               "0001-fix-refresh-layout-semantics.patch"
+               "0002-fix-linux-luajit-unwinder.patch")
 sha256sums_x86_64=('676e5de85be3fe103e00fa0809170a5df6a5958dc2ab59d8d676d0157cee3392'
-                   '75d7a11411bbb713665e0c3eb1ed6a666b1641bb95fe3dd5c4b89aaeebe08906')
+                   '75d7a11411bbb713665e0c3eb1ed6a666b1641bb95fe3dd5c4b89aaeebe08906'
+                   'a1a9319acdbf8ce1e67531405d25a1ad717574fd12afa70e30f93d7a2b1e7315')
 
 prepare() {
   cd "${_pkgname}/"
@@ -36,6 +38,7 @@ prepare() {
 
   # 回归补丁
   patch -Np1 < "${srcdir}/0001-fix-refresh-layout-semantics.patch"
+  patch -Np1 < "${srcdir}/0002-fix-linux-luajit-unwinder.patch"
 
   fvm install
   fvm flutter --disable-analytics
