@@ -1,8 +1,8 @@
 # Maintainer: RocketDev <ma2014119@outlook.com>
 
 pkgname=cc-switch-cli
-pkgver=5.13.0
-pkgrel=2
+pkgver=5.13.1
+pkgrel=1
 pkgdesc='All-in-One assistant tool for Claude Code, Codex & Gemini CLI.'
 url='https://github.com/SaladDay/cc-switch-cli'
 license=(MIT)
@@ -12,7 +12,7 @@ arch=(x86_64)
 # rust-lld cannot link GCC LTO objects from QuickJS and ring.
 options=(!lto)
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-b2sums=('d312655f9ac4255567fce9b890e63e972df439e5397dc8d65318ecaec60a1a71730e2656d70bad6b2f99ae5dc842d3ceea1ff5181c04dda12daf2789f638db91')
+b2sums=('1217ce2bf2146b0cd9b2bdca5a09bcd2271d5fa333a46052871ddb1fc9f49a918ba848014d2c4528ea91ce11bf9ebe8b4ffb6eef97d86af9b78a2a02400acfb5')
 
 prepare() {
     cd "$pkgname-$pkgver/src-tauri"
