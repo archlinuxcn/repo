@@ -10,7 +10,7 @@ _pkgrel=5
 arch=('x86_64')
 url='https://github.com/klzgrad/naiveproxy'
 license=('BSD-3-Clause')
-depends=("gcc-libs" "glibc")
+depends=("glibc" "libgcc")
 makedepends=("ninja" "gn" "ccache" "python")
 checkdepends=("python" "openssl")
 
