@@ -78,10 +78,12 @@ build() {
     # KEMU
     cmake -S . -B build -DCMAKE_INSTALL_PREFIX=/usr \
         -DBUILD_TESTING=OFF \
+        -DCMAKE_BUILD_TYPE=None \
         -DKEMU_KRUNNER_PLUGIN=ON
     
     # kemu-agent
     cmake -S agent -B build-agent -DCMAKE_INSTALL_PREFIX=/usr \
+        -DCMAKE_BUILD_TYPE=None \
         -DBUILD_TESTING=OFF
 
     cmake --build build
