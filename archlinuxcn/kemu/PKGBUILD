@@ -1,0 +1,160 @@
+# Maintainer: VConet <v-conet@outlook.com>
+
+pkgbase=kemu-git
+pkgname=('kemu-git' 'kemu-agent-git' 'kemu-agent-bundle-git')
+pkgver=r690.gfc76001
+pkgrel=1
+pkgdesc="A native KDE frontend for QEMU/KVM, bringing virtual machines seamlessly into the Linux desktop -- without libvirt."
+arch=('x86_64' 'aarch64')
+url="https://invent.kde.org/marcon/kemu"
+license=('GPL-3.0-or-later')
+options=(!lto)
+
+makedepends=(
+    'cmake'
+    'extra-cmake-modules'
+    'git'
+    'docker' # kemu-agent bundle
+    'krunner' # KRunner plugin
+    'wayland-protocols'
+    'glib2'
+    'libglvnd'
+    'hicolor-icon-theme'
+    'qemu-full'
+    'qt6-base'
+    'qt6-svg'
+    'qt6-multimedia'
+    'qt6-wayland'
+    'kcoreaddons'
+    'kconfig'
+    'kconfigwidgets'
+    'kcrash'
+    'kdbusaddons'
+    'ki18n'
+    'kiconthemes'
+    'kjobwidgets'
+    'kio'
+    'knotifications'
+    'knotifyconfig'
+    'kstatusnotifieritem'
+    'ktexttemplate'
+    'kwallet'
+    'kwidgetsaddons'
+    'kwindowsystem'
+    'kxmlgui'
+    'libarchive'
+    'libslirp'
+    'libisofs'
+    'systemd-libs'
+    'wayland'
+)
+
+source=(
+    "${pkgbase}::git+${url}.git#branch=master"
+    '90-qemu-usb.rules'
+)
+sha256sums=(
+    'SKIP'
+    'fd452d94fb818325c7533c5fa18770d2570817d2ad43402581694b12f7f0c5e1'
+)
+
+
+pkgver() {
+    cd "$srcdir/$pkgbase"
+    printf 'r%s.g%s\n' "$(git rev-list --count HEAD)" "$(git rev-parse --short HEAD)"
+}
+
+build() {
+    cd "$srcdir/$pkgbase"
+
+    local cmake_flags=(
+        -DCMAKE_INSTALL_PREFIX=/usr
+        -DCMAKE_BUILD_TYPE=Release
+        -DBUILD_TESTING=OFF
+    )
+
+    # KEMU
+    cmake -S . -B build "${cmake_flags[@]}" -DKEMU_KRUNNER_PLUGIN=ON
+    # kemu-agent bundle
+    cmake -S agent/packaging/bundle -B build-bundle -DCMAKE_INSTALL_PREFIX=/usr
+    # kemu-agent
+    cmake -S agent -B build-agent "${cmake_flags[@]}"
+
+    cmake --build build
+    cmake --build build-agent
+    cmake --build build-bundle
+}
+
+package_kemu-git() {
+    pkgdesc="A native KDE frontend for QEMU/KVM, bringing virtual machines seamlessly into the Linux desktop -- without libvirt."
+    depends=(
+        'glib2'
+        'kcolorscheme'
+        'kconfig'
+        'kconfigwidgets'
+        'kcoreaddons'
+        'kcrash'
+        'kdbusaddons'
+        'kguiaddons'
+        'hicolor-icon-theme'
+        'ki18n'
+        'kiconthemes'
+        'kjobwidgets'
+        'kio'
+        'knotifications'
+        'knotifyconfig'
+        'krunner'
+        'kstatusnotifieritem'
+        'ktexttemplate'
+        'kwallet'
+        'kwidgetsaddons'
+        'kwindowsystem'
+        'kxmlgui'
+        'libarchive'
+        'libglvnd'
+        'libisofs'
+        'libslirp'
+        'qemu-full'
+        'qt6-base'
+        'qt6-multimedia'
+        'qt6-svg'
+        'qt6-wayland'
+        'systemd-libs'
+        'wayland'
+    )
+    optdepends=(
+        'edk2-ovmf: UEFI and Secure Boot'
+        'swtpm: TPM 2.0 and encrypted VMs with a TPM'
+        'virtiofsd: shared folders for Windows guests'
+        'kemu-agent-bundle-git: kemu-agent CD image for guests'
+    )
+
+    cd "$srcdir/$pkgbase"
+    DESTDIR="$pkgdir" cmake --install build
+    install -Dm644 "$srcdir/90-qemu-usb.rules" "$pkgdir/usr/lib/udev/rules.d/90-qemu-usb.rules"
+    install -Dm644 LICENSES/GPL-3.0-or-later.txt "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}
+
+package_kemu-agent-git() {
+    pkgdesc="Guest agent for KEMU Linux virtual machines"
+    depends=(
+        'qt6-base'
+        'wayland'
+    )
+    optdepends=(
+        'mesa: EGL implementation for reporting guest graphics'
+    )
+
+    cd "$srcdir/$pkgbase"
+    DESTDIR="$pkgdir" cmake --install build-agent
+    install -Dm644 LICENSES/GPL-3.0-or-later.txt "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}
+
+package_kemu-agent-bundle-git() {
+    pkgdesc="Portable kemu-agent bundle for KEMU guests"
+    options=('!lto' '!strip' '!debug')
+
+    cd "$srcdir/$pkgbase"
+    DESTDIR="$pkgdir" cmake --install build-bundle
+    install -Dm644 LICENSES/GPL-3.0-or-later.txt "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}
