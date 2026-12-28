@@ -8,7 +8,7 @@ pkgdesc="A native KDE frontend for QEMU/KVM, bringing virtual machines seamlessl
 arch=('x86_64' 'aarch64')
 url="https://invent.kde.org/marcon/kemu"
 license=('GPL-3.0-or-later')
-options=(!lto)
+#options=(!lto)
 
 makedepends=(
     'cmake'
@@ -50,7 +50,7 @@ makedepends=(
 )
 
 source=(
-    "${pkgbase}::git+${url}.git#branch=master"
+    "${pkgbase}::git+${url}.git"
     '90-qemu-usb.rules'
 )
 sha256sums=(
@@ -60,25 +60,24 @@ sha256sums=(
 
 
 pkgver() {
-    cd "$srcdir/$pkgbase"
+    cd "$pkgbase"
     printf 'r%s.g%s\n' "$(git rev-list --count HEAD)" "$(git rev-parse --short HEAD)"
 }
 
 build() {
-    cd "$srcdir/$pkgbase"
-
-    local cmake_flags=(
-        -DCMAKE_INSTALL_PREFIX=/usr
-        -DCMAKE_BUILD_TYPE=Release
-        -DBUILD_TESTING=OFF
-    )
+    cd "$pkgbase"
 
     # KEMU
-    cmake -S . -B build "${cmake_flags[@]}" -DKEMU_KRUNNER_PLUGIN=ON
-    # kemu-agent bundle
-    cmake -S agent/packaging/bundle -B build-bundle -DCMAKE_INSTALL_PREFIX=/usr
+    cmake -S . -B build -DCMAKE_INSTALL_PREFIX=/usr \
+        -DBUILD_TESTING=OFF \
+        -DKEMU_KRUNNER_PLUGIN=ON
+    
     # kemu-agent
-    cmake -S agent -B build-agent "${cmake_flags[@]}"
+    cmake -S agent -B build-agent -DCMAKE_INSTALL_PREFIX=/usr \
+        -DBUILD_TESTING=OFF
+
+    # kemu-agent bundle
+    cmake -S agent/packaging/bundle -B build-bundle -DCMAKE_INSTALL_PREFIX=/usr    
 
     cmake --build build
     cmake --build build-agent
@@ -129,10 +128,9 @@ package_kemu-git() {
         'kemu-agent-bundle-git: kemu-agent CD image for guests'
     )
 
-    cd "$srcdir/$pkgbase"
+    cd "$pkgbase"
     DESTDIR="$pkgdir" cmake --install build
     install -Dm644 "$srcdir/90-qemu-usb.rules" "$pkgdir/usr/lib/udev/rules.d/90-qemu-usb.rules"
-    install -Dm644 LICENSES/GPL-3.0-or-later.txt "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 }
 
 package_kemu-agent-git() {
@@ -145,16 +143,14 @@ package_kemu-agent-git() {
         'mesa: EGL implementation for reporting guest graphics'
     )
 
-    cd "$srcdir/$pkgbase"
+    cd "$pkgbase"
     DESTDIR="$pkgdir" cmake --install build-agent
-    install -Dm644 LICENSES/GPL-3.0-or-later.txt "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 }
 
 package_kemu-agent-bundle-git() {
     pkgdesc="Portable kemu-agent bundle for KEMU guests"
     options=('!lto' '!strip' '!debug')
 
-    cd "$srcdir/$pkgbase"
+    cd "$pkgbase"
     DESTDIR="$pkgdir" cmake --install build-bundle
-    install -Dm644 LICENSES/GPL-3.0-or-later.txt "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 }
