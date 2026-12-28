@@ -1,8 +1,8 @@
 # Maintainer: Hao Long <imlonghao@archlinuxcn.org>
 
 pkgname=shh
-pkgver=2026.3.8
-pkgrel=2
+pkgver=2026.12.27
+pkgrel=1
 pkgdesc="Automatic systemd service hardening guided by strace profiling"
 arch=("x86_64")
 url="https://github.com/desbma/shh"
@@ -10,7 +10,7 @@ license=("GPL-3.0-or-later")
 depends=("glibc" "libgcc" "strace")
 makedepends=("cargo")
 source=("${url}/archive/v${pkgver}/${pkgname}-v${pkgver}.tar.gz")
-b2sums=('3640f99f69d1018b9490e2ee16189c8e636a911d9f419b6f2b000b40471abe4f0ee61c1ccdbaa5c75de04017e66747c57292af079e325e61a4c511f2ccd57c3d')
+b2sums=('c82cd56833cfab204ea5efc87c656ce6f2e6bb41c79e4a89b101ddf5431bf5937c51e4b64ea0df4763f7df64aa475275bd9a9275f2e11fb29ff912a646fbc6f5')
 
 prepare() {
   cd "$pkgname-$pkgver"
