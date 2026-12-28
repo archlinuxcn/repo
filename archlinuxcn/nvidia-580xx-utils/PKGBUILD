@@ -8,7 +8,7 @@
 pkgbase=nvidia-580xx-utils
 pkgname=('nvidia-580xx-utils' 'opencl-nvidia-580xx' 'nvidia-580xx-dkms')
 pkgver=580.196.11
-pkgrel=2
+pkgrel=3
 arch=('x86_64')
 url="http://www.nvidia.com/"
 license=('custom')
@@ -25,6 +25,7 @@ source=('nvidia-drm-outputclass.conf'
         "https://download.nvidia.com/XFree86/Linux-x86_64/${pkgver}/${_pkg}.run"
         '0001-Enable-atomic-kernel-modesetting-by-default.patch'
         '0002-Fix-hardware-cursor-crash.patch'
+        '0003-Fix-build-on-Linux-7.4.patch'
         '0005-uvm-Guard-bottom-half-queue-flush-on-suspend.patch'
         'kwin-580xx-override.conf'
         'limit-vram-usage')
@@ -40,6 +41,7 @@ sha256sums=(
     'ffc99e852d31cc0d01d246a35374c8ff18035b4adb328ead4cd06ef878dac57e'
     '163c57160cc1033020680f638b44ebd94b496152dcd8951e87d5077d4d5c2009'
     'c1a1cf05dd12efd67858180461ad97a6ebe206b55b56df207854b322ce734613'
+    '44bf77b6575b6e4cd8a1736e477d897322c4d02c5fa95fc9937ddeaf29905532'
     'e5ed3b47e03065115b1dcb82f45b7f4f64fa7739570e563ceaf1338f5835c564'
     '8441344d09b36bc736d1ec25a403546dd16b00ac6666358843636d12f62e933e'
     'b14f7a65359c05c373ddfc750cd4cf086a48e815489d93ad5cbe1dbf84bf8f5a'
@@ -70,6 +72,9 @@ prepare() {
     # Author: thesword53
     # https://forums.developer.nvidia.com/t/580-release-feedback-discussion/341205/1058
     patch -Np1 -i "${srcdir}/0002-Fix-hardware-cursor-crash.patch" -d "${srcdir}/${_pkg}/kernel"
+
+    # Fix compatability with 7.4 kernel
+    patch -Np1 -i "${srcdir}/0003-Fix-build-on-Linux-7.4.patch" -d "${srcdir}/${_pkg}/kernel"
 
     # Fix nvidia_uvm NULL pointer dereference on suspend on GPUs without
     # replayable fault support (Maxwell)
