@@ -10,9 +10,10 @@ arch=('x86_64' 'aarch64')
 url="https://github.com/hyprwm/${_pkgname}"
 license=('BSD-3-Clause')
 depends=('cairo'
-	'gcc-libs'
 	'hyprlang-git'
+	'libgcc'
 	'librsvg'
+	'libstdc++'
 	'libzip'
 	'tomlplusplus')
 makedepends=('git' 'cmake')
