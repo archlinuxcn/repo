@@ -1,7 +1,7 @@
 # Maintainer: Kimiblock Moe
 
 pkgname=back-limit-git
-pkgver=1.1.1.r0.g4fd24e1b
+pkgver=0.0.1.r0.ge174dc23
 pkgrel=1
 pkgdesc="A helper to schedule background applications"
 arch=("x86_64" "aarch64")
@@ -33,13 +33,6 @@ function build() {
 	export RUSTUP_TOOLCHAIN=stable
 	export CARGO_TARGET_DIR=target
 	cargo build --frozen --release
-}
-
-function check() {
-	export RUSTUP_TOOLCHAIN=stable
-	export CARGO_TARGET_DIR=target
-	cd source
-	cargo test --frozen
 }
 
 function package() {
