@@ -4,6 +4,7 @@ Wants=network-online.target
 After=network-online.target
 
 [Service]
+ConfigurationDirectory=ddns-go
 User=ddns-go
 Group=ddns-go
 EnvironmentFile=-/etc/ddns-go/ddns-go.env
