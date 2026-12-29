@@ -1,0 +1,43 @@
+From 4a6ff870c3f5245c95a3706528034d5e788ede7a Mon Sep 17 00:00:00 2001
+From: Qianyou Wu <qianywu@gmail.com>
+Date: Mon, 28 Dec 2026 21:40:44 +0800
+Subject: [PATCH] fix(linux): link system libgcc_s before Flutter engine
+
+Flutter 3.50's libflutter_linux_gtk.so exports _Unwind_RaiseException and
+_Unwind_Resume from its bundled LLVM libunwind (flutter/flutter#196402).
+On Linux distributions where libmpv links against LuaJIT, dynamic symbol
+resolution binds LuaJIT's _Unwind_RaiseException@GCC_3.0 to the Flutter
+engine copy instead of system libgcc_s.so.1, causing SIGSEGV/GPF in
+mpv's built-in Lua script threads (lua/stats, lua/console, lua/select)
+during playback.
+
+Place -lgcc_s ahead of the Flutter engine in DT_NEEDED using scoped
+--push-state/--no-as-needed/--pop-state so --as-needed cannot drop it.
+
+Fixes #551
+Ref: bggRGjQaUbCoE/PiliPlus#3801
+---
+ linux/runner/CMakeLists.txt | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/linux/runner/CMakeLists.txt b/linux/runner/CMakeLists.txt
+index 776891255..39d361d4b 100644
+--- a/linux/runner/CMakeLists.txt
++++ b/linux/runner/CMakeLists.txt
+@@ -21,6 +21,13 @@ apply_standard_settings(${BINARY_NAME})
+ add_definitions(-DAPPLICATION_ID="${APPLICATION_ID}")
+ 
+ # Add dependency libraries. Add any application-specific dependencies here.
++# Flutter 3.50's engine exports _Unwind_RaiseException/_Unwind_Resume. libmpv's
++# LuaJIT uses those unwinder symbols, and resolving them to the engine's copies
++# crashes the process (SIGSEGV in lua/* threads) during playback. Put the system
++# libgcc_s ahead of the engine in DT_NEEDED, scoping --no-as-needed so it cannot
++# be dropped by --as-needed, then restore the previous linker state.
++target_link_options(${BINARY_NAME} PRIVATE
++  "LINKER:--push-state,--no-as-needed,-lgcc_s,--pop-state")
+ target_link_libraries(${BINARY_NAME} PRIVATE flutter)
+ target_link_libraries(${BINARY_NAME} PRIVATE PkgConfig::GTK)
+ 
+-- 
+2.98.0
+
