@@ -42,4 +42,9 @@ function package() {
 		-vDm755 \
 		"${srcdir}/source/target/release/back-limit" \
 		-t "${pkgdir}/usr/bin/"
+
+	install \
+		-vDm644 \
+		"${srcdir}/source/back-limit.service" \
+		-t "${pkgdir}/usr/lib/systemd/user"
 }
