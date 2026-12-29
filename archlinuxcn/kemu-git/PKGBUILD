@@ -4,9 +4,9 @@ pkgbase=kemu-git
 pkgname=(
     'kemu-git'
     'kemu-agent-git'
-    #'kemu-agent-bundle-git' # 无docker环境
+    'kemu-agent-bundle-git'
 )
-pkgver=r690.gfc76001
+pkgver=r691.geaf4f29
 pkgrel=1
 pkgdesc="A native KDE frontend for QEMU/KVM, bringing virtual machines seamlessly into the Linux desktop -- without libvirt."
 arch=('x86_64' 'aarch64')
@@ -55,6 +55,7 @@ makedepends=(
     'extra-cmake-modules'
     'git'
     'wayland-protocols'
+    'podman'
 )
 
 source=(
@@ -72,6 +73,30 @@ pkgver() {
     printf 'r%s.g%s\n' "$(git rev-list --count HEAD)" "$(git rev-parse --short HEAD)"
 }
 
+prepare() {
+    # rootless podman & patch
+    mkdir -p "$srcdir/.podman"
+    cat > "$srcdir/.podman/containers.conf" <<EOF
+[containers]
+netns = "host"
+pidns = "host"
+EOF
+    cat > "$srcdir/.podman/storage.conf" <<EOF
+[storage]
+driver = "overlay"
+[storage.options.overlay]
+ignore_chown_errors = "true"
+EOF
+    export BUILDAH_ISOLATION=chroot
+    export CONTAINERS_CONF="$srcdir/.podman/containers.conf"
+    export CONTAINERS_STORAGE_CONF="$srcdir/.podman/storage.conf"
+
+    sed -i '/^FROM /a RUN cp /etc/pki/ca-trust/extracted/pem/tls-ca-bundle.pem /root/ca.pem\nENV SSL_CERT_FILE=/root/ca.pem\nENV TAR_OPTIONS=--no-same-owner' \
+        "$pkgbase/agent/packaging/bundle/Containerfile"
+    sed -i 's/chown "${HOST_UID:-0}:${HOST_GID:-0}"/chown 0:0/' \
+        "$pkgbase/agent/packaging/bundle/bundle-inside.sh"
+}
+
 build() {
     cd "$pkgbase"
 
@@ -86,8 +111,12 @@ build() {
         -DCMAKE_BUILD_TYPE=None \
         -DBUILD_TESTING=OFF
 
+    # kemu-agent-bundle
+    cmake -S agent/packaging/bundle -B build-bundle -DCMAKE_INSTALL_PREFIX=/usr
+    
     cmake --build build
     cmake --build build-agent
+    cmake --build build-bundle
 }
 
 package_kemu-git() {
@@ -118,3 +147,11 @@ package_kemu-agent-git() {
     DESTDIR="$pkgdir" cmake --install build-agent
 }
 
+package_kemu-agent-bundle-git() {
+    pkgdesc="Portable kemu-agent bundle for KEMU guests"
+    depends=()
+    options=('!strip' '!debug')
+
+    cd "$srcdir/$pkgbase"
+    DESTDIR="$pkgdir" cmake --install build-bundle
+}
