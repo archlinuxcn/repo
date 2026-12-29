@@ -2,7 +2,7 @@
 # Contributor: Trevor Mosey <trevor dot mosey at gmail dot com>
 
 pkgname=flyctl
-pkgver=0.5.43
+pkgver=0.5.44
 pkgrel=1
 pkgdesc="Command line tools for fly.io services"
 arch=('x86_64' 'aarch64' 'riscv64')
@@ -11,7 +11,7 @@ license=("Apache-2.0")
 makedepends=('go')
 checkdepends=('ruby-rake')
 source=("${url}/archive/v${pkgver}/${pkgname}-${pkgver}.tar.gz")
-sha256sums=('c752e88f2fc88edb6d65c7875b7af3698ffda17ed48110af524f7bee6964cc63')
+sha256sums=('ab69d15df596d21adf825baf37f4cf882e29021c22928fb431294005fce15fb4')
 
 prepare() {
 	cd "${pkgname}-${pkgver}/"
