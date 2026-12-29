@@ -1,13 +1,14 @@
 # Maintainer: Bin Jin <bjin@protonmail.com>
 
 pkgname=oh-my-pi
-pkgver=19.8.15
+pkgver=19.8.16
 pkgrel=1
 pkgdesc="Coding agent with the IDE wired in"
 arch=('x86_64')
 url="https://omp.sh/"
 license=('MIT')
-depends=('gcc-libs' 'glibc' 'icu' 'oniguruma' 'opus' 'pcre2' 'zstd')
+depends=('gcc-libs' 'glibc' 'icu' 'oniguruma' 'pcre2' 'zstd')
+# cmake: the wasmtime-c-api-impl build script runs it to install headers.
 makedepends=('bun' 'cargo' 'cmake')
 # Keep the optional grammar package in sync with the generated registry.
 # Without it, upstream still downloads missing grammars on demand.
@@ -26,10 +27,6 @@ optdepends=(
     'xdg-desktop-portal-impl: compositor-specific backend for Wayland computer tool portals'
 )
 options=('!lto' '!strip')
-# Version of the `opus` crate pinned by the workspace lockfile; the checksum
-# below is the one Cargo.lock records for it. See prepare() for why a copy of
-# the crate is needed.
-_opus_ver=0.4.0
 # Upstream builds with a pinned nightly; this package builds on stable (plus
 # RUSTC_BOOTSTRAP=1 for the crate-level feature gates and --ignore-rust-version
 # for the workspace's 1.101 MSRV), so it needs a stable release that ships
@@ -44,14 +41,12 @@ _opus_ver=0.4.0
 _rust_min=1.99.0
 source=(
     "${pkgname}-${pkgver}.tar.gz::https://github.com/can1357/oh-my-pi/archive/v${pkgver}.tar.gz"
-    "https://static.crates.io/crates/opus/opus-${_opus_ver}.crate"
     "skip-native-embed-for-aur.patch"
     "system-grammars-for-aur.patch"
     "stable-rust-const.patch"
     "relative-bundle-labels.patch"
 )
-sha256sums=('e9e35d215c5210475d78be62bdde26b8f86a97187ad09998738a228b9bf3da96'
-            '33718946cc77d4032911d4efe03a66dbcbfbd2bb16c3da06aaeadcc637c32216'
+sha256sums=('7d4f95af0c67e091f79b54f21fc8d73371edaf8b813a682c8222f4cf27f75965'
             '0f4c3a662fac5dc6420d260c7439ab0399061a1501dbbc1692e8fdf3e8db1785'
             '64e7ad5941b4578c59529ba30ffc8b18a5e2c21c333c52007aa20060096127b8'
             'f16682d6f8b60509215007f45ec2cb0fbf7c7f0e1f1636c28126df4790de41cc'
@@ -89,25 +84,6 @@ prepare() {
 
     RUSTUP_TOOLCHAIN=stable cargo fetch --locked --target x86_64-unknown-linux-gnu
 
-    # `opus` pulls in opusic-sys with default features, and the default feature
-    # `bundled` cmake-builds the crate's vendored libopus copy and links it
-    # statically. Cargo features are additive, so the workspace cannot switch
-    # that default off; the only lever is the wrapper's own manifest. Patch a
-    # copy of it and redirect the graph there: with `bundled` off, opusic-sys'
-    # build script just emits `cargo:rustc-link-lib=dylib=opus` and links the
-    # system library (opusic-sys 0.7.5 build.rs, non-bundled `run()` branch).
-    sed -i '/^\[dependencies\.opusic-sys\]$/a default-features = false' \
-        "${srcdir}/opus-${_opus_ver}/Cargo.toml"
-    cat >"${srcdir}/system-opus.toml" <<EOF
-[patch.crates-io]
-opus = { path = "${srcdir}/opus-${_opus_ver}" }
-EOF
-    # Re-resolve with the patch in place. The lockfile delta is pure deletion
-    # (the `cmake` crate and opusic-sys' build-dependency edge to it), so this
-    # needs no downloads and build() stays --frozen.
-    RUSTUP_TOOLCHAIN=stable cargo fetch --offline --target x86_64-unknown-linux-gnu \
-        --config "${srcdir}/system-opus.toml"
-
     # Vendored array.h type-punning can cause GCC strict-aliasing miscompiles.
     # Haskell is now WASM, but native Bash/HTML/Python/YAML retain pre-fix headers
     # (fixed in tree-sitter 0.26.4, tree-sitter/tree-sitter@ed6e42c).
@@ -137,11 +113,10 @@ _build_native() {
     #
     # Upstream's .cargo/config.toml sets `trim-paths` on the dev and release
     # profiles (since 19.3.0), and `ci` inherits it. That keeps `$srcdir` out
-    # of every path rustc records: workspace crates map to `.`, the patched
-    # opus copy outside the workspace to `/cargo/deps/opus-<version>`, and
-    # build-script output to `/cargo/build-dir`. Their nightly Cargo accepts
-    # it as stable; stable Cargo rejects the whole config unless -Ztrim-paths
-    # opts in, which RUSTC_BOOTSTRAP=1 permits (as it does rustc's -Ztune-cpu).
+    # of every path rustc records: workspace crates map to `.` and build-script
+    # output to `/cargo/build-dir`. Their nightly Cargo accepts it as stable;
+    # stable Cargo rejects the whole config unless -Ztrim-paths opts in, which
+    # RUSTC_BOOTSTRAP=1 permits (as it does rustc's -Ztune-cpu).
     RUSTC_BOOTSTRAP=1 \
     CARGO_TARGET_DIR="${_target_dir}" \
     RUSTFLAGS="-Ctarget-cpu=x86-64-v2 -Ztune-cpu=generic" \
@@ -150,12 +125,7 @@ _build_native() {
     ZSTD_SYS_USE_PKG_CONFIG=1 \
     RUSTONIG_SYSTEM_LIBONIG=1 \
         cargo build -Ztrim-paths --frozen --ignore-rust-version \
-            --config "${srcdir}/system-opus.toml" \
             --profile ci --package omp-natives
-
-    # Fail loudly rather than silently shipping a statically linked libopus if
-    # the [patch.crates-io] redirect above ever stops applying.
-    readelf -d "${_target_dir}/ci/libpi_natives.so" | grep -Fq libopus.so
 
     install -Dm755 "${_target_dir}/ci/libpi_natives.so" "${_addon}"
     # The crate links an empty release-stamp slot; upstream's build-bindings.ts
