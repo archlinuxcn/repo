@@ -1,8 +1,8 @@
 # Maintainer: Klemens Schölhorn <klemens@schoelhorn.eu>
 
 pkgname=python-seafdav
-pkgver=10.0.0
-pkgrel=31
+pkgver=14.0.13
+pkgrel=1
 pkgdesc="Seafile webdav server"
 arch=('any')
 url="https://github.com/haiwen/seafdav"
@@ -11,22 +11,24 @@ depends=(python
          seafile-server
          python-seafobj
          python-defusedxml
-         python-six
          python-jinja
          python-json5
          python-yaml
-         python-jsmin
-         python-sqlalchemy)
+         python-sqlalchemy
+         python-pycryptodome
+         gunicorn)
+optdepends=('python-lxml: faster XML processing'
+            'python-redis: redis lock storage')
 makedepends=('python-setuptools')
 source=("https://github.com/haiwen/seafdav/archive/v${pkgver}-server.tar.gz"
         0001-Log-gunicorn-output.patch)
-sha256sums=('127d5a8aff3e2dfc97c00c7bce7823f6596d6b8404f434e0eb2e1cde188b2543'
-            'e6fea78d591265fda8997d5c22a8c6b6341479fd254f9f6fac7b49abf7eea730')
+sha256sums=('6134b09c0fc96e2d8e176e34c553fc2c61af5c7664795f3af877dca9d61d4829'
+            'a8f784bfc810a843666dcc2972dfdf8c31c8872a63bdfc08fc4ebc635327751c')
 
 prepare() {
   cd seafdav-$pkgver-server
 
-  patch -Np1 < ../0001-Log-gunicorn-output.patch
+  patch -Np1 --no-backup-if-mismatch < ../0001-Log-gunicorn-output.patch
 }
 
 package() {

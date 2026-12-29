@@ -1,6 +1,6 @@
 pkgname='python-pyglm'
-pkgver=2.8.3
-pkgrel=2
+pkgver=2.8.5
+pkgrel=1
 pkgdesc="OpenGL Mathematics library for Python"
 url="https://github.com/Zuzu-Typ/PyGLM"
 depends=('glm' 'python')
@@ -15,7 +15,7 @@ license=('LicenseRef-Zlib')
 arch=('x86_64')
 options=(!lto)
 source=("$pkgname::git+https://github.com/Zuzu-Typ/PyGLM.git#tag=$pkgver")
-sha256sums=('4b36d8bd25bfcb4ba450513d00cb994f67f649ea920e1762cb838bde1e0d07a4')
+sha256sums=('34c557f7f910e5c4c3e61bd478ca9cc7b4ba8460067ffb1f8202f5439e921b57')
 
 prepare() {
 	cd "$srcdir/$pkgname"

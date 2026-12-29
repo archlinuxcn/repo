@@ -5,24 +5,26 @@ pkgdesc="Group calls powered by Matrix"
 url="https://github.com/element-hq/element-call"
 license=("Apache-2.0")
 arch=("any")
-pkgver=0.16.3
+pkgver=0.30.2
 pkgrel=1
-makedepends=("yarn-berry" "liburing" "git" "nodejs")
+makedepends=("git" "pnpm" "nodejs-vite")
 depends=()
 source=("git+${url}#tag=v${pkgver}")
-md5sums=('8c2ee10ae8ab3f12be831141cd67e9db')
+md5sums=('bdda0087a41228726f9d903d2c72c37f')
 provides=("element-call")
 options=()
 backup=()
 
 function prepare() {
 	cd element-call
-	yarn
+	pnpm install --frozen-lockfile --ignore-pnpmfile
 }
 
 function build() {
 	cd element-call
-	yarn build
+	export NODE_OPTIONS="--max-old-space-size=4096"
+
+	pnpm run build:full:production
 }
 
 function package() {

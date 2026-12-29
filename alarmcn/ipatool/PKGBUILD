@@ -2,15 +2,15 @@
 # Contributor: aliu <aaron! liu! 0130! at! gmail! dot! com! woohoo>
 
 pkgname=ipatool
-pkgver=2.2.0
-pkgrel=2
+pkgver=2.8.2
+pkgrel=1
 pkgdesc="CLI tool for searching and downloading app packages from the iOS App Store"
 arch=('x86_64' 'aarch64' 'riscv64')
 url="https://github.com/majd/${pkgname}"
 license=('MIT')
 makedepends=('go')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/v${pkgver}.tar.gz")
-sha256sums=('676cd6bd039c25fe649a35ea86977706c0818442624da87c7f4285257cc7aa12')
+sha256sums=('7c560dc530f3c3308d09383ea7227fbed426c99db8e3c6c6420d00b08042240b')
 
 prepare() {
 	cd "${pkgname}-${pkgver}/"

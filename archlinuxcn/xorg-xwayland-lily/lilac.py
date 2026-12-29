@@ -25,7 +25,7 @@ prepare() {
     elif line.startswith('source=('):
       line = line.replace(')', ' hidpi.patch)')
     elif "'SKIP'" in line:
-      line = line.replace(')', "\n            'c1eb92b042befcffe5ba2b0797d2dde4984adf76acbba778eda638d1fab45eac34e2341338cf562460d58d380f768dd40966183e550a29e186f092e8112ab674')")
+      line = line.replace(')', "\n            'fd2b8cf21fce2a0eced7a04e3051cd3f8b3ab5a3c24a1a614067e025ae66a5244949f6eaa12cd238c074c3f4edc37c34519bf628faf273ed5c92aeea7a16ba1f')")
     elif line.startswith('groups='):
       continue
     print(line)

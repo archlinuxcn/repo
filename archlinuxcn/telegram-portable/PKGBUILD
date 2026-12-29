@@ -1,7 +1,7 @@
 # Maintainer: Kimiblock Moe
 
 pkgname=telegram-portable
-pkgver=6.5.1
+pkgver=7.5.4
 pkgrel=1
 epoch=1
 pkgdesc="Telegram sandboxed by portable"
@@ -16,13 +16,15 @@ depends=("portable"
   'ada'
   'ffmpeg' 'libavfilter.so' 'libavformat.so' 'libavcodec.so' 'libavutil.so'
   'glib2'
+  'glibc'
   'hicolor-icon-theme'
   'hunspell'
   'kcoreaddons'
   'libavif'
-  'libdispatch'
+  'libgcc'
   'libheif'
   'libjxl'
+  'libstdc++'
   'libxcomposite'
   'libxdamage'
   'libxrandr'
@@ -33,64 +35,56 @@ depends=("portable"
   'openal'
   'openh264' 'libopenh264.so'
   'openssl' 'libcrypto.so' 'libssl.so'
-  'pipewire'
   'protobuf' 'libprotobuf-lite.so'
   'qt6-base'
   'qt6-imageformats'
   'qt6-svg'
-  'qt6-wayland'
   'rnnoise'
-  'xxhash')
+  'xxhash'
+  libjpeg-turbo
+  bash
+  libxkbcommon
+  libxfixes
+  opus
+  libxext
+  libpipewire
+  cmark-gfm
+  tlottie
+  'zlib'
+  libdispatch
+)
 conflicts=("telegram-desktop")
 
 optdepends=()
 
-makedepends+=(telegram-desktop)
+makedepends+=(telegram-desktop-lily portable-packer)
 
 checkdepends=()
 
 source=(
-	portable-config
-	telegram-desktop.sh
+	config.toml
 	telegram-desktop.desktop
 )
 
 
-md5sums=('e3e26bc53fa29b6be30f789286f606a7'
-         '7df62cd08a94af40006c27f232471d26'
-         '331de7dca46cab34e5b3cdba8a6d2f68')
-
-function prepare() {
-	pacman -Ql telegram-desktop >file.list
-}
+md5sums=('af5bd6c829815d33b6b6954faba5d782'
+         '9811589058c129cfa61ebc4da00d5d9c')
 
 function package() {
-	while IFS= read -r line; do
-		file="$(echo "$line" | awk '{print $2}')"
-		if [[ -d ${file} ]]; then
-			echo "Omitting Directory"
-		else
-			install -Dm755 "${file}" "${pkgdir}/${file}"
-		fi
-	done < file.list
-	rm -f "${pkgdir}/usr/share/applications"/*
-	install -Dm755 "${pkgdir}/usr/bin/Telegram" -t "${pkgdir}/usr/lib/portable/overlay-usr"
-	rm -f "${pkgdir}/usr/bin"/*
-	rm -rf "${pkgdir}/usr/share/dbus-1/services"
-	install -Dm644 portable-config \
-		"${pkgdir}/usr/lib/portable/info/org.telegram.desktop/config"
-	install -Dm755 "telegram-desktop.sh" \
-		"${pkgdir}/usr/bin/telegram-desktop"
-	install -Dm755 "telegram-desktop.sh" \
-		"${pkgdir}/usr/bin/Telegram"
-	install -Dm644 "telegram-desktop.desktop" "${pkgdir}/usr/share/applications/org.telegram.desktop.desktop"
-	echo '''[Desktop Entry]
-Type=Application
-Name=Telegram Desktop
-GenericName=Stub for MPRIS
-Icon=org.telegram.desktop
-TryExec=portable
-Exec=env _portableConfig="org.telegram.desktop" portable -- %u
-Terminal=false
-NoDisplay=true''' >"${pkgdir}/usr/share/applications/telegram-desktop.desktop"
+	export pkgdir
+	export pkgname
+	export srcdir
+	portable-packer \
+		-v \
+		--distro arch \
+		--mode copy telegram-desktop-lily \
+		--hash true \
+		--config-ng "${srcdir}/config.toml" \
+		--desktop-file "${srcdir}/telegram-desktop.desktop"
+
+	ln -sf /usr/bin/telegram-portable "${pkgdir}/usr/bin/Telegram"
+	ln -sf /usr/bin/telegram-portable "${pkgdir}/usr/bin/telegram-desktop"
+	ln -sf \
+		/usr/share/applications/org.telegram.desktop.desktop \
+		"${pkgdir}/usr/share/applications/telegram-desktop.desktop"
 }

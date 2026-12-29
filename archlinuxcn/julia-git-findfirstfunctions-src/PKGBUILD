@@ -1,6 +1,6 @@
 pkgname=julia-git-findfirstfunctions-src
-pkgver=1.8.0
-_commit=d576f7278657ad90e234f584edd1ec2c25e1329a
+pkgver=3.4.2
+_commit=caf82880db93571c2b941c9521110ac05ab87b3a
 pkgrel=1
 pkgdesc="FindFirstFunctions.jl"
 url="https://github.com/SciML/FindFirstFunctions.jl.git"
@@ -9,7 +9,7 @@ license=('MIT')
 makedepends=(git julia-pkg-scripts)
 depends=(julia-git)
 source=("git+https://github.com/SciML/FindFirstFunctions.jl.git#commit=$_commit")
-sha256sums=('57bcf9511611fec486246fdad793913257c6ef0c9103efb97af8a6f234de180a')
+sha256sums=('6fa579ec524aaf82d264a2acc96f65295a1ef66a529000778e91c046508ddb41')
 
 package() {
   cd FindFirstFunctions.jl

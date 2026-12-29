@@ -7,7 +7,7 @@
 _target="x86_64-linux-gnu"
 pkgbase="${_target}-gcc"
 _pkgname=(gcc gcc-libs gcc-fortran gcc-objc)
-pkgver=15.2.1+r447+g6a64f6c3ebb8
+pkgver=16.2.1+r23+gd564253eb6c8
 _gccver=${pkgver%%+*}
 _majorver=${_gccver%%.*}
 pkgrel=1
@@ -29,9 +29,9 @@ else
   _git_ref="tag=releases/gcc-${pkgver}"
 fi
 options=(!emptydirs !distcc debug !buildflags)
-source=("git+https://gcc.gnu.org/git/gcc.git#${_git_ref}"
+source=("git+https://forge.sourceware.org/gcc/gcc#${_git_ref}"
         gcc-ada-repro.patch)
-sha256sums=('adeb3a940db8da675a596af35aeeb05be1308b26d9a80f105dc6e2487d3ac4f0'
+sha256sums=('c4def1816bc86f2bb981deb958a572ca63eb0ef784418f0414f1071a4efee44d'
             '1773f5137f08ac1f48f0f7297e324d5d868d55201c03068670ee4602babdef2f')
 
 _libdir="usr/lib/gcc/${_target}/${_gccver}"
@@ -60,6 +60,8 @@ build() {
   CXXFLAGS=${CXXFLAGS/-Werror=format-security/}
   ASMFLAGS+=" -ffile-prefix-map=${srcdir}=${DBGSRCDIR:-/usr/src/debug}"
   export ASMFLAGS
+  export FFLAGS=
+  export FCFLAGS=
 
   "$srcdir/gcc/configure" \
     --prefix=/usr \
@@ -105,8 +107,7 @@ build() {
     --enable-addons \
     --with-arch=x86-64
 
-  # Fills up /tmp on build machine otherwise...
-  make -j1
+  make
 }
 
 package_gcc-libs() {
@@ -131,6 +132,8 @@ package_gcc-libs() {
     make -C $_target/32/$lib DESTDIR="${pkgdir}" install-toolexeclibLTLIBRARIES
   done
 
+  make -C $_target/libatomic DESTDIR="${pkgdir}" install-asneeded
+  make -C $_target/32/libatomic DESTDIR="${pkgdir}" install-asneeded
   make -C $_target/libobjc DESTDIR="${pkgdir}" install-libs
   make -C $_target/32/libobjc DESTDIR="${pkgdir}" install-libs
 
@@ -158,7 +161,7 @@ package_gcc() {
 
   make -C $_target/libgcc DESTDIR="${pkgdir}" install
   make -C $_target/32/libgcc DESTDIR="${pkgdir}" install
-  rm "${pkgdir}"/usr/${_target}/lib{,32}/libgcc_s.so*
+  rm "${pkgdir}"/usr/${_target}/lib{,32}/libgcc_s{,_asneeded}.so*
 
   make -C $_target/libstdc++-v3/src DESTDIR="${pkgdir}" install
   make -C $_target/libstdc++-v3/include DESTDIR="${pkgdir}" install

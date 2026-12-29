@@ -1,16 +1,16 @@
 # Maintainer: Sebastian Baberowski <sebastian@baberowski.com>
 
 pkgname=libasi
-pkgver=2.1.8
-pkgrel=1
+pkgver=2.2.6.1
+pkgrel=2
 pkgdesc="libasi used by INDI ASI drivers. Please note that for sake of simplicity package version is the version of libindi not a version of used ASI SDKs from ZWO. This package contains ASI Camera SDK, ASI EFW SDK, ASI EAF SDK and USBST4 SDK."
 url="http://www.indilib.org/index.php?title=Main_Page"
 license=(custom)
 arch=(x86_64)
-depends=(libindi=${pkgver})
+depends=("libindi>=${pkgver}")
 makedepends=(cmake)
 source=("https://github.com/indilib/indi-3rdparty/archive/v${pkgver}.tar.gz")
-sha256sums=('3f9a42e6f07aa7cce4271c1842fef9bf62a2b1bcd1d1a0a6e7476b00be386da8')
+sha256sums=('3576a773f50dfc22ac1392d64ac4c3e70641eecbc9895784fd738a4b104291df')
 
 prepare() {
   mkdir -p build

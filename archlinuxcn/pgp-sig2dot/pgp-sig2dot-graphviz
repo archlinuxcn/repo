@@ -1,7 +1,12 @@
-#! /usr/bin/env bash
+#!/usr/bin/bash
+set -o pipefail
 
-if grep -q gossip <<<"$@"; then
-    /usr/bin/pgp-sig2dot "$@" -t DOT | /usr/bin/dot -Goverlap=false -Tsvg -Ktwopi
-else
-    /usr/bin/pgp-sig2dot "$@" -t DOT | /usr/bin/dot -Goverlap=false -Tsvg -Ksfdp
-fi
+layout=sfdp
+for arg in "$@"; do
+    case $arg in
+        --gossip|--gossip=*) layout=twopi; break ;;
+        --) break ;;
+    esac
+done
+
+pgp-sig2dot "$@" -t DOT | dot -Goverlap=false -Tsvg -K"$layout"

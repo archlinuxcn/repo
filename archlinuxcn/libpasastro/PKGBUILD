@@ -3,13 +3,13 @@
 
 pkgname=libpasastro
 pkgver=1.4.4
-pkgrel=1
+pkgrel=3
 _pkgver="v$pkgver"
 pkgdesc="Provide Pascal interface for standard astronomy libraries"
 arch=('x86_64' 'aarch64')
 url="https://github.com/pchev/libpasastro"
 license=('GPL-2.0-or-later')
-depends=('gcc-libs')
+depends=('libstdc++')
 makedepends=('git')
 options=()
 source=("git+https://github.com/pchev/libpasastro.git#tag=$_pkgver"

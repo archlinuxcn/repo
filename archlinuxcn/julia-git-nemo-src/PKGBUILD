@@ -1,6 +1,6 @@
 pkgname=julia-git-nemo-src
-pkgver=0.54.1
-_commit=fad0059ca8e6b04663763819eb7e831735615631
+pkgver=0.57.2
+_commit=2db6e0f114e2ea134eb114e0c3278e4c60c3fbac
 pkgrel=1
 pkgdesc="Nemo.jl"
 url="https://github.com/Nemocas/Nemo.jl.git"
@@ -9,7 +9,7 @@ license=('MIT')
 makedepends=(git julia-pkg-scripts)
 depends=(julia-git)
 source=("git+https://github.com/Nemocas/Nemo.jl.git#commit=$_commit")
-sha256sums=('4f5452e58d0970af449fdb0123e0f146f4d3476572080465b43ca87e7def367b')
+sha256sums=('4b181da47f402d55fe7ce57c64351ee9a08c44c5a7679611bfd0aa14c208d20e')
 
 package() {
   cd Nemo.jl

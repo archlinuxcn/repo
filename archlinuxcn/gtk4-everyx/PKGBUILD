@@ -1,0 +1,172 @@
+# Maintainer: Jan Alexander Steffens (heftig) <heftig@archlinux.org>
+# Maintainer: Fabian Bornschein <fabiscafe@archlinux.org>
+
+pkgname=gtk4-everyx
+pkgver=4.24.2
+pkgrel=2
+epoch=1
+pkgdesc="GObject-based multi-platform GUI toolkit, with everyx's patches"
+url="https://www.gtk.org/"
+arch=(x86_64)
+provides+=(gtk4=$pkgver)
+conflicts+=(gtk4)
+license=(LGPL-2.1-or-later)
+depends=(
+  adwaita-fonts
+  adwaita-icon-theme
+  at-spi2-core
+  bash
+  cairo
+  dconf
+  desktop-file-utils
+  fontconfig
+  fribidi
+  gdk-pixbuf2
+  glib2
+  glibc
+  graphene
+  gst-plugins-bad-libs
+  gst-plugins-base-libs
+  gstreamer
+  gtk-update-icon-cache
+  harfbuzz
+  iso-codes
+  libcloudproviders
+  libcolord
+  libcups
+  libegl
+  libepoxy
+  libgcc
+  libgl
+  libjpeg-turbo
+  libpng
+  librsvg
+  libtiff
+  libx11
+  libxcursor
+  libxdamage
+  libxext
+  libxfixes
+  libxi
+  libxinerama
+  libxkbcommon
+  libxrandr
+  libxrender
+  pango
+  shared-mime-info
+  tinysparql
+  vulkan-icd-loader
+  wayland
+  xdg-desktop-portal-gtk
+)
+makedepends=(
+  docbook-xsl
+  gi-docgen
+  git
+  glib2-devel
+  gobject-introspection
+  hicolor-icon-theme
+  libsysprof-capture
+  meson
+  python-docutils
+  python-gobject
+  sassc
+  shaderc
+  vulkan-headers
+  wayland-protocols
+)
+source=(
+  "git+https://gitlab.gnome.org/GNOME/gtk.git#tag=$pkgver"
+  gtk-update-icon-cache.{hook,script}
+  gtk4-querymodules.{hook,script}
+  "everyx-7dc40511032f3ce20c5465556ee6a5935622ae8a.patch::https://gitlab.gnome.org/everyx/gtk/-/commit/7dc40511032f3ce20c5465556ee6a5935622ae8a.patch"
+  "everyx-959c3c4a544792fae29122074251dc366396e454.patch::https://gitlab.gnome.org/everyx/gtk/-/commit/959c3c4a544792fae29122074251dc366396e454.patch"
+  "everyx-9e142f9a65fad25bea26e8f9c8da67c492c382a7.patch::https://gitlab.gnome.org/everyx/gtk/-/commit/9e142f9a65fad25bea26e8f9c8da67c492c382a7.patch"
+  "everyx-76ec6461552648a0a4f9224d7e5a458c74999319.patch::https://gitlab.gnome.org/everyx/gtk/-/commit/76ec6461552648a0a4f9224d7e5a458c74999319.patch"
+  "everyx-fba7287a450f118a56bf3e9cb13c1d4975a6ec5b.patch::https://gitlab.gnome.org/everyx/gtk/-/commit/fba7287a450f118a56bf3e9cb13c1d4975a6ec5b.patch"
+  "everyx-6005bdabfdb71939c25da030fcdbf9a50f50ee9c.patch::https://gitlab.gnome.org/everyx/gtk/-/commit/6005bdabfdb71939c25da030fcdbf9a50f50ee9c.patch"
+  "everyx-64864b6c54297f9bbe1024d2daa936d4d8a03f54.patch::https://gitlab.gnome.org/everyx/gtk/-/commit/64864b6c54297f9bbe1024d2daa936d4d8a03f54.patch"
+  "everyx-f3da36a366bb0465152e50e280ae54448ea4eb04.patch::https://gitlab.gnome.org/everyx/gtk/-/commit/f3da36a366bb0465152e50e280ae54448ea4eb04.patch"
+)
+b2sums=('68ce0b331bdd0e4b9508dac785322a7919683ddfa22741800e401f0f5cc24d1e7ef9e1beab6b01245bae6d3a86a1eed4d6ebd9b08848da392d38e711f742df3a'
+        '136bdb410c46daf769175e8e8837286576391797a4762b8cf388217e893dd6c5087c5c91c347cbdf7d3e9dcd2c978c2fb275b5af1f3425c9f7979fbc65a81324'
+        '6bcd839ef82296d864587e0cc7acc0145bdea8e5235af304747cf3c0e564c2757cc67c0373dc044bec83dccfc57dc899546c2fccea96cff2bba22f09978a3814'
+        'dd589bd1ad2b13f0e06f6899776a083f20a1aac24d4308d666ffd0d1cff38457b8257b8366f92e767b4233b3d86b6b54fa50339faf84c4801a824986366dce30'
+        '4b90eb8d582509b09aab401313d4399cc139ad21b5dd7d45d79860d0764c7494c60714e0794e09823e51d1894ac032a994f27d79d1499abf24ee6f59bdb0c243'
+        SKIP
+        SKIP
+        SKIP
+        SKIP
+        SKIP
+        SKIP
+        SKIP
+        SKIP
+)
+
+prepare() {
+  cd gtk
+  git apply -3 ../everyx-7dc40511032f3ce20c5465556ee6a5935622ae8a.patch
+  git apply -3 ../everyx-959c3c4a544792fae29122074251dc366396e454.patch
+  git apply -3 ../everyx-9e142f9a65fad25bea26e8f9c8da67c492c382a7.patch
+  git apply -3 ../everyx-76ec6461552648a0a4f9224d7e5a458c74999319.patch
+  git apply -3 ../everyx-fba7287a450f118a56bf3e9cb13c1d4975a6ec5b.patch
+  git apply -3 ../everyx-6005bdabfdb71939c25da030fcdbf9a50f50ee9c.patch
+  git apply -3 ../everyx-64864b6c54297f9bbe1024d2daa936d4d8a03f54.patch
+  git apply -3 ../everyx-f3da36a366bb0465152e50e280ae54448ea4eb04.patch
+}
+
+build() {
+  local meson_options=(
+    -D broadway-backend=true
+    -D cloudproviders=enabled
+    -D colord=enabled
+    -D build-demos=false
+    -D build-examples=false
+    -D build-tests=false
+    -D build-testsuite=false
+    -D documentation=false
+    -D introspection=enabled
+    -D man-pages=true
+    -D sysprof=enabled
+    -D tracker=enabled
+  )
+
+  CFLAGS+=" -DG_DISABLE_CAST_CHECKS"
+  arch-meson gtk build "${meson_options[@]}"
+  meson compile -C build
+}
+
+_pick() {
+  local p="$1" f d; shift
+  for f; do
+    d="$srcdir/$p/${f#$pkgdir/}"
+    mkdir -p "$(dirname "$d")"
+    mv "$f" "$d"
+    rmdir -p --ignore-fail-on-non-empty "$(dirname "$f")"
+  done
+}
+
+package() {
+  optdepends=('papers: default print previewer')
+  provides+=(libgtk-4.so)
+
+  meson install -C build --no-rebuild --destdir "$pkgdir"
+
+  install -Dm644 /dev/stdin "$pkgdir/usr/share/gtk-4.0/settings.ini" <<END
+[Settings]
+gtk-icon-theme-name = Adwaita
+gtk-theme-name = Adwaita
+gtk-font-name = Adwaita Sans 11
+END
+
+  install -Dt "$pkgdir/usr/share/libalpm/hooks" -m644 gtk4-querymodules.hook
+  install -D gtk4-querymodules.script "$pkgdir/usr/share/libalpm/scripts/gtk4-querymodules"
+
+  cd "$pkgdir"
+
+  # Built by GTK 4, shared with GTK 3
+  _pick guic usr/bin/gtk4-update-icon-cache
+  _pick guic usr/share/man/man1/gtk4-update-icon-cache.1
+}
+
+# vim:set sw=2 sts=-1 et:

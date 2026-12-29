@@ -1,17 +1,17 @@
-From 67e403d43e74c6988482aade816e3e92110979d7 Mon Sep 17 00:00:00 2001
+From ab79bf7adbeb09001abd645455f51c8d06654645 Mon Sep 17 00:00:00 2001
 From: Yichao Yu <yyc1992@gmail.com>
 Date: Sun, 24 Aug 2025 19:28:22 -0400
-Subject: [PATCH 08/10] Reduce likelyhood of symbol conflict
+Subject: [PATCH 08/13] Reduce likelyhood of symbol conflict
 
 ---
  base/docs/Docs.jl | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/base/docs/Docs.jl b/base/docs/Docs.jl
-index 3ce2032976..8f158ed48b 100644
+index 9d5977cf1f..44d201af04 100644
 --- a/base/docs/Docs.jl
 +++ b/base/docs/Docs.jl
-@@ -75,7 +75,7 @@ export doc, hasdoc, undocumented_names
+@@ -74,7 +74,7 @@ export doc, hasdoc, undocumented_names
  # Basic API / Storage
  
  const modules = Module[]
@@ -21,5 +21,5 @@ index 3ce2032976..8f158ed48b 100644
  
  function meta(m::Module; autoinit::Bool=true)
 -- 
-2.52.0
+2.56.1
 

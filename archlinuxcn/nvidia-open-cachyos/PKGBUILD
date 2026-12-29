@@ -1,0 +1,42 @@
+# Maintainer: RocketDev <ma2014119@outlook.com>
+
+# Maintainer: Sven-Hendrik Haase <svenstaro@archlinux.org>
+# Maintainer: Peter Jung <ptr1337@archlinux.org>
+
+pkgname=nvidia-open-cachyos
+pkgver=620.85.02
+pkgrel=2
+pkgdesc="NVIDIA open kernel modules for linux-cachyos"
+arch=('x86_64')
+url="https://github.com/NVIDIA/open-gpu-kernel-modules"
+depends=("nvidia-utils=$pkgver" 'libglvnd')
+makedepends=('linux-cachyos-headers' "nvidia-open-dkms=$pkgver")
+license=('MIT AND GPL-2.0-only')
+options=('!strip' '!debug')
+conflicts=('nvidia' 'linux-cachyos-nvidia-open')
+replaces=('nvidia<=580.119.02-2')
+provides=('NVIDIA-MODULE')
+
+source=('lilac.yaml')
+sha256sums=('dd0ab10aa269b96daa98323d5d8c3daf9ec4de92724b78066474ddcdbc31cd07')
+
+build() {
+    _kernver=$(</usr/src/linux-cachyos/version)
+
+    fakeroot dkms build --dkmstree "${srcdir}" -m nvidia/${pkgver} -k ${_kernver}
+}
+
+package() {
+    _kernver="$(</usr/src/linux-cachyos/version)"
+
+    depends=("linux-cachyos=${_kernver%%-*}" "nvidia-utils=$pkgver" 'libglvnd')
+
+    install -Dt "${pkgdir}/usr/lib/modules/${_kernver}/extramodules" -m644 nvidia/${pkgver}/${_kernver}/${CARCH}/module/*.ko.zst
+
+    # # compress each module individually
+    # find "$pkgdir" -name '*.ko' -exec zstd --rm -19 {} +
+
+    install -Dm644 /usr/share/licenses/nvidia-open-dkms/LICENSE "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
+}
+
+# vim:set sw=2 et:

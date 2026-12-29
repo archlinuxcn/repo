@@ -9,5 +9,5 @@ then
     rm "$cef_version_file"
 fi
 
-exec minecraft-launcher
+exec minecraft-launcher "$@"
 

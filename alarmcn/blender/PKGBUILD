@@ -3,13 +3,16 @@
 # Contributor: John Sowiak <john@archlinux.org>
 # Contributor: tobias <tobias@archlinux.org>
 
-# For legal reasons, we can't separately package the Optix headers so we'll
-# just build the package against them. I checked with NVIDIA and this way is
-# fine with them.
+# For legal reasons, we can't separately package the Optix headers nor the DLSS
+# SDK so we'll just build the package against them. I checked with NVIDIA and
+# this way is fine with them.
 
 pkgname=blender
-pkgver=5.0.1
-pkgrel=3
+# Also check build_files/buildbot/config/blender_version.cmake for these versions.
+_optix_version=9.1.0
+_dlss_version=310.9.16
+pkgver=5.3.1
+pkgrel=2
 epoch=17
 pkgdesc="A fully integrated 3D graphics creation suite"
 arch=(aarch64 x86_64)
@@ -29,13 +32,14 @@ depends=(
   'alembic'
   'bash'
   'boost-libs'
+  'ceres-solver'
   'draco'  # seems to use static lib and should probably only be makedepends
   'embree'
   'expat'
   'ffmpeg'
   'fftw'
+  'fmt'
   'freetype2'
-  'gcc-libs'
   'glew'
   'glibc'
   'gmp'
@@ -45,11 +49,13 @@ depends=(
   'jemalloc'
   'level-zero-loader'  # dlopen'ed
   'libepoxy'
+  'libgcc'
   'libharu'
   'libjpeg-turbo'
   'libpng'
   'libsndfile'
   'libspnav'
+  'libstdc++'
   'libtiff'
   'libwebp'
   'libx11'
@@ -78,6 +84,7 @@ depends=(
   'pugixml'
   'pystring'
   'python'
+  'python-cattrs'
   'python-numpy'
   'python-requests'
   'sdl2'  # dlopen'ed
@@ -91,6 +98,7 @@ depends=(
 makedepends=(
   'boost'
   'cmake'
+  'eigen'
   'git'
   'git-lfs'
   'level-zero-headers'
@@ -99,22 +107,35 @@ makedepends=(
   'llvm'
   'mesa'
   'ninja'
-  'sse2neon'
+  'spirv-headers'
   'subversion'
   'wayland-protocols'
   'vulkan-headers'
 )
+
+makedepends_aarch64=(
+  'sse2neon'
+)
+
 optdepends=('cuda: Cycles renderer CUDA support'
             'intel-compute-runtime: Cycles renderer Intel OneAPI support'
+            'intel-level-zero-raytracing-support: Cycles renderer Intel OneAPI Raytracing Support'
             'hip-runtime-amd: Cycles renderer AMD ROCm support'
-            'hiprt: Ray tracing AMD ROCm support'
             'libdecor: wayland support')
 # We're using !lto here as otherwise we get stuff such as FS#77557
 options=('!lto')
 source=("git+https://projects.blender.org/blender/blender.git#tag=v$pkgver"
-        https://developer.download.nvidia.com/redist/optix/v8.0/OptiX-8.0-Include.zip)
-sha512sums=('9b85c75440a64e10a5d3acb35eeb0b82c7cf6ac4dc0a1b80f5ca3a4d400636c0bdf6285e398b0fec222c6fa72103ab893b0f751554f09ad222cb463edbd20bbf'
-            '5502d9df847de12badc702c0444bd4f1f7620460b2235026df2c3133da1e04c148af0f1fc7f345e9a0c009c32f905f66c8d427743445e8864d3a797cdce6a483')
+        optix-${_optix_version}.tar.gz::https://github.com/NVIDIA/optix-dev/archive/refs/tags/v${_optix_version}.tar.gz
+        DLSS-${_dlss_version}.tar.gz::https://github.com/NVIDIA/DLSS/archive/refs/tags/v${_dlss_version}.tar.gz
+        blender-usd-26.11.patch
+        blender-hiprt-3-sdk-headers.patch
+        blender-hiprt-3-log-level.patch)
+sha512sums=('81173a2fc2b887fee22c5a25774a9ceaeaeff39a0c25d2f78372589ac69d3df7f16fa0120ef5212d3e1a6277bc95edd1b72a6084263f9cd9ec22d362e020a8b9'
+            '3d4887d4032487363ac1a382c73d1cc99d77c8ce92751097ca4481b29b3164838cf1e2fa69b67be7eedafea4b217fa4c3ebfd8415046fc14c36973d90f1a5a93'
+            '6289cb683bd15801b68718f8c54e2cb96f20e7b902d638c15bbb8390866274036eb40e00e3a916a2242a92bb3fa017dfcb85ec13d53fc7e8c7a3e153703982de'
+            'fed89343989c861dcbb28561f9e9c871907e121620ab45453b07e98a5a5799dde8f35e175ffe1801d0140b0aea7a0a4f12553aae444543552a970363ba095440'
+            '0e12cd7c234629c32fa516c99a76be1a64f2ed352d2f88e668b8af4b8c4cd651bff6940af10d7afd7e43943d7a27278d32d5be1970ce94802e1bbfd0736468ec'
+            '877fbb908035b0ee6f2b872265951ef0a7a3390f74d3deb4ca6ecc7a0aa3e653e437a5e2dc83ab65c1c4bd78e9c7f2a8eb7f47269d0afdfa8fc3aad05fea6910')
 
 prepare() {
   cd "$pkgname"
@@ -124,18 +145,18 @@ prepare() {
   git lfs fetch network-origin
   git lfs checkout
 
-  # Fix build with CUDA 13
-  sed -i 's|sm_50|sm_75|' build_files/build_environment/cmake/osl.cmake intern/cycles/kernel/CMakeLists.txt
+  patch -Np1 -i ../blender-usd-26.11.patch
+  # https://projects.blender.org/blender/blender/pulls/157753
+  patch -Np1 -i ../blender-hiprt-3-sdk-headers.patch
+  patch -Np1 -i ../blender-hiprt-3-log-level.patch
 
-  # Fix build with ffmpeg 8
-  git cherry-pick -n \
-    ebfad2c071d712d126a5c3d93ebed8a226821feb \
-    f5f30131131025a24be93eced7d04f9d96cf5cbf
+  # DEPENDS is not a valid install() option and is rejected as of cmake 4.5
+  sed -i '/DEPENDS blender/d' source/creator/CMakeLists.txt
 
-  # Fix build with opencolorio 2.5.0
-  git cherry-pick -n 98e400c3ae2fef75d2550a5fc1370d6e97ec9560
-
-  git cherry-pick -n d92f498ed80ef44b00fca7617aeaab093cd0f7f7
+  # TODO Dirty hack / workaround to fix faulty manpage generation.. arguably an upstream issue.
+  # https://gitlab.archlinux.org/archlinux/packaging/packages/blender/-/issues/19
+  sed -i "/blender_help = subprocess/i\    blender_env = {\"LD_LIBRARY_PATH\": \"${pkgdir}/usr/share/blender/lib\"}" \
+    doc/manpage/blender.1.py
 }
 
 _get_pyver() {
@@ -146,9 +167,11 @@ build() {
   # This should fix #13.
   export CXXFLAGS=${CXXFLAGS/-Wp,-D_GLIBCXX_ASSERTIONS/}
   CXXFLAGS+=' --param=max-vartrack-size=640000000'
+  CXXFLAGS+=' -Wno-error=format-security'
 
-  # Fix numpy discovery
-  sed -i "s|core/include|_core/include|g" blender/CMakeLists.txt
+  # In general, we want to list all real archs (sm_XX) and the latest virtual arch (compute_XX) for future PTX compatibility.
+  # Valid values can be discovered from nvcc --help
+  local cuda_archs="sm_75;sm_80;sm_86;sm_87;sm_88;sm_89;sm_90;sm_100;sm_103;sm_110;sm_120;sm_121;compute_121"
 
   local cmake_options=(
     -B build
@@ -156,19 +179,45 @@ build() {
     -D CMAKE_BUILD_TYPE=Release
     -D CMAKE_INSTALL_PREFIX=/usr
     -D WITH_LINKER_MOLD=ON
+    -D CUDA_HOST_COMPILER="$NVCC_CCBIN"
+    -D CYCLES_CUDA_BINARIES_ARCH="$cuda_archs"
+    -D DLSS_SDK_ROOT="$srcdir"/DLSS-${_dlss_version}
+    -D HIP_ROOT_DIR=/opt/rocm
+    # FindHIPRT.cmake searches the library only below HIPRT_ROOT_DIR
+    -D HIPRT_ROOT_DIR=/opt/rocm
+    -D HIPRT_INCLUDE_DIR=/opt/rocm/include
+    -D HIPRT_COMPILER_PARALLEL_JOBS=8
     -D OCLOC_INSTALL_DIR=/usr
-    -D OPTIX_ROOT_DIR="$srcdir"
+    -D OPTIX_ROOT_DIR="$srcdir"/optix-dev-${_optix_version}
     -D PYTHON_VERSION="$(_get_pyver)"
-    # -D SYCL_CPP_FLAGS=--verbose  # for debugging
-    -D SYCL_OFFLINE_COMPILER_PARALLEL_JOBS=8
     -D USD_ROOT_DIR=/usr
     -D WITH_CYCLES_OSL=ON
+    -D WITH_CYCLES_PARALLEL_DEVICE_KERNEL_BUILD=ON
     -D WITH_INSTALL_PORTABLE=OFF
     -D WITH_PYTHON_INSTALL=OFF
+    -D WITH_SYSTEM_GFLAGS=ON
+    -D WITH_SYSTEM_GLOG=ON
     -G Ninja
     -S "$pkgname"
     -W no-dev
   )
+
+  if [[ $CARCH == "x86_64" ]]; then
+    cmake_options+=(
+      -D SYCL_ROOT_DIR=/opt/intel/oneapi/compiler/latest
+      -D SYCL_CPP_FLAGS="--verbose"  # for debugging
+      -D SYCL_OFFLINE_COMPILER_PARALLEL_JOBS=8
+    )
+  fi
+
+  if [[ $CARCH == "aarch64" ]]; then
+    cmake_options+=(
+      -D WITH_CYCLES_DEVICE_HIPRT=OFF
+      -D WITH_CYCLES_HIP_BINARIES=OFF
+      -D WITH_CYCLES_HIPRT_BINARIES=OFF
+      -D WITH_CYCLES_ONEAPI_BINARIES=OFF
+    )
+  fi
 
   cmake "${cmake_options[@]}"
   cmake --build build
@@ -178,11 +227,16 @@ package() {
   DESTDIR="${pkgdir}" cmake --install build
   cd "$pkgname"
 
-  install -Dm755 release/bin/blender-softwaregl "${pkgdir}/usr/bin/blender-softwaregl"
   python -m compileall "${pkgdir}/usr/share/blender"
   python -O -m compileall "${pkgdir}/usr/share/blender"
 
   install -Dm644 release/freedesktop/org.blender.Blender.metainfo.xml "${pkgdir}/usr/share/metainfo/org.blender.Blender.metainfo.xml"
+
+  # Move OneAPI AOT lib to proper place
+  mkdir -p "${pkgdir}"/usr/lib/
+  if [[ -f "${pkgdir}"/usr/share/blender/lib/libcycles_kernel_oneapi_aot.so ]]; then
+    mv "${pkgdir}"/usr/share/blender/lib/libcycles_kernel_oneapi_aot.so "${pkgdir}"/usr/lib/
+  fi
 
   install -vDm 644 doc/license/{BSD-{2,3}-Clause,MIT,Zlib}-license.txt -t "$pkgdir/usr/share/licenses/$pkgname/"
 }

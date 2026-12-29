@@ -12,13 +12,13 @@ pkgname=(
   qemu-headless-git
   qemu-arch-extra-git
   qemu-headless-arch-extra-git
-  qemu-block-{iscsi,gluster}-git
+  qemu-block-iscsi-git
   qemu-guest-agent-git
 )
 pkgdesc="A generic and open source machine emulator and virtualizer. Git version."
-pkgver=10.2.0.r1184.g44dba5a0c8
+pkgver=11.2.0.r338.g90f510207e
 pkgrel=1
-epoch=27
+epoch=30
 arch=(i686 x86_64)
 license=(GPL-2.0-or-later LGPL-2.1-or-later)
 url="https://wiki.qemu.org/"
@@ -29,6 +29,7 @@ makedepends=(
   brltty
   bzip2
   cairo
+  capstone
   curl
   cdrtools
   dtc
@@ -37,7 +38,6 @@ makedepends=(
   gdk-pixbuf2
   git
   glib2
-  glusterfs
   gnutls
   gtk3
   jack
@@ -113,7 +113,6 @@ build() {
 
   _build headless \
     --audio-drv-list= \
-    --disable-sdl \
     --disable-gtk \
     --disable-vte \
     --disable-brlapi \
@@ -166,7 +165,7 @@ package_qemu-git() {
     libcacard
     libcap-ng libcap-ng.so
     libepoxy
-    libjpeg libjpeg.so
+    libjpeg-turbo libjpeg.so
     libnfs
     libpng
     libpulse libpulse.so
@@ -223,7 +222,7 @@ package_qemu-headless-git() {
     libbpf libbpf.so
     libcacard
     libcap-ng libcap-ng.so
-    libjpeg libjpeg.so
+    libjpeg-turbo libjpeg.so
     libnfs
     libpng
     libsasl
@@ -258,8 +257,7 @@ package_qemu-headless-git() {
 _package() {
   optdepends+=('ovmf: Tianocore UEFI firmware for qemu'
                'samba: SMB/CIFS server support'
-               'qemu-block-iscsi-git: iSCSI block support'
-               'qemu-block-gluster-git: glusterfs block support')
+               'qemu-block-iscsi-git: iSCSI block support')
   install=qemu.install
   options=(!strip !emptydirs)
 
@@ -279,7 +277,7 @@ _package() {
   chmod u+s qemu/qemu-bridge-helper
 
   # remove split block modules
-  rm qemu/block-{iscsi,gluster}.so
+  rm qemu/block-iscsi.so
 
   cd ../bin
 
@@ -344,7 +342,7 @@ package_qemu-arch-extra-git() {
     libaio
     libbpf libbpf.so
     glib2 libgio-2.0.so libglib-2.0.so libgobject-2.0.so libgmodule-2.0.so
-    libjpeg libjpeg.so
+    libjpeg-turbo libjpeg.so
     libpng
     libsasl
     libseccomp libseccomp.so
@@ -385,7 +383,7 @@ package_qemu-headless-arch-extra-git() {
     libaio
     libbpf libbpf.so
     glib2 libgio-2.0.so libglib-2.0.so libgobject-2.0.so libgmodule-2.0.so
-    libjpeg libjpeg.so
+    libjpeg-turbo libjpeg.so
     libpng
     libsasl
     libseccomp libseccomp.so
@@ -421,15 +419,6 @@ package_qemu-block-iscsi-git() {
   provides=(qemu-block-iscsi)
 
   install -vDm 755 "$srcdir/$_gitname/build-full/block-iscsi.so" -t "$pkgdir/usr/lib/qemu/"
-}
-
-package_qemu-block-gluster-git() {
-  pkgdesc="QEMU GlusterFS block module. Git version."
-  depends=(glibc glusterfs)
-  conflicts=(qemu-block-gluster)
-  provides=(qemu-block-gluster)
-
-  install -vDm 755 "$srcdir/$_gitname/build-full/block-gluster.so" -t "$pkgdir/usr/lib/qemu/"
 }
 
 package_qemu-guest-agent-git() {

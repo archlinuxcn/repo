@@ -8,7 +8,7 @@
 pkgname=gimp-git
 _pkgname=${pkgname%-git}
 epoch=2
-pkgver=56847.31eb0d86cfd
+pkgver=60018.7e5f38a5c84
 pkgrel=1
 pkgdesc="GNU Image Manipulation Program (non-conflicting git version)"
 arch=('i686' 'x86_64')
@@ -35,19 +35,21 @@ depends=(
 	'cairo>=1.14.0'
 	'appstream-glib>=0.7.7'
   'gobject-introspection>=1.32.0'
+  'libbacktrace'
 	)
 makedepends=('git' 'intltool>=0.40.1'
              'alsa-lib>=1.0.0' 'libxslt' 'glib-networking'
-             'alsa-lib' 'curl' 'ghostscript' 'libxpm' 'webkit2gtk' 'appstream'
+             'alsa-lib' 'curl' 'ghostscript' 'libxpm' 'webkit2gtk-4.1' 'appstream'
              'libheif' 'libwebp' 'libmng' 'iso-codes' 'aalib' 'zlib' 'glib2-devel' 'cmake'
-             'gjs' 'python-gobject' 'luajit' 'meson' 'xorg-server-xvfb' 'gtk-doc' 'gi-docgen')
+             'gjs' 'python-gobject' 'luajit' 'meson' 'xorg-server-xvfb' 'gtk-doc' 'gi-docgen'
+             'cfitsio' 'python-cairo' 'xdg-utils' 'bash-completion')
 checkdepends=('xorg-server-xvfb')
 optdepends=('gutenprint: for sophisticated printing only as gimp has built-in cups print support'
             'alsa-lib: for MIDI event controller module'
             'curl: for URI support'
             'ghostscript: for postscript support'
             'libxpm: XPM support'
-            'webkit2gtk: HTML renderer and web content engine'
+            'webkit2gtk-4.1: HTML renderer and web content engine'
             'libheif: HEIF support'
             'libwebp: WebP support'
             'libmng: MNG support'
@@ -56,6 +58,9 @@ optdepends=('gutenprint: for sophisticated printing only as gimp has built-in cu
             'zlib: Compression routines'
             'gjs: JavaScript scripting support'
             'luajit: LUA scripting support'
+            'cfitsio: for FITS support'
+            'gvfs: for HTTP/S support (and many other schemes)'
+            'xdg-utils: xdg-email required for sending support email'
             )
 source=('git+https://gitlab.gnome.org/GNOME/gimp.git'
         'linux.gpl')

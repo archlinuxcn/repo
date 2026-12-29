@@ -1,6 +1,6 @@
 pkgname=julia-git-luxor-src
-pkgver=4.3.0
-_commit=09b5dd4fb609c4336e58f41b88b481c0379d8670
+pkgver=4.6.0
+_commit=c955d5587ab0002253184fa90bf6840ab4cfda51
 pkgrel=1
 pkgdesc="Luxor.jl"
 url="https://github.com/JuliaGraphics/Luxor.jl.git"
@@ -9,7 +9,7 @@ license=('MIT')
 makedepends=(git julia-pkg-scripts)
 depends=(julia-git)
 source=("git+https://github.com/JuliaGraphics/Luxor.jl.git#commit=$_commit")
-sha256sums=('bc5173e70bd4ae8c6d1ac3e6b2e54dc741e4fe671f02c924cd3b108ceeb7a9a8')
+sha256sums=('7268c8b873b519f0a9083791b92eb8ebeeb97c49a4f4fc56fb5a3ee0ad40e1b6')
 
 package() {
   cd Luxor.jl

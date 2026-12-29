@@ -1,0 +1,77 @@
+pkgname=open-orpheus
+pkgver=0.22.4
+_example_plugin_commit=d8eb6a95b4f87e3aa3a2c823378819fff6dabf3b
+pkgrel=1
+pkgdesc="An open-source implementation of Netease Cloud Music's Orpheus browser host"
+arch=('x86_64')
+url="https://github.com/YUCLing/open-orpheus"
+license=('MIT')
+depends=(
+  'electron'
+  'freetype2'
+  'glibc'
+  'libgcc'
+  'hicolor-icon-theme'
+  'gtk3'
+  'libnotify'
+  'nss'
+  'xdg-utils'
+  'at-spi2-core'
+  'libdrm'
+  'mesa'
+  'libxcb'
+)
+makedepends=(
+  'nodejs>=24'
+  'pnpm'
+  'rust'
+  'rust-wasm'
+  'wasm-bindgen'
+)
+# Keep makepkg's C/C++ LTO disabled for the bundled C libraries.
+# Rust LTO is configured separately in Cargo.toml.
+options=('!lto')
+source=(
+  "https://github.com/YUCLing/open-orpheus/releases/download/v$pkgver/$pkgname-$pkgver-source.tar.gz"
+  "open-orpheus.sh"
+  "open-orpheus.desktop"
+)
+sha256sums=('b722777958c7bcac1481c74a65f56e8e0760bf689dc3828bc188fc8f85211cd2'
+            'd4ea02d404fd4c36bd5d0eb55138bc0740604d33b8365f28554d3d038a4b9f25'
+            'de9b00ee7e7025cbcadda8cd16b63aa4092fb905803d0e6f4f570ab8461a5f5c')
+
+prepare() {
+  cd "$pkgname-$pkgver"
+
+  pnpm install
+}
+
+build() {
+  cd "$pkgname-$pkgver"
+
+  (
+    # The wasm32 linker rejects this flag from some makepkg configurations.
+    RUSTFLAGS="${RUSTFLAGS//-C link-arg=-Wl,--icf=safe/}"
+    RUSTFLAGS="${RUSTFLAGS//-Clink-arg=-Wl,--icf=safe/}"
+    export RUSTFLAGS
+
+    # Use the host toolchain, as in the upstream Flatpak build.
+    SKIP_PLATFORM_VARIANT=1 pnpm run build:modules
+  ) || return
+
+  # The bundled example plugin imports the SDK's generated client.
+  pnpm run build:plugin-api || return
+  pnpm run package
+}
+
+package() {
+  cd "$pkgname-$pkgver"
+  install -dm755 "$pkgdir/usr/lib/$pkgname/resources"
+  cp -r out/"$pkgname"-linux-*/resources/app.asar "$pkgdir/usr/lib/$pkgname/resources/"
+  cp -r out/"$pkgname"-linux-*/resources/app.asar.unpacked "$pkgdir/usr/lib/$pkgname/resources/"
+
+  install -Dm755 "$srcdir/open-orpheus.sh" "$pkgdir/usr/bin/$pkgname"
+  install -Dm644 "$srcdir/open-orpheus.desktop" "$pkgdir/usr/share/applications/$pkgname.desktop"
+  install -Dm644 assets/icon_256.png "$pkgdir/usr/share/icons/hicolor/256x256/apps/$pkgname.png"
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}

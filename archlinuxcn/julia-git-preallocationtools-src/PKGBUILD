@@ -1,6 +1,6 @@
 pkgname=julia-git-preallocationtools-src
-pkgver=0.4.34
-_commit=2553bf2170a5c6a1387d2f424d7f6cadecbe9c14
+pkgver=1.7.3
+_commit=02f8c54755d5bba8f506437d65fee2a659e912dd
 pkgrel=1
 pkgdesc="PreallocationTools.jl"
 url="https://github.com/SciML/PreallocationTools.jl.git"
@@ -9,7 +9,7 @@ license=('MIT')
 makedepends=(git julia-pkg-scripts)
 depends=(julia-git)
 source=("git+https://github.com/SciML/PreallocationTools.jl.git#commit=$_commit")
-sha256sums=('aecf46680edc9585e8391c5101d83ad68d8bc9a8a279e147e22619fc818e7ed5')
+sha256sums=('f8898a50db2240e88b8455b467a7eb8fd3f764eebe8e1f795761691f3ea963a2')
 
 package() {
   cd PreallocationTools.jl

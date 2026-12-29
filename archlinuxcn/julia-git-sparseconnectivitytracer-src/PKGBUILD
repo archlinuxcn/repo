@@ -1,6 +1,6 @@
 pkgname=julia-git-sparseconnectivitytracer-src
-pkgver=1.2.0
-_commit=fd0df18c0678dc2fbaac4e285048b4660c198372
+pkgver=1.2.5
+_commit=e69c92798796fcf4217a8facfd09337d9103f66c
 pkgrel=1
 pkgdesc="SparseConnectivityTracer.jl"
 url="https://github.com/adrhill/SparseConnectivityTracer.jl.git"
@@ -9,7 +9,7 @@ license=('MIT')
 makedepends=(git julia-pkg-scripts)
 depends=(julia-git)
 source=("git+https://github.com/adrhill/SparseConnectivityTracer.jl.git#commit=$_commit")
-sha256sums=('a276ec5942697a15b181c5e12cab5f2804a2613851064b09b73f1859d4962b66')
+sha256sums=('48fe4674a3e56c864b431c515c786d5f6d0ea5ffc786adb7c5c0d23fcfb0f020')
 
 package() {
   cd SparseConnectivityTracer.jl

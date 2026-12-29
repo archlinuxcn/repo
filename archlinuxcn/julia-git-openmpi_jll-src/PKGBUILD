@@ -1,6 +1,6 @@
 pkgname=julia-git-openmpi_jll-src
-pkgver=5.0.9+0
-_commit=45302a28c87df10ab93c05192d258630b9b932b5
+pkgver=5.0.14+0
+_commit=35fd42da43bc8acffdc0dba139ae656d710e3d17
 pkgrel=1
 pkgdesc="OpenMPI_jll.jl"
 url="https://github.com/JuliaBinaryWrappers/OpenMPI_jll.jl.git"
@@ -10,7 +10,7 @@ makedepends=(git julia-pkg-scripts)
 depends=(julia-git openmpi)
 source=("git+https://github.com/JuliaBinaryWrappers/OpenMPI_jll.jl.git#commit=$_commit"
         jll.toml)
-sha256sums=('a82bafa788b2c2a49339b71f8d0ca46b74e1cd1df97a4805574d53fcacfdc0aa'
+sha256sums=('192336e500239dc3a6aa6b59fcce9012a1eb4728f918ae2efbdd18b561cd4b30'
             'd4222fc431af8cea75dcbc3f160bd096dc5ef4bb7a795b425b1bf94297bcbb68')
 
 build() {

@@ -1,6 +1,6 @@
 pkgname=julia-git-makie-src
-pkgver=0.24.8
-_commit=f9b432dd4409e51962a4d331a74db6f3faab06b4
+pkgver=0.24.16
+_commit=cd3f42b13e1125477f1184b491e76d0a7745ba2d
 pkgrel=1
 pkgdesc="Makie.jl"
 url="https://github.com/MakieOrg/Makie.jl.git"
@@ -9,7 +9,11 @@ license=('MIT')
 makedepends=(git julia-pkg-scripts wget)
 depends=(julia-git)
 source=("git+https://github.com/MakieOrg/Makie.jl.git#commit=$_commit")
-sha256sums=('a25ec0644da73187df99b9b7e06351b352a62b8ad03c1dd7990316b4f342d1b4')
+sha256sums=('633d4015f688d59af7bbad23d6a43216fb847fe6dd350c01ce705ff46544fc30')
+
+prepare() {
+  cd Makie.jl
+}
 
 build() {
   cd Makie.jl/Makie

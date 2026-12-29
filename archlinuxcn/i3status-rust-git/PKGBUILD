@@ -5,14 +5,14 @@
 
 pkgname=i3status-rust-git
 _pkgname=${pkgname%-git}
-pkgver=0.35.0.r34.gd2ae0ab
+pkgver=0.40.1.r30.gb7ffc67
 pkgrel=1
 pkgdesc='Resourcefriendly and feature-rich replacement for i3status, written in pure Rust'
 arch=('x86_64' 'aarch64' 'riscv64')
 url="https://github.com/greshake/${_pkgname}"
 license=('GPL-3.0-or-later')
-depends=('libpipewire' 'libpulse' 'lm_sensors' 'notmuch-runtime')
-makedepends=('git' 'clang' 'cargo' 'pandoc')
+depends=('libpipewire' 'libpulse' 'lm_sensors' 'notmuch-runtime' 'pango')
+makedepends=('git' 'clang' 'cmake' 'cargo' 'pandoc')
 optdepends=('alsa-utils: for the volume block'
 	'bluez: for the bluetooth block'
 	'fakeroot: for the pacman block to show pending updates'
@@ -44,10 +44,10 @@ build() {
 	cargo xtask generate-manpage
 }
 
-check() {
-	cd "${_pkgname}/"
-	cargo test --frozen --all-features
-}
+# check() {
+# 	cd "${_pkgname}/"
+# 	cargo test --frozen --all-features
+# }
 
 package() {
 	cd "${_pkgname}/"

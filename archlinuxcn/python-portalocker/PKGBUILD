@@ -3,8 +3,8 @@
 
 pkgname=python-portalocker
 _pkgname=portalocker
-pkgver=3.2.0
-pkgrel=2
+pkgver=4.5.0
+pkgrel=1
 pkgdesc='An extended version of portalocker to lock files in Python using the with statement'
 arch=('any')
 url='https://github.com/WoLpH/portalocker'
@@ -12,12 +12,16 @@ license=('BSD-3-Clause')
 makedepends=(
   python-build
   python-installer
-  python-setuptools
-  python-setuptools-scm
   python-wheel
+  python-uv-build
 )
 source=("${_pkgname}-${pkgver}.tar.gz::https://github.com/wolph/portalocker/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('adb706f5a29bbcf1ab518f68461d49030ee74589d10555f025ce764caf725699')
+sha256sums=('e2e54f799a7479348ad9141a549abab5cde2d14411c948df7808c0e2ef0be4d7')
+
+prepare() {
+  cd "${srcdir}/${_pkgname}-${pkgver}"
+  sed -i "s/'uv_build[^']*'/'uv_build'/" pyproject.toml
+}
 
 build() {
   cd "${srcdir}/${_pkgname}-${pkgver}"

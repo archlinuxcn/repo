@@ -1,22 +1,18 @@
 pkgname=julia-git-symengine-src
-pkgver=0.12.0
-_commit=c9b6048481c3aa47c7088f08fabc24ee3f9f4c70
-pkgrel=2
+pkgver=0.13.4
+_commit=f730de7a0913f6852373a978509da0947d7d9df3
+pkgrel=1
 pkgdesc="SymEngine.jl"
 url="https://github.com/symengine/SymEngine.jl.git"
 arch=('any')
 license=('MIT')
 makedepends=(git julia-pkg-scripts)
 depends=(julia-git)
-source=("git+https://github.com/symengine/SymEngine.jl.git#commit=$_commit"
-        symutils-ext.patch)
-sha256sums=('bf02af98945cd4b3307a7484bd977dacc4e710091ecea1e9accf64828c42718b'
-            'e774f056deae2cf3fe7c5b26499078bc8b2403d659c7440c439e27790acbf566')
+source=("git+https://github.com/symengine/SymEngine.jl.git#commit=$_commit")
+sha256sums=('4c729d5af333deba60a46b63b5aaf1df2160da595cebf0773ce3257bf03f3370')
 
 prepare() {
   cd SymEngine.jl
-
-  patch -Np1 --no-backup-if-mismatch < "../symutils-ext.patch"
 }
 
 package() {

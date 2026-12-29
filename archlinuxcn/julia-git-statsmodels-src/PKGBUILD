@@ -1,6 +1,6 @@
 pkgname=julia-git-statsmodels-src
-pkgver=0.7.8
-_commit=e835abc8c21a2769deac0fffd7992a285372423d
+pkgver=0.7.10
+_commit=69442660ce5ecd5090b2a1097f7cc553f9c691bd
 pkgrel=1
 pkgdesc="StatsModels.jl"
 url="https://github.com/JuliaStats/StatsModels.jl.git"
@@ -9,7 +9,7 @@ license=('MIT')
 makedepends=(git julia-pkg-scripts)
 depends=(julia-git)
 source=("git+https://github.com/JuliaStats/StatsModels.jl.git#commit=$_commit")
-sha256sums=('eb3a80c690e829e7d2d7068106d1387fcbdd275d5d9fff7b020e160afcffa394')
+sha256sums=('899a9752bd20a3592fc496a12a0cef5dd505e25b984d12125fdc6b773f9edf75')
 
 package() {
   cd StatsModels.jl

@@ -1,0 +1,104 @@
+From a419aeb7f3ea0e732e14d79dcb8104e5a16f5b1e Mon Sep 17 00:00:00 2001
+From: DeepChirp <DeepChirp@outlook.com>
+Date: Wed, 30 Sep 2026 15:50:08 +0800
+Subject: [PATCH] [build] respect WITH_SYSTEM_PROVIDED_3PARTY for 3party
+
+Use find_package to locate system-provided blake3, glaze, and minizip-ng
+when WITH_SYSTEM_PROVIDED_3PARTY is enabled.
+---
+ 3party/CMakeLists.txt         | 6 +++---
+ 3party/minizip/CMakeLists.txt | 7 +++++++
+ 3party/minizip/minizip.hpp    | 4 ++--
+ CMakeLists.txt                | 3 +++
+ libs/coding/blake3.hpp        | 2 +-
+ 5 files changed, 16 insertions(+), 6 deletions(-)
+
+diff --git a/3party/CMakeLists.txt b/3party/CMakeLists.txt
+index 609f788184..2d8c9a1b3e 100644
+--- a/3party/CMakeLists.txt
++++ b/3party/CMakeLists.txt
+@@ -43,6 +43,9 @@ if (NOT WITH_SYSTEM_PROVIDED_3PARTY)
+   add_subdirectory(freetype)
+   add_subdirectory(icu)
+   add_subdirectory(harfbuzz)
++  # BLAKE3 is a private static dependency; its development files are not installed.
++  add_subdirectory(BLAKE3/c EXCLUDE_FROM_ALL)
++  add_subdirectory(glaze)
+ 
+   add_library(utf8cpp INTERFACE)
+   add_library(utf8cpp::utf8cpp ALIAS utf8cpp)
+@@ -86,10 +89,7 @@ if (NOT WITH_SYSTEM_PROVIDED_3PARTY)
+   endif()
+ endif()
+ 
+-# BLAKE3 is a private static dependency; its development files are not installed.
+-add_subdirectory(BLAKE3/c EXCLUDE_FROM_ALL)
+ add_subdirectory(bsdiff-courgette)
+-add_subdirectory(glaze)
+ add_subdirectory(minizip)
+ add_subdirectory(open-location-code)
+ add_subdirectory(sperr)
+diff --git a/3party/minizip/CMakeLists.txt b/3party/minizip/CMakeLists.txt
+index 9155391baf..8348ea1069 100644
+--- a/3party/minizip/CMakeLists.txt
++++ b/3party/minizip/CMakeLists.txt
+@@ -1,5 +1,10 @@
+ project(minizip)
+ 
++if (WITH_SYSTEM_PROVIDED_3PARTY)
++  add_library(${PROJECT_NAME} minizip.cpp minizip.hpp)
++  target_link_libraries(${PROJECT_NAME} PUBLIC MINIZIP::minizip-ng)
++else()
++
+ # This target is a thin C++ wrapper (unzip::/zip:: namespaces, see minizip.hpp)
+ # around minizip-ng's classic "compat" API. minizip-ng lives in the submodule
+ # 3party/minizip-ng; here we compile only the sources needed for ZIP read/write
+@@ -70,3 +75,5 @@ target_include_directories(${PROJECT_NAME} PRIVATE
+ target_compile_options(${PROJECT_NAME} PRIVATE $<$<C_COMPILER_ID:Clang,AppleClang,GNU>:-Wno-unused-value>)
+ 
+ target_link_libraries(${PROJECT_NAME} PUBLIC ZLIB::ZLIB)
++
++endif()
+diff --git a/3party/minizip/minizip.hpp b/3party/minizip/minizip.hpp
+index 595b850b76..7e8482f072 100644
+--- a/3party/minizip/minizip.hpp
++++ b/3party/minizip/minizip.hpp
+@@ -5,8 +5,8 @@
+ // first defines ZLIB_H_/ZLIB_H and short-circuits that probe.
+ #include "zlib.h"
+ 
+-#include "3party/minizip-ng/compat/unzip.h"
+-#include "3party/minizip-ng/compat/zip.h"
++#include <unzip.h>
++#include <zip.h>
+ 
+ #include <array>
+ #include <cstdint>
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index 58f742640c..2e18625838 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -224,6 +224,9 @@ if (WITH_SYSTEM_PROVIDED_3PARTY)
+ 
+   find_package(expat 2.9.0 CONFIG REQUIRED)
+ 
++  find_package(blake3 REQUIRED)
++  find_package(glaze REQUIRED)
++  find_package(minizip-ng REQUIRED)
+   find_package(pugixml REQUIRED)
+   find_package(utf8cpp REQUIRED)
+   find_package(Boost REQUIRED)
+diff --git a/libs/coding/blake3.hpp b/libs/coding/blake3.hpp
+index d4129783b0..86a6c7faf6 100644
+--- a/libs/coding/blake3.hpp
++++ b/libs/coding/blake3.hpp
+@@ -1,6 +1,6 @@
+ #pragma once
+ 
+-#include "3party/BLAKE3/c/blake3.h"
++#include <blake3.h>
+ 
+ #include <array>
+ #include <cstddef>
+-- 
+2.55.0

@@ -1,7 +1,7 @@
 pkgname=julia-git-fribidi_jll-src
-pkgver=1.0.17+0
-_commit=ff6d36d9280830ab1d467f8c5d9e3798fb7e3853
-pkgrel=3
+pkgver=1.0.19+0
+_commit=0d839bfea9d803f480fb0b40567c1a5588bd27f8
+pkgrel=1
 pkgdesc="FriBidi_jll.jl"
 url="https://github.com/JuliaBinaryWrappers/FriBidi_jll.jl.git"
 arch=('any')
@@ -10,7 +10,7 @@ makedepends=(git julia-pkg-scripts)
 depends=(julia-git fribidi)
 source=("git+https://github.com/JuliaBinaryWrappers/FriBidi_jll.jl.git#commit=$_commit"
         jll.toml)
-sha256sums=('615ca145892c59fd79ec43927c6bbc68cf85548ca29b8b819fa96d55eac5a238'
+sha256sums=('8fef1e76a11eb9ac362af607442ffef6905572e9f148c725035f96f38a60d2b6'
             '1fd161310b17c92625098ce133ab0492ed313da7501d7f82a37c124f0bda296f')
 
 build() {

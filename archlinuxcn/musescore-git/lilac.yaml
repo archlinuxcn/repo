@@ -4,8 +4,11 @@ maintainers:
 pre_build: vcs_update
 post_build: git_pkgbuild_commit
 
+repo_depends:
+  - fdk-aac
+
 update_on:
   - source: vcs
     lilac_throttle: 5d
   - source: manual
-    manual: 1
+    manual: 2

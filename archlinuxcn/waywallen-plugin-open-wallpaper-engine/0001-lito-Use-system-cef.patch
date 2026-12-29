@@ -1,0 +1,65 @@
+diff --git a/cli/web/src/main.cppm b/cli/web/src/main.cppm
+index 50b70e1..11e7ba6 100644
+--- a/cli/web/src/main.cppm
++++ b/cli/web/src/main.cppm
+@@ -263,7 +263,7 @@ int RunPreview(int argc, char** argv) {
+     if (! metrics.Valid() || ! presenter.Init(window)) return 1;
+     auto view = GetBrowserView(metrics, presenter);
+ 
+-    auto                            exe_dir = viewer::ExecutableDir(argv[0]);
++    auto                            exe_dir = PathBuf::from("/usr/lib/cef"_str);
+     weweb::BrowserHost::InitOptions opts;
+     opts.resources_dir = exe_dir.clone();
+     opts.locales_dir   = exe_dir.join("locales"_str);
+diff --git a/cli/web/src/waywallen.cpp b/cli/web/src/waywallen.cpp
+index e78def3..7532b51 100644
+--- a/cli/web/src/waywallen.cpp
++++ b/cli/web/src/waywallen.cpp
+@@ -156,20 +156,6 @@ PathBuf derive_cache_dir(ref<str> workshop_id) {
+     return dir;
+ }
+ 
+-PathBuf executable_dir(const char* argv0) {
+-    auto executable = rstd::fs::read_link("/proc/self/exe"_str);
+-    if (executable.is_ok()) {
+-        auto path = executable.unwrap();
+-        if (auto parent = path.as_path().parent()) return PathBuf::from(*parent);
+-    }
+-    if (argv0) {
+-        ref<Path> path(OsStrExt::from_bytes(CStr::from_ptr(argv0).to_bytes()));
+-        auto      parent = path.parent();
+-        return parent ? PathBuf::from(*parent) : PathBuf {};
+-    }
+-    return rstd::fs::canonicalize("."_str).unwrap();
+-}
+-
+ // --- Host event queue -------------------------------------------------------
+ // The reader thread decodes bridge events; the CEF UI thread applies them.
+ class HostMsg final {
+@@ -750,8 +736,8 @@ int run(int argc, char** argv) {
+                   effective_volume(state));
+     });
+ 
+-    // BrowserHost::Init wants resources / locales relative to argv[0].
+-    auto exe_dir = executable_dir(argv[0]);
++    // BrowserHost::Init wants resources / locales from the CEF runtime dir.
++    auto exe_dir = PathBuf::from("/usr/lib/cef"_str);
+     auto acquired_profile =
+         weweb::CefProfileLease::acquire(derive_cache_dir(opts.workshop_id.as_str()));
+     if (acquired_profile.is_err()) {
+diff --git a/src/Web/BrowserHelper.cpp b/src/Web/BrowserHelper.cpp
+index 79341db..dc891fb 100644
+--- a/src/Web/BrowserHelper.cpp
++++ b/src/Web/BrowserHelper.cpp
+@@ -928,10 +928,7 @@ public:
+     }
+ };
+ auto resources_dir() -> rstd::path::PathBuf {
+-    auto executable = rstd::fs::read_link("/proc/self/exe"_str);
+-    if (executable.is_err()) return {};
+-    auto parent = executable->as_path().parent();
+-    return parent ? rstd::path::PathBuf::from(*parent) : rstd::path::PathBuf {};
++    return rstd::path::PathBuf::from("/usr/lib/cef"_str);
+ }
+ auto resource_error(const rstd::path::PathBuf& directory) -> String {
+     if (directory.is_empty())

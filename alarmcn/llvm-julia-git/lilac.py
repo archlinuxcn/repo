@@ -13,7 +13,7 @@ def _get_new_version(upstream_ver):
     if not tag.get('ref', '').startswith(ver_prefix):
       continue
     ver = tag['ref'].removeprefix(prefix)
-    if not max_ver or vercmp(ver, max_ver):
+    if not max_ver or vercmp(ver, max_ver) > 0:
       max_ver = ver
   return max_ver
 

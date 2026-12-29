@@ -4,15 +4,16 @@ pkgname=itk-snap-bin
 _pkgname=itk-snap
 _date=20250909
 pkgver=4.4.0
-pkgrel=5
+pkgrel=6
 pkgdesc="A software application used to segment structures in 3D medical images"
 arch=('x86_64')
 url="https://www.itksnap.org"
 license=('GPL-3.0-or-later')
 depends=(
-  gcc-libs
   glib2
   glibc
+  libgcc
+  libstdc++
 )
 makedepends=(
   gendesk

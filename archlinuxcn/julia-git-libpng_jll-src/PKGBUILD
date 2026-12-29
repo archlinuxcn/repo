@@ -1,6 +1,6 @@
 pkgname=julia-git-libpng_jll-src
-pkgver=1.6.54+0
-_commit=54f8cb5d7f78532deeb607f612d3f4ea568d05d7
+pkgver=1.6.59+1
+_commit=b1b9e3da525301eac49e0df7bfa0f8f93487d819
 pkgrel=1
 pkgdesc="libpng_jll.jl"
 url="https://github.com/JuliaBinaryWrappers/libpng_jll.jl.git"
@@ -10,7 +10,7 @@ makedepends=(git julia-pkg-scripts)
 depends=(julia-git libpng)
 source=("git+https://github.com/JuliaBinaryWrappers/libpng_jll.jl.git#commit=$_commit"
         jll.toml)
-sha256sums=('3508b4ded0180e1b143d2b1b6cec1d3deda2200d1f832f9be15540a493bbccc8'
+sha256sums=('883e9395eedfc934ae0b3f1cb922298bba8e2b0875b8067903a779d4f383c17a'
             '155678c6fd8b9929fbd89560614ff1ca731f7c5ccaa857913e5259e0ec595b75')
 
 build() {

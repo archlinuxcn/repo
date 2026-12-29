@@ -1,0 +1,18 @@
+pkgname=julia-git-pureklu-src
+pkgver=1.8.0
+_commit=898d15eeb7d2eb12921161453d9e89267007e296
+pkgrel=1
+pkgdesc="PureKLU.jl"
+url="https://github.com/SciML/PureKLU.jl.git"
+arch=('any')
+license=('MIT')
+makedepends=(git julia-pkg-scripts)
+depends=(julia-git)
+source=("git+https://github.com/SciML/PureKLU.jl.git#commit=$_commit")
+sha256sums=('442791d8eee0ae85e8a4f72a20fa2de6127975eb54504b44aa2fedcffd9f013c')
+
+package() {
+  cd PureKLU.jl
+
+  JULIA_INSTALL_SRCPKG=1 . /usr/lib/julia/julia-install-pkg.sh PureKLU "${pkgdir}" "${pkgname}" julia-git
+}

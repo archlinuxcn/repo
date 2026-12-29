@@ -1,0 +1,159 @@
+# Maintainer: Dee.H.Y <dongfengweixiao at hotmail dot com>
+# Contributor: Mark Wagie <mark dot wagie at proton dot me>
+# This repository is a fork of musicpod-git.
+# Before executing makepkg, you can set FVM_CACHE_PATH to $HOME/fvm or the path specified by the cachePath field in the $HOME/.config/fvm/.fvmrc file.
+
+pkgname=flclash
+pkgver=0.9.7
+pkgrel=2
+pkgdesc="A multi-platform proxy client based on ClashMeta,simple and easy to use, open-source and ad-free."
+url="https://github.com/chen08209/FlClash"
+license=('GPL-3.0-or-later')
+arch=('x86_64' 'aarch64')
+depends=(
+  'at-spi2-core'
+  'cairo'
+  'fontconfig'
+  'gdk-pixbuf2'
+  'glib2'
+  'glibc'
+  'gtk3'
+  'libepoxy'
+  'libgcc'
+  'libstdc++'
+  'libx11'
+  'pango'
+  'wayland'
+)
+makedepends=(
+  'ca-certificates'
+  'clang'
+  'cmake'
+  'fvm'
+  'git'
+  'go'
+  'lld'
+  'llvm'
+  'ninja'
+  'patchelf'
+  'rustup'
+)
+
+options=('!lto' '!strip' '!debug')
+install=flclash.install
+
+_pkgsrc="$pkgname-$pkgver"
+_pkgext="tar.gz"
+source=(
+  "${pkgname}"::"git+https://github.com/chen08209/FlClash.git#tag=v$pkgver"
+  "0001-fix-build-error.patch"
+  "com.follow.clash.desktop"
+  "prism_ui::git+https://github.com/chen08209/prism_ui.git"
+  "concord::git+https://github.com/concord-net/concord.git"
+)
+sha256sums=('0d0edcbc70781aaf912202bd72e1947d30338989eb2e98e7d2f762c9ba7c899b'
+            'b551c46a1577758c13bdd07868d41e4de817c6184114e1b10d39e04ae572a76a'
+            '0601176d0b5df7aafb3c949417b7f0d98ab17d21b6fcc89c6f83a7e031bbe45d'
+            'SKIP'
+            'SKIP')
+
+prepare() {
+  export HOME="$srcdir/home"
+  export RUSTUP_HOME="$HOME/.rustup"
+  export CARGO_HOME="$HOME/.cargo"
+  mkdir -p "$HOME"
+
+  cd "$srcdir/$pkgname"
+  git submodule init
+  git config submodule.plugins/prism_ui.url "$srcdir/prism_ui"
+  git config submodule.concord.url "$srcdir/concord"
+  git -c protocol.file.allow=always submodule update --force
+  patch -Np1 -i "${srcdir}/0001-fix-build-error.patch"
+
+  # Provide the system CA bundle expected by Concord and Flutter assets
+  cp /etc/ssl/certs/ca-certificates.crt "$srcdir/$pkgname/concord/assets/ca-certificates.crt"
+
+  # Allow building tsnet with the system Go toolchain instead of the exact upstream pin
+  sed -i 's/if found\.trim() != wanted {/if false \&\& found.trim() != wanted {/' \
+    "$srcdir/$pkgname/concord/crates/tsnet/build.rs"
+
+  # Keep only the host target so rustup doesn't download unused cross toolchains,
+  # while still satisfying native_toolchain_rust's toolchain.targets check
+  for _tc in \
+    "$srcdir/$pkgname/concord/rust-toolchain.toml" \
+    "$srcdir/$pkgname/plugins/native/rust/rust-toolchain.toml"; do
+    sed -i '/^components = /d; /^targets = \[/,/^\]/c\targets = ["'"$CARCH"'-unknown-linux-gnu"]' "$_tc"
+  done
+
+  _concord_rust_version=$(sed -n 's/^channel = "\([^"]*\)"/\1/p' "$srcdir/$pkgname/concord/rust-toolchain.toml")
+  _native_rust_version=$(sed -n 's/^channel = "\([^"]*\)"/\1/p' "$srcdir/$pkgname/plugins/native/rust/rust-toolchain.toml")
+  rustup toolchain install "$_concord_rust_version" --profile minimal
+  if [ -n "$_native_rust_version" ] && [ "$_native_rust_version" != "$_concord_rust_version" ]; then
+    rustup toolchain install "$_native_rust_version" --profile minimal
+  fi
+  rustup default "$_concord_rust_version"
+
+  _flutter_version=$(sed -n "s/^[[:space:]]*FLUTTER_VERSION:[[:space:]]*'\([^']*\)'/\1/p" "$srcdir/$pkgname/.github/workflows/build.yaml")
+  export FVM_CACHE_PATH="$srcdir/fvm-cache"
+  fvm install "$_flutter_version"
+
+  # Download Go modules for concord's tsnet library
+  cd "$srcdir/$pkgname/concord/crates/tsnet/go"
+  export GOPATH="$srcdir/go"
+  GOTOOLCHAIN=local go mod download -modcacherw
+}
+
+build() {
+  export HOME="$srcdir/home"
+  export RUSTUP_HOME="$HOME/.rustup"
+  export CARGO_HOME="$HOME/.cargo"
+  export FVM_CACHE_PATH="$srcdir/fvm-cache"
+  export GOPATH="$srcdir/go"
+
+  cd "${srcdir}/$pkgname"
+  _flutter_version=$(sed -n "s/^[[:space:]]*FLUTTER_VERSION:[[:space:]]*'\([^']*\)'/\1/p" "$srcdir/$pkgname/.github/workflows/build.yaml")
+  fvm use "$_flutter_version"
+  fvm flutter --disable-analytics
+  fvm flutter --no-version-check pub get
+  fvm flutter build linux --release --dart-define=APP_ENV=stable
+}
+
+package() {
+  if [ "$CARCH" == "aarch64" ]; then
+    FLUTTER_ARCH=arm64
+  else
+    FLUTTER_ARCH=x64
+  fi
+
+  cd "${srcdir}/$pkgname/build/linux/$FLUTTER_ARCH/release/bundle"
+
+  install -Dm755 "FlClash" "$pkgdir/usr/lib/$pkgname/FlClash"
+  install -Dm755 "FlClashCore" "$pkgdir/usr/lib/$pkgname/FlClashCore"
+  install -Dm755 "FlClashHelperService" "$pkgdir/usr/lib/$pkgname/FlClashHelperService"
+  install -Dm755 "libconcord_tsnet.so" "$pkgdir/usr/lib/$pkgname/libconcord_tsnet.so"
+  install -Dm644 "manifest.json" "$pkgdir/usr/lib/$pkgname/manifest.json"
+  cp --reflink=auto -r lib/ "$pkgdir/usr/lib/$pkgname/"
+  cp --reflink=auto -r data/ "$pkgdir/usr/lib/$pkgname/"
+  chmod -R u=rwX,go=rX "$pkgdir/usr/lib/$pkgname"
+
+  # runpath
+  patchelf --set-rpath '$ORIGIN/lib' "$pkgdir/usr/lib/$pkgname/FlClash"
+  for i in "$pkgdir/usr/lib/$pkgname/lib"/*.so; do
+    [ -z "$(patchelf --print-rpath "$i")" ] && continue
+    patchelf --set-rpath '$ORIGIN' "$i"
+  done
+
+  # symlink
+  install -dm755 "${pkgdir}/usr/bin"
+  ln -sfr "$pkgdir/usr/lib/$pkgname/FlClash" "$pkgdir/usr/bin/${pkgname}"
+
+  # icon
+  install -Dm644 "$srcdir/$pkgname/assets/images/icon.png" \
+    "$pkgdir/usr/share/pixmaps/$pkgname.png"
+
+  # .desktop file
+  install -Dm644 "$srcdir/com.follow.clash.desktop" "${pkgdir}/usr/share/applications/com.follow.clash.desktop"
+
+  # license
+  install -Dm644 "${srcdir}/$pkgname/LICENSE" -t "$pkgdir/usr/share/licenses/$pkgname/"
+}

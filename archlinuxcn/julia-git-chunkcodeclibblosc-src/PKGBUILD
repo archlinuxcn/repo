@@ -1,6 +1,6 @@
 pkgname=julia-git-chunkcodeclibblosc-src
-pkgver=0.3.1
-_commit=8740d51107f742a94675aa9633dfade4666ad9c6
+pkgver=1.0.0
+_commit=6cc113e803fb072349975264200cd2b28c81922c
 pkgrel=1
 pkgdesc="ChunkCodecLibBlosc.jl"
 url="https://github.com/JuliaIO/ChunkCodecs.jl.git"
@@ -9,7 +9,7 @@ license=('MIT')
 makedepends=(git julia-pkg-scripts)
 depends=(julia-git)
 source=("git+https://github.com/JuliaIO/ChunkCodecs.jl.git#commit=$_commit")
-sha256sums=('05530ed0fad5470455cebfa4eeba7c6558df235a633d26e24cfad478895d9554')
+sha256sums=('2346b6f026f563e0f53da59c4d1f35ca3c271f46141d5361cd55aa5ce4fdb04b')
 
 package() {
   cd ChunkCodecs.jl/LibBlosc

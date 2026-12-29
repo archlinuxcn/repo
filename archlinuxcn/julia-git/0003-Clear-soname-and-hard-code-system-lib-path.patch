@@ -1,37 +1,78 @@
-From cd42bf55fa7c472e39fdab5a19af203f12a388bb Mon Sep 17 00:00:00 2001
+From ca01db3356b794dec2dda5f805259ad459cc5f8c Mon Sep 17 00:00:00 2001
 From: Yichao Yu <yyc1992@gmail.com>
 Date: Tue, 22 Jun 2021 10:35:16 -0400
-Subject: [PATCH 03/10] Clear soname and hard code system lib path
+Subject: [PATCH 03/13] Clear soname and hard code system lib path
 
 ---
- .../src/CompilerSupportLibraries_jll.jl       | 153 ++---------
- stdlib/GMP_jll/src/GMP_jll.jl                 |  45 +---
+ base/gmp.jl                                   |   2 +-
+ base/mpfr.jl                                  |   2 +-
+ base/pcre.jl                                  |   2 +-
+ .../src/CompilerSupportLibraries_jll.jl       | 157 ++---------
+ stdlib/GMP_jll/src/GMP_jll.jl                 |  35 +--
  stdlib/LLD_jll/src/LLD_jll.jl                 |  63 +----
  .../src/LLVMLibUnwind_jll.jl                  |  17 +-
  stdlib/LibCURL_jll/src/LibCURL_jll.jl         |  36 +--
  stdlib/LibGit2_jll/src/LibGit2_jll.jl         |  38 +--
  stdlib/LibSSH2_jll/src/LibSSH2_jll.jl         |  38 +--
  stdlib/LibUnwind_jll/src/LibUnwind_jll.jl     |  20 +-
- stdlib/MPFR_jll/src/MPFR_jll.jl               |  32 +--
+ stdlib/MPFR_jll/src/MPFR_jll.jl               |  15 +-
  .../src/MozillaCACerts_jll.jl                 |  11 +-
  stdlib/OpenBLAS_jll/src/OpenBLAS_jll.jl       |  38 +--
- stdlib/OpenLibm_jll/src/OpenLibm_jll.jl       |  30 +--
  stdlib/OpenSSL_jll/src/OpenSSL_jll.jl         |  51 +---
- stdlib/PCRE2_jll/src/PCRE2_jll.jl             |  27 +-
- stdlib/SuiteSparse_jll/src/SuiteSparse_jll.jl | 248 ++----------------
- stdlib/Zlib_jll/src/Zlib_jll.jl               |  27 +-
+ stdlib/PCRE2_jll/src/PCRE2_jll.jl             |  15 +-
+ stdlib/SuiteSparse_jll/src/SuiteSparse_jll.jl | 253 ++----------------
+ stdlib/Zlib_jll/src/Zlib_jll.jl               |  29 +-
  stdlib/Zstd_jll/src/Zstd_jll.jl               |  53 +---
  stdlib/libLLVM_jll/src/libLLVM_jll.jl         |  34 +--
  .../src/libblastrampoline_jll.jl              |  24 +-
  stdlib/nghttp2_jll/src/nghttp2_jll.jl         |  30 +--
  stdlib/p7zip_jll/src/p7zip_jll.jl             |  30 +--
- 21 files changed, 150 insertions(+), 895 deletions(-)
+ 23 files changed, 145 insertions(+), 848 deletions(-)
 
+diff --git a/base/gmp.jl b/base/gmp.jl
+index 2b84215f34..55ed951b69 100644
+--- a/base/gmp.jl
++++ b/base/gmp.jl
+@@ -43,7 +43,7 @@ const libgmp = LazyLibrary(
+     elseif Sys.isapple()
+         BundledLazyLibraryPath("libgmp.10.dylib")
+     else
+-        BundledLazyLibraryPath("libgmp.so.10")
++        "/usr/lib/libgmp.so"
+     end,
+     dependencies = if Sys.iswindows() && Sys.WORD_SIZE == 32
+         LazyLibrary[libgcc_s]
+diff --git a/base/mpfr.jl b/base/mpfr.jl
+index 15e74cf7f9..2ba18feeca 100644
+--- a/base/mpfr.jl
++++ b/base/mpfr.jl
+@@ -41,7 +41,7 @@ const libmpfr = LazyLibrary(
+     elseif Sys.isapple()
+         BundledLazyLibraryPath("libmpfr.6.dylib")
+     else
+-        BundledLazyLibraryPath("libmpfr.so.6")
++        "/usr/lib/libmpfr.so"
+     end;
+     dependencies = Sys.iswindows() ? LazyLibrary[libgmp, libgcc_s] : LazyLibrary[libgmp]
+ )
+diff --git a/base/pcre.jl b/base/pcre.jl
+index fbe470087f..15d095a747 100644
+--- a/base/pcre.jl
++++ b/base/pcre.jl
+@@ -16,7 +16,7 @@ const PCRE_LIB = LazyLibrary(
+     elseif Sys.isapple()
+         BundledLazyLibraryPath("libpcre2-8.0.dylib")
+     else
+-        BundledLazyLibraryPath("libpcre2-8.so.0")
++        "/usr/lib/libpcre2-8.so"
+     end
+ )
+ 
 diff --git a/stdlib/CompilerSupportLibraries_jll/src/CompilerSupportLibraries_jll.jl b/stdlib/CompilerSupportLibraries_jll/src/CompilerSupportLibraries_jll.jl
-index 9a0729c50d..1a5c0e2855 100644
+index b7ca0a2e0e..78e6f7e1a8 100644
 --- a/stdlib/CompilerSupportLibraries_jll/src/CompilerSupportLibraries_jll.jl
 +++ b/stdlib/CompilerSupportLibraries_jll/src/CompilerSupportLibraries_jll.jl
-@@ -10,127 +10,24 @@ export libgfortran, libstdcxx, libgomp, libatomic, libgcc_s
+@@ -10,134 +10,24 @@ export libgfortran, libstdcxx, libgomp, libatomic, libgcc_s
  # These get calculated in __init__()
  const PATH = Ref("")
  const PATH_list = String[]
@@ -106,7 +147,10 @@ index 9a0729c50d..1a5c0e2855 100644
 -    else
 -        error("CompilerSupportLibraries_jll: Library 'libgfortran' is not available for $(Sys.KERNEL)")
 -    end;
--    dependencies = @static if @isdefined(libquadmath)
+-    # On macOS, this library and libstdc++ do not link against libgcc_s
+-    dependencies = @static if Sys.isapple()
+-        LazyLibrary[libquadmath]
+-    elseif @isdefined(libquadmath)
 -        LazyLibrary[libgcc_s, libquadmath]
 -    else
 -        LazyLibrary[libgcc_s]
@@ -124,7 +168,11 @@ index 9a0729c50d..1a5c0e2855 100644
 -    else
 -        error("CompilerSupportLibraries_jll: Library 'libstdcxx' is not available for $(Sys.KERNEL)")
 -    end;
--    dependencies = LazyLibrary[libgcc_s]
+-    dependencies = @static if Sys.isapple()
+-        LazyLibrary[]
+-    else
+-        LazyLibrary[libgcc_s]
+-    end
 -)
 -
 -libgomp_path::String = ""
@@ -167,33 +215,25 @@ index 9a0729c50d..1a5c0e2855 100644
 +const libgcc_s = LazyLibrary(libgcc_s_path)
 +const libgfortran_path = "/usr/lib/libgfortran.so"
 +const libgfortran = LazyLibrary(libgfortran_path)
-+const libstdcxx_path = "/usr/lib/libstd++.so"
++const libstdcxx_path = "/usr/lib/libstdc++.so"
 +const libstdcxx = LazyLibrary(libstdcxx_path)
 +const libgomp_path = "/usr/lib/libgomp.so"
 +const libgomp = LazyLibrary(libgomp_path)
  
  # Conform to LazyJLLWrappers API
  function eager_mode()
-@@ -142,31 +39,11 @@ function eager_mode()
-     if @isdefined libquadmath
-         dlopen(libquadmath)
-     end
--    if @isdefined libssp
--        dlopen(libssp)
--    end
-     dlopen(libgfortran)
-     dlopen(libstdcxx)
- end
- is_available() = true
+@@ -160,23 +50,6 @@ get_libgfortran_path() = libgfortran_path
+ get_libstdcxx_path() = libstdcxx_path
+ get_libgomp_path() = libgomp_path
  
 -function __init__()
 -    global libatomic_path = string(libatomic.path)
 -    global libgcc_s_path = string(libgcc_s.path)
 -    global libgomp_path = string(libgomp.path)
--    if @isdefined libquadmath_path
+-    @static if @isdefined libquadmath_path
 -        global libquadmath_path = string(libquadmath.path)
 -    end
--    if @isdefined libssp_path
+-    @static if @isdefined libssp_path
 -        global libssp_path = string(libssp.path)
 -    end
 -    global libgfortran_path = string(libgfortran.path)
@@ -207,10 +247,10 @@ index 9a0729c50d..1a5c0e2855 100644
      precompile(eager_mode, ())
      precompile(is_available, ())
 diff --git a/stdlib/GMP_jll/src/GMP_jll.jl b/stdlib/GMP_jll/src/GMP_jll.jl
-index 12a3fc21bd..7ecd0c91e3 100644
+index d8e5824884..0eac28036d 100644
 --- a/stdlib/GMP_jll/src/GMP_jll.jl
 +++ b/stdlib/GMP_jll/src/GMP_jll.jl
-@@ -12,38 +12,15 @@ export libgmp, libgmpxx
+@@ -12,31 +12,16 @@ export libgmp, libgmpxx
  # These get calculated in __init__()
  const PATH = Ref("")
  const PATH_list = String[]
@@ -222,17 +262,9 @@ index 12a3fc21bd..7ecd0c91e3 100644
 +artifact_dir::String = "/usr"
  
 -libgmp_path::String = ""
--const libgmp = LazyLibrary(
--    if Sys.iswindows()
--        BundledLazyLibraryPath("libgmp-10.dll")
--    elseif Sys.isapple()
--        BundledLazyLibraryPath("libgmp.10.dylib")
--    else
--        BundledLazyLibraryPath("libgmp.so.10")
--    end
--)
 +const libgmp_path = "/usr/lib/libgmp.so"
-+const libgmp = LazyLibrary(libgmp_path)
+ # Base's library, so that GMP is set up for Julia however it is first loaded
+ const libgmp = Base.GMP.libgmp
  
 -libgmpxx_path::String = ""
 -const libgmpxx = LazyLibrary(
@@ -256,9 +288,9 @@ index 12a3fc21bd..7ecd0c91e3 100644
  
  function eager_mode()
      @static if @isdefined CompilerSupportLibraries_jll
-@@ -54,14 +31,6 @@ function eager_mode()
- end
- is_available() = true
+@@ -51,14 +36,6 @@ is_available() = true
+ get_libgmp_path() = libgmp_path
+ get_libgmpxx_path() = libgmpxx_path
  
 -function __init__()
 -    global libgmp_path = string(libgmp.path)
@@ -272,7 +304,7 @@ index 12a3fc21bd..7ecd0c91e3 100644
      precompile(eager_mode, ())
      precompile(is_available, ())
 diff --git a/stdlib/LLD_jll/src/LLD_jll.jl b/stdlib/LLD_jll/src/LLD_jll.jl
-index 9b8365dddc..7c6a4cebc9 100644
+index 208964c0cc..48ddff5efe 100644
 --- a/stdlib/LLD_jll/src/LLD_jll.jl
 +++ b/stdlib/LLD_jll/src/LLD_jll.jl
 @@ -5,16 +5,15 @@
@@ -365,10 +397,10 @@ index 9b8365dddc..7c6a4cebc9 100644
  
  # JLLWrappers API compatibility shims.  Note that not all of these will really make sense.
 diff --git a/stdlib/LLVMLibUnwind_jll/src/LLVMLibUnwind_jll.jl b/stdlib/LLVMLibUnwind_jll/src/LLVMLibUnwind_jll.jl
-index c6e2750895..374402fcfe 100644
+index f0c36b0c36..ede2219bb0 100644
 --- a/stdlib/LLVMLibUnwind_jll/src/LLVMLibUnwind_jll.jl
 +++ b/stdlib/LLVMLibUnwind_jll/src/LLVMLibUnwind_jll.jl
-@@ -10,25 +10,18 @@ export llvmlibunwind
+@@ -10,12 +10,12 @@ export llvmlibunwind
  # These get calculated in __init__()
  const PATH = Ref("")
  const PATH_list = String[]
@@ -386,8 +418,9 @@ index c6e2750895..374402fcfe 100644
  
  function eager_mode()
      dlopen(llvmlibunwind)
- end
- is_available() = @static Sys.isapple() ? true : false
+@@ -25,13 +25,6 @@ is_available() = @static Sys.isapple() ? true : false
+ # JLLWrappers path compatibility accessor
+ get_llvmlibunwind_path() = llvmlibunwind_path
  
 -function __init__()
 -    global llvmlibunwind_path = string(llvmlibunwind.path)
@@ -400,7 +433,7 @@ index c6e2750895..374402fcfe 100644
      precompile(eager_mode, ())
      precompile(is_available, ())
 diff --git a/stdlib/LibCURL_jll/src/LibCURL_jll.jl b/stdlib/LibCURL_jll/src/LibCURL_jll.jl
-index 528ca92ffb..9683472e82 100644
+index f746e852f3..02f16577fe 100644
 --- a/stdlib/LibCURL_jll/src/LibCURL_jll.jl
 +++ b/stdlib/LibCURL_jll/src/LibCURL_jll.jl
 @@ -16,31 +16,12 @@ export libcurl
@@ -440,9 +473,9 @@ index 528ca92ffb..9683472e82 100644
  
  function eager_mode()
      Zlib_jll.eager_mode()
-@@ -57,13 +38,6 @@ function eager_mode()
- end
- is_available() = true
+@@ -60,13 +41,6 @@ is_available() = true
+ # JLLWrappers path compatibility accessor
+ get_libcurl_path() = libcurl_path
  
 -function __init__()
 -    global libcurl_path = string(libcurl.path)
@@ -455,7 +488,7 @@ index 528ca92ffb..9683472e82 100644
      precompile(eager_mode, ())
      precompile(is_available, ())
 diff --git a/stdlib/LibGit2_jll/src/LibGit2_jll.jl b/stdlib/LibGit2_jll/src/LibGit2_jll.jl
-index 350ed85a50..6b44a76481 100644
+index 25d58d3818..9793b56eb5 100644
 --- a/stdlib/LibGit2_jll/src/LibGit2_jll.jl
 +++ b/stdlib/LibGit2_jll/src/LibGit2_jll.jl
 @@ -16,33 +16,12 @@ export libgit2
@@ -497,9 +530,9 @@ index 350ed85a50..6b44a76481 100644
  
  function eager_mode()
      LibSSH2_jll.eager_mode()
-@@ -56,13 +35,6 @@ function eager_mode()
- end
- is_available() = true
+@@ -59,13 +38,6 @@ is_available() = true
+ # JLLWrappers path compatibility accessor
+ get_libgit2_path() = libgit2_path
  
 -function __init__()
 -    global libgit2_path = string(libgit2.path)
@@ -512,7 +545,7 @@ index 350ed85a50..6b44a76481 100644
      precompile(eager_mode, ())
      precompile(is_available, ())
 diff --git a/stdlib/LibSSH2_jll/src/LibSSH2_jll.jl b/stdlib/LibSSH2_jll/src/LibSSH2_jll.jl
-index 6c273bbdec..47ffe89111 100644
+index 2f50b2a3f4..2242cbf84e 100644
 --- a/stdlib/LibSSH2_jll/src/LibSSH2_jll.jl
 +++ b/stdlib/LibSSH2_jll/src/LibSSH2_jll.jl
 @@ -19,33 +19,12 @@ export libssh2
@@ -554,9 +587,9 @@ index 6c273bbdec..47ffe89111 100644
  
  function eager_mode()
      @static if @isdefined Zlib_jll
-@@ -61,13 +40,6 @@ function eager_mode()
- end
- is_available() = true
+@@ -64,13 +43,6 @@ is_available() = true
+ # JLLWrappers path compatibility accessor
+ get_libssh2_path() = libssh2_path
  
 -function __init__()
 -    global libssh2_path = string(libssh2.path)
@@ -569,7 +602,7 @@ index 6c273bbdec..47ffe89111 100644
      precompile(eager_mode, ())
      precompile(is_available, ())
 diff --git a/stdlib/LibUnwind_jll/src/LibUnwind_jll.jl b/stdlib/LibUnwind_jll/src/LibUnwind_jll.jl
-index 01d12556de..e08992aefa 100644
+index 5224c77ac9..c69c25950b 100644
 --- a/stdlib/LibUnwind_jll/src/LibUnwind_jll.jl
 +++ b/stdlib/LibUnwind_jll/src/LibUnwind_jll.jl
 @@ -14,15 +14,12 @@ export libunwind
@@ -593,9 +626,9 @@ index 01d12556de..e08992aefa 100644
  
  function eager_mode()
      @static if @isdefined CompilerSupportLibraries_jll
-@@ -33,13 +30,6 @@ function eager_mode()
- end
- is_available() = @static(Sys.islinux() || Sys.isfreebsd()) ? true : false
+@@ -36,13 +33,6 @@ is_available() = @static(Sys.islinux() || Sys.isfreebsd()) ? true : false
+ # JLLWrappers path compatibility accessor
+ get_libunwind_path() = libunwind_path
  
 -function __init__()
 -    global libunwind_path = string(libunwind.path)
@@ -608,10 +641,10 @@ index 01d12556de..e08992aefa 100644
      precompile(eager_mode, ())
      precompile(is_available, ())
 diff --git a/stdlib/MPFR_jll/src/MPFR_jll.jl b/stdlib/MPFR_jll/src/MPFR_jll.jl
-index b7b379c543..ff6e48a9ad 100644
+index 56a1338a3f..7ea667581e 100644
 --- a/stdlib/MPFR_jll/src/MPFR_jll.jl
 +++ b/stdlib/MPFR_jll/src/MPFR_jll.jl
-@@ -12,27 +12,12 @@ export libmpfr
+@@ -12,11 +12,11 @@ export libmpfr
  # These get calculated in __init__()
  const PATH = Ref("")
  const PATH_list = String[]
@@ -623,30 +656,13 @@ index b7b379c543..ff6e48a9ad 100644
 +artifact_dir::String = "/usr"
  
 -libmpfr_path::String = ""
--const libmpfr = LazyLibrary(
--    if Sys.iswindows()
--        BundledLazyLibraryPath("libmpfr-6.dll")
--    elseif Sys.isapple()
--        BundledLazyLibraryPath("libmpfr.6.dylib")
--    elseif Sys.islinux() || Sys.isfreebsd()
--        BundledLazyLibraryPath("libmpfr.so.6")
--    else
--        error("MPFR_jll: Library 'libmpfr' is not available for $(Sys.KERNEL)")
--    end,
--    dependencies = if Sys.iswindows()
--        LazyLibrary[libgmp, libgcc_s]
--    else
--        LazyLibrary[libgmp]
--    end
--)
 +const libmpfr_path = "/usr/lib/libmpfr.so"
-+const libmpfr = LazyLibrary(libmpfr_path)
+ # Base's library, so that Julia has one object for this file
+ const libmpfr = Base.MPFR.libmpfr
  
- function eager_mode()
-     GMP_jll.eager_mode()
-@@ -43,11 +28,4 @@ function eager_mode()
- end
- is_available() = true
+@@ -32,11 +32,4 @@ is_available() = true
+ # JLLWrappers path compatibility accessor
+ get_libmpfr_path() = libmpfr_path
  
 -function __init__()
 -    global libmpfr_path = string(libmpfr.path)
@@ -679,7 +695,7 @@ index 1d5df0236a..895fc2dfbe 100644
  # JLLWrappers API compatibility shims.  Note that not all of these will really make sense.
  # For instance, `find_artifact_dir()` won't actually be the artifact directory, because
 diff --git a/stdlib/OpenBLAS_jll/src/OpenBLAS_jll.jl b/stdlib/OpenBLAS_jll/src/OpenBLAS_jll.jl
-index 238ad459a2..8849b45a89 100644
+index 54591c8e17..564b63ce87 100644
 --- a/stdlib/OpenBLAS_jll/src/OpenBLAS_jll.jl
 +++ b/stdlib/OpenBLAS_jll/src/OpenBLAS_jll.jl
 @@ -10,9 +10,9 @@ export libopenblas
@@ -728,15 +744,15 @@ index 238ad459a2..8849b45a89 100644
  
  # Conform to LazyJLLWrappers API
  function eager_mode()
-@@ -54,7 +32,6 @@ end
- is_available() = true
+@@ -57,7 +35,6 @@ is_available() = true
+ get_libopenblas_path() = libopenblas_path
  
  function __init__()
 -    global libopenblas_path = string(libopenblas.path)
      # make sure OpenBLAS does not set CPU affinity (#1070, #9639)
      if !(haskey(ENV, "OPENBLAS_MAIN_FREE"))
          ENV["OPENBLAS_MAIN_FREE"] = "1"
-@@ -70,11 +47,6 @@ function __init__()
+@@ -73,11 +50,6 @@ function __init__()
          # to the true value in its `__init__()` function.
          ENV["OPENBLAS_DEFAULT_NUM_THREADS"] = "1"
      end
@@ -748,55 +764,8 @@ index 238ad459a2..8849b45a89 100644
  end
  
  end  # module OpenBLAS_jll
-diff --git a/stdlib/OpenLibm_jll/src/OpenLibm_jll.jl b/stdlib/OpenLibm_jll/src/OpenLibm_jll.jl
-index 264dbbf9af..c315f5d8d3 100644
---- a/stdlib/OpenLibm_jll/src/OpenLibm_jll.jl
-+++ b/stdlib/OpenLibm_jll/src/OpenLibm_jll.jl
-@@ -12,25 +12,12 @@ export libopenlibm
- # These get calculated in __init__()
- const PATH = Ref("")
- const PATH_list = String[]
--const LIBPATH = Ref("")
--const LIBPATH_list = String[]
--artifact_dir::String = ""
-+const LIBPATH = Ref("/usr/lib")
-+const LIBPATH_list = String["/usr/lib"]
-+artifact_dir::String = "/usr"
- 
--libopenlibm_path::String = ""
--const libopenlibm = LazyLibrary(
--    if Sys.iswindows()
--        BundledLazyLibraryPath("libopenlibm.dll")
--    elseif Sys.isapple()
--        BundledLazyLibraryPath("libopenlibm.4.dylib")
--    else
--        BundledLazyLibraryPath("libopenlibm.so.4")
--    end,
--    dependencies = if Sys.iswindows()
--        LazyLibrary[libgcc_s]
--    else
--        LazyLibrary[]
--    end
--)
-+const libopenlibm_path = "/usr/lib/libopenlibm.so"
-+const libopenlibm = LazyLibrary(libopenlibm_path)
- 
- function eager_mode()
-     dlopen(libopenlibm)
-@@ -40,11 +27,4 @@ function eager_mode()
- end
- is_available() = true
- 
--function __init__()
--    global libopenlibm_path = string(libopenlibm.path)
--    global artifact_dir = dirname(Sys.BINDIR)
--    LIBPATH[] = dirname(libopenlibm_path)
--    push!(LIBPATH_list, LIBPATH[])
--end
--
- end  # module OpenLibm_jll
 diff --git a/stdlib/OpenSSL_jll/src/OpenSSL_jll.jl b/stdlib/OpenSSL_jll/src/OpenSSL_jll.jl
-index f4d11ee65b..447cf65771 100644
+index 3cce4dc638..8f5b36ac62 100644
 --- a/stdlib/OpenSSL_jll/src/OpenSSL_jll.jl
 +++ b/stdlib/OpenSSL_jll/src/OpenSSL_jll.jl
 @@ -10,44 +10,15 @@ export libcrypto, libssl
@@ -851,9 +820,9 @@ index f4d11ee65b..447cf65771 100644
  
  function eager_mode()
      dlopen(libcrypto)
-@@ -55,14 +26,6 @@ function eager_mode()
- end
- is_available() = true
+@@ -59,14 +30,6 @@ is_available() = true
+ get_libcrypto_path() = libcrypto_path
+ get_libssl_path() = libssl_path
  
 -function __init__()
 -    global libcrypto_path = string(libcrypto.path)
@@ -867,10 +836,10 @@ index f4d11ee65b..447cf65771 100644
      precompile(eager_mode, ())
      precompile(is_available, ())
 diff --git a/stdlib/PCRE2_jll/src/PCRE2_jll.jl b/stdlib/PCRE2_jll/src/PCRE2_jll.jl
-index c6e32bf3e6..da183b153d 100644
+index c7f1c06760..b108c7751d 100644
 --- a/stdlib/PCRE2_jll/src/PCRE2_jll.jl
 +++ b/stdlib/PCRE2_jll/src/PCRE2_jll.jl
-@@ -9,35 +9,18 @@ export libpcre2_8
+@@ -9,11 +9,11 @@ export libpcre2_8
  # These get calculated in __init__()
  const PATH = Ref("")
  const PATH_list = String[]
@@ -882,24 +851,13 @@ index c6e32bf3e6..da183b153d 100644
 +artifact_dir::String = "/usr"
  
 -libpcre2_8_path::String = ""
--const libpcre2_8 = LazyLibrary(
--    if Sys.iswindows()
--        BundledLazyLibraryPath("libpcre2-8.dll")
--    elseif Sys.isapple()
--        BundledLazyLibraryPath("libpcre2-8.0.dylib")
--    elseif Sys.islinux() || Sys.isfreebsd()
--        BundledLazyLibraryPath("libpcre2-8.so.0")
--    else
--        error("PCRE2_jll: Library 'libpcre2_8' is not available for $(Sys.KERNEL)")
--    end
--)
 +const libpcre2_8_path = "/usr/lib/libpcre2-8.so"
-+const libpcre2_8 = LazyLibrary(libpcre2_8_path)
+ # Base's library, so that Julia has one object for this file
+ const libpcre2_8 = Base.PCRE.PCRE_LIB
  
- function eager_mode()
-     dlopen(libpcre2_8)
- end
- is_available() = true
+@@ -25,13 +25,6 @@ is_available() = true
+ # JLLWrappers path compatibility accessor
+ get_libpcre2_8_path() = libpcre2_8_path
  
 -function __init__()
 -    global libpcre2_8_path = string(libpcre2_8.path)
@@ -912,10 +870,10 @@ index c6e32bf3e6..da183b153d 100644
      precompile(eager_mode, ())
      precompile(is_available, ())
 diff --git a/stdlib/SuiteSparse_jll/src/SuiteSparse_jll.jl b/stdlib/SuiteSparse_jll/src/SuiteSparse_jll.jl
-index 1dcb2d24e4..abc5249079 100644
+index 66fe54a7e0..677e10dd31 100644
 --- a/stdlib/SuiteSparse_jll/src/SuiteSparse_jll.jl
 +++ b/stdlib/SuiteSparse_jll/src/SuiteSparse_jll.jl
-@@ -14,216 +14,45 @@ export libamd, libbtf, libcamd, libccolamd, libcholmod, libcolamd, libklu, libld
+@@ -14,221 +14,45 @@ export libamd, libbtf, libcamd, libccolamd, libcholmod, libcolamd, libklu, libld
  # Man I can't wait until these are automatically handled by an in-Base JLLWrappers clone.
  const PATH = Ref("")
  const PATH_list = String[]
@@ -936,6 +894,11 @@ index 1dcb2d24e4..abc5249079 100644
 -        BundledLazyLibraryPath("libsuitesparseconfig.so.7")
 -    else
 -        error("SuiteSparse_jll: Library 'libsuitesparseconfig' is not available for $(Sys.KERNEL)")
+-    end;
+-    dependencies = if Sys.iswindows() && Sys.WORD_SIZE == 32
+-        LazyLibrary[libgcc_s]
+-    else
+-        LazyLibrary[]
 -    end
 -)
 +const libsuitesparseconfig_path = "/usr/lib/libsuitesparseconfig.so"
@@ -1159,9 +1122,9 @@ index 1dcb2d24e4..abc5249079 100644
  
  function eager_mode()
      @static if @isdefined CompilerSupportLibraries_jll
-@@ -246,29 +75,6 @@ function eager_mode()
- end
- is_available() = true
+@@ -265,29 +89,6 @@ get_libspqr_path() = libspqr_path
+ get_libsuitesparseconfig_path() = libsuitesparseconfig_path
+ get_libumfpack_path() = libumfpack_path
  
 -function __init__()
 -    # BSD-3-Clause
@@ -1190,20 +1153,17 @@ index 1dcb2d24e4..abc5249079 100644
      precompile(eager_mode, ())
      precompile(is_available, ())
 diff --git a/stdlib/Zlib_jll/src/Zlib_jll.jl b/stdlib/Zlib_jll/src/Zlib_jll.jl
-index a52168bf24..b27161814e 100644
+index 0954529096..b1885f0543 100644
 --- a/stdlib/Zlib_jll/src/Zlib_jll.jl
 +++ b/stdlib/Zlib_jll/src/Zlib_jll.jl
-@@ -9,35 +9,18 @@ export libz
+@@ -9,22 +9,12 @@ export libz
  # These get calculated in __init__()
  const PATH = Ref("")
  const PATH_list = String[]
 -const LIBPATH = Ref("")
 -const LIBPATH_list = String[]
 -artifact_dir::String = ""
-+const LIBPATH = Ref("/usr/lib")
-+const LIBPATH_list = String["/usr/lib"]
-+artifact_dir::String = "/usr"
- 
+-
 -libz_path::String = ""
 -const libz = LazyLibrary(
 -    if Sys.iswindows()
@@ -1216,13 +1176,18 @@ index a52168bf24..b27161814e 100644
 -        error("Zlib_jll: Library 'libz' is not available for $(Sys.KERNEL)")
 -    end
 -)
++const LIBPATH = Ref("/usr/lib")
++const LIBPATH_list = String["/usr/lib"]
++artifact_dir::String = "/usr"
++
 +const libz_path = "/usr/lib/libz.so"
 +const libz = LazyLibrary(libz_path)
  
  function eager_mode()
      dlopen(libz)
- end
- is_available() = true
+@@ -34,13 +24,6 @@ is_available() = true
+ # JLLWrappers path compatibility accessor
+ get_libz_path() = libz_path
  
 -function __init__()
 -    global libz_path = string(libz.path)
@@ -1235,7 +1200,7 @@ index a52168bf24..b27161814e 100644
      precompile(eager_mode, ())
      precompile(is_available, ())
 diff --git a/stdlib/Zstd_jll/src/Zstd_jll.jl b/stdlib/Zstd_jll/src/Zstd_jll.jl
-index 30481a12e0..8dfa2fb405 100644
+index 1fbfd18446..5139d08ed4 100644
 --- a/stdlib/Zstd_jll/src/Zstd_jll.jl
 +++ b/stdlib/Zstd_jll/src/Zstd_jll.jl
 @@ -13,29 +13,14 @@ export libzstd, zstd, zstdmt
@@ -1320,17 +1285,20 @@ index 30481a12e0..8dfa2fb405 100644
      precompile(eager_mode, ())
      precompile(is_available, ())
 diff --git a/stdlib/libLLVM_jll/src/libLLVM_jll.jl b/stdlib/libLLVM_jll/src/libLLVM_jll.jl
-index 2edff186b1..a4d85dbd47 100644
+index c0f17635b1..bbabb635fc 100644
 --- a/stdlib/libLLVM_jll/src/libLLVM_jll.jl
 +++ b/stdlib/libLLVM_jll/src/libLLVM_jll.jl
-@@ -14,27 +14,12 @@ export libLLVM
+@@ -14,29 +14,12 @@ export libLLVM
  # These get calculated in __init__()
  const PATH = Ref("")
  const PATH_list = String[]
 -const LIBPATH = Ref("")
 -const LIBPATH_list = String[]
 -artifact_dir::String = ""
--
++const LIBPATH = Ref("/usr/lib")
++const LIBPATH_list = String["/usr/lib"]
++artifact_dir::String = "/usr"
+ 
 -libLLVM_path::String = ""
 -const libLLVM = LazyLibrary(
 -    if Sys.iswindows()
@@ -1344,22 +1312,20 @@ index 2edff186b1..a4d85dbd47 100644
 -        LazyLibrary[libz, libzstd]
 -    elseif Sys.isfreebsd()
 -        LazyLibrary[libz, libzstd, libgcc_s]
+-    elseif Sys.iswindows() && Sys.WORD_SIZE == 64
+-        LazyLibrary[libz, libzstd, libstdcxx]
 -    else
 -        LazyLibrary[libz, libzstd, libstdcxx, libgcc_s]
 -    end
 -)
-+const LIBPATH = Ref("/usr/lib")
-+const LIBPATH_list = String["/usr/lib"]
-+artifact_dir::String = "/usr"
-+
 +const libLLVM_path = "/usr/lib/$(Base.libllvm_name).so"
 +const libLLVM = LazyLibrary(libLLVM_path)
  
  function eager_mode()
      @static if @isdefined CompilerSupportLibraries_jll
-@@ -46,13 +31,6 @@ function eager_mode()
- end
- is_available() = true
+@@ -51,13 +34,6 @@ is_available() = true
+ # JLLWrappers path compatibility accessor
+ get_libLLVM_path() = libLLVM_path
  
 -function __init__()
 -    global libLLVM_path = string(libLLVM.path)
@@ -1372,7 +1338,7 @@ index 2edff186b1..a4d85dbd47 100644
      precompile(eager_mode, ())
      precompile(is_available, ())
 diff --git a/stdlib/libblastrampoline_jll/src/libblastrampoline_jll.jl b/stdlib/libblastrampoline_jll/src/libblastrampoline_jll.jl
-index a75e2e30db..ce9e0c673b 100644
+index 23c9b41c6b..c7a58060a3 100644
 --- a/stdlib/libblastrampoline_jll/src/libblastrampoline_jll.jl
 +++ b/stdlib/libblastrampoline_jll/src/libblastrampoline_jll.jl
 @@ -10,9 +10,9 @@ export libblastrampoline
@@ -1388,8 +1354,8 @@ index a75e2e30db..ce9e0c673b 100644
  
  # Because LBT needs to have a weak-dependence on OpenBLAS (or any other BLAS)
  # we must manually construct a list of which modules and libraries we're going
-@@ -31,16 +31,9 @@ function add_dependency!(mod::Module, lib::LazyLibrary, on_load_callback::Functi
-     push!(on_load_callbacks, on_load_callback)
+@@ -35,16 +35,9 @@ function add_dependency!(mod::Module, lib::LazyLibrary, on_load_callback = nothi
+     return nothing
  end
  
 -libblastrampoline_path::String = ""
@@ -1405,11 +1371,11 @@ index a75e2e30db..ce9e0c673b 100644
 -    end,
 +    libblastrampoline_path,
      dependencies = LazyLibrary[],
-     on_load_callback = libblastrampoline_on_load_callback
+     on_load_callback = LBTOnLoadCallback()
  )
-@@ -53,13 +46,6 @@ function eager_mode()
- end
- is_available() = true
+@@ -60,13 +53,6 @@ is_available() = true
+ # JLLWrappers path compatibility accessor
+ get_libblastrampoline_path() = libblastrampoline_path
  
 -function __init__()
 -    global libblastrampoline_path = string(libblastrampoline.path)
@@ -1422,7 +1388,7 @@ index a75e2e30db..ce9e0c673b 100644
      precompile(eager_mode, ())
      precompile(is_available, ())
 diff --git a/stdlib/nghttp2_jll/src/nghttp2_jll.jl b/stdlib/nghttp2_jll/src/nghttp2_jll.jl
-index e0a1559a85..b9dba7b2ff 100644
+index 3f74d1f15b..5915eecd7d 100644
 --- a/stdlib/nghttp2_jll/src/nghttp2_jll.jl
 +++ b/stdlib/nghttp2_jll/src/nghttp2_jll.jl
 @@ -12,25 +12,12 @@ export libnghttp2
@@ -1456,9 +1422,9 @@ index e0a1559a85..b9dba7b2ff 100644
  
  function eager_mode()
      @static if @isdefined CompilerSupportLibraries_jll
-@@ -40,11 +27,4 @@ function eager_mode()
- end
- is_available() = true
+@@ -43,11 +30,4 @@ is_available() = true
+ # JLLWrappers path compatibility accessor
+ get_libnghttp2_path() = libnghttp2_path
  
 -function __init__()
 -    global libnghttp2_path = string(libnghttp2.path)
@@ -1525,5 +1491,5 @@ index af461c6719..e95ace424d 100644
  
  # JLLWrappers API compatibility shims.  Note that not all of these will really make sense.
 -- 
-2.52.0
+2.56.1
 

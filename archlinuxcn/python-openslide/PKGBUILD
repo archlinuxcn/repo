@@ -3,8 +3,8 @@
 
 _pkgname=openslide-python
 pkgname=python-openslide
-pkgver=1.4.3
-pkgrel=2
+pkgver=1.4.7
+pkgrel=1
 pkgdesc='Python bindings to OpenSlide'
 arch=('x86_64')
 url='https://github.com/openslide/openslide-python'
@@ -23,7 +23,7 @@ depends=(
 source=(
   "${_pkgname}-${pkgver}.tar.gz::https://github.com/openslide/openslide-python/archive/v${pkgver}.tar.gz"
 )
-sha256sums=('2b56987a4b46cfd69e4e7a033949a1c13863db0e578568b8cb488ec9ddf27cb2')
+sha256sums=('3575cd0fc6f5ceaded989a93de983c9b48c65a06bea4f13d4463287ef36145dd')
 
 build() {
   cd "${srcdir}/${_pkgname}-${pkgver}"

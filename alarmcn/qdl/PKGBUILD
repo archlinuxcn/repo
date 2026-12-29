@@ -3,24 +3,28 @@
 # it under the terms of the CC0 1.0 License.
 
 pkgname=qdl
-pkgver=2.4
+pkgver=2.9
 pkgrel=1
 pkgdesc="Tool to communicate with Qualcomm System On a Chip bootroms to install or execute code"
 arch=(armv7h aarch64 i686 x86_64)
 url='https://github.com/linux-msm/qdl'
-license=('BSD3')
-depends=(libxml2.so zlib xz libicui18n.so libicuuc.so libicudata.so libusb-1.0.so)
+license=('BSD-3-Clause')
+depends=(libxml2.so libzip.so xz libicui18n.so libicuuc.so libicudata.so libusb-1.0.so)
+makedepends=(git meson ninja cmake help2man)
 source=("https://github.com/andersson/${pkgname}/archive/v${pkgver}.tar.gz")
-sha512sums=('e7cf3780a15f43e66addb6f8e0ce7702b5a311980e0d3ce6c30d67bbe53994777189b58ea85843f44665fa6ad5784e723ace893bb07a248b8dc7f88c34bec10c')
+sha512sums=('6a8e017c5f36c24e5e4f15e7bd38587b09499a009bdaea2f1c2baa3ee4adf5107bd5449b46aee0885087c5107adc9f059856fcc78cd32f01686d3dc5288d881a')
 
 build(){
-  cd "${srcdir}/${pkgname}-${pkgver}"
-  make CFLAGS="$CFLAGS -include stdlib.h $(pkgconf libusb-1.0 --cflags) -O2 -Wall -g $(xml2-config --cflags)"
+  cd ${pkgname}-${pkgver}
+
+  arch-meson . build -D tests=disabled -D nbdkit=disabled
+  meson compile -C build
 }
 
 package(){
-  cd "${srcdir}/${pkgname}-${pkgver}"
-  make prefix="/usr" DESTDIR="${pkgdir}" install
+  cd ${pkgname}-${pkgver}
+
+  meson install -C build --destdir "$pkgdir"
 
   # Package license
   install -d "${pkgdir}/usr/share/licenses/${pkgname}/"

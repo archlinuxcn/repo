@@ -1,6 +1,6 @@
 pkgname=julia-git-scimlbase-src
-pkgver=2.138.0
-_commit=3a98c68e96ad47fa7d0e9417e23c0c79b73cef06
+pkgver=2.155.2
+_commit=be12972c8f4522cb9af61555e79fd6b3e60aef5f
 pkgrel=1
 pkgdesc="SciMLBase.jl"
 url="https://github.com/SciML/SciMLBase.jl.git"
@@ -9,7 +9,7 @@ license=('MIT')
 makedepends=(git julia-pkg-scripts)
 depends=(julia-git)
 source=("git+https://github.com/SciML/SciMLBase.jl.git#commit=$_commit")
-sha256sums=('81d52c2e6eb0a1f3cfffb7c9327b24293ef4222bbe8a1da790baaa36ee2b6c02')
+sha256sums=('52adb3b091aeaecbc7f7c0dd03cefab3dbebafe9371c1c5bac8e3ef920639405')
 
 package() {
   cd SciMLBase.jl

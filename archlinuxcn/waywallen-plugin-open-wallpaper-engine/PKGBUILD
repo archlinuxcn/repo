@@ -1,0 +1,100 @@
+# Maintainer: nlsdt <nlsdt@archlinuxcn.org>
+
+pkgname=waywallen-plugin-open-wallpaper-engine
+pkgver=0.4.3
+pkgrel=1
+pkgdesc='Wallpaper Engine scene/web renderer plugin for waywallen'
+arch=(x86_64)
+url='https://github.com/waywallen/open-wallpaper-engine'
+license=('GPL-2.0-only' 'Apache-2.0')
+
+depends=(
+    cef
+    ffmpeg
+    fontconfig
+    freetype2
+    glfw
+    glslang
+    libglvnd
+    lz4
+    quickjs-ng
+    vulkan-icd-loader
+    wayland
+    waywallen
+)
+
+makedepends=(
+    clang
+    cmake
+    eigen
+    git
+    lito
+    lld
+    llvm
+    ninja
+    vulkan-headers
+    openal
+)
+
+options=(!lto)
+
+provides=("open-wallpaper-engine=${pkgver}")
+conflicts=(open-wallpaper-engine)
+
+source=(
+    "${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz"
+    '0001-lito-Use-system-cef.patch'
+    '0002-zygote-frames-no-stack-protector.patch'
+)
+sha256sums=('98eb7cabffbc11c111b74de3cf1eb7b0fcbf44da0740ded575b47af0e308d73f'
+            '8b839f5510f838d26f17baff38ec54f2049cc8ac0fd64a07c67769eb19ed5950'
+            '7439b81f9da9a90c530bae02357eaefceb7631e882d75178e30ca591f7c74310')
+
+prepare() {
+    cd "${srcdir}/open-wallpaper-engine-${pkgver}"
+
+    patch -Np1 -i ../0001-lito-Use-system-cef.patch
+    # CEF zygote 在 fork 前重设栈 canary，跨 fork 的帧不能带 canary。
+    patch -Np1 -i ../0002-zygote-frames-no-stack-protector.patch
+
+    # 依赖由 lito.lock 固定，仅 C++ 库使用系统包。
+    mkdir -p .lito
+    cat > .lito/config.toml <<EOF
+[tools.cmake.overrides.Eigen3]
+source = "installed"
+
+[tools.cmake.overrides.glslang]
+source = "installed"
+
+[tools.cmake.overrides.qjs]
+source = "installed"
+
+[tools.cmake.overrides.CEF]
+source = "installed"
+EOF
+
+    lito fetch --all-features --locked
+}
+
+build() {
+    cd "${srcdir}/open-wallpaper-engine-${pkgver}"
+
+    # 见 llvm/llvm-project#121709
+    CXXFLAGS="${CXXFLAGS//-Wp,-D_FORTIFY_SOURCE=3/}"
+    CXXFLAGS+=" -Wno-error=undefined-var-template -Wno-error=unused-private-field"
+
+    lito build --profile plain --use-env-flags --locked --features waywallen \
+        --package owe-cli-scene \
+        --package owe-cli-web
+}
+
+package() {
+    cd "${srcdir}/open-wallpaper-engine-${pkgver}"
+
+    lito install --profile plain --no-build --prefix="${pkgdir}/usr" \
+        --package owe-cli-scene \
+        --package owe-cli-web \
+        --package owe-waywallen-plugin
+
+    install -Dm644 LICENSE "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
+}

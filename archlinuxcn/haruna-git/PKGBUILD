@@ -3,14 +3,13 @@
 
 pkgname=haruna-git
 _pkgname=${pkgname%-git}
-pkgver=1.7.1.r37.g0fc6f5dd
-pkgrel=1
+pkgver=1.9.1.r67.g611fb95a
+pkgrel=2
 pkgdesc="A Qt/QML video player built on top of libmpv"
 url="https://invent.kde.org/multimedia/${_pkgname}"
 arch=('x86_64')
 license=('GPL-3.0-or-later')
 depends=('ffmpeg'
-	'gcc-libs'
 	'kcolorscheme'
 	'kconfig'
 	'kcoreaddons'
@@ -21,6 +20,7 @@ depends=('ffmpeg'
 	'kio'
 	'kirigami'
 	'kwindowsystem'
+	'libstdc++'
 	'mpvqt'
 	'qqc2-desktop-style'
 	'qt6-5compat'

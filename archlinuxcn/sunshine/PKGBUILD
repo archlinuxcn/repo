@@ -1,16 +1,17 @@
+# Maintainer: SunshineStream
 # Edit on github: https://github.com/LizardByte/Sunshine/blob/master/packaging/linux/Arch/PKGBUILD
 # Reference: https://wiki.archlinux.org/title/PKGBUILD
 
 ## options
-: "${_run_unit_tests:=false}" # if set to true; unit tests will be executed post build; useful in CI
+: "${_run_unit_tests:=false}"  # if set to true; unit tests will be executed post build; useful in CI
 : "${_support_headless_testing:=false}"
 _use_cuda=true
 
-: "${_commit:=86188d47a7463b0f73b35de18a628353adeaa20e}"
+: "${_commit:=63d35f702ee9e362e43263742981836ec0710384}"
 
 pkgname='sunshine'
-pkgver=2025.924.154138
-pkgrel=6
+pkgver=2026.914.233613
+pkgrel=5
 pkgdesc="Self-hosted game stream host for Moonlight"
 arch=('x86_64' 'aarch64')
 url=https://app.lizardbyte.dev/Sunshine
@@ -31,13 +32,16 @@ fi
 depends=(
   'avahi'
   'curl'
+  'gtk3'
+  'hicolor-icon-theme'
   'libayatana-appindicator'
   'libcap'
   'libdrm'
   'libevdev'
   'libmfx'
-  'libnotify'
+  'libpipewire'
   'libpulse'
+  'libstdc++'
   'libva'
   'libx11'
   'libxcb'
@@ -48,7 +52,10 @@ depends=(
   'numactl'
   'openssl'
   'opus'
+  'qt6-base'
+  'qt6-svg'
   'udev'
+  'vulkan-icd-loader'
   'which'
 )
 
@@ -62,6 +69,13 @@ makedepends=("cuda"
   'make'
   'nodejs'
   'npm'
+  'python-jinja'  # required by the glad OpenGL/EGL loader generator
+  'shaderc'
+)
+
+checkdepends=(
+  'gcovr'
+  'imagemagick'
 )
 
 optdepends=(
@@ -71,8 +85,22 @@ optdepends=(
 provides=()
 conflicts=()
 
-source=("$pkgname::git+https://github.com/LizardByte/Sunshine.git#commit=${_commit}")
-sha256sums=('SKIP')
+source=(
+  "$pkgname::git+https://github.com/LizardByte/Sunshine.git#commit=${_commit}"
+  'sunshine-2026.914.233613-dac66dfd-openssl-4.1-signature-length.patch'
+  'sunshine-2026.914.233613-6005-openssl-crypto-tests.patch'
+  'sunshine-2026.914.233613-357bd98c-update-metainfo-urls.patch'
+  'https://github.com/boostorg/boost/releases/download/boost-1.89.0/boost-1.89.0-cmake.tar.xz'
+  'boost-1.89.0-locale-cmake-4.5.patch'
+)
+sha256sums=(
+  'SKIP'
+  '0a31ccdf628f13fcdc30dac2283f565b3ab6df295b3c21c7a7514f2925549eb8'
+  'b311d1aaab26503232bd3439ec2073cedb1d83db946ca1c8fe3e894a7729270d'
+  '3208f0e7ec1a748e5f5e5a0994f62c5479aea6e94804983876313a0734efb98c'
+  '67acec02d0d118b5de9eb441f5fb707b3a1cdd884be00ca24b9a73c995511f74'
+  '16657a0edcf998137ce7afb532c451dc90fce5811478a0878639bdd1c207d85e'
+)
 
 # Options Handling
 if [[ "${_use_cuda::1}" == "d" ]] && pacman -Qi cuda &> /dev/null; then
@@ -91,13 +119,7 @@ if [[ "${_support_headless_testing::1}" == "t" ]]; then
   )
 fi
 
-# Ensure makedepends, checkdepends, optdepends are sorted
-if [ -n "${makedepends+x}" ]; then
-  mapfile -t tmp_array < <(printf '%s\n' "${makedepends[@]}" | sort)
-  makedepends=("${tmp_array[@]}" "cuda")
-  unset tmp_array
-fi
-
+# Keep generated optional dependencies sorted.
 if [ -n "${optdepends+x}" ]; then
   mapfile -t tmp_array < <(printf '%s\n' "${optdepends[@]}" | sort)
   optdepends=("${tmp_array[@]}")
@@ -106,12 +128,28 @@ fi
 
 prepare() {
     cd "$pkgname"
-    git submodule update --recursive --init
+    git submodule update --recursive --init --depth 1
+
+    # Backport https://github.com/SunshineStream/Sunshine/commit/dac66dfdd200c5f1bb4b31b4e34227690ca8c565
+    patch -Np1 -i "${srcdir}/sunshine-2026.914.233613-dac66dfd-openssl-4.1-signature-length.patch"
+
+    # Backport the regression test and supported subject-name API from:
+    # https://github.com/SunshineStream/Sunshine/pull/6005
+    patch -Np1 -i "${srcdir}/sunshine-2026.914.233613-6005-openssl-crypto-tests.patch"
+
+    # Backport the metainfo changes from:
+    # https://github.com/SunshineStream/Sunshine/commit/357bd98cb1e203dbacbd831dbc6ddfac76d22ac0
+    patch -Np1 -i "${srcdir}/sunshine-2026.914.233613-357bd98c-update-metainfo-urls.patch"
+
+    # Backport Boost.Locale's CMake 4.5 source grouping fixes:
+    # https://github.com/boostorg/locale/commit/1d070743d98469809a92c5bb3fca4720bd2bd782
+    # https://github.com/boostorg/locale/commit/f51b58cd34a2a0e3a1ce974287ec0ede0fc9d1fe
+    patch -Np1 -d "${srcdir}/boost-1.89.0" -i "${srcdir}/boost-1.89.0-locale-cmake-4.5.patch"
 }
 
 build() {
     export BRANCH="master"
-    export BUILD_VERSION="2025.924.154138"
+    export BUILD_VERSION="2026.914.233613"
     export COMMIT="${_commit}"
 
     export CC="gcc${_gcc_env_suffix}"
@@ -129,7 +167,8 @@ build() {
       -D BUILD_DOCS=OFF
       -D BUILD_WERROR=ON
       -D CMAKE_INSTALL_PREFIX=/usr
-      -D SUNSHINE_COMPILE_OPTIONS="-Wno-uninitialized"
+      # Use the Boost sources patched in prepare() instead of downloading another copy.
+      -D FETCHCONTENT_SOURCE_DIR_BOOST="${srcdir}/boost-1.89.0"
       -D SUNSHINE_EXECUTABLE_PATH=/usr/bin/sunshine
       -D SUNSHINE_ASSETS_DIR="share/sunshine"
       -D SUNSHINE_PUBLISHER_NAME='LizardByte'
@@ -144,10 +183,14 @@ build() {
       # therefore, set them manually to the expected values on Arch Linux
       if [ -z "${CUDA_PATH:-}" ] && pacman -Qi cuda &> /dev/null; then
         local _cuda_gcc_version
-        _cuda_gcc_version="$(LC_ALL=C pacman -Si cuda | grep -Pom1 '^Depends On\s*:.*\bgcc\K[0-9]+\b')"
+        _cuda_gcc_version="$(LC_ALL=C pacman -Si cuda | grep -Pom1 '^Depends On\s*:.*\bgcc\K[0-9]+\b' || true)"
 
         export CUDA_PATH=/opt/cuda
-        export NVCC_CCBIN="/usr/bin/g++-${_cuda_gcc_version}"
+        if [ -n "$_cuda_gcc_version" ]; then
+          export NVCC_CCBIN="/usr/bin/g++-${_cuda_gcc_version}"
+        else
+          export NVCC_CCBIN="/usr/bin/g++"
+        fi
       fi
     fi
 
@@ -155,30 +198,80 @@ build() {
       _cmake_options+=(-DBUILD_TESTS=OFF)
     fi
 
+    if [[ -z "${GITHUB_ACTIONS}" ]]; then
+	    _appstreamcli_arguments=(--no-net)
+    fi
+
     cmake "${_cmake_options[@]}"
 
-    appstreamcli validate "build/dev.lizardbyte.app.Sunshine.metainfo.xml"
+    appstreamcli validate "${_appstreamcli_arguments[@]}" "build/dev.lizardbyte.app.Sunshine.metainfo.xml"
     appstream-util validate "build/dev.lizardbyte.app.Sunshine.metainfo.xml"
     desktop-file-validate "build/dev.lizardbyte.app.Sunshine.desktop"
     desktop-file-validate "build/dev.lizardbyte.app.Sunshine.terminal.desktop"
 
-    make -C build
+    cmake --build build
 }
 
 check() {
-    cd "${srcdir}/build"
-    ./sunshine --version
-
     if [[ "${_run_unit_tests::1}" == "t" ]]; then
       export CC="gcc${_gcc_env_suffix}"
       export CXX="g++${_gcc_env_suffix}"
 
       cd "${srcdir}/build/tests"
-      ./test_sunshine --gtest_color=yes
+      # Do not silently upload misleading coverage if the gcov runtime cannot
+      # write profile data, such as when its version differs from the compiler.
+      GCOV_EXIT_AT_ERROR=1 ./test_sunshine --gtest_color=yes --gtest_output=xml:test_results.xml
+
+      # Generate coverage report
+      # Run gcovr from the build directory (where all .gcda/.gcno files are)
+      # This matches the pattern used in ci-linux.yml
+      cd "${srcdir}/build"
+
+      # Dynamically find the gcov executable from the selected compiler.
+      # This ensures we use the same gcov version that produced the .gcno files.
+      local gcov_path
+      local gcc_lib_dir
+
+      gcc_lib_dir="$("$CC" -print-libgcc-file-name)"
+      gcc_lib_dir="${gcc_lib_dir%/*}"
+      gcov_path="${gcc_lib_dir}/gcov"
+
+      if [ ! -x "$gcov_path" ]; then
+        gcov_path="$("$CC" -print-prog-name=gcov)"
+      fi
+
+      if [ -n "$gcov_path" ] && command -v "$gcov_path" > /dev/null 2>&1; then
+        gcov_path="$(command -v "$gcov_path")"
+      else
+        gcov_path="$(command -v "gcov${_gcc_env_suffix}" || command -v gcov || true)"
+      fi
+
+      if [ -z "$gcov_path" ]; then
+        echo "Unable to find gcov for ${CC}" >&2
+        return 1
+      fi
+
+      echo "Using gcov at: $gcov_path"
+
+      # Use the actual relative path to the source directory
+      # From ${srcdir}/build, the source is at ../${pkgname}/src
+      gcovr --gcov-executable "$gcov_path" . -r "../${pkgname}/src" \
+        --exclude-noncode-lines \
+        --exclude-throw-branches \
+        --exclude-unreachable-branches \
+        --verbose \
+        --xml-pretty \
+        -o coverage.xml
+
+      # Post-process the coverage XML to strip the absolute path and show only 'src'
+      sed -i "s|${srcdir}/${pkgname}/src|src|g" coverage.xml
     fi
+
+    cd "${srcdir}/build"
+    ./sunshine --version
 }
 
 package() {
     export MAKEFLAGS="${MAKEFLAGS:--j$(nproc)}"
-    make -C build install DESTDIR="$pkgdir"
+    DESTDIR="$pkgdir" cmake --install build
 }

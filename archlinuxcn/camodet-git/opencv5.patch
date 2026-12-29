@@ -1,0 +1,29 @@
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -1,4 +1,4 @@
+-cmake_minimum_required(VERSION 2.8)
++cmake_minimum_required(VERSION 3.10)
+
+ project(camodet)
+
+@@ -13,7 +13,10 @@ function(add_clang_static_analysis target)
+                           EXCLUDE_FROM_DEFAULT_BUILD true)
+ endfunction()
+
+-find_package(OpenCV REQUIRED)
++find_package(OpenCV 5 QUIET COMPONENTS core imgproc imgcodecs videoio highgui)
++if(NOT OpenCV_FOUND)
++    find_package(OpenCV 4 REQUIRED COMPONENTS core imgproc imgcodecs videoio highgui)
++endif()
+ include_directories( ${OpenCV_INCLUDE_DIRS} )
+ add_executable( camodet camodet.cpp settings.cpp)
+ add_clang_static_analysis( camodet )
+--- a/camodet.cpp
++++ b/camodet.cpp
+@@ -3,3 +3,6 @@
++#if CV_VERSION_MAJOR >= 5
++#include "opencv2/geometry.hpp"
++#endif
+ #include <math.h>
+ #include <ctime>
+ #include <chrono>

@@ -5,7 +5,7 @@
 # Contributor: Farhan Yousaf <farhany at xaviya dot com>
 
 pkgname=netatalk
-pkgver=4.4.1
+pkgver=4.6.1
 pkgrel=2
 pkgdesc='Open-source implementation of the Apple Filing Protocol'
 url='https://netatalk.io'
@@ -13,12 +13,12 @@ license=('GPL-2.0-or-later')
 
 source=("https://github.com/Netatalk/${pkgname}/releases/download/${pkgname}-${pkgver//./-}/${pkgname}-${pkgver}.tar.xz")
 
-md5sums=('dd0cb040edf025a9cb867cfe8936164e')
+md5sums=('522e2f475fbfc8a4a71c3109a2e3e938')
 
 arch=('x86_64' 'i686' 'pentium4' 'armv6h' 'armv7h' 'aarch64')
 
 makedepends=('cmark'
-             'meson'
+             'meson>=0.62'
              'unicode-character-database')
 
 depends=('acl'
@@ -33,12 +33,13 @@ depends=('acl'
          'libgcrypt'
          'libxcrypt'
          'pam'
-         'perl'
-         'perl-net-dbus')
+         'perl')
 
-optdepends=('localsearch: AFP Spotlight support'
+optdepends=('localsearch: AFP Spotlight support (localsearch backend)'
+            'dconf: AFP Spotlight support (localsearch backend)'
+            'tinysparql: AFP Spotlight support (localsearch backend)'
+            'xapian-core: AFP Spotlight support (xapian backend)'
             'talloc: AFP Spotlight support'
-            'tinysparql: AFP Spotlight support'
             'avahi>=0.6: Automatic service discovery support'
             'krb5: Kerberos user authentication support'
             'mariadb-libs: MySQL CNID backend support'
@@ -55,6 +56,7 @@ replaces=('netatalk-ddp'
 backup=('etc/afp.conf'
         'etc/atalkd.conf'
         'etc/extmap.conf'
+        'etc/macipgw.conf'
         'etc/papd.conf'
         'etc/pam.d/netatalk')
 
@@ -64,10 +66,10 @@ build() {
     --localstatedir /var/lib \
     -Dwith-appletalk=true \
     -Dwith-bdb-version=5.3 \
-    -Dwith-dbus-sysconf-path=/usr/share/dbus-1/system.d \
     -Dwith-docs=man \
     -Dwith-dtrace=false \
     -Dwith-init-hooks=false \
+    -Dwith-install-hooks=false \
     -Dwith-lockfile-path=/run \
     -Dwith-overwrite=true \
     -Dwith-spooldir=/var/spool/netatalk

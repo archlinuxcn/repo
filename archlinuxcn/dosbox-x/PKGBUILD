@@ -2,7 +2,7 @@
 # Contributor: Mike Cuche <cuche AT mailbox.org>
 
 pkgname=dosbox-x
-pkgver=2026.01.02
+pkgver=2026.12.01
 pkgrel=1
 pkgdesc="x86 emulator with builtin DOS, with patches with more features"
 arch=(i686 x86_64 aarch64)
@@ -36,7 +36,7 @@ source=(
   "https://github.com/joncampbell123/dosbox-x/archive/dosbox-x-v$pkgver.tar.gz"
 )
 
-sha256sums=('191e5de64f19b26f5a78a05b70e3216d62f3eaf2d0495f6258a12213a3d691c9')
+sha256sums=('992444184a171980e7d9b729a6446bacd1ad42003f0314c18587c1fabf6007fe')
 
 prepare() {
   cd "dosbox-x-dosbox-x-v$pkgver"

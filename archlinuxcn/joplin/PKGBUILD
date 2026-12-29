@@ -8,11 +8,11 @@
 pkgbase=joplin
 pkgname=('joplin' 'joplin-desktop')
 pkgdesc="A note taking and to-do application with synchronization capabilities"
-pkgver=3.5.12
+pkgver=3.7.27
 groups=('joplin')
 pkgrel=1
-_electronVersion=39
-depends=("electron${_electronVersion}" "nodejs>20" "libvips")
+_electronVersion=42
+depends=("electron${_electronVersion}" "nodejs>=22" "libvips")
 optdepends=('libappindicator-gtk3: for tray icon')
 arch=('x86_64' 'aarch64')
 makedepends=('npm' 'git' 'rsync' 'python-setuptools' 'libxcrypt-compat' 'corepack')
@@ -23,9 +23,9 @@ source=(
     "joplin-desktop.desktop"
     "joplin-${pkgver}.tar.gz::https://github.com/laurent22/joplin/archive/v${pkgver}.tar.gz"
 )
-sha256sums=('9223cc816f8175ddaf8839f9357d2bd1c4831692504927c98d8e1eefa7df796e'
-            'f485c089904d91750d137d4413297676446e0068892cb08e20bee928bcac516c'
-            'ae0793caa9f9a07c8be4cc02e1fe15430591a531a66261847a5a6f2d02553efe')
+sha256sums=('3f87fe0167806c86495fab78483cce83d60262bc2289e5ff24a9a9039e8454b2'
+            'fb9a5185e3b523a5f52b0eeec6def781782ad0e6b64e5db13300396b835a55b4'
+            'fff3a077a8e1309a87c87c3da2128ed815206e8363c524a986d1338f94387823')
 
 _setup_env() {
     export YARN_CACHE_FOLDER="${srcdir}/yarn-cache"
@@ -53,20 +53,26 @@ build() {
     rm -r packages/{app-mobile,app-clipper,server,doc-builder}
     # Fix: Build error due to removal of app-mobile
     sed -i '/app-mobile\//d' packages/tools/gulp/tasks/buildScriptIndexes.js
-
     # Fix: joplin-plugin-freehand-drawing complains "not in a git directory"
     git init
+    # Fix: "Open secondary app instance" not working with system electron
+    sed -i "s#bridge().electronApp().electronApp().getPath('exe')#'/usr/bin/joplin-desktop'#" \
+        packages/app-desktop/bridge.ts
+    sed -i '/const nextArg/a if (arg === "/usr/lib/joplin-desktop/app.asar") { argv.splice(0, 2); continue; }' \
+        packages/lib/utils/processStartFlags.ts
 
     corepack install
     npx yarn install
 
     # Replace npm dependencies with local ones
     cd "packages"
-    sed -i -E 's_"@joplin/(\w+)": .*_"@joplin/\1": "file://'$PWD'/\1",_g' */package.json
+    sed -i -E 's_"@joplin/([^"]+)": .*_"@joplin/\1": "file://'$PWD'/\1",_g' */package.json
 
     # Pack the app-cli package
     cd "${srcdir}/joplin-${pkgver}/packages/app-cli"
     npx gulp build
+    # Fix: MODULE_NOT_FOUND error in tests after commit 25a93ff
+    ln -s ../build app/build
 
     # Pack the app-desktop electron package
     cd "${srcdir}/joplin-${pkgver}/packages/app-desktop"
@@ -103,7 +109,9 @@ package_joplin() {
     # Install the package
     cd "${srcdir}/joplin-${pkgver}/packages/app-cli/build"
     npm pack
-    npm install -g --install-links --prefix "${pkgdir}/usr" *.tgz
+    npm install -g --install-links --prefix "${pkgdir}/usr" \
+        --allow-scripts=keytar,sharp,sqlite3 \
+        *.tgz
 
     # Fix permissions set by npm
     chown -R root:root "${pkgdir}"
@@ -118,7 +126,11 @@ package_joplin-desktop() {
 
     cd "${srcdir}/joplin-${pkgver}/packages/app-desktop"
     mkdir -p "${pkgdir}/usr/lib"
-    cp -vr dist/linux-unpacked/resources "${pkgdir}/usr/lib/${pkgname}"
+    if [[ "$CARCH" == "aarch64" ]]; then
+        cp -vr dist/linux-arm64-unpacked/resources "${pkgdir}/usr/lib/${pkgname}"
+    else
+        cp -vr dist/linux-unpacked/resources "${pkgdir}/usr/lib/${pkgname}"
+    fi
 
     # Install icons
     while read -r size; do

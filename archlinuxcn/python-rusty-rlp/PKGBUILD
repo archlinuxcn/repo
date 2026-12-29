@@ -8,7 +8,7 @@ pkgdesc='Python bindings for rust rlp'
 arch=(x86_64)
 url=https://github.com/cburgdorf/$_name
 license=(MIT)
-depends=(gcc-libs glibc python)
+depends=(glibc libgcc python)
 makedepends=(cargo git maturin python-installer)
 source=("git+$url.git#tag=$pkgver")
 sha512sums=('da7b2153ab89287c03f727c0ed1f3fd5d1d2e535ddc1f51ff38b1b75da0f9907aec67573479e28e1cf8bdd716dd08fe0b8ba3d734c43f461653c782a175f4a79')

@@ -1,0 +1,42 @@
+From 175517a6aece850cc064b9d8a6bf28c41a2b609c Mon Sep 17 00:00:00 2001
+From: "William S. Moses" <gh@wsmoses.com>
+Date: Tue, 3 Nov 2026 19:04:56 -0600
+Subject: [PATCH] OptimizationBase: declare solve_up with has_readonly_rule
+
+EnzymeAD/Enzyme.jl#3898 replaces EnzymeRules.has_easy_rule with
+has_readonly_rule and has_attribute_preserving_rule, so loading
+OptimizationEnzymeExt fails with `UndefVarError: has_easy_rule not
+defined`. Use has_readonly_rule when it exists, as DiffEqBase does for
+its solve_up (SciML/OrdinaryDiffEq.jl#4963), and keep has_easy_rule only
+on Enzyme < 0.13.209, before it also preserved parameter attributes.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01AUjtUDeJJ5Ax8B2udLub7A
+---
+ lib/OptimizationBase/ext/OptimizationEnzymeExt.jl | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
+
+diff --git a/lib/OptimizationBase/ext/OptimizationEnzymeExt.jl b/lib/OptimizationBase/ext/OptimizationEnzymeExt.jl
+index 730b9f36d..19470dcd1 100644
+--- a/lib/OptimizationBase/ext/OptimizationEnzymeExt.jl
++++ b/lib/OptimizationBase/ext/OptimizationEnzymeExt.jl
+@@ -964,7 +964,15 @@ end
+ 
+ Enzyme.EnzymeRules.inactive_kwarg(::typeof(OptimizationBase.solve_up), prob, sensealg::Union{Nothing, SciMLBase.AbstractSensitivityAlgorithm}, u0, p, args...; kwargs...) = nothing
+ 
+-Enzyme.EnzymeRules.has_easy_rule(::typeof(OptimizationBase.solve_up), prob, sensealg::Union{Nothing, SciMLBase.AbstractSensitivityAlgorithm}, u0, p, args...; kwargs...) = nothing
++# `has_easy_rule` was split into `has_readonly_rule` and
++# `has_attribute_preserving_rule` (EnzymeAD/Enzyme.jl#3898). Only the former is
++# safe here, since the rule may read memory of `prob` that the body of
++# `solve_up` does not.
++if isdefined(Enzyme.EnzymeRules, :has_readonly_rule)
++    Enzyme.EnzymeRules.has_readonly_rule(::typeof(OptimizationBase.solve_up), prob, sensealg::Union{Nothing, SciMLBase.AbstractSensitivityAlgorithm}, u0, p, args...; kwargs...) = nothing
++elseif isdefined(Enzyme.EnzymeRules, :has_easy_rule) && pkgversion(Enzyme) < v"0.13.209"
++    Enzyme.EnzymeRules.has_easy_rule(::typeof(OptimizationBase.solve_up), prob, sensealg::Union{Nothing, SciMLBase.AbstractSensitivityAlgorithm}, u0, p, args...; kwargs...) = nothing
++end
+ 
+ function Enzyme.EnzymeRules.augmented_primal(
+         config::Enzyme.EnzymeRules.RevConfigWidth{1},
+-- 
+2.56.1
+

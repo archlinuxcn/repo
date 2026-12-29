@@ -3,22 +3,22 @@
 # Contributor: txtsd <aur.archlinux@ihavea.quest>
 
 pkgname=llama.cpp
-pkgver=b8007
+pkgver=b13728
 pkgrel=1
-pkgdesc="Port of Facebook's LLaMA model in C/C++ (with system ggml support)"
+pkgdesc="LLM inference in C/C++ (with system ggml)"
 arch=(x86_64 armv7h aarch64)
-url='https://github.com/ggerganov/llama.cpp'
+url='https://github.com/ggml-org/llama.cpp'
 license=('MIT')
 depends=(
   curl
-  gcc-libs
+  libgcc
+  libstdc++
   python
-  ggml
+  'ggml>=1.1.1'
 )
 makedepends=(
   cmake
   git
-  vulkan-radeon # choose the right one for the building system
 )
 optdepends=(
   'python-numpy: needed for convert_hf_to_gguf.py'
@@ -27,8 +27,9 @@ optdepends=(
   'python-pytorch: needed for convert_hf_to_gguf.py'
   'python-transformers: needed for convert_hf_to_gguf.py'
 )
+provides=(llama-cpp)
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/ggml-org/llama.cpp/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('72d8cb19b94c663bf8d464aa7e0d913f568e746f7923d6d37f185d23919d9812')
+sha256sums=('542d73dbb3bf243fc040eb16563eb83f68384dc8818bc1e5d73e46c93804e07e')
 
 prepare() {
   ln -sf "${pkgname}-${pkgver}" llama.cpp

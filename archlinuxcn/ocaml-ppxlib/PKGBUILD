@@ -2,7 +2,7 @@
 # Contributor: Jakob Gahde <j5lx@fmail.co.uk>
 _projectname='ppxlib'
 pkgname="ocaml-$_projectname"
-pkgver=0.37.0
+pkgver=0.39.0
 pkgrel=2
 pkgdesc='Utilities for working with Jane Street AST constructs'
 arch=('x86_64' 'aarch64')
@@ -13,19 +13,10 @@ makedepends=('dune>=3.8.0')
 options=('!strip')
 source=(
 	"$pkgname-$pkgver.tar.gz::$url/archive/$pkgver.tar.gz"
-	'remove-stdlib-shims-dep.diff'
 )
-b2sums=('c1d1f3bed43e04377d094c758c751a887b280fdd3c7139392b0855672714f0e76de6fff566e8cc98ec5972b4228c7bfb46af580dec182dbe202b7b5bd55e420b'
-        '5fd7037dfe4cc3f250fa42cc2fc84427a36394f04a6fef646856c7e9bf2a918b36eebfd204741a26a8a89215bf304410b6f74e060305d9b25ce0bdc6e277f463')
+b2sums=('1719c5f6266d46aba36f2dd92d6bd9d16961ec85d108ce577b833e3ee0ef2ded71ca132b4caeb670ea5ef913fb50ce51bea6c940783188a1a67ae8ec02644433')
 
 _sourcedirectory="$_projectname-$pkgver"
-
-prepare() {
-	cd "$srcdir/$_sourcedirectory/"
-
-	# Remove stdlib-shims dependency, as we're always running on OCaml >= 4.08.0
-	patch --forward -p1 < '../remove-stdlib-shims-dep.diff'
-}
 
 build() {
 	cd "$srcdir/$_sourcedirectory/"

@@ -6,23 +6,23 @@
 
 pkgname=('mysql' 'libmysqlclient' 'mysql-clients')
 pkgbase=mysql
-pkgver=9.6.0
-pkgrel=1
+pkgver=26.10.0.1
+pkgrel=3
 pkgdesc="Fast SQL database server, community edition"
 arch=('x86_64')
-makedepends=('openssl' 'zlib' 'cmake' 'systemd-tools' 'systemd-libs' 'libaio'
+makedepends=('openssl-3' 'zlib' 'cmake' 'systemd-tools' 'systemd-libs' 'libaio'
              'jemalloc' 'rpcsvc-proto' 'libtirpc' 'icu' 'libedit' 'libevent'
              'libfido2' 're2' 'rapidjson')
 license=('GPL-2.0-only')
 url="https://www.mysql.com/products/community/"
-source=("https://cdn.mysql.com/Downloads/MySQL-9.6/${pkgbase}-${pkgver}.tar.gz"{,.asc}
+source=("https://cdn.mysql.com/Downloads/MySQL-26.10/${pkgbase}-${pkgver}.tar.gz"{,.asc}
         "my-default.cnf"
         "mysql-ld.so.conf"
         "mysql.sysconfig"
         "mysqld_service.patch"
         "systemd-tmpfiles.patch"
         "systemd-sysusers.conf")
-sha256sums=('240061d869d5ae188c9a333845928899e9d963ccbd67865a8a2e4b6fcb67178c'
+sha256sums=('3d91f6b127ffd2fbd04794c1a11a364a4c73f89c8c44d1e2a07f5661a1b7a46a'
             'SKIP'
             'edd5ffa5a982e47c5fcda5751b79690c38a5a57e32616df27631c51c2dfd5760'
             'e1c23fa0971a13d998f2790379b68c475438d05b6d6f2691b99051dbf497567f'
@@ -64,6 +64,9 @@ build() {
     -DWITH_SYSTEM_LIBS=ON \
     -DWITH_FIDO=system \
     -DWITH_SSL=system \
+    -DOPENSSL_INCLUDE_DIR=/usr/include/openssl-3 \
+    -DOPENSSL_SSL_LIBRARY=/usr/lib/openssl-3/libssl.so \
+    -DOPENSSL_CRYPTO_LIBRARY=/usr/lib/openssl-3/libcrypto.so \
     -DWITH_LIBWRAP=OFF \
     -DWITH_LTO=ON \
     -DWITH_JEMALLOC=ON \
@@ -95,7 +98,7 @@ check() {
 
 package_libmysqlclient(){
   pkgdesc="MySQL client libraries"
-  depends=('libsasl' 'zlib' 'zstd')
+  depends=('libsasl' 'zlib' 'zstd' 'openssl-3')
   conflicts=('libmariadbclient' 'mariadb-libs')
   provides=("libmariadbclient=${pkgver}" "libmysqlclient=${pkgver}" "mariadb-libs=${pkgver}")
 
@@ -112,7 +115,7 @@ package_libmysqlclient(){
 
 package_mysql-clients(){
   pkgdesc="MySQL client tools"
-  depends=('libmysqlclient' 'zlib' 'openssl' 'jemalloc' 'libedit' 'lz4' 'zstd' 'bash')
+  depends=('libmysqlclient' 'zlib' 'openssl-3' 'jemalloc' 'libedit' 'lz4' 'zstd' 'bash')
   conflicts=('mariadb-clients')
   provides=("mariadb-clients=${pkgver}" "mysql-clients=${pkgver}")
 
@@ -167,8 +170,14 @@ package_mysql(){
   rm "${pkgdir}/usr/lib/libmysqlclient.a"
   rm "${pkgdir}/usr/lib/libmysqlclient.so"
   rm "${pkgdir}/usr/lib/libmysqlclient.so.24"
-  rm "${pkgdir}/usr/lib/libmysqlclient.so.24.1.0"
+  rm "${pkgdir}/usr/lib/libmysqlclient.so.24.2.0"
   rm "${pkgdir}/usr/lib/libmysqlservices.a"
+  rm "${pkgdir}/usr/lib/mysql/plugin/authentication_kerberos_client.so"
+  rm "${pkgdir}/usr/lib/mysql/plugin/authentication_ldap_sasl_client.so"
+  rm "${pkgdir}/usr/lib/mysql/plugin/authentication_oci_client.so"
+  rm "${pkgdir}/usr/lib/mysql/plugin/authentication_openid_connect_client.so"
+  rm "${pkgdir}/usr/lib/mysql/plugin/authentication_webauthn_client.so"
+  rm "${pkgdir}/usr/lib/mysql/plugin/mysql_native_password.so"
   rm "${pkgdir}/usr/lib/pkgconfig/mysqlclient.pc"
   rmdir "${pkgdir}/usr/lib/pkgconfig"
   rm -r "${pkgdir}/usr/include"

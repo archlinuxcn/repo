@@ -1,5 +1,6 @@
 # Maintainer: Horror Proton <https://github.com/horror-proton>
 # Maintainer: Cryolitia <cryolitia at gmail dot com>
+# Maintainer: CommDServ <commdserv at outlook dot com>
 
 # shellcheck disable=SC2034 disable=SC2164
 
@@ -7,23 +8,26 @@
 
 _pkgname=maa-assistant-arknights
 pkgname=(maa-assistant-arknights)
-_pkgver=6.3.0
+_pkgver=6.24.0-beta.1
 pkgver=${_pkgver//-/}
 pkgrel=1
 _pkgdesc="An Arknights assistant"
 arch=(x86_64)
 url="https://github.com/MaaAssistantArknights/MaaAssistantArknights"
 license=('AGPL-3.0-only')
-depends=(opencv onnxruntime)
-makedepends=(boost eigen git cmake)
-_fastdeploy_ref=e962983da6daba7d0c12f6bf5f8ff7173be70982
+depends=(glibc libgcc libstdc++ opencv onnxruntime zlib)
+optdepends=('android-tools: connect to Android devices with adb'
+            'python: use the Python bindings'
+            'python-requests: run the bundled Python sample')
+makedepends=(boost eigen git cmake nlohmann-json)
+_fastdeploy_ref=e11935e4595360e7038573db1a7ab08dd0e096ec
 source=("git+$url.git#tag=v${_pkgver}"
 "git+https://github.com/MaaXYZ/MaaUtils.git"
 "FastDeploy-${_fastdeploy_ref}.tar.gz::https://github.com/MaaXYZ/FastDeploy/archive/$_fastdeploy_ref.tar.gz")
 install="${_pkgname}.install"
-md5sums=('063e5b3d9e7911edadb325fd77afa9e1'
+md5sums=('df0d0582e4fcd0df15be413d4c8ecf75'
          'SKIP'
-         '4555f8dce0cec02022356d50c8f2275c')
+         '4d8a06e81d5f3ccfe12ddcdaed8bbfcf')
 
 if ((WITH_CUDA)); then
     pkgname+=(maa-assistant-arknights-cuda)
@@ -41,7 +45,7 @@ prepare() {
 
     sed -e '/^find_package(fast/s/^/# /;' \
         -e '/maadeps/s/^/# /;' \
-        -e 's/imgproc/imgproc calib3d videoio xfeatures2d/' \
+        -e 's/imgproc/imgproc calib videoio xfeatures2d/' \
         -e 's/COMPONENTS system/COMPONENTS process/'\
         -i CMakeLists.txt -i src/MaaUtils/MaaUtils.cmake
 
@@ -81,6 +85,17 @@ _EOF
         -i src/MaaCore/Config/Roguelike/RoguelikeMapConfig.h
     #sed -e '24i #include <cstring>' \
     #    -i src/MaaCore/./Utils/ExceptionStacktrace.hpp
+
+    # opencv5
+    sed -e '1i #include <opencv2/geometry.hpp>' \
+        -i "${srcdir}/FastDeploy-${_fastdeploy_ref}/fastdeploy/vision/ocr/ppocr/utils/"{ocr_utils.h,ocr_postprocess_op.h} \
+        -i "${srcdir}/MaaAssistantArknights/src/MaaUtils/include/MaaUtils/NoWarningCV.hpp" \
+        -i "${srcdir}/MaaAssistantArknights/src/MaaCore/Vision/Roguelike/BlackFlow/EdgeDetector.cpp"
+
+    sed -e 's/cv::BRISK/cv::xfeatures2d::BRISK/g;' \
+        -e 's/cv::KAZE/cv::xfeatures2d::KAZE/g;' \
+        -e 's/cv::AKAZE/cv::xfeatures2d::AKAZE/g;' \
+        -i "${srcdir}/MaaAssistantArknights/src/MaaCore/Vision/FeatureMatcher.cpp"
 }
 
 build() {
@@ -94,6 +109,7 @@ build() {
         -DCMAKE_POSITION_INDEPENDENT_CODE=ON
         -DCMAKE_INSTALL_PREFIX="$pkgdir"/usr
         -DMAA_VERSION="v$_pkgver"
+        -DMAA_HASH_VERSION="v$_pkgver" # taken from ci workflow
         -Dfastdeploy_SOURCE_DIR="$srcdir"/FastDeploy-"$_fastdeploy_ref"
         -Dfastdeploy_BINARY_DIR="$srcdir"/build-FastDeploy
     )
@@ -113,6 +129,7 @@ build() {
             -DCUDA_ARCH_NAME=Auto
         )
         
+        source /etc/profile # for variables in /etc/profile.d/cuda.sh
         cmake -B build-cuda -S "MaaAssistantArknights" "${_cmake_flags[@]}"
         cmake --build build-cuda
     fi

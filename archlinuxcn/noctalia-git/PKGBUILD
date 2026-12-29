@@ -1,0 +1,80 @@
+# Maintainer: Noctalia Team <team@noctalia.dev>
+
+pkgname=noctalia-git
+_pkgname=noctalia
+pkgver=5.8.0.r6691.g1da7c408f
+pkgrel=1
+epoch=1
+pkgdesc='A sleek, customizable desktop shell crafted for Wayland'
+arch=('x86_64' 'aarch64')
+url='https://github.com/noctalia-dev/noctalia'
+license=('MIT')
+options=('!debug')
+depends=(
+  'cairo'
+  'curl'
+  'fontconfig'
+  'freetype2'
+  'git'
+  'glib2'
+  'glibc'
+  'jemalloc'
+  'libgcc'
+  'libglvnd'
+  'libical'
+  'libjxl'
+  'libpipewire'
+  'libqalculate'
+  'librsvg'
+  'libsecret'
+  'libsndfile'
+  'libsodium'
+  'libstdc++'
+  'libwebp'
+  'libwireplumber'
+  'libxkbcommon'
+  'libxml2'
+  'md4c'
+  'pam'
+  'polkit'
+  'pango'
+  'sdbus-cpp'
+  'tomlplusplus'
+  'wayland'
+)
+
+makedepends=(
+  'meson'
+  'ninja'
+  'nlohmann-json'
+  'pkgconf'
+  'stb'
+  'wayland-protocols'
+)
+provides=('noctalia')
+conflicts=('noctalia' 'noctalia-bin')
+source=("${_pkgname}::git+${url}.git#branch=main")
+sha256sums=('SKIP')
+
+pkgver() {
+  cd "${_pkgname}"
+
+  local version
+  version="$(tr -d '[:space:]' <VERSION)"
+  printf '%s.r%s.g%s' "${version}" "$(git rev-list --count HEAD)" "$(git rev-parse --short=9 HEAD)"
+}
+
+build() {
+  CXXFLAGS+=" -Wno-unused-result"
+  arch-meson "${_pkgname}" build-release \
+    -Db_ndebug=true \
+    -Dtests=disabled
+  meson compile -C build-release
+}
+
+package() {
+  meson install -C build-release --destdir "${pkgdir}"
+
+  install -Dm644 "${_pkgname}/LICENSE" "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
+  install -Dm644 "${_pkgname}/README.md" "${pkgdir}/usr/share/doc/${pkgname}/README.md"
+}

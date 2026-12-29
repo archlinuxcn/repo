@@ -1,0 +1,21 @@
+--- a/src/slic3r/GUI/ExtruderPanelGroup.cpp
++++ b/src/slic3r/GUI/ExtruderPanelGroup.cpp
+@@ -109,6 +109,8 @@
+     // The design draws this card on white rather than the sidebar grey, which is what gives its
+     // nozzle tiles their contrast. Set first: the header and body read it back.
+     SetBackgroundColour(ThemeColor::White);
++    // OnPaint uses wxAutoBufferedPaintDC and clears the background itself.
++    SetBackgroundStyle(wxBG_STYLE_PAINT);
+     Bind(wxEVT_PAINT, &NozzleRackPanelGroup::OnPaint, this);
+     Bind(wxEVT_TIMER, [this](wxTimerEvent &) { SetHoverShown(false); }); // grace elapsed -> hide
+     Bind(wxEVT_SIZE, &NozzleRackPanelGroup::OnSize, this);
+@@ -274,8 +276,8 @@
+     // the fieldset-legend look.
+     const int border_top = BorderTop();
+ 
++    dc.Clear();
+     if (gc) {
+-        dc.Clear();
+         gc->SetAntialiasMode(wxANTIALIAS_DEFAULT);
+         wxGraphicsPath path   = gc->CreatePath();
+         double         radius = FromDIP(4);

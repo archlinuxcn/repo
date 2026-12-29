@@ -4,23 +4,23 @@
 ENABLE_FAKE_GNOME_SOFTWARE=0
 
 pkgname=pamac-aur
-pkgver=11.7.4
-pkgrel=2
+pkgver=12.0.1
+pkgrel=1
 _pkgfixver=$pkgver
-_pkgfixvercli=11.7.4
-_pkgrelcli=2
+_pkgfixvercli=12.0.1
+_pkgrelcli=1
 
-_commit='188905011b64f385c72c5c8f795237bf894390fa'
-_commitcli='1ce8a93aeeae71244ecec6d257daae5eea3f3fc4'
-sha256sums=('64279615b249aa9d663aa9084b618141dacae83af1a58bc1764cea57b60c77ab'
-            'e826479979fcc7818385bb146eb1e9f946bb5543489d9a2b671a2ce45ca31a8d')
+_commit='1fc70446ce9f45abf041630335d864b683b4558a'
+_commitcli='424b2affeb18006f8be2918e7d036ab8d5733f05'
+sha256sums=('c31d4bfa614a1c893b99138898fffbda586b1587626b96dcbef50841a7862f74'
+            '04b142ba8332f5c60d52fe97099adf2e6e18d8521c514943490e818a058737ce')
 
 pkgdesc="A Gtk frontend, Package Manager based on libalpm with AUR and Appstream support"
 arch=('i686' 'x86_64' 'arm' 'armv6h' 'armv7h' 'aarch64')
 url="https://github.com/manjaro/pamac"
 urlcli="https://github.com/manjaro/pamac-cli"
 license=('GPL-3.0-or-later')
-depends=('libnotify' 'libhandy' 'libadwaita' 'gtk4' 'desktop-file-utils' 'libpamac-aur>=11.7' 'gnutls>=3.4' 'git')
+depends=('libnotify' 'libhandy' 'libadwaita' 'gtk4' 'desktop-file-utils' 'libpamac-aur>=12.0' 'gnutls>=3.4' 'git')
 
 optdepends=('polkit-gnome: needed for authentification in Cinnamon, Gnome'
             'lxsession: needed for authentification in Xfce, LXDE etc.')
@@ -37,6 +37,7 @@ if [ "${ENABLE_FAKE_GNOME_SOFTWARE}" = 1 ]; then
   conflicts+=('pamac-gnome-integration' 'pamac-gnome-integration-dev' 'gnome-software')
   define_meson+=' -Denable-fake-gnome-software=true'
 fi
+define_meson+=' -Djemalloc=false'
 
 _srcdir="pamac-$_commit"
 _srcdircli="pamac-cli-$_commitcli"

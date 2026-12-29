@@ -2,7 +2,7 @@
 
 _pkgname="ruffle"
 pkgname="ruffle-git"
-pkgver=r16178.49ccc11
+pkgver=r18538.4ab5d20
 pkgrel=1
 pkgdesc="A Flash Player emulator written in Rust."
 url="https://github.com/ruffle-rs/ruffle"
@@ -11,7 +11,7 @@ source=("git+https://github.com/ruffle-rs/ruffle.git#branch=master")
 sha512sums=('SKIP')
 arch=("x86_64")
 depends=("zlib" "alsa-lib" "libxcb" "gtk3" "systemd-libs"
-        "glibc" "gcc-libs" "hicolor-icon-theme")
+        "glibc" "libgcc" "hicolor-icon-theme")
 makedepends=("git" "cargo" "java-runtime-headless" "cmake" "gcc")
 conflicts=("ruffle")
 provides=("ruffle")

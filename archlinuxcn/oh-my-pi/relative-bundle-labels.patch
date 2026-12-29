@@ -1,0 +1,70 @@
+diff --git a/packages/coding-agent/scripts/json-parse-plugin.ts b/packages/coding-agent/scripts/json-parse-plugin.ts
+--- a/packages/coding-agent/scripts/json-parse-plugin.ts
++++ b/packages/coding-agent/scripts/json-parse-plugin.ts
+@@ -1,3 +1,4 @@
++import { relative, resolve } from "node:path";
+ import type { BunPlugin } from "bun";
+ 
+ /** Assets below this size stay object literals. */
+@@ -17,12 +18,13 @@
+ 		name: "omp-json-parse-asset",
+ 		target: "bun",
+ 		setup(build) {
++			const root = process.cwd();
+ 			build.onResolve({ filter: /^omp-json-asset:/ }, ({ path }) => ({
+-				path: `${path.slice("omp-json-asset:".length)}.zst`,
++				path: `${relative(root, path.slice("omp-json-asset:".length))}.zst`,
+ 				namespace: "omp-json-asset",
+ 			}));
+ 			build.onLoad({ filter: /.*/, namespace: "omp-json-asset" }, async ({ path }) => ({
+-				contents: Bun.zstdCompressSync(await Bun.file(path.slice(0, -4)).text()),
++				contents: Bun.zstdCompressSync(await Bun.file(resolve(root, path.slice(0, -4))).text()),
+ 				loader: "file",
+ 			}));
+ 			build.onLoad({ filter: /\.json$/ }, async ({ path }) => {
+diff --git a/packages/coding-agent/scripts/embed-relay-extension.ts b/packages/coding-agent/scripts/embed-relay-extension.ts
+--- a/packages/coding-agent/scripts/embed-relay-extension.ts
++++ b/packages/coding-agent/scripts/embed-relay-extension.ts
+@@ -26,8 +26,10 @@
+ 	if (typeof bundle !== "object" || bundle === null || !("build" in bundle) || typeof bundle.build !== "string")
+ 		throw new Error("The generated omp extension has no build id");
+ 	const compressed = await Bun.zstdCompress(Buffer.from(text, "utf8"), { level: EMBEDDED_RELAY_EXTENSION_ZSTD_LEVEL });
++	// Bun labels a `files` entry in the bundle with its absolute path; a file
++	// on disk gets a cwd-relative label.
++	await Bun.write(EMBEDDED_ZST, compressed);
+ 	return {
+-		[EMBEDDED_ZST]: compressed,
+ 		// A compiled binary gets an absolute `$bunfs` path, which `path.resolve` keeps; the npm bundle gets one relative
+ 		// to `dist/cli.js`.
+ 		[PLACEHOLDER]:
+diff --git a/packages/coding-agent/scripts/legacy-pi-virtual-module.ts b/packages/coding-agent/scripts/legacy-pi-virtual-module.ts
+--- a/packages/coding-agent/scripts/legacy-pi-virtual-module.ts
++++ b/packages/coding-agent/scripts/legacy-pi-virtual-module.ts
+@@ -5,8 +5,6 @@
+ /** Build-time specifier resolved to bundled legacy Pi module namespaces. */
+ export const LEGACY_PI_MODULES_SPECIFIER = "omp-legacy-pi-modules";
+ 
+-const VIRTUAL_NAMESPACE = "omp-legacy-pi-modules-build";
+-
+ /**
+  * Where the bundled Pi packages live. The monorepo keeps them under
+  * `packages/<dir>`; an npm install puts them next to the installed
+@@ -297,11 +295,14 @@
+ 	return {
+ 		name: "omp:legacy-pi-modules",
+ 		setup(build) {
+-			build.onResolve({ filter: /^omp-legacy-pi-modules$/ }, () => ({
+-				path: virtualPath,
+-				namespace: VIRTUAL_NAMESPACE,
++			// Bun labels each bundled module with its path: absolute for a plugin
++			// namespace, cwd-relative for `file`, which also keeps the loaders'
++			// specifiers resolving against the package directory.
++			build.onResolve({ filter: /^omp-legacy-pi-modules$/ }, () => ({ path: virtualPath, namespace: "file" }));
++			build.onLoad({ filter: /[\\/]omp-legacy-pi-modules$/, namespace: "file" }, () => ({
++				contents: source,
++				loader: "ts",
+ 			}));
+-			build.onLoad({ filter: /.*/, namespace: VIRTUAL_NAMESPACE }, () => ({ contents: source, loader: "ts" }));
+ 		},
+ 	};
+ }

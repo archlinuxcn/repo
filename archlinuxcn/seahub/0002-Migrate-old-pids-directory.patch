@@ -1,17 +1,17 @@
-From 4122d72639f371da3dbcb08aae98faa1ff90d394 Mon Sep 17 00:00:00 2001
+From 62a4c16b1219e9bc768227d7319b4e39b38ec9c4 Mon Sep 17 00:00:00 2001
 From: Yichao Yu <yyc1992@gmail.com>
-Date: Sun, 26 Feb 2023 14:11:02 -0500
-Subject: [PATCH 2/3] Migrate old pids directory
+Date: Mon, 7 Dec 2026 20:36:02 -0500
+Subject: [PATCH 2/4] Migrate old pids directory
 
 ---
  scripts/upgrade/minor-upgrade.sh | 28 ++++++++++++++++++++++++++++
  1 file changed, 28 insertions(+)
 
 diff --git a/scripts/upgrade/minor-upgrade.sh b/scripts/upgrade/minor-upgrade.sh
-index 55a1285a6..180006737 100755
+index 736d374..f87628f 100755
 --- a/scripts/upgrade/minor-upgrade.sh
 +++ b/scripts/upgrade/minor-upgrade.sh
-@@ -45,6 +45,33 @@ function migrate_avatars() {
+@@ -46,6 +46,33 @@ function migrate_avatars() {
      echo
  }
  
@@ -45,8 +45,8 @@ index 55a1285a6..180006737 100755
  function make_media_custom_symlink() {
      media_symlink=${INSTALLPATH}/seahub/media/custom
      if [[ -L "${media_symlink}" ]]; then
-@@ -143,6 +170,7 @@ function rename_gunicorn_config() {
- validate_seafile_data_dir;
+@@ -175,6 +202,7 @@ validate_seafile_data_dir;
+ set_env_config;
  rename_gunicorn_config;
  migrate_avatars;
 +move_pids;
@@ -54,5 +54,5 @@ index 55a1285a6..180006737 100755
  move_old_customdir_outside;
  make_media_custom_symlink;
 -- 
-2.51.0
+2.56.1
 

@@ -3,7 +3,7 @@
 pkgname=cloudreve
 arch=('x86_64')
 backup=("etc/cloudreve/config.ini")
-pkgver=4.13.0
+pkgver=4.20.0
 pkgrel=1
 pkgdesc="Self-hosted file management and sharing system, supports multiple storage providers"
 url=https://github.com/cloudreve/Cloudreve
@@ -11,8 +11,8 @@ license=("GPL-3.0-only")
 #depends=("")
 source=("git+https://github.com/cloudreve/Cloudreve.git#tag=${pkgver}" "cloudreve.service" "config.ini")
 makedepends=("go" "git" "goreleaser" "yarn" "zip")
-sha256sums=('44a3e8891b523cce072ca062fb8f6f855a2b59d550a2f2ace3a17f3df2b24b4e'
-            '5e78a6bc0624c39ca1fb5e7733ffa8472d41540dab2e009871504c82469d0384'
+sha256sums=('465e6f99d4cca1e36d2ae860c2fc5eb76b89bfa331a7427e9f3ca4d3410d850a'
+            'e188c3197d148ac54245ab1bad2eae4b4a560499abcf75d71dae172ff7e24751'
             '3145bf311d7ae94a1f00a8c78df08240fa95668d1a8eb3981ffd7fca3b70535a')
 provides=("cloudreve")
 

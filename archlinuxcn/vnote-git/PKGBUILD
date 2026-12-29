@@ -1,18 +1,22 @@
 # Maintainer: erk <v at erk dot io>
 pkgname=vnote-git
-pkgver=1916.7c59d0d0
-epoch=2
+pkgver=4445.466a52c9
+epoch=3
 pkgrel=1
 pkgdesc="A Vim-inspired note-taking application, especially for Markdown."
 arch=('x86_64')
 url='https://tamlok.github.io/vnote/'
 license=('MIT')
-depends=(qt6-webengine qt6-svg qt6-5compat)
-makedepends=('git' 'qt6-tools' 'cmake')
+depends=(qt6-webengine qt6-svg qt6-webchannel qt6-5compat qtkeychain-qt6 cmark)
+makedepends=(git cmake qt6-tools clang lld vulkan-headers rust python 'cargo-about>=0.8.4')
 provides=('vnote')
 conflicts=('vnote')
-source=("git+https://github.com/vnotex/vnote.git")
-sha256sums=(SKIP)
+source=("git+https://github.com/vnotex/vnote.git"
+        "vtextedit-system-cmark.patch"
+        "typst-notices-system-deps.patch")
+sha256sums=('SKIP'
+            '346636ee23a174003ab19af2522b8f1d608f7c6ec408351eb0f3ba1348a08aa4'
+            '44084f96d7faf1f72dbaaab4b238bf44b29f15ee9d37fc1686c08c1ca27aef9b')
 
 gitname="vnote"
 
@@ -24,16 +28,28 @@ pkgver() {
 prepare() {
     cd "$srcdir/$gitname"
     git submodule update --init --recursive
-    sed -i 's/GOLD_LINKER "ld.gold"/GOLD_LINKER "ld.fuck"/' src/CMakeLists.txt
+    patch -d libs/vtextedit -Np1 -i "$srcdir/vtextedit-system-cmark.patch"
+    patch -Np1 -i "$srcdir/typst-notices-system-deps.patch"
+    # The notices inventory also covers dependencies for non-host targets.
+    (cd libs/vtextedit/tools/typst-backend && cargo fetch --locked)
 }
-build () {
-    cd "$srcdir/$gitname"
-    mkdir build
-    cd build
-    cmake ../ -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_POLICY_VERSION_MINIMUM=3.5
-    make
+build() {
+  export CC=/usr/bin/clang CXX=/usr/bin/clang++
+  export LD="/usr/bin/lld"
+  export LDFLAGS="-fuse-ld=lld"
+  export CXXFLAGS+=" -I/usr/include/qt6keychain"
+
+  cmake -B build -S "vnote" -Wno-dev \
+    -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
+    -DUSE_LD_GOLD=OFF \
+    -DCMAKE_BUILD_TYPE=None \
+    -DCMAKE_INSTALL_PREFIX=/usr \
+    -DVNOTE_BUILD_TESTS=OFF
+
+  cmake --build build
+  cmake --build build --target prepare_typst_notices
 }
 package() {
-    cd "$srcdir/$gitname/build"
+    cd "$srcdir/build"
     make DESTDIR="$pkgdir" install
 }

@@ -3,16 +3,16 @@
 
 pkgname=uni-updater
 pkgver=0.3.0
-pkgrel=3
+pkgrel=4
 pkgdesc='Helper program that updates everything on your system.'
 arch=('x86_64')
 url="https://codeberg.org/TTsdzb/uni-updater"
 license=('MIT')
-depends=('gcc-libs')
+depends=('glibc' 'libgcc')
 makedepends=('cargo')
 source=("${pkgname}-${pkgver}-${pkgrel}.tar.gz::https://codeberg.org/TTsdzb/uni-updater/archive/$pkgver.tar.gz"
 	)
-sha512sums=('db49f4e74fedaa2027cc9b82fc8c58d1ef66bee0e6d13b5abc4d2460471b27ad96e6b463b42e8768177496ea839711bc092e6ba61b3fa7db89e2fb2c2b952f64')
+sha512sums=('87f176fe2c57e94aafb3889f7dedc1c6fcb87c9d2cebc337e471626b4ce2910b578b5dc6e63a4fef7871558b876bd766faa4195c0a9dee4869ce225494d3ba7b')
 prepare() {
 	cd "$pkgbase"
 	cargo update

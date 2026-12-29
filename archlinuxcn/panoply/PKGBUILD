@@ -1,10 +1,10 @@
 # Maintainer: MadPhysicist <jfoxrabinovitz at gmail dot com>
 pkgname=panoply
-pkgver=5.9.0
+pkgver=5.10.5
 pkgrel=1
 pkgdesc='NetCDF, HDF and GRIB Data Viewer by NASA GISS'
 arch=('any')
-url='http://www.giss.nasa.gov/tools/panoply/'
+url='https://www.giss.nasa.gov/tools/panoply/'
 license=('custom')
 groups=('nasa-tools')
 depends=('java-runtime>=11'
@@ -16,16 +16,15 @@ conflicts=(panoply-nodesktop)
 replaces=()
 backup=()
 options=()
-install=panoply.install
 changelog=
-source=("http://www.giss.nasa.gov/tools/panoply/download/PanoplyJ-${pkgver}.zip"
+source=("https://www.giss.nasa.gov/tools/panoply/download/PanoplyJ-${pkgver}.zip"
         "https://www.giss.nasa.gov/tools/panoply/download/Panoply-${pkgver}.sha1.txt"
         'LICENSES'
         'panoply-script.patch'
         'panoply.desktop')
 noextract=()
-sha1sums=('3676615967df1b4273f8c4e1c04b9473390adbc7'
-          'ef588dd9b3a88ab2f93d62b790201ad818eb5d29'
+sha1sums=('2129dab418830629285c63d093be922d44236ff9'
+          'fcc2f7dd390a7e3e30bd262e66d38d6acf46c9f1'
           'a83855747414873269e21aaff1a53d13ab5de304'
           '241ee69031c69598483c27b8580731aa7a468eca'
           '39c9a58c25d8f764c928e9dfe75f4f73bb9198f0')

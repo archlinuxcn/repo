@@ -1,16 +1,16 @@
 # Maintainer: Xeonacid <h.dwwwwww@gmail.com>
 
 pkgname=avm
-pkgver=0.32.1
-pkgrel=1
+pkgver=1.2.2
+pkgrel=3
 pkgdesc='Anchor Version Manager (avm) is provided to manage multiple installations of the anchor-cli binary.'
 arch=(x86_64)
 url='https://www.anchor-lang.com'
 license=(Apache-2.0)
-depends=(cargo gcc-libs glibc)
+depends=(cargo glibc libgcc)
 makedepends=(git)
 source=("git+https://github.com/coral-xyz/anchor.git#tag=v$pkgver")
-sha256sums=('f5d983278a557a3b6bcd2f42f8faf135971f39055d28fb96cedd6a06b7e41d34')
+sha256sums=('34c2abaa677d60ebfb02f2ff78241583e3f213bc9e1640d8f63867db1582f171')
 options=(!lto)
 
 prepare() {
@@ -35,5 +35,4 @@ check() {
 package() {
     cd anchor
     install -Dm0755 -t "$pkgdir/usr/bin/" "target/release/$pkgname"
-    install -Dm644 LICENSE -t "$pkgdir/usr/share/licenses/$pkgname"
 }

@@ -5,107 +5,119 @@
 pkgbase=qt6-base-24h
 pkgname=(qt6-base-24h)
 
-_pkgver=6.10.2
+_pkgver=6.12.1
 pkgver=${_pkgver/-/}
-pkgrel=1.4
+pkgrel=2.4
 arch=(x86_64)
 url='https://www.qt.io'
-license=(GPL-3.0-only
-         LGPL-3.0-only
-         LicenseRef-Qt-Commercial
-         Qt-GPL-exception-1.0)
+license=(
+  GPL-3.0-only
+  LGPL-3.0-only
+  LicenseRef-Qt-Commercial
+  Qt-GPL-exception-1.0
+)
 pkgdesc='A cross-platform application and UI framework'
-depends=(libicui18n.so brotli
-         dbus
-         double-conversion
-         fontconfig
-         freetype2
-         gcc-libs
-         glib2
-         glibc
-         harfbuzz
-         icu
-         krb5
-         libb2
-         libcups
-         libdrm
-         libgl
-         libice
-         libinput
-         libjpeg-turbo
-         libpng
-         libproxy
-         libsm
-         libx11
-         libxcb
-         libxkbcommon
-         libxkbcommon-x11
-         md4c
-         mesa
-         mtdev
-         openssl
-         pcre2
-         shared-mime-info
-         sqlite
-         systemd-libs
-         tslib
-         wayland
-         xcb-util-cursor
-         xcb-util-image
-         xcb-util-keysyms
-         xcb-util-renderutil
-         xcb-util-wm
-         xdg-utils
-         zlib
-         zstd)
-makedepends=(python alsa-lib
-             cmake
-             cups
-             freetds
-             git
-             gst-plugins-base-libs
-             gtk3
-             jemalloc
-             libfbclient
-             libpulse
-             mariadb-libs
-             ninja
-             postgresql
-             renderdoc
-             unixodbc
-             vulkan-headers
-             xmlstarlet)
-optdepends=('freetds: MS SQL driver'
-            'gdk-pixbuf2: GTK platform plugin'
-            'gtk3: GTK platform plugin'
-            'libfbclient: Firebird/iBase driver'
-            'mariadb-libs: MariaDB driver'
-            'pango: GTK platform plugin'
-            'perl: for syncqt'
-            'postgresql-libs: PostgreSQL driver'
-            'unixodbc: ODBC driver')
+depends=(libicui18n.so 
+  brotli
+  dbus
+  double-conversion
+  fontconfig
+  freetype2
+  glib2
+  glibc
+  harfbuzz
+  icu
+  krb5
+  libb2
+  libcups
+  libdrm
+  libgcc
+  libgl
+  libice
+  libinput
+  libjpeg-turbo
+  libpng
+  libproxy
+  libsm
+  libstdc++
+  liburing
+  libx11
+  libxcb
+  libxkbcommon
+  libxkbcommon-x11
+  md4c
+  mesa
+  mtdev
+  openssl
+  pcre2
+  shared-mime-info
+  sqlite
+  systemd-libs
+  tslib
+  wayland
+  xcb-util-cursor
+  xcb-util-image
+  xcb-util-keysyms
+  xcb-util-renderutil
+  xcb-util-wm
+  xdg-utils
+  zlib
+  zstd
+)
+makedepends=(python 
+  alsa-lib
+  cmake
+  cups
+  git
+  gst-plugins-base-libs
+  gtk3
+  jemalloc
+  libfbclient
+  libpulse
+  mariadb-libs
+  ninja
+  postgresql
+  renderdoc
+  unixodbc
+  vulkan-headers
+  xmlstarlet
+)
+optdepends=(
+  'gdk-pixbuf2: GTK platform plugin'
+  'gtk3: GTK platform plugin'
+  'libfbclient: Firebird/iBase driver'
+  'mariadb-libs: MariaDB driver'
+  'pango: GTK platform plugin'
+  'perl: for syncqt'
+  'postgresql-libs: PostgreSQL driver'
+  'unixodbc: ODBC driver'
+)
 
 provides=("qt6-base=$pkgver")
-conflicts=(qt6-base "qt6-3d>$pkgver" "qt6-5compat>$pkgver" "qt6-base>$pkgver" "qt6-charts>$pkgver" "qt6-connectivity>$pkgver" "qt6-datavis3d>$pkgver" "qt6-declarative>$pkgver" "qt6-doc>$pkgver" "qt6-examples>$pkgver" "qt6-imageformats>$pkgver" "qt6-lottie>$pkgver" "qt6-multimedia>$pkgver" "qt6-networkauth>$pkgver" "qt6-positioning>$pkgver" "qt6-quick3d>$pkgver" "qt6-quicktimeline>$pkgver" "qt6-remoteobjects>$pkgver" "qt6-scxml>$pkgver" "qt6-sensors>$pkgver" "qt6-serialbus>$pkgver" "qt6-serialport>$pkgver" "qt6-shadertools>$pkgver" "qt6-svg>$pkgver" "qt6-tools>$pkgver" "qt6-translations>$pkgver" "qt6-virtualkeyboard>$pkgver" "qt6-wayland>$pkgver" "qt6-webchannel>$pkgver" "qt6-webengine>$pkgver" "qt6-websockets>$pkgver" "qt6-webview>$pkgver" )
+conflicts=(qt6-base "qt6-3d>$pkgver" "qt6-5compat>$pkgver" "qt6-base>$pkgver" "qt6-charts>$pkgver" "qt6-connectivity>$pkgver" "qt6-datavis3d>$pkgver" "qt6-declarative>$pkgver" "qt6-doc>$pkgver" "qt6-examples>$pkgver" "qt6-imageformats>$pkgver" "qt6-lottie>$pkgver" "qt6-multimedia>$pkgver" "qt6-networkauth>$pkgver" "qt6-positioning>$pkgver" "qt6-quick3d>$pkgver" "qt6-quicktimeline>$pkgver" "qt6-remoteobjects>$pkgver" "qt6-scxml>$pkgver" "qt6-sensors>$pkgver" "qt6-serialbus>$pkgver" "qt6-serialport>$pkgver" "qt6-shadertools>$pkgver" "qt6-svg>$pkgver" "qt6-tools>$pkgver" "qt6-translations>$pkgver" "qt6-virtualkeyboard>$pkgver" "qt6-wayland>$pkgver" "qt6-webchannel>$pkgver" "qt6-websockets>$pkgver" "qt6-webview>$pkgver" )
 _pkgfn=qtbase
 source=(
       oldherl-24h.patch
       'https://build.archlinuxcn.org/~oldherl/files/cldr/47/core.zip'
       'https://iso639-3.sil.org/sites/iso639-3/files/downloads/iso-639-3.tab'
-      git+https://code.qt.io/qt/$_pkgfn#tag=v$_pkgver
-        qt6-base-cflags.patch
-        qt6-base-nostrip.patch)
+      
+  git+https://code.qt.io/qt/$_pkgfn#tag=v$_pkgver
+  qt6-base-cflags.patch
+  qt6-base-nostrip.patch
+)
 sha256sums=(
       '8c1599167d7ed0b326f6bc19ea8a93be584ae8144570104be3584d0c4eae677f'
       'd5ee2abac64158c04884a722f8ef4830ea22b6c74aac20185be2838db8eda788'
       '9660ebcab661e7a6bbb194a6c031fb89bea532af4f34fa5d99d653c20d9562cb'
-      '568e53ff276e8abe051c62269679886bb9efb56b6ac7949889ebe335e22e760f'
+      '57fc6f9184ada8a5b635f5c7d6bd481dcb302b20fc2f60629f75ef66c9b0e7fc'
             '5411edbe215c24b30448fac69bd0ba7c882f545e8cf05027b2b6e2227abc5e78'
             '4b93f6a79039e676a56f9d6990a324a64a36f143916065973ded89adc621e094')
 
 prepare() {
   patch -d $_pkgfn -p1 < qt6-base-cflags.patch # Use system CFLAGS
   patch -d $_pkgfn -p1 < qt6-base-nostrip.patch # Don't strip binaries with qmake
+
+  git -C $_pkgfn cherry-pick -n 11155d6187f823c091e67d388bf049401069aef0 # Fix qwidgetlinecontrol regression
 
   cd $_pkgfn
   patch -p1 -i ../oldherl-24h.patch
@@ -117,7 +129,7 @@ prepare() {
 
 build() {
   # Set no_direct_extern_access based on architecture
-  if [[ $CARCH == "aarch64" ]]; then
+  if [[ $CARCH == "aarch64" || $CARCH == "riscv64" ]]; then
     _no_direct_extern_access=OFF
   else
     _no_direct_extern_access=ON
@@ -127,7 +139,7 @@ build() {
     -DCMAKE_INSTALL_PREFIX=/usr \
     -DCMAKE_BUILD_TYPE=RelWithDebInfo \
     -DINSTALL_BINDIR=lib/qt6/bin \
-    -DINSTALL_PUBLICBINDIR=usr/bin \
+    -DINSTALL_PUBLICBINDIR=bin \
     -DINSTALL_LIBEXECDIR=lib/qt6 \
     -DINSTALL_DOCDIR=share/doc/qt6 \
     -DINSTALL_ARCHDATADIR=lib/qt6 \
@@ -141,6 +153,7 @@ build() {
     -DFEATURE_system_sqlite=ON \
     -DFEATURE_system_xcb_xinput=ON \
     -DFEATURE_no_direct_extern_access=$_no_direct_extern_access \
+    -DFEATURE_mimetype_database=OFF \
     -DCMAKE_INTERPROCEDURAL_OPTIMIZATION=ON \
     -DCMAKE_MESSAGE_LOG_LEVEL=STATUS
   cmake --build build
@@ -152,13 +165,6 @@ pkgdesc='A cross-platform application and UI framework. This package uses 24-hou
   DESTDIR="$pkgdir" cmake --install build
 
   install -Dm644 $_pkgfn/LICENSES/* -t "$pkgdir"/usr/share/licenses/$pkgbase
-
-# Install symlinks for user-facing tools
-  cd "$pkgdir"
-  mkdir usr/bin
-  while read _line; do
-    ln -s $_line
-  done < "$srcdir"/build/user_facing_tool_links.txt
 }
 
 nopackage_qt6-xcb-private-headers() {
@@ -169,8 +175,7 @@ nopackage_qt6-xcb-private-headers() {
   groups=()
 
   cd $_pkgfn
-  install -d -m755 "$pkgdir"/usr/include/qt6xcb-private/{gl_integrations,nativepainting}
+  install -d -m755 "$pkgdir"/usr/include/qt6xcb-private/gl_integrations
   cp -r src/plugins/platforms/xcb/*.h "$pkgdir"/usr/include/qt6xcb-private/
   cp -r src/plugins/platforms/xcb/gl_integrations/*.h "$pkgdir"/usr/include/qt6xcb-private/gl_integrations/
-  cp -r src/plugins/platforms/xcb/nativepainting/*.h "$pkgdir"/usr/include/qt6xcb-private/nativepainting/
 }

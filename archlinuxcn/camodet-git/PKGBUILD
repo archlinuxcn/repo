@@ -1,7 +1,7 @@
 # Maintainer: Kimiblock Moe
 pkgname=camodet-git
 pkgver=r43.224677e
-pkgrel=9
+pkgrel=23
 epoch=
 pkgdesc="Lightweight Simple CAmera MOtion DETection application."
 arch=('x86_64')
@@ -16,7 +16,7 @@ makedepends+=(git)
 depends=(
 	"pkgconf"
 	"ffmpeg"
-	"gcc-libs"
+	"libgcc"
 	"glibc"
 	"opencv"
 	"libjpeg-turbo"
@@ -36,7 +36,7 @@ optdepends=(
 
 makedepends+=(
 	"libarchive"
-	"cmake"
+	"cmake3"
 	"qt6-base"
 	"extra-cmake-modules"
 )
@@ -45,14 +45,23 @@ checkdepends=()
 
 source=(
 	"git+https://github.com/oyzzo/camodet.git"
+	opencv5.patch
 )
 
-sha256sums=('SKIP')
+sha256sums=('SKIP'
+            '9bbc751ec62f4ab442d4e7a4ce1cc91b35cd3e4f4406b166bd668695d9eefb41')
 
 function pkgver() {
 	cd "${srcdir}/camodet"
 	#git describe --long --tags --abbrev=8 | sed 's/^v//;s/\([^-]*-g\)/r\1/;s/-/./g'
 	printf "r%s.%s" "$(git rev-list --count HEAD)" "$(git rev-parse --short HEAD)"
+}
+
+function prepare() {
+	cd camodet
+	#sed -i '1i #include <opencv2/imgproc.hpp>' camodet.cpp
+	#sed -i 's/\bcontourArea\b/cv::contourArea/g' camodet.cpp
+	patch -Np1 < ../opencv5.patch
 }
 
 function build() {

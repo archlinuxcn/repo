@@ -2,8 +2,8 @@
 # Contributor: Edgar Luque <git@edgarluque.com>
 
 pkgname=ddnet
-pkgver=19.7
-pkgrel=3
+pkgver=20.3
+pkgrel=1
 # allow testing locally a release candidate using pkgver like '19.3rc3'
 _version=${pkgver/rc/-rc}
 pkgdesc="A Teeworlds modification with a unique cooperative gameplay."
@@ -20,7 +20,7 @@ source=("https://github.com/ddnet/ddnet/archive/$_version/$pkgname-$_version.tar
         "ddnet-server.service" "ddnet-sysusers.conf" "ddnet-tmpfiles.conf"
         # Licenses extracted from license.txt
         "Zlib.txt" "OFL-1.1.txt" "Bitstream-Vera.txt" "Arev.txt")
-sha256sums=('03af3999ac63a060559805e67539fbc2d087ba572facd70fae5a6d3ba65ca9cd'
+sha256sums=('ad675fed043b25141b0ccc5fdbb36aea50a32d5d0c0f965114bdc61a9dc19e0b'
             '9377a9d7c87abae166c8fa98cd79a61c74482f80f80bc930ae043349e9a84965'
             '70034f237270b38bf312238a26cfd322e212ca5714bfea4ae91e80c639ce8738'
             '043452f4de3c86d903973009bb3e59b3492a6669b86d0b1410e59a1476a87369'
@@ -28,6 +28,7 @@ sha256sums=('03af3999ac63a060559805e67539fbc2d087ba572facd70fae5a6d3ba65ca9cd'
             'cc97348511b4e9bf6e2f0ee6fbc329fb001e6f1049401026cf212d091390d900'
             'da8e7278deea5296b56374fd048f8bc975be069a526d0119c9d32aa555558b4c'
             '8acb2a0b769d9e0b3ae9f35c12110189c82790af3254419f86c46105bca70075')
+
 
 build() {
     mkdir -p build

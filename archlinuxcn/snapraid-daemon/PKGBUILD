@@ -1,0 +1,32 @@
+# Maintainer: Hao Long <imlonghao@archlinuxcn.org>
+# Contributor: Andrea Mazzoleni <amadvance@gmail.com>
+
+pkgname=snapraid-daemon
+pkgver=2.3
+pkgrel=1
+pkgdesc="A background service with a built-in Web UI that automates SnapRAID operations"
+arch=('x86_64')
+url="https://www.snapraid.it/"
+license=('GPL-3.0-or-later')
+depends=('glibc' 'zlib' 'zstd' 'snapraid>=14.1')
+makedepends=('zip')
+backup=('etc/snapraidd.conf')
+source=("https://github.com/amadvance/$pkgname/releases/download/v$pkgver/$pkgname-$pkgver.tar.gz")
+b2sums=('c118a4cc53c4ecf7fa8bde70c09933417347677b5e914ed8d80fe35abb10d3a9de8f46eb5fb2b989e0c36b3a0c6121a3d966a54a9e23681a83ae24982b4f81a0')
+
+build() {
+  cd "$pkgname-$pkgver"
+  ./configure --prefix=/usr --sysconfdir=/etc
+  make
+}
+
+package() {
+  cd "$pkgname-$pkgver"
+  make DESTDIR="$pkgdir/" install
+  install -Dm644 snapraidd.yaml "$pkgdir/usr/share/doc/$pkgname/snapraidd.yaml"
+  install -Dm644 AUTHORS "$pkgdir/usr/share/doc/$pkgname/AUTHORS"
+  install -Dm644 HISTORY "$pkgdir/usr/share/doc/$pkgname/HISTORY"
+  install -Dm644 README "$pkgdir/usr/share/doc/$pkgname/README"
+  install -Dm644 commander.zip "$pkgdir/usr/share/snapraidd/commander.zip"
+  install -Dm644 snapraidd.conf.example "$pkgdir/etc/snapraidd.conf"
+}

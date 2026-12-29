@@ -3,7 +3,7 @@
 
 pkgname=throne
 _srcname=Throne
-pkgver=1.0.13
+pkgver=1.4.7
 pkgrel=1
 pkgdesc="Qt based cross-platform GUI proxy configuration manager (backend: sing-box)"
 arch=('x86_64' 'aarch64' 'riscv64')
@@ -23,8 +23,8 @@ source=(
 	"${pkgname}.sh"
 	"${_srcname}.desktop"
 )
-sha512sums=('b1315346961a517f8b594763efcba3d81127a471c94e5ebd54e76bf6829fc89879c8b40c0a6ea3cc674c814789e3cb20fd7610f3800c48eff193bb0f5f5de8a4'
-            'd110b9d4fd6f92b5b41a3d0443c10e6026de8b4efc285a19145a9695e13187967b4c8cc2f36ead37306065edb5967da08b29845e0d952ad3976991c3f4688488'
+sha512sums=('8d297a6eb5052d2756bd57418a61223ae56e26fa0b26185b788cffa748ef7f945d5759d3fafb070476a021884a9e469c097c9b10e9bc2647c13e90583f161e94'
+            '62ebb99962248d4c5129da1976cf3d8325a686742170515c8f58ee317bc0292560b7e85f319f25d6503ee3433109638c69f837cef72b2b51e0d00cedf647ec99'
             '28275441d2d1eb3203d3d4084666d5f8f8af03e29feee97fb758f6ba87396a45876221316e11aab1a159ef8a67fe8d62d75ff8d38131cb3dca3221bb1d98085c'
             'a47e8b547bd8759e7bc5c31f6055ad5ed3f6ee5879c07de8c05349b381578f907d3bdfb833fd5296fb4b20b6cacae6b622b2ab1fc7e46fce309cb273e82bc1c5')
 
@@ -32,14 +32,17 @@ prepare() {
 	cd "${_srcname}-${pkgver}/"
 	cp "${srcdir}/srslist.h" .
 
-	cd core/server
+	cd core
 	export GOBIN="${srcdir}/bin"
 	export PATH="${PATH}:${GOBIN}"
 	go install google.golang.org/protobuf/cmd/protoc-gen-go@latest
-	go install github.com/chai2010/protorpc/protoc-gen-protorpc@latest
+	go install google.golang.org/grpc/cmd/protoc-gen-go-grpc@latest
+
+	export GOPATH="${srcdir}"
+	go mod download -modcacherw -x
 
 	cd gen
-	protoc -I . --go_out=. --protorpc_out=. libcore.proto
+	protoc -I . --go_out=. --go-grpc_out=. libcore.proto
 }
 
 build() {
@@ -51,20 +54,21 @@ build() {
 
 	cmake --build build
 
+	export CGO_ENABLED=1
 	export CGO_CPPFLAGS="${CPPFLAGS}"
 	export CGO_CFLAGS="${CFLAGS}"
 	export CGO_CXXFLAGS="${CXXFLAGS}"
 	export CGO_LDFLAGS="${LDFLAGS}"
+	export GOPATH="${srcdir}"
+	export GOFLAGS="-buildmode=pie -mod=readonly -modcacherw"
 
-	cd core/server
+	cd core
+
 	VERSION_SINGBOX=$(go list -m -f '{{.Version}}' github.com/sagernet/sing-box)
-	go build -o ../../build/ \
-		-buildmode=pie \
-		-trimpath \
-		-ldflags "-linkmode=external -w -s -X 'github.com/sagernet/sing-box/constant.Version=${VERSION_SINGBOX}'" \
-		-mod=readonly \
-		-modcacherw \
-		-tags "with_clash_api,with_gvisor,with_quic,with_wireguard,with_utls,with_dhcp,with_tailscale"
+	go build -v \
+		-o ../build \
+		-ldflags "-compressdwarf=false -linkmode=external -X 'github.com/sagernet/sing-box/constant.Version=${VERSION_SINGBOX}' -X 'internal/godebug.defaultGODEBUG=multipathtcp=0' -checklinkname=0" \
+		-tags "with_clash_api,with_gvisor,with_quic,with_wireguard,with_utls,with_dhcp,with_tailscale,with_openvpn,with_openconnect,badlinkname,tfogo_checklinkname0"
 }
 
 package() {
@@ -73,5 +77,5 @@ package() {
 
 	cd "${_srcname}-${pkgver}/"
 	install -Dm644 "res/public/${_srcname}.png" -t "${pkgdir}/usr/share/pixmaps/"
-	install -Dm755 build/{Core,Throne} -t "${pkgdir}/usr/lib/${pkgname}/"
+	install -Dm755 build/Throne{,Core} -t "${pkgdir}/usr/lib/${pkgname}/"
 }

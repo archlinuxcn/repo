@@ -1,0 +1,18 @@
+pkgname=julia-git-staralgebras-src
+pkgver=0.3.1
+_commit=fcb9d323ffac5aa0d0ad998ed736268cbced8028
+pkgrel=1
+pkgdesc="StarAlgebras.jl"
+url="https://github.com/JuliaAlgebra/StarAlgebras.jl.git"
+arch=('any')
+license=('MIT')
+makedepends=(git julia-pkg-scripts)
+depends=(julia-git)
+source=("git+https://github.com/JuliaAlgebra/StarAlgebras.jl.git#commit=$_commit")
+sha256sums=('bfcd407aed980c6b9039294ad1ae7f6bc40337c6c0e1b7387a3b637085399c66')
+
+package() {
+  cd StarAlgebras.jl
+
+  JULIA_INSTALL_SRCPKG=1 . /usr/lib/julia/julia-install-pkg.sh StarAlgebras "${pkgdir}" "${pkgname}" julia-git
+}

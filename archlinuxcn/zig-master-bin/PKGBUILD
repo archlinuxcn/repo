@@ -1,0 +1,67 @@
+# Maintainer: Tobias Frilling <aur@ckafi.addy.io>
+
+# shellcheck shell=bash
+pkgname=zig-master-bin
+pkgver=0.18.0dev.2034+ae71867f6
+pkgrel=1
+pkgdesc="A general-purpose programming language and toolchain for maintaining robust, optimal, and reusable software (master release)"
+arch=('aarch64' 'armv7h' 'i686' 'loong64' 'powerpc64le' 'riscv64' 'x86_64')
+url="https://ziglang.org/"
+license=('MIT')
+provides=('zig-master' 'zig-unstable')
+conflicts=('zig')
+replaces=('zig-nightly-bin')
+makedepends=('minisign')
+options=('!strip')
+
+_master_version=${pkgver/dev/-dev}
+
+source_aarch64=("https://ziglang.org/builds/zig-aarch64-linux-${_master_version}.tar.xz" "https://ziglang.org/builds/zig-aarch64-linux-${_master_version}.tar.xz.minisig")
+sha256sums_aarch64=('778fd046022aaf6a24d79c7c786f79e5c333e17cad780d08eb296847ad8955dc'
+                    '04a13c5413a1096fd7e9781da93ad5a05cb086a8e946396397c41bb5a5bcb775')
+sha256sums_armv7h=('5fbe4cde86179ebaa722487081618d0cd0d8a5cfb59d17a1da7ec7393058fe6f'
+                   'c6bafe4e872bd3234af6c1d0206e3a2a7d549108b7d68c5627deba4e12c66bd1')
+sha256sums_i686=('3f513d30b06dcd946f2db58666a9dbff7998502fb896effccaf0b6b10994cbb6'
+                 '74a027c47d1eb71c189039a6ee50c44cab84a17ba0c235210e3f554cf18ab206')
+sha256sums_loong64=('438269a0b07057fc24599e667d3a91d88f9aa96542893142ee73729d5264e1b4'
+                    '24f57c0468e75d9e8dc8f28bf115f2839af27fa8b2aa7fe414cf8c7eb54ebe91')
+sha256sums_powerpc64le=('bc8fd40ee9c349b789fee107978d80a31dd53d926809dfdc30b4669fa3db044f'
+                        'd68ee08ca995080c46bf1ec0ca97d8249a2b084b650d590c7f742925a8d1dfdd')
+sha256sums_riscv64=('9e405fbb45c916c4bee30f96d12103d8976f492c22d0aea1cdfb324446f29772'
+                    '5225f2d04a90fff3a593737c66648ac920dbf5019a15f156dc557b2da407e884')
+sha256sums_x86_64=('7e605a9b0248aad287e8fc485ae8957a0e80aa01d0131e6885a51262b6e81b27'
+                   'e3ba41e4c7b33c2e33b7daa3bda565b7224df296d48454af652b12d1873cf7e8')
+source_armv7h=("https://ziglang.org/builds/zig-arm-linux-${_master_version}.tar.xz" "https://ziglang.org/builds/zig-arm-linux-${_master_version}.tar.xz.minisig")
+source_i686=("https://ziglang.org/builds/zig-x86-linux-${_master_version}.tar.xz" "https://ziglang.org/builds/zig-x86-linux-${_master_version}.tar.xz.minisig")
+source_loong64=("https://ziglang.org/builds/zig-loongarch64-linux-${_master_version}.tar.xz" "https://ziglang.org/builds/zig-loongarch64-linux-${_master_version}.tar.xz.minisig")
+source_powerpc64le=("https://ziglang.org/builds/zig-powerpc64le-linux-${_master_version}.tar.xz" "https://ziglang.org/builds/zig-powerpc64le-linux-${_master_version}.tar.xz.minisig")
+source_riscv64=("https://ziglang.org/builds/zig-riscv64-linux-${_master_version}.tar.xz" "https://ziglang.org/builds/zig-riscv64-linux-${_master_version}.tar.xz.minisig")
+source_x86_64=("https://ziglang.org/builds/zig-x86_64-linux-${_master_version}.tar.xz" "https://ziglang.org/builds/zig-x86_64-linux-${_master_version}.tar.xz.minisig")
+
+_archive() {
+    local source_array="source_${CARCH}[0]"
+    local source_url="${!source_array}"
+    basename "$source_url"
+}
+
+# Check signatures in the chroot, after minisign is installed.
+prepare() {
+    minisign -q -V \
+        -P "RWSGOq2NVecA2UPNdBUZykf1CCb147pkmdtYxgb3Ti+JO/wCYvhbAb/U" \
+        -m "$(_archive)"
+}
+
+package() {
+    local tarball=$(_archive)
+    cd "${srcdir}/${tarball%.tar.*}" || return
+
+    install -D zig "${pkgdir}/usr/bin/zig"
+
+    install -d "${pkgdir}/usr/lib/zig"
+    cp -a lib/* "${pkgdir}/usr/lib/zig/"
+
+    install -d "${pkgdir}/usr/share/doc/zig"
+    cp -a doc/* "${pkgdir}/usr/share/doc/zig"
+
+    install -Dm644 LICENSE "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
+}

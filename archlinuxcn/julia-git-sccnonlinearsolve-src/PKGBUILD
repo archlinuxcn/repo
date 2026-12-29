@@ -1,6 +1,6 @@
 pkgname=julia-git-sccnonlinearsolve-src
-pkgver=1.9.0
-_commit=8f71df99da67eddec49cfab1cb45bcff5557bea0
+pkgver=1.13.0
+_commit=47ac273047cf45a2b21ca66717a52ddfe212de23
 pkgrel=1
 pkgdesc="SCCNonlinearSolve.jl"
 url="https://github.com/SciML/NonlinearSolve.jl.git"
@@ -9,7 +9,7 @@ license=('MIT')
 makedepends=(git julia-pkg-scripts)
 depends=(julia-git)
 source=("git+https://github.com/SciML/NonlinearSolve.jl.git#commit=$_commit")
-sha256sums=('1547b89793dc173a560786739b1f2af5529b44962c52f2581bc59847d8706f20')
+sha256sums=('a339b5ab0b68e4ea4b00ca444b9c77d07608326c297a7ba8b9e066bf5dde6c7c')
 
 package() {
   cd NonlinearSolve.jl/lib/SCCNonlinearSolve

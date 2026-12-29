@@ -1,7 +1,7 @@
 pkgname=julia-git-cairo_jll-src
-pkgver=1.18.5+0
-_commit=d619d58c3c7e5acd59eb3d401fd4c565594ede47
-pkgrel=2
+pkgver=1.18.8+1
+_commit=c69c0ff9412592d6d0e296d161e9fe7c8df4290a
+pkgrel=1
 pkgdesc="Cairo_jll.jl"
 url="https://github.com/JuliaBinaryWrappers/Cairo_jll.jl.git"
 arch=('any')
@@ -10,7 +10,7 @@ makedepends=(git julia-pkg-scripts)
 depends=(julia-git cairo)
 source=("git+https://github.com/JuliaBinaryWrappers/Cairo_jll.jl.git#commit=$_commit"
         jll.toml)
-sha256sums=('2c5657b5208bdc4c33703c4bce6dd0c31b71bddac77ad14ffc620e74aa9dbae8'
+sha256sums=('7c238d888a44ca90298785af56e483e9940d8bc7ee49d402f839be07be8ee52a'
             'd8406820b96d76ec0eeae2dbe3fc1965898e0af72919fd92d5172010326c1433')
 
 build() {

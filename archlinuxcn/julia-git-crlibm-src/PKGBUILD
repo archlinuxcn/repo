@@ -1,6 +1,6 @@
 pkgname=julia-git-crlibm-src
-pkgver=1.0.2
-_commit=1167e5328720feb80192e7111c1933c5f0c2efac
+pkgver=1.2.0
+_commit=53ebb5429857b142615cabc3e7fd77fcda6d81d6
 pkgrel=1
 pkgdesc="CRlibm.jl"
 url="https://github.com/JuliaIntervals/CRlibm.jl.git"
@@ -9,7 +9,7 @@ license=('MIT')
 makedepends=(git julia-pkg-scripts)
 depends=(julia-git)
 source=("git+https://github.com/JuliaIntervals/CRlibm.jl.git#commit=$_commit")
-sha256sums=('9a1903cf4528ed62bf29c084542289fb357a2c09e87ee9ce5934df1c53447321')
+sha256sums=('8e0d3e98fb93dd5dee8534074b486d3936e7ce68202b6ed0819ece136ae6df6c')
 
 package() {
   cd CRlibm.jl

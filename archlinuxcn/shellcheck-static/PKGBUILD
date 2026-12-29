@@ -4,7 +4,7 @@
 
 _hkgname=ShellCheck
 pkgname=shellcheck-static
-pkgver=0.11.0
+pkgver=0.12.0
 pkgrel=1
 pkgdesc="Shell script analysis tool (static version not depending on GHC libraries)"
 url="https://www.shellcheck.net"
@@ -15,7 +15,7 @@ makedepends=('curl' 'pandoc')
 provides=("shellcheck=$pkgver")
 conflicts=(shellcheck)
 source=("$_hkgname-$pkgver.tar.gz::https://github.com/koalaman/shellcheck/archive/v$pkgver.tar.gz")
-sha512sums=('97700b6997cdf4e4d8af62ab77401c315797f5effbe79100bb048870b549f0722ba471248d807c40d87cf753ad61271a8048f9fded25d01dcc1fec76ccd6a2c5')
+sha512sums=('63c09768475bcc71b0ebaee20e6a4ec6f398f1be845f4c3530c621148a38c1eb1eafa5262b4f63c833bc4f040f44f459d69a3e1647cea159fede021a263d4ca4')
 
 build() {
     cd shellcheck-$pkgver

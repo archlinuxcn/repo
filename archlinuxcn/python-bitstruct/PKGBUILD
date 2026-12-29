@@ -2,7 +2,7 @@
 
 _name=bitstruct
 pkgname=python-${_name}
-pkgver=8.22.0
+pkgver=8.24.2
 pkgrel=1
 pkgdesc="Python bit pack/unpack package."
 arch=(x86_64)
@@ -12,7 +12,7 @@ depends=(glibc python)
 makedepends=(python-build python-installer python-setuptools python-wheel)
 checkdepends=(python-pytest)
 source=(${_name}-${pkgver}.tar.gz::${url}/archive/${pkgver}.tar.gz)
-sha512sums=('64f11b84af9302c24e2cb086f0c0e718eef2b81eaec003fb84c672455ec3c2c87f5730a4b675eb1efe95294ab819eccbc57e8a5da53d6bcc4daa340bbe607b2b')
+sha512sums=('786876baee3612e73c34c108c855eafc374368d6164bc273eef755f24d44cdc7562b3ef862fba517432f64bab4bf1a47cc9cf4569e5da71fe6b893e0caf04308')
 
 build() {
   cd $_name-$pkgver

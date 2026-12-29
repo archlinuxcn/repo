@@ -2,33 +2,46 @@
 # Contributor: Metal A-wing <1 at 233 dot email>
 
 pkgname=deno
-pkgver=2.4.5
+pkgver=2.9.10
 pkgrel=1
-_rusty_v8_ver=137.2.1
+_rusty_v8_ver=158.0.0
 pkgdesc="A secure runtime for JavaScript and TypeScript"
 arch=(aarch64 x86_64)
-url="https://deno.land"
+url="https://deno.com"
 license=('MIT')
-options=('!lto')
-depends=('gcc-libs')
-makedepends=('git' 'python' 'rust' 'nodejs' 'gn' 'ninja' 'clang' 'lld' 'cmake' 'protobuf')
+depends=('dbus' 'lcms2' 'libffi' 'libgcc' 'sqlite' 'wayland' 'xz' 'zlib' 'zstd')
+makedepends=('git' 'python' 'rust' 'rust-bindgen' 'nodejs' 'gn' 'ninja' 'clang' 'lld' 'cmake' 'protobuf')
 source=("git+https://github.com/denoland/deno.git#tag=v$pkgver"
         "git+https://github.com/denoland/rusty_v8.git#tag=v$_rusty_v8_ver"
         "compiler-rt-adjust-paths.patch")
-sha512sums=('ab1bd764134ee24cfad4a2371b8a5c53541796a432e4d442eacd313c800a60589dad79edbdaf0c667f708f4a758d395602a431c11f26537d0235ba973bcc8524'
-            '142efe6e2fa93b41174d00a19228fbed214385e5b0e736507a2e7e723e0c2caac1a2cb29477072fffea709aef7415c7640bb3dbb623ebe503817036679883acb'
-            '3bd395d9bc3c34c1fc11787e322d058ef758b606b1c06897fab1e979e13711d33c0a7f4877d89df5897780a2db8de7210a6076ef023680ef6979a80609018ed3')
+sha512sums=('7a1ef77a2d9482c004048658754ed605c8ecea57706f37a426f581d06bb6c261d724c43afe4653800c7bc17450ac4c40f40a1b7daa24cefa9721992287a0ed31'
+            '170f03283c1a6c01b0d543fd37618394ddaf05433ab3f38641d147e4a3db461b479bc7b8d47750181571f6e2b7f29c1e456861682cda3453562e592592fd3800'
+            '8a782d68a6140f739f00d3eb341d742584ee0be80e85e89bc1540a21d15ad8b75274672ebd02e1e4fd1925ed9ca68b05142388e795dff81b0a864d38f5514253')
 
 prepare() {
   cd rusty_v8
   git config -f .gitmodules submodule.v8.shallow true
   git submodule update --init --recursive
 
+  # Use system-provided Rust toolchain for V8 build
+  sed -i '/download_rust_toolchain();/d' build.rs
+
   # https://github.com/denoland/rusty_v8/issues/1587
   patch -Np1 -i ../compiler-rt-adjust-paths.patch
 
   cd ../deno
   echo -e "\n[patch.crates-io]\nv8 = { path = '../rusty_v8' }" >> Cargo.toml
+
+  # Remove vendored liblzma
+  sed -i '/^liblzma =/s/"static"//' Cargo.toml
+
+  # Keep the V8 backend while disabling Deno's self-upgrade and vendored zlib-ng.
+  sed -i \
+    -e '/^v8 = \[/s/"__runtime_defaults", //' \
+    -e '/^keyring =/s/, "vendored"//' \
+    cli/Cargo.toml
+
+  cargo fetch --target host-tuple
 }
 
 build() {
@@ -38,20 +51,38 @@ build() {
   export CFLAGS="${CFLAGS/_FORTIFY_SOURCE=3/_FORTIFY_SOURCE=2}"
   export CXXFLAGS="${CXXFLAGS/_FORTIFY_SOURCE=3/_FORTIFY_SOURCE=2}"
 
-  local _clang_version=$(clang --version | grep -m1 version | sed 's/.* \([0-9]\+\).*/\1/')
+  local _clang_version=$(clang -dumpversion | cut -d '.' -f 1)
+  local _rustc_version=$(rustc --version | awk '{ print $2 ;}')
   local _extra_gn_args=(
     'custom_toolchain="//build/toolchain/linux/unbundle:default"'
     'host_toolchain="//build/toolchain/linux/unbundle:default"'
     "clang_version=\"$_clang_version\""
+    'rust_sysroot_absolute="/usr"'
+    'rust_bindgen_root="/usr"'
+    "rustc_version=\"$_rustc_version\""
+    # Arch's libstd needs these backtrace archives when Clang links mksnapshot.
+    # https://github.com/obentoo/bentoo/pull/89
+    'added_rust_stdlib_libs=["addr2line", "adler2", "gimli", "miniz_oxide"]'
+    'use_sysroot=false'
+    'use_system_libffi=true'
+    'v8_metagen_libclang_so="/usr/lib/libclang.so"'
+    "v8_metagen_libclang_bindings_dir=\"$(python -c 'import site; print(site.getsitepackages()[0])')\""
   )
 
-  export CC=clang CXX=clang++ AR=ar NM=nm
+  export CC=clang CXX=clang++ AR=/usr/bin/ar NM=nm
+  export BUILD_CC=clang BUILD_CXX=clang++ BUILD_AR=/usr/bin/ar BUILD_NM=nm
   export V8_FROM_SOURCE=1
   export CLANG_BASE_PATH=/usr
   export GN=/usr/bin/gn NINJA=/usr/bin/ninja
   export EXTRA_GN_ARGS="${_extra_gn_args[@]}"
 
-  cargo build --release
+  export LCMS2_LIB_DIR=/usr/lib
+  export LIBSQLITE3_SYS_USE_PKG_CONFIG=1
+  export ZSTD_SYS_USE_PKG_CONFIG=1
+  export CARGO_FEATURE_SYSTEM=1 # Use system-provided libffi
+  export RUSTC_BOOTSTRAP=1
+
+  cargo build --frozen --release
 }
 
 check() {

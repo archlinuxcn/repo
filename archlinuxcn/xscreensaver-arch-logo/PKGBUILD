@@ -5,28 +5,33 @@
 # Contributor: Eric Bélanger <eric@archlinux.org>
 
 pkgname=xscreensaver-arch-logo
-pkgver=6.14
-pkgrel=1
+pkgver=6.17
+pkgrel=2
 pkgdesc="Screen saver and locker for the X Window System with Arch Linux branding"
 url="https://www.jwz.org/${pkgname%%-*}/"
 arch=('x86_64')
 license=('0BSD')
-depends=('glu'
+depends=('fontconfig'
+         'glu'
          'gtk3'
          'libxmu'
          'perl-libwww'
+         'wayland'
          'xdg-utils'
          'xorg-appres') 
 makedepends=('bc'
              'intltool'
              'libxpm'
              'systemd')
-optdepends=('gdm: for login manager support'
-            'perl-lwp-protocol-https: for MapScroller hack support, per FS #74184')
+optdepends=('fortune-mod: for fortune file support'
+            'gdm: for login manager support'
+            'noto-fonts: recommended fonts package'
+            'perl-lwp-protocol-https: for MapScroller hack support, per FS #74184'
+            'words: for web collage hack support')
 conflicts=('xscreensaver')
 provides=('xscreensaver')
 backup=('etc/pam.d/xscreensaver')
-source=("${pkgname}-${pkgver}.tar.gz::https://www.jwz.org/${pkgname%%-*}/${pkgname%%-*}-${pkgver}.tar.gz"
+source=("${pkgname}-${pkgver}.tar.gz::https://ftp.netbsd.org/pub/pkgsrc/distfiles/${pkgname%%-*}-${pkgver}.tar.gz"
         LICENSE 
         logo-50.gif
         logo-180.gif
@@ -40,8 +45,8 @@ source=("${pkgname}-${pkgver}.tar.gz::https://www.jwz.org/${pkgname%%-*}/${pkgna
         logo-512.png
         logo-50.xpm
         logo-180.xpm
-        logo-360.xpm)
-sha512sums=('2ef426f7ae862e7b4665014843451410e30dce8dcc16b98e94c58c0a904bba8ab9eb0f561599ea57eb68df49265171507074026784fdbff23fafeb87175e47df'
+		logo-360.xpm)
+sha512sums=('236dd14fe63b568063b69ddf79f438c398e725aa1789c1062203c6523867bdd06303ace5a169e308b8b93bff2d1a594973eccc9f6106df12777a2278f41056f2'
             '529ed9b7904631989803a4e1f306a0f3e496e50a123ebbd6ff77058e52aeb1b2328148d8224e54b547faff14e9d591146b9849c5fb9d1063e6db41f295f3074e'
             'a63d93f148500eb8ae4a011286c1e762a38575773381d33fa1c79cb1b94df8bdba54b40c52c5861ab865934f1d3a3a225c1ef5758a698a9e587b0779d76a0a34'
             '4814fa3178d5f37b5422dcfa73b53f94492863e958987590796ea1a5a5df85977033aa2064e2cd6b2b813908751d8f9982e5103b6615d5b60d521d720340483b'
@@ -100,8 +105,7 @@ build() {
       --without-gle \
       --with-pixbuf \
       --with-jpeg \
-      --with-systemd \
-      --with-wayland=no
+      --with-systemd
   make
 }
 

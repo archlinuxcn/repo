@@ -9,11 +9,13 @@ repo_depends:
   - julia-git-parsers-src
   - julia-git-precompiletools-src
   - julia-git-preferences-src
+  - julia-git-structutils-src
   - julia-git-versionparsing-src
+
 update_on:
   - source: regex
-    url: https://raw.githubusercontent.com/yuyichao/archcn-julia-pkgs/master/pkgs/PyCall/version
+    url: https://build.archlinuxcn.org/~yuyichao/julia/pkgs/PyCall/version
     regex: 'version: *([^ ]*@[^ ]*)'
   - alias: python
   - source: manual
-    manual: 1
+    manual: 4

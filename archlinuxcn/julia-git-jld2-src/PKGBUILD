@@ -1,6 +1,6 @@
 pkgname=julia-git-jld2-src
-pkgver=0.5.15
-_commit=21f07052ade96ae42403ed96beb2f75fe1e2563d
+pkgver=0.6.8
+_commit=440c46c2ccaa35012ac9eb42e3812a92d4660511
 pkgrel=1
 pkgdesc="JLD2.jl"
 url="https://github.com/JuliaIO/JLD2.jl.git"
@@ -8,8 +8,16 @@ arch=('any')
 license=('MIT')
 makedepends=(git julia-pkg-scripts)
 depends=(julia-git)
-source=("git+https://github.com/JuliaIO/JLD2.jl.git#commit=$_commit")
-sha256sums=('127fd398961b3c251426c919223cb1964b2629784ac345707cc846696ba02063')
+source=("git+https://github.com/JuliaIO/JLD2.jl.git#commit=$_commit"
+        0001-Allocate-reconstructed-mutable-structs-with-jl_new_s.patch)
+sha256sums=('29cc4a79f213543693f8d59aae3bf55f655f2549607792808ba7f55c332fec6d'
+            'a3dd84e96ec38b545388c2c39e109dfebb2955210fa05387b816e1136bb26731')
+
+prepare() {
+  cd JLD2.jl
+
+  patch -Np1 --no-backup-if-mismatch < ../0001-Allocate-reconstructed-mutable-structs-with-jl_new_s.patch
+}
 
 package() {
   cd JLD2.jl

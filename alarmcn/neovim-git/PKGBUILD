@@ -4,14 +4,14 @@
 
 pkgname=neovim-git
 _pkgname=${pkgname%-git}
-pkgver=0.11.0.r3112.gec365a1092
+pkgver=0.13.0.r20.g16d361dbecd
 pkgrel=1
 pkgdesc="Fork of Vim aiming to improve user experience, plugins, and GUIs."
 arch=('i686' 'x86_64' 'armv7h' 'armv6h' 'aarch64')
 url="https://${_pkgname}.io"
 backup=('etc/xdg/nvim/sysinit.vim')
 license=('Apache-2.0 AND LicenseRef-vim')
-depends=('libluv' 'libtermkey' 'libuv' 'libvterm>=0.3' 'luajit' 'msgpack-c' 'unibilium' 'tree-sitter-git' 'libutf8proc-git')
+depends=('libluv' 'libuv' 'libghostty-vt' 'luajit' 'msgpack-c' 'unibilium' 'tree-sitter-git' 'libutf8proc-git')
 makedepends=('cmake' 'git' 'ninja' 'lua51-mpack' 'lua51-lpeg')
 optdepends=('python2-neovim: for Python 2 plugin support (see :help provider-python)'
 	'python-neovim: for Python 3 plugin support (see :help provider-python)'
@@ -60,8 +60,8 @@ package() {
 
 	cd "${_pkgname}/"
 	install -Dm644 LICENSE.txt -t "${pkgdir}/usr/share/licenses/${_pkgname}/"
-	install -Dm644 runtime/nvim.desktop -t "${pkgdir}/usr/share/applications/"
-	install -Dm644 runtime/nvim.appdata.xml -t "${pkgdir}/usr/share/metainfo/"
+	install -Dm644 runtime/org.neovim.nvim.desktop -t "${pkgdir}/usr/share/applications/"
+	install -Dm644 runtime/org.neovim.nvim.appdata.xml -t "${pkgdir}/usr/share/metainfo/"
 	install -Dm644 runtime/nvim.png -t "${pkgdir}/usr/share/pixmaps/"
 
 	# Tree-sitter grammars are packaged separately and installed into

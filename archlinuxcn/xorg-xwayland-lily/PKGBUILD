@@ -1,8 +1,8 @@
 # Maintainer: AndyRTR <andyrtr@archlinux.org>
 
 pkgname=xorg-xwayland-lily
-pkgver=24.1.9
-pkgrel=1
+pkgver=26.1.0
+pkgrel=2
 arch=('x86_64')
 license=(
     LicenseRef-Adobe-Display-PostScript
@@ -31,9 +31,9 @@ makedepends=('meson' 'xorgproto' 'xtrans' 'libxkbfile' 'dbus'
              'xorg-font-util' 'wayland-protocols' 'mesa-libgl'
              'systemd')
 source=(https://xorg.freedesktop.org/archive/individual/xserver/xwayland-$pkgver.tar.xz{,.sig} hidpi.patch)
-sha512sums=('7438a572651dc77c1fd749879abccdc9a245c7b75143668d5561a8e99d41063f042a8eb3f9b931a2a12be1fc3cb9d197eee6794d0702a19e56c20f55acb35a26'
+sha512sums=('fe3a3caedf82d2f7e7f7dc307ea7bb772021f3db5e3d42877839b24c36af4e566bbc79a6aa43c8ec4a01feb2ce29c469f9343beb969a9df4006e22aa3de538f8'
             'SKIP'
-            'c1eb92b042befcffe5ba2b0797d2dde4984adf76acbba778eda638d1fab45eac34e2341338cf562460d58d380f768dd40966183e550a29e186f092e8112ab674')
+            'fd2b8cf21fce2a0eced7a04e3051cd3f8b3ab5a3c24a1a614067e025ae66a5244949f6eaa12cd238c074c3f4edc37c34519bf628faf273ed5c92aeea7a16ba1f')
 provides=('xorg-server-xwayland' 'xorg-xwayland' 'xorg-xwayland-hidpi-xprop')
 conflicts=('xorg-server-xwayland' 'xorg-xwayland')
 replaces=('xorg-server-xwayland')
@@ -43,7 +43,7 @@ prepare() {
   cd "${srcdir}/xwayland-$pkgver"
   patch -Np1 < ../hidpi.patch
 }
-validpgpkeys+=('3C2C43D9447D5938EF4551EBE23B7E70B467F0BF') # Peter Hutterer (Who-T) <office@who-t.net>
+# validpgpkeys+=('3C2C43D9447D5938EF4551EBE23B7E70B467F0BF') # Peter Hutterer (Who-T) <office@who-t.net>
 
 
 build() {

@@ -1,8 +1,8 @@
 # Maintainer: KokaKiwi <kokakiwi+aur [at] kokakiwi.net>
 
 pkgname=php-luasandbox
-pkgver=4.1.3
-pkgrel=2
+pkgver=4.2.1
+pkgrel=1
 pkgdesc='PHP extension that provides a sandboxed environment to run Lua scripts in'
 arch=('i686' 'x86_64')
 url='https://www.mediawiki.org/wiki/LuaSandbox'
@@ -10,8 +10,8 @@ license=('MIT')
 depends=('php' 'lua51')
 backup=('etc/php/conf.d/luasandbox.ini')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/wikimedia/mediawiki-php-luasandbox/archive/refs/tags/$pkgver.tar.gz")
-sha256sums=('b373705508fa3fe5a6f09c05c223b7c281dd29069b34b4f0e57ca30301ab01d8')
-b2sums=('0fb682e2e5b4431dac95b3fadb126c361ca3b921ee4a4aa039fba29569f8d371659a0ca6852ec7caf29f0d0cd547a583c331bd2870e7dfaa45f66f8f9026607a')
+sha256sums=('28e3a054707b900259c98f5f7420175032a45bce6a2a2aeab91350e3d5d0acfe')
+b2sums=('5f7d22510f9f4157c1142866df4040ffea1886e8c696728c1932199ddddb271acd9fce7afd21131b3af0938ac3878063c75c790771443bae32db1f9c4cbfcf18')
 
 build() {
   cd "mediawiki-php-luasandbox-$pkgver"

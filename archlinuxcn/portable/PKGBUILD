@@ -1,7 +1,7 @@
 # Maintainer: Kimiblock Moe
 pkgname=portable
 epoch=1
-pkgver=13.2
+pkgver=21.1.1
 pkgrel=1
 epoch=1
 pkgdesc="Fast, private, efficient sandbox for Linux desktop."
@@ -10,40 +10,39 @@ url="https://github.com/Kraftland/portable"
 license=(GPL-3.0-or-later)
 provides=(portable)
 groups=()
-options=(!debug)
+options=()
 
 depends=(
-	"libnotify"
-	pipewire
-	"coreutils"
+	libseccomp
 	"zenity"
 	"xdg-dbus-proxy"
 	"bubblewrap"
-	"util-linux"
 	"glibc"
-	"dbus"
-	"bash"
 	"xdg-desktop-portal-impl"
-	"grep"
+	libgcc
 	"systemd-libs"
 )
 
 optdepends=(
 	'at-spi2-core: accessibility'
 	'orca: screen reader'
+	'netsock: Per-app firewall'
+	'stashpak: Install Portable packages with ease'
+	'bawn: Transient sandbox generator'
 )
 
 makedepends+=(
 	"libarchive"
 	"git"
 	"go"
+	"rust"
 )
 
 checkdepends=()
 
 source=(portable::git+https://github.com/Kraftland/portable.git#tag=${pkgver})
 
-md5sums=('e74e787221e78c150693dbf334f5e14b')
+md5sums=('ba8451a7fd0515b041dbe31a5498d74a')
 
 function build() {
 	cd "${srcdir}/portable"
@@ -56,4 +55,6 @@ function package() {
 	export pkgdir
 	cd "${srcdir}/portable"
 	lib/package.sh
+
+	rm "${pkgdir}/usr/bin/portable-packer" || true
 }

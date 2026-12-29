@@ -2,16 +2,16 @@
 # Contributor: Christoph W <c w e g e n e r at gmail dot com>
 
 pkgname=usql
-pkgver=0.20.8
+pkgver=0.22.2
 pkgrel=1
 pkgdesc='A universal command-line interface for SQL databases'
 arch=('i686' 'x86_64' 'armv6h' 'armv7h' 'aarch64')
 url="https://github.com/xo/usql"
 license=('MIT')
-depends=('glibc' 'gcc-libs')
+depends=('glibc' 'libgcc' 'libstdc++')
 makedepends=('go')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha256sums=('71c25971a7ab8558a34d106eb60bf9d06acdfd8b5e6417062748821005aac1a7')
+sha256sums=('ae2bdb9f9d6228b0551591b323f777e7c8639dd309235c12c5621626b514e131')
 
 build() {
     cd $pkgname-$pkgver

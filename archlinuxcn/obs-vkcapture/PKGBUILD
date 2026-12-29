@@ -1,15 +1,15 @@
 pkgbase=obs-vkcapture
 pkgname=("$pkgbase")
-pkgver=1.5.3
-pkgrel=11
+pkgver=1.5.6
+pkgrel=23
 pkgdesc='OBS Linux Vulkan/OpenGL game capture'
 arch=('x86_64')
 url="https://github.com/nowrep/$pkgbase"
 license=('GPL-2.0-or-later')
-depends=('vulkan-icd-loader' 'libgl' 'libegl' 'obs-studio')
+depends=('vulkan-icd-loader' 'libgl' 'libegl' 'obs-studio' 'simde')
 makedepends=('gcc' 'cmake' 'vulkan-headers' 'obs-studio' bubblewrap)
 source=("https://github.com/nowrep/$pkgbase/archive/v$pkgver/$pkgbase-$pkgver.tar.gz")
-sha512sums=('fdc3e1dd3d86b2ef6e5721e235abad4e45a3b03ad386f237c6bcf168f23f125e2cf2a4d10d040a53fadb5633a426d13d3152080ebc70fbbccf49cfb1d9f385fb')
+sha512sums=('23aed97f5c74f20a683633fc09fb4b9c04178797043439b0723e1e4abb63e85c7532c856a28491e809cba65cd6db31f0b636971b7a3e97c1815c35627101c43c')
 
 build() {
 	ls /usr/include/obs -la

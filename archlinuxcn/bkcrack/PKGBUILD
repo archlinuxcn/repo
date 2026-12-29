@@ -1,17 +1,26 @@
 # Maintainer: Xeonacid <h.dwwwwww@gmail.com>
 
 pkgname=bkcrack
-pkgver=1.8.1
-pkgrel=1
+pkgver=1.8.2
+pkgrel=2
 pkgdesc="Crack legacy zip encryption with Biham and Kocher's known plaintext attack."
 arch=(x86_64)
 url="https://github.com/kimci86/bkcrack"
 license=(Zlib)
-depends=(gcc-libs glibc)
+depends=(glibc libgcc libstdc++)
 makedepends=(cmake doxygen git)
 optdepends=('python: deflate/inflate tools')
 source=(git+$url.git#tag=v$pkgver)
-sha256sums=('fdcd6a9745f1d746715b33959b166d3ae429697b35fc00df2c29254acb0b6bbc')
+sha256sums=('28c52958e836420c7fe98738e09470cd09288676b5b3688603c5257922155952')
+
+prepare() {
+  cd $pkgname
+  # Avoid -ffile-prefix-map breaking __FILE__-based test fixture lookups
+  grep -q 'std::filesystem::path{__FILE__}' tests/bkcrack/Zip.test.cpp
+  sed -i "s|__FILE__|\"$PWD/tests/bkcrack/Zip.test.cpp\"|" tests/bkcrack/Zip.test.cpp
+  grep -q 'openInput(__FILE__)' tests/bkcrack/file.test.cpp
+  sed -i "s|__FILE__|\"$PWD/tests/bkcrack/file.test.cpp\"|" tests/bkcrack/file.test.cpp
+}
 
 build() {
   local cmake_options=(
@@ -43,7 +52,7 @@ check() {
 
 package() {
   cd build
-  install -Dm755 src/bkcrack "$pkgdir/usr/bin/bkcrack"
+  install -Dm755 src/cli/bkcrack "$pkgdir/usr/bin/bkcrack"
   install -dm755 "$pkgdir/usr/share/doc/$pkgname"
   cp -r doc/html "$pkgdir/usr/share/doc/$pkgname"
   cd ../$pkgname

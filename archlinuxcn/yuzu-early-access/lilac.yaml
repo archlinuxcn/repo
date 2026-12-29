@@ -13,16 +13,20 @@ post_build: git_pkgbuild_commit
 repo_depends:
   - discord-rpc-git
   - cubeb-git
-  - cpp-httplib
   - cpp-jwt
   - vulkan-memory-allocator-git
+  - qt5-webengine
 
 update_on:
   - source: alpm
     alpm: fmt
     repo: extra
   - source: alpm
+    alpm: cpp-jwt
+    repo: archlinuxcn
+  - source: alpm
     alpm: openssl
   - alias: boost
-  - source: vcs
-    vcs:  
+  # The mirror contains the frozen EA-4176 source; keep dependency rebuilds above.
+  - source: manual
+    manual: 4176

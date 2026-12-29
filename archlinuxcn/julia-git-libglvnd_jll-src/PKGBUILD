@@ -1,7 +1,7 @@
 pkgname=julia-git-libglvnd_jll-src
-pkgver=1.7.1+1
-_commit=eeffaa35f2551df4706c8e9d9313afb4fa5596f6
-pkgrel=2
+pkgver=1.7.2+0
+_commit=57eb9b46c6f19d02f52331848202cbb3537a0cd6
+pkgrel=1
 pkgdesc="Libglvnd_jll.jl"
 url="https://github.com/JuliaBinaryWrappers/Libglvnd_jll.jl.git"
 arch=('any')
@@ -10,7 +10,7 @@ makedepends=(git julia-pkg-scripts)
 depends=(julia-git libglvnd)
 source=("git+https://github.com/JuliaBinaryWrappers/Libglvnd_jll.jl.git#commit=$_commit"
         jll.toml)
-sha256sums=('a2c9d5b8fdcf3a165b4a61c2dbb735519a6ad5a90559f0b42eafd2e79108c10b'
+sha256sums=('52355bbaa0302295f7da3695b6895b8c4538c8e9c850dfa5509fe7c8308c9b35'
             '1d44b68976881f2da13951ed196ee1c22af7a4d3bc762aecb13cd14a2779e82a')
 
 build() {

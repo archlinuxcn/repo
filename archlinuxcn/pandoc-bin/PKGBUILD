@@ -1,5 +1,5 @@
 pkgname=pandoc-bin
-pkgver=3.9
+pkgver=3.15
 pkgrel=1
 pkgdesc="Conversion between documentation formats"
 url="https://pandoc.org"
@@ -7,6 +7,7 @@ license=("GPL-2.0-or-later")
 arch=('x86_64' 'aarch64')
 conflicts=("pandoc-cli")
 provides=("pandoc=$pkgver" "pandoc-cli=$pkgver")
+options=(!debug !strip)
 optdepends=(
   'pandoc-crossref: for numbering figures, equations, tables and cross-references to them with pandoc-crossref filter'
   'texlive-context: for pdf output using context engine'
@@ -24,9 +25,9 @@ source=("$pkgname-$pkgver.tar.gz::https://github.com/jgm/pandoc/archive/${pkgver
 source_x86_64=("https://github.com/jgm/pandoc/releases/download/${pkgver}/pandoc-${pkgver}-linux-amd64.tar.gz")
 source_aarch64=("https://github.com/jgm/pandoc/releases/download/${pkgver}/pandoc-${pkgver}-linux-arm64.tar.gz")
 
-sha256sums=('d8da16e1ad1f685123fbc1a5a83b74766bcfd939dc6989484822f023bb70438f')
-sha256sums_x86_64=('872a10c7ec29d5278831d855b11bd4ade0df4d5ec9a089a3197bc63a37eb4003')
-sha256sums_aarch64=('e09b97d7313bd417a35bde6c747c458486ec84f696e1cfd0f8c527cd69c89433')
+sha256sums=('c41e209961b9efa4323996253178e2f649920c780539de7f4625db49c31cbb50')
+sha256sums_x86_64=('b1b952cf00581713d9141f571b1855bc40fc766061ea97e51bba6f48efa0ddac')
+sha256sums_aarch64=('715e5137b7594c243c4f5462ebae6d62d9d3f5bfa826f4ae833ade5e40a07052')
 
 package() {
   cd "${srcdir}/pandoc-${pkgver}"
@@ -35,8 +36,13 @@ package() {
   cp -R bin share "${pkgdir}/usr"
   cp -R data citeproc "${pkgdir}/usr/share/pandoc/"
   cp COPYRIGHT MANUAL.txt "${pkgdir}/usr/share/pandoc/"
-  bin/pandoc --bash-completion | \
+
+  bin/pandoc --completion=bash | \
     install -Dm644 /dev/stdin "$pkgdir"/usr/share/bash-completion/completions/pandoc
+  bin/pandoc --completion=zsh | \
+    install -Dm644 /dev/stdin "$pkgdir"/usr/share/zsh/site-functions/_pandoc
+  bin/pandoc --completion=fish | \
+    install -Dm644 /dev/stdin "$pkgdir"/usr/share/fish/vendor_completions.d/pandoc.fish
 }
 
 # vim: set ts=2 sw=2 et

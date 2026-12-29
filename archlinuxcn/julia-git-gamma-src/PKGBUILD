@@ -1,0 +1,18 @@
+pkgname=julia-git-gamma-src
+pkgver=1.2.2
+_commit=982df7485a8211c359716e189795a05e62b8cf44
+pkgrel=1
+pkgdesc="Gamma.jl"
+url="https://github.com/JuliaMath/Gamma.jl.git"
+arch=('any')
+license=('MIT')
+makedepends=(git julia-pkg-scripts)
+depends=(julia-git)
+source=("git+https://github.com/JuliaMath/Gamma.jl.git#commit=$_commit")
+sha256sums=('f476db507530bc8590479d7f6bc9fb6bd984eb0dfec369634e8f569ba7f92c6d')
+
+package() {
+  cd Gamma.jl
+
+  JULIA_INSTALL_SRCPKG=1 . /usr/lib/julia/julia-install-pkg.sh Gamma "${pkgdir}" "${pkgname}" julia-git
+}

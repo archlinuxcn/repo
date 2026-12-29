@@ -1,0 +1,20 @@
+#
+
+maintainers:
+  - github: yuyichao
+
+pre_build_script: |
+  aur_pre_build(maintainers=['oxalin'])
+  # gcc-libs split: only libtiffxx links to a GCC runtime library (libstdc++)
+  for line in edit_file('PKGBUILD'):
+    if line.strip() == 'gcc-libs':
+      line = line.replace('gcc-libs', 'libstdc++')
+    print(line)
+
+post_build: aur_post_build
+
+update_on:
+  - source: aur
+    aur: libtiff4
+  - source: manual
+    manual: 2

@@ -1,6 +1,6 @@
 pkgname=julia-git-clang-src
-pkgver=0.19.1
-_commit=6b7616c9bb89634e04995fb79de586e1993f2ae0
+pkgver=0.19.3
+_commit=696b9749902e2b3598a6e7a34ed5c9100d9373d9
 pkgrel=1
 pkgdesc="Clang.jl"
 url="https://github.com/JuliaInterop/Clang.jl.git"
@@ -9,7 +9,7 @@ license=('MIT')
 makedepends=(git julia-pkg-scripts)
 depends=(julia-git)
 source=("git+https://github.com/JuliaInterop/Clang.jl.git#commit=$_commit")
-sha256sums=('1c809609069d28ec5ba3ee8e17779ab7b1c5096d4d6b52c975560cec26a2eb63')
+sha256sums=('1b20bc94247774d9be5f60f6db15bf76822636e77474a434d5a8e1fda830c433')
 
 package() {
   cd Clang.jl

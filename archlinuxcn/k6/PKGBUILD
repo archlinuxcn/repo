@@ -1,18 +1,20 @@
-# Maintainer: Jeff Henson <jeff@henson.io>
+# Maintainer: yetipaw
+# Co-Maintainer: tuananh
+# Old Maintainer: Jeff Henson <jeff@henson.io>
 # Old Maintainer: Andy Nicholson <andrew@anicholson.net>
 # Contributors: teutat3s
 
 pkgname=k6
-pkgver=1.4.2
+pkgver=2.4.0
 pkgrel=1
 pkgdesc="A modern load testing tool, using Go and JavaScript"
-arch=('x86_64' 'i686')
+arch=('x86_64')
 url="https://github.com/grafana/k6"
 license=('AGPL3')
 depends=('glibc')
 makedepends=('go')
-source=("$pkgname-$pkgver.tar.gz::${url}/archive/v${pkgver}.tar.gz")
-sha256sums=('1f653584c4b8a191474a55a8f2a1ae661b82c6e7e90e243cf27969eb21ee8453')
+source=("$pkgname-$pkgver.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
+sha256sums=('0eb3c64b3debee94d46a19ae895c10de6385b5f4b2a2c24956d49aabc1808bd1')
 
 build() {
 	cd "${pkgname}-${pkgver}"
@@ -20,7 +22,10 @@ build() {
 	export CGO_CFLAGS="${CFLAGS}"
 	export CGO_CXXFLAGS="${CXXFLAGS}"
 	export CGO_LDFLAGS="${LDFLAGS}"
-	export GOFLAGS="-buildmode=pie -trimpath -ldflags=-linkmode=external -mod=readonly -modcacherw"
+	# -buildvcs=false: the build dir sits inside the AUR packaging repo, so Go
+	# would otherwise stamp this repo's git HEAD (and a -dirty flag) into
+	# `k6 version` instead of upstream's commit.
+	export GOFLAGS="-buildmode=pie -trimpath -ldflags=-linkmode=external -mod=readonly -modcacherw -buildvcs=false"
 	go build -o ${pkgname}
 }
 

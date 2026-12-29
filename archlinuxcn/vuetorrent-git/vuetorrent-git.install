@@ -1,0 +1,21 @@
+post_install() {
+  printf '%s\n' \
+    "==> To enable VueTorrent in qBittorrent:" \
+    "  -> GUI (Preferences > Web UI):" \
+    "     Check \"Use alternative WebUI\"" \
+    "     Set \"Files location\" to /usr/share/vuetorrent" \
+    "  -> Headless (~/.config/qBittorrent/qBittorrent.conf):" \
+    "     WebUI\\AlternativeUIEnabled=true" \
+    "     WebUI\\RootFolder=/usr/share/vuetorrent"
+}
+
+post_upgrade() {
+  printf '%s\n' \
+    "==> VueTorrent updated. Refresh your browser cache if the Web UI fails to load."
+}
+
+post_uninstall() {
+  printf '%s\n' \
+    "==> Warning: Disable \"Use alternative WebUI\" in qBittorrent (or set AlternativeUIEnabled=false)," \
+    "    otherwise the Web UI will be inaccessible."
+}

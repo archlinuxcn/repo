@@ -1,0 +1,155 @@
+# Maintainer: Jan Alexander Steffens (heftig) <heftig@archlinux.org>
+# Maintainer: Fabian Bornschein <fabiscafe@archlinux.org>
+# Contributor: Ionut Biru <ibiru@archlinux.org>
+# Contributor: Michael Kanis <mkanis_at_gmx_dot_de>
+
+pkgbase=mutter-kimiblock-unstable
+pkgname=(
+	mutter-kimiblock-unstable
+)
+pkgver=51.2
+pkgrel=15
+pkgdesc="Window manager and compositor for GNOME, unstable version with patches picked from Kimiblock"
+url="https://gitlab.gnome.org/GNOME/mutter"
+arch=(x86_64)
+provides+=(mutter)
+conflicts+=(mutter)
+license=(GPL-2.0-or-later)
+depends=(
+  at-spi2-core
+  cairo
+  colord
+  dconf
+  egl-wayland
+  fontconfig
+  fribidi
+  gdk-pixbuf2
+  glib2
+  glibc
+  glycin
+  gnome-settings-daemon
+  graphene
+  gsettings-desktop-schemas
+  gtk4
+  harfbuzz
+  iio-sensor-proxy
+  lcms2
+  libcanberra
+  libcolord
+  libdisplay-info
+  libdrm
+  libei
+  libgcc
+  libgirepository
+  libglvnd
+  libgudev
+  libinput
+  libpipewire
+  libsysprof-capture
+  libwacom
+  libx11
+  libxau
+  libxcb
+  libxcomposite
+  libxcursor
+  libxdamage
+  libxext
+  libxfixes
+  libxi
+  libxinerama
+  libxkbcommon
+  libxrandr
+  mesa
+  pango
+  pipewire
+  pixman
+  python
+  python-argcomplete
+  python-dbus
+  python-gobject
+  startup-notification
+  systemd-libs
+  wayland
+  xorg-xwayland
+)
+makedepends=(
+  bash-completion
+  gi-docgen
+  git
+  glib2-devel
+  gobject-introspection
+  meson
+  python-docutils
+  sysprof
+  wayland-protocols
+  cmake
+)
+source=(
+	# Mutter tags use SSH signatures which makepkg doesn't understand
+	"git+$url.git#tag=${pkgver}"
+	"git+https://gitlab.gnome.org/GNOME/gvdb.git#commit=b54bc5da25127ef416858a3ad92e57159ff565b3"
+
+	# Drop gnome-desktop-4, bound for 52.alpha
+	5530.patch::https://gitlab.gnome.org/GNOME/mutter/-/merge_requests/5530.patch
+
+	# ScreenCast performance, bound for 51.2
+	#5358.patch::https://gitlab.gnome.org/GNOME/mutter/-/merge_requests/5358.patch
+
+	# Track damage of secondary GPU buffers, bound for 51.2
+	#5300.patch::https://gitlab.gnome.org/GNOME/mutter/-/merge_requests/5300.patch
+
+)
+b2sums=('b5d7a1cab2f2b244dd0e5383893dfb0a86652cccf3a3ec004d36636e4bdd9251dc30606ad3cc783c0052850c0d9e7467b537e3b7464de7ebf2d11331e6fd0b53'
+        'f989bc2ceb52aad3c6a23c439df3bbc672bc11d561a247d19971d30cc85ed5d42295de40f8e55b13404ed32aa44f12307c9f5b470f2e288d1c9c8329255c43bf'
+        '87766fce90a942ca21369389466c17f08d159deaee465692ca24373d76804b2ab8e077d5a4e90ed56d35361843970582674ae3e7bf8f2985b26b067c3f3c7db8')
+
+prepare() {
+	cd mutter
+
+	echo 5530
+	git apply ../5530.patch
+}
+
+build() {
+  local meson_options=(
+    -D docs=false
+    -D installed_tests=false
+    -D tests=disabled
+  )
+
+  CFLAGS="${CFLAGS/-O2/-O3} -fno-semantic-interposition"
+  LDFLAGS+=" -Wl,-Bsymbolic-functions"
+
+  # Inject gvdb
+  export MESON_PACKAGE_CACHE_DIR="$srcdir"
+
+  arch-meson mutter build "${meson_options[@]}"
+  meson compile -C build
+}
+
+_pick() {
+  local p="$1" f d; shift
+  for f; do
+    d="$srcdir/$p/${f#$pkgdir/}"
+    mkdir -p "$(dirname "$d")"
+    mv "$f" "$d"
+    rmdir -p --ignore-fail-on-non-empty "$(dirname "$f")"
+  done
+}
+
+package_mutter-kimiblock-unstable() {
+  optdepends=(
+    'bash-completion: Bash completions for gdctl'
+    'mutter-devkit: Mutter SDK, "MDK"'
+  )
+
+  meson install -C build --destdir "$pkgdir"
+
+  _pick devkit "$pkgdir"/usr/lib/mutter-devkit
+  _pick devkit "$pkgdir"/usr/share/applications/org.gnome.Mutter.Mdk.desktop
+  _pick devkit "$pkgdir"/usr/share/icons/hicolor/scalable/apps/org.gnome.Mutter.Mdk.Devel.svg
+  _pick devkit "$pkgdir"/usr/share/icons/hicolor/scalable/apps/org.gnome.Mutter.Mdk.svg
+  _pick devkit "$pkgdir"/usr/share/icons/hicolor/symbolic/apps/org.gnome.Mutter.Mdk-symbolic.svg
+
+	provides+=($(ls "${pkgdir}/usr/lib" | grep 'libmutter-' | grep '.so'))
+}

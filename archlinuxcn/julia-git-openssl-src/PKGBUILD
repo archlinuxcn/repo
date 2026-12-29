@@ -1,6 +1,6 @@
 pkgname=julia-git-openssl-src
-pkgver=1.6.1
-_commit=06b45cfbdb8da091a86a9916220ecb3918bbd40b
+pkgver=1.12.0
+_commit=0e905eab687f1f022ab2472c9802a8eb8e15cc98
 pkgrel=1
 pkgdesc="OpenSSL.jl"
 url="https://github.com/JuliaWeb/OpenSSL.jl.git"
@@ -9,7 +9,7 @@ license=('MIT')
 makedepends=(git julia-pkg-scripts)
 depends=(julia-git)
 source=("git+https://github.com/JuliaWeb/OpenSSL.jl.git#commit=$_commit")
-sha256sums=('7247a418c5f056bec06f0ff13f637e3474db65c8fe43cca4a27586e8f3dd9c11')
+sha256sums=('4c85beef3481a0b8c09e7c2f6dfc91e805022d3024e0d56eac1f0728256c4127')
 
 package() {
   cd OpenSSL.jl

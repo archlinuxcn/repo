@@ -8,16 +8,16 @@
 
 pkgname=python-selenium
 _pkgname="${pkgname#python-}"
-pkgver=4.40.0
+pkgver=4.55.0
 pkgrel=1
 pkgdesc="Python language bindings for Selenium WebDriver"
-arch=(x86_64)
+arch=(x86_64 aarch64)
 url="https://github.com/SeleniumHQ/selenium"
 license=(Apache-2.0)
 depends=(
   bzip2
-  gcc-libs
   glibc
+  libgcc
   python
   python-certifi
   python-trio
@@ -34,11 +34,12 @@ makedepends=(
   python-setuptools-rust
   python-wheel
 )
+conflicts=(python-selenium-bin)
 options=(!lto)
 source=(
   "https://files.pythonhosted.org/packages/source/${_pkgname::1}/${_pkgname}/${_pkgname}-${pkgver}.tar.gz"
 )
-sha256sums=('a88f5905d88ad0b84991c2386ea39e2bbde6d6c334be38df5842318ba98eaa8c')
+sha256sums=('330fc27cf9656281f1bff4ccfa85ec902600fd0efc58afeba0d48491540e1bfd')
 
 _archive="${_pkgname}-${pkgver}"
 

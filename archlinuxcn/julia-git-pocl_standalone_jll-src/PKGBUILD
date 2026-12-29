@@ -1,0 +1,26 @@
+pkgname=julia-git-pocl_standalone_jll-src
+pkgver=7.2.3+10
+_commit=a78d74d87dc97e8a07397f5625ebd9d14f78145a
+pkgrel=1
+pkgdesc="pocl_standalone_jll.jl"
+url="https://github.com/JuliaBinaryWrappers/pocl_standalone_jll.jl.git"
+arch=('any')
+license=('MIT')
+makedepends=(git julia-pkg-scripts)
+depends=(julia-git pocl-standalone)
+source=("git+https://github.com/JuliaBinaryWrappers/pocl_standalone_jll.jl.git#commit=$_commit"
+        jll.toml)
+sha256sums=('2db961a46cb83d735dc6e0919b714860f47938e95693649128ed991d1ddfbf60'
+            '4570c5609f7abb95216e2818eac1fcde60e8e3c3fe60fc4b9a3cf9d0f08936ba')
+
+build() {
+  cd pocl_standalone_jll.jl
+
+  julia /usr/lib/julia/julia-gen-jll.jl pocl_standalone_jll ../jll.toml
+}
+
+package() {
+  cd pocl_standalone_jll.jl
+
+  JULIA_INSTALL_SRCPKG=1 . /usr/lib/julia/julia-install-pkg.sh pocl_standalone_jll "${pkgdir}" "${pkgname}" julia-git
+}

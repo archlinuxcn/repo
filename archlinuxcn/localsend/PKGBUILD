@@ -1,35 +1,49 @@
-# Maintainer:
+# Maintainer: aur.chaotic.cx
 # Contributor: Patrick Northon <northon_patrick3@yahoo.ca>
 
-## links
-# https://localsend.org/
-# https://github.com/localsend/localsend
+: ${CARGO_HOME:=$SRCDEST/cargo-home}
+: ${CARGO_TARGET_DIR:=target}
+: ${RUSTUP_TOOLCHAIN:=stable}
+export CARGO_HOME CARGO_TARGET_DIR RUSTUP_TOOLCHAIN
 
-## options
+: ${FVM_CACHE_PATH:=$SRCDEST/fvm-cache}
+export FVM_CACHE_PATH
+
+: ${_use_sodeps:=false}
+
 : ${_install_path:=usr/lib}
 
 _pkgname="localsend"
 pkgname="$_pkgname"
-pkgver=1.17.0
+pkgver=1.19.0
 pkgrel=2
 pkgdesc="An open source cross-platform alternative to AirDrop"
 url="https://github.com/localsend/localsend"
-license=('MIT')
-arch=('x86_64')
+license=('Apache-2.0')
+arch=('x86_64' 'aarch64')
 
 depends=(
+  'at-spi2-core'
+  'cairo'
+  'fontconfig'
+  'gdk-pixbuf2'
+  'glib2'
+  'gtk3'
+  'hicolor-icon-theme'
   'libayatana-appindicator'
+  'libepoxy'
+  'pango'
 )
 makedepends=(
+  'cargo'
   'clang'
   'cmake'
-  'fvm' # AUR
+  'fvm'
   'git'
   'lld'
   'llvm'
   'ninja'
   'patchelf'
-  'rustup'
 )
 
 options=('!lto')
@@ -37,47 +51,121 @@ options=('!lto')
 _pkgsrc="$_pkgname-$pkgver"
 _pkgext="tar.gz"
 source=("$_pkgsrc.$_pkgext"::"$url/archive/refs/tags/v$pkgver.$_pkgext")
-sha256sums=('921c5843947580ae1b64d0d3a6edeefb9e07e8a917d0830af6a47d42e40de264')
+sha256sums=('2906534b592685b98692d934805dbedd8158d62eec9931874250a010bfffa79b')
 
-prepare() {
-  sed -E 's&^(channel) = .*$&\1 = "stable"&' -i "$_pkgsrc/app/rust-toolchain.toml"
+_rust_setup() {
+  if [ -n "$_arch" ]; then
+    return
+  fi
+
+  # bypass Cargokit rustup requirement to use system toolchain
+  if ! pacman -Qs rustup &> /dev/null; then
+    install -Dm755 /dev/stdin fakebin/rustup << END
+#!/usr/bin/env true
+END
+  fi
+
+  if [ -e "$srcdir/fakebin" ]; then
+    export PATH="$srcdir/fakebin:$PATH"
+  fi
+
+  _arch="x64"
+  if [[ "${CARCH::1}" == "a" ]]; then
+    _arch="arm64"
+  fi
+
+  local _units=$(($(nproc) > 16 ? $(nproc) : 16))
+  export CARGO_PROFILE_RELEASE_LTO=false
+  export CARGO_PROFILE_RELEASE_CODEGEN_UNITS=$_units
 }
 
-build() (
-  export FVM_CACHE_PATH="$SRCDEST/fvm-cache"
+prepare() {
+  _rust_setup
 
-  export CXXFLAGS+=' -Wno-error=deprecated-declarations'
+  cd "$_pkgsrc"
 
-  cd "$_pkgsrc/app"
+  # fix resource class capitalization
+  # see https://github.com/GNOME/gtk/blob/v3.22.20/gdk/gdk.c#L303-L305
+  patch -Nfp1 << 'END'
+--- a/app/linux/my_application.cc
++++ b/app/linux/my_application.cc
+@@ -263,1 +263,2 @@
+ static void my_application_activate(GApplication* application) {
++  gdk_set_program_class(APPLICATION_ID);
+END
+
+  cargo fetch --locked --target host-tuple
+}
+
+build() {
+  _rust_setup
+
+  cd "$_pkgsrc"
+  cargo build --frozen --release --all-features
+
+  # copy isolate for flutter to find
+  local _isolates="app/build/linux/$_arch/release/plugins/rust_lib_localsend_app"
+  mkdir -p "$_isolates"
+  cp "$srcdir/$_pkgsrc/$CARGO_TARGET_DIR/release/librust_lib_localsend_app.so" "$_isolates/"
+
+  cd "app"
   fvm install
 
   fvm flutter --disable-analytics
   #fvm flutter pub upgrade --major-versions
   fvm flutter --no-version-check pub get
   fvm flutter build linux --no-pub --release
-)
+}
 
 package() {
-  cd "$_pkgsrc/app/build/linux/x64/release/bundle"
+  _rust_setup
 
-  # files
-  install -Dm755 "localsend_app" "$pkgdir/$_install_path/$_pkgname/$_pkgname"
-  cp --reflink=auto -r lib/ "$pkgdir/$_install_path/$_pkgname/"
-  cp --reflink=auto -r data/ "$pkgdir/$_install_path/$_pkgname/"
+  if [[ "${_use_sodeps::1}" == "t" ]]; then
+    eval "depends+=(
+      libatk-1.0.so
+      libcairo.so
+      libepoxy.so
+      libfontconfig.so
+      libgdk-3.so
+      libgdk_pixbuf-2.0.so
+      libgio-2.0.so
+      libglib-2.0.so
+      libgobject-2.0.so
+      libgtk-3.so
+      libpango-1.0.so
+      libpangocairo-1.0.so
+    )"
+  fi
+
+  # cli, server
+  install -Dm755 "$_pkgsrc/$CARGO_TARGET_DIR/release"/{localsend-cli,server} -t "$pkgdir/$_install_path/$_pkgname/"
+
+  # app, lib, data
+  cd "$_pkgsrc/app/build/linux/$_arch/release/bundle"
+  install -Dm755 "localsend_app" -t "$pkgdir/$_install_path/$_pkgname"
+  cp -r lib/ "$pkgdir/$_install_path/$_pkgname/"
+  cp -r data/ "$pkgdir/$_install_path/$_pkgname/"
 
   # runpath
-  patchelf --set-rpath '$ORIGIN/lib' "$pkgdir/$_install_path/$_pkgname/$_pkgname"
-  for i in "$pkgdir/$_install_path/$_pkgname/lib"/*.so; do
-    [ -z "$(patchelf --print-rpath "$i")" ] && continue
-    patchelf --set-rpath '$ORIGIN' "$i"
+  for i in "$pkgdir/$_install_path/$_pkgname"{,/lib}/*; do
+    if [ -f "$i" ] && readelf -h "$i" &> /dev/null; then
+      if [[ "$i" =~ /lib/[^/]+$ ]]; then
+        printf 'Setting rpath to $ORIGIN for %s ...\n' "${i##*/}"
+        patchelf --set-rpath '$ORIGIN' "$i"
+      else
+        printf 'Setting rpath to $ORIGIN/lib for %s ...\n' "${i##*/}"
+        patchelf --set-rpath '$ORIGIN/lib' "$i"
+      fi
+    fi
   done
 
   # symlink
-  install -dm755 "${pkgdir}/usr/bin"
-  ln -sfr "$pkgdir/$_install_path/$_pkgname/$_pkgname" "$pkgdir/usr/bin/${_pkgname}"
+  mkdir -pm755 "${pkgdir}/usr/bin"
+  ln -sfr "$pkgdir/$_install_path/$_pkgname/${_pkgname}_app" "$pkgdir/usr/bin/${_pkgname}"
+  ln -sfr "$pkgdir/$_install_path/$_pkgname/${_pkgname}-cli" "$pkgdir/usr/bin/${_pkgname}-cli"
 
   # icon
-  install -Dm644 "$srcdir/$_pkgsrc/app/build/flutter_assets/assets/img/logo-512.png" "$pkgdir/usr/share/pixmaps/$_pkgname.png"
+  install -Dm644 "$srcdir/$_pkgsrc/app/build/flutter_assets/assets/img/logo-512.png" "$pkgdir/usr/share/icons/hicolor/512x512/apps/$_pkgname.png"
 
   # launcher
   install -Dm644 /dev/stdin "$pkgdir/usr/share/applications/$_pkgname.desktop" << END
@@ -89,6 +177,7 @@ Exec=$_pkgname
 Icon=$_pkgname
 Terminal=false
 Categories=Utility;Network;
+StartupWMClass=org.localsend.localsend_app
 END
 
   # license

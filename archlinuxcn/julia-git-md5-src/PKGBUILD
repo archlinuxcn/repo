@@ -1,7 +1,7 @@
 pkgname=julia-git-md5-src
-pkgver=0.2.3
-_commit=b503cd49ce6edd990b8b7123a89c25d1d71cfbb8
-pkgrel=2
+pkgver=0.2.4
+_commit=aefe8186ea4709a10dba3a06c5cde1556425ca54
+pkgrel=1
 pkgdesc="MD5.jl"
 url="https://github.com/JuliaCrypto/MD5.jl.git"
 arch=('any')
@@ -9,7 +9,7 @@ license=('MIT')
 makedepends=(git julia-pkg-scripts)
 depends=(julia-git)
 source=("git+https://github.com/JuliaCrypto/MD5.jl.git#commit=$_commit")
-sha256sums=('SKIP')
+sha256sums=('a23cb94794c317a0b2815e86c49521d5e2ca22620577d8f66ad0b65e96492018')
 
 package() {
   cd MD5.jl

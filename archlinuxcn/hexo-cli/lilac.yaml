@@ -1,0 +1,10 @@
+maintainers:
+  - github: RocketMaDev
+    email: Rocket Ma <marocketbd@gmail.com>
+
+pre_build_script: aur_pre_build(maintainers=['liolok', 'YHNdnzj', 'RocketDev'])
+post_build: aur_post_build
+
+update_on:
+  - source: aur
+    aur: hexo-cli

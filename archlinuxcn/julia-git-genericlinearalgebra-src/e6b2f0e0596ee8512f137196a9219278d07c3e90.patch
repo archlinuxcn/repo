@@ -1,0 +1,98 @@
+From e6b2f0e0596ee8512f137196a9219278d07c3e90 Mon Sep 17 00:00:00 2001
+From: Daniel Karrasch <daniel.karrasch@posteo.de>
+Date: Mon, 26 Oct 2026 16:03:07 +0100
+Subject: [PATCH] Defer `HessenbergQ` multiplication to LinearAlgebra where
+ available (#185)
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+* Defer HessenbergQ multiplication to LinearAlgebra where available
+
+LinearAlgebra now ships generic `lmul!`/`rmul!` methods for `HessenbergQ`
+with the same signatures as the ones defined here. Redefining them
+overwrites the upstream methods, which is an error during precompilation,
+so only define the local fallbacks when LinearAlgebra lacks them.
+
+The `HessenbergQ`s built in `BidiagonalFactorization.getproperty` store
+their reflectors below the subdiagonal, which is the `'L'` layout that
+`hessenberg` produces; mark them as such instead of `'U'`. Also pass the
+matching `τ` type parameter for `leftQ`.
+
+Extend the HessenbergQ test to both factors, both bidiagonal
+orientations, real and complex BigFloat, all four multiplication
+directions, and the reconstruction of the original matrix.
+
+Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01Vv9VYe4nM23v8ruYwk9AQx
+
+* bump version
+
+---------
+
+Co-authored-by: Claude <noreply@anthropic.com>
+---
+ src/svd.jl | 17 +++++++++++------
+ 1 file changed, 11 insertions(+), 6 deletions(-)
+
+diff --git a/src/svd.jl b/src/svd.jl
+index 07ab684..6e4896b 100644
+--- a/src/svd.jl
++++ b/src/svd.jl
+@@ -2,8 +2,6 @@ using LinearAlgebra
+ 
+ import LinearAlgebra: mul!, rmul!
+ 
+-AdjointQtype = isdefined(LinearAlgebra, :AdjointQ) ? LinearAlgebra.AdjointQ : Adjoint
+-
+ lmul!(G::LinearAlgebra.Givens, ::Nothing) = nothing
+ rmul!(::Nothing, G::LinearAlgebra.Givens) = nothing
+ 
+@@ -399,7 +397,7 @@ function Base.getproperty(F::BidiagonalFactorization, s::Symbol)
+                 typeof(τr),
+                 false,
+             }(
+-                'U',
++                'L',
+                 factors,
+                 τr,
+             )
+@@ -412,10 +410,10 @@ function Base.getproperty(F::BidiagonalFactorization, s::Symbol)
+             return LinearAlgebra.HessenbergQ{
+                 eltype(factors),
+                 typeof(factors),
+-                typeof(τr),
++                typeof(τl),
+                 false,
+             }(
+-                'U',
++                'L',
+                 factors,
+                 τl,
+             )
+@@ -429,7 +427,13 @@ function Base.getproperty(F::BidiagonalFactorization, s::Symbol)
+     end
+ end
+ 
+-# For now, we define a generic lmul! and rmul! for HessenbergQ here
++# LinearAlgebra's generic `HessenbergQ` multiplication (available in versions that ship it)
++# handles non-BLAS element types and the `uplo` field, so these fallbacks are only needed for
++# older versions. Defining them unconditionally would overwrite the upstream methods, which is
++# an error during precompilation.
++@static if !hasmethod(lmul!, Tuple{LinearAlgebra.HessenbergQ,AbstractVecOrMat})
++AdjointQtype = isdefined(LinearAlgebra, :AdjointQ) ? LinearAlgebra.AdjointQ : Adjoint
++
+ function lmul!(Q::LinearAlgebra.HessenbergQ, B::AbstractVecOrMat)
+ 
+     m, n = size(B, 1), size(B, 2)
+@@ -530,6 +534,7 @@ function rmul!(A::AbstractMatrix, adjQ::AdjointQtype{<:Any,<:LinearAlgebra.Hesse
+ 
+     return A
+ end
++end
+ 
+ # FIXME! Commented out for now because we currently don't produce
+ # any LQPackedQ matrices.
+-- 
+2.56.1
+

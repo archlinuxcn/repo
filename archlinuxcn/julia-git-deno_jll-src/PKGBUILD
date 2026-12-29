@@ -1,6 +1,6 @@
 pkgname=julia-git-deno_jll-src
-pkgver=2.6.3+0
-_commit=efc46b3768b0ee6f4e0044251b8378f07b94ae21
+pkgver=2.9.10
+_commit=c09f9bba6e744870bae9704cfa593c3b6907c485
 pkgrel=1
 pkgdesc="Deno_jll.jl"
 url="https://github.com/JuliaBinaryWrappers/Deno_jll.jl.git"
@@ -10,7 +10,7 @@ makedepends=(git julia-pkg-scripts)
 depends=(julia-git deno)
 source=("git+https://github.com/JuliaBinaryWrappers/Deno_jll.jl.git#commit=$_commit"
         jll.toml)
-sha256sums=('57d73a6557117222b2f9bdc0fe6a9eb560bf49191146127fbb00befb0bc5809c'
+sha256sums=('a92b601e885265e4f0e8208c3317f2e946c63b5ae1b9beec869c5e71bb5fefec'
             '7ffdf30c2bf9d4e291662f06519f9ac17d6ee5dd84c8632cd3e10d8c305917f7')
 
 build() {

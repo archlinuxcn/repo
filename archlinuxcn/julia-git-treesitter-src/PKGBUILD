@@ -1,0 +1,18 @@
+pkgname=julia-git-treesitter-src
+pkgver=0.3.2
+_commit=41277c3bb7adcb830effc33ae962e9c39c6078a2
+pkgrel=1
+pkgdesc="TreeSitter.jl"
+url="https://github.com/MichaelHatherly/TreeSitter.jl.git"
+arch=('any')
+license=('MIT')
+makedepends=(git julia-pkg-scripts)
+depends=(julia-git)
+source=("git+https://github.com/MichaelHatherly/TreeSitter.jl.git#commit=$_commit")
+sha256sums=('33670929f4f6bd04332446f3b4464a3998e6239a7b2991e6b533444c7561e424')
+
+package() {
+  cd TreeSitter.jl
+
+  JULIA_INSTALL_SRCPKG=1 . /usr/lib/julia/julia-install-pkg.sh TreeSitter "${pkgdir}" "${pkgname}" julia-git
+}

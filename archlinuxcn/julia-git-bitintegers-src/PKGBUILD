@@ -1,6 +1,6 @@
 pkgname=julia-git-bitintegers-src
-pkgver=0.3.7
-_commit=1f3b3f04a6862aaa93c29a0923f9c38f612b530e
+pkgver=0.3.8
+_commit=f54b56ab586c09d53a510d099f0fa09556d1f42e
 pkgrel=1
 pkgdesc="BitIntegers.jl"
 url="https://github.com/rfourquet/BitIntegers.jl.git"
@@ -9,7 +9,7 @@ license=('MIT')
 makedepends=(git julia-pkg-scripts)
 depends=(julia-git)
 source=("git+https://github.com/rfourquet/BitIntegers.jl.git#commit=$_commit")
-sha256sums=('1993e86ac5d514aab277d788dbeb7a9337b113dfaa3b5445e44e76302a3635a5')
+sha256sums=('6c51c86e1a83905e2156dd10bf5b932ab1a07904593ad519bf809db0d6f9013b')
 
 package() {
   cd BitIntegers.jl

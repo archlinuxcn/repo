@@ -1,7 +1,7 @@
 # Maintainer: Kimiblock Moe
 
 pkgname=pcsx2-portable
-pkgver=2.7.114.r0.g936836e096
+pkgver=2.9.270.r0.gb8c8cf3546
 pkgrel=1
 epoch=1
 pkgdesc="PCSX2 devel sandboxed by portable. Always uses discrete GPU & Wayland when available."
@@ -20,26 +20,20 @@ makedepends+=(pcsx2-git)
 checkdepends=()
 
 source=(
-	portable-config
-	pcsx2.sh
+	config.toml
 	pcsx2.desktop
 )
 
 
-md5sums=('cd10f9dee36fead58407f4f3cbaacffc'
-         '14f762dc90c98f1c3ab833e77bc91480'
-         '55887c2268b68d846de62a3187c9f1da')
-
-function prepare() {
-	pacman -Ql pcsx2-git >file.list
-}
+md5sums=('22e8676755bc9e18ebdd036ad47f727d'
+         'f881827a8a4a0deb3359744dddc0d08e')
 
 function package() {
 	depends=("portable"
-    alsa-lib
+    dbus
     ffmpeg
     hicolor-icon-theme
-    libaio
+    curl
     libbacktrace
     libglvnd
     libpcap
@@ -47,35 +41,32 @@ function package() {
     libxi
     libxrandr
     qt6-base
-    qt6-wayland
-    qt6-svg
-    plutovg
+    freetype2
+    glibc
+    libgcc
+    libjpeg-turbo
+    libstdc++
+    libwebp
+    libx11
+    lz4
+    systemd-libs
+    zlib
+    zstd
     plutosvg
+    plutovg
     sdl3
     shaderc
-    soundtouch
-    wayland
-    xcb-util-cursor
-    kddockwidgets-qt6)
-	while IFS= read -r line; do
-		file="$(echo "$line" | awk '{print $2}')"
-		if [[ -d ${file} ]]; then
-			echo "Omitting Directory"
-		else
-			if [[ -L "${file}" ]]; then
-				mkdir -p "$(dirname "${pkgdir}/${file}")"
-				ln -vsf "$(readlink -f "${file}")" "${pkgdir}/${file}"
-			else
-				install -vDm755 "${file}" "${pkgdir}/${file}"
-			fi
-		fi
-	done < file.list
-	install -vDm755 "${pkgdir}/usr/bin/pcsx2-qt" -t "${pkgdir}/usr/lib/portable/overlay-usr/"
-	rm -f "${pkgdir}/usr/share/applications"/*
-	rm -f "${pkgdir}/usr/bin"/*
-	install -Dm644 portable-config \
-		"${pkgdir}/usr/lib/portable/info/net.pcsx2.app/config"
-	install -Dm755 "pcsx2.sh" \
-		"${pkgdir}/usr/bin/pcsx2-portable"
-	install -Dm644 "pcsx2.desktop" "${pkgdir}/usr/share/applications/net.pcsx2.app.desktop"
+    kddockwidgets
+    rapidyaml)
+
+	export srcdir
+	export pkgdir
+	export pkgname
+	portable-packer \
+		-v \
+		--distro arch \
+		--mode copy pcsx2-git \
+		--hash true \
+		--config-ng "${srcdir}/config.toml" \
+		--desktop-file "${srcdir}/pcsx2.desktop"
 }

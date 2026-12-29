@@ -1,0 +1,23 @@
+hildigerr commented on 2024-09-17 19:27 (UTC)
+
+Here's a patch to enable XDG Base Directory Specification compliance:
+
+diff --git a/src/HexEditorApp.cpp b/src/HexEditorApp.cpp
+index 149aea0..f341dd2 100644
+--- a/src/HexEditorApp.cpp
++++ b/src/HexEditorApp.cpp
+@@ -38,12 +38,14 @@
+ #pragma hdrstop
+ #endif //__BORLANDC__
+ 
+ #include "HexEditorApp.h"
+ IMPLEMENT_APP(wxHexEditorApp)
++#include <wx/stdpaths.h>
+ 
+ bool wxHexEditorApp::OnInit() {
++	wxStandardPaths::Get().SetFileLayout(wxStandardPaths::FileLayout_XDG);
+ 	wxImage::AddHandler(new wxPNGHandler);
+ 	SetLanguage();
+ 	frame = new HexEditorFrame( 0L );
+ 	// frame->Connect( wxEVT_MOTION,	wxMouseEventHandler(wxHexEditorApp::OnMouseMove),NULL, this);
+ 	frame->Show();

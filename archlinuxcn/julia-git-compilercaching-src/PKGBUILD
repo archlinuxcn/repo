@@ -1,0 +1,18 @@
+pkgname=julia-git-compilercaching-src
+pkgver=0.6.1
+_commit=320550398a8d362d32dc1756572f9e3776b86824
+pkgrel=2
+pkgdesc="CompilerCaching.jl"
+url="https://github.com/maleadt/CompilerCaching.jl.git"
+arch=('any')
+license=('MIT')
+makedepends=(git julia-pkg-scripts)
+depends=(julia-git)
+source=("git+https://github.com/maleadt/CompilerCaching.jl.git#commit=$_commit")
+sha256sums=('aedff74e15db0a9a5cdbe8c525c109ad156b99a823acca0c0c95770f733aa933')
+
+package() {
+  cd CompilerCaching.jl
+
+  JULIA_INSTALL_SRCPKG=1 . /usr/lib/julia/julia-install-pkg.sh CompilerCaching "${pkgdir}" "${pkgname}" julia-git
+}

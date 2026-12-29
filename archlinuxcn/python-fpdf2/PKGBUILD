@@ -1,0 +1,26 @@
+# Maintainer: Integral <integral@archlinuxcn.org>
+# Contributor: Guillaume Horel <guillaume.horel@gmail.com>
+
+pkgname=python-fpdf2
+_srcname=${pkgname#python-}
+pkgver=2.9.0
+pkgrel=1
+pkgdesc="Simple PDF generation for Python"
+arch=('any')
+url="https://pyfpdf.github.io/${_srcname}/"
+license=('LGPL-3.0-only')
+conflicts=('python-fpdf')
+depends=('python' 'python-pillow' 'python-defusedxml' 'python-fonttools')
+makedepends=('python-build' 'python-installer' 'python-setuptools' 'python-wheel')
+source=("${pkgname}-${pkgver}.tar.gz::https://github.com/py-pdf/${_srcname}/archive/${pkgver}.tar.gz")
+sha256sums=('f3bda97a18011ee12f8dfd567e85da503cd8628d3801af7cf727db76879aef5e')
+
+build() {
+	cd "${_srcname}-${pkgver}/"
+	python -m build --wheel --no-isolation
+}
+
+package() {
+	cd "${_srcname}-${pkgver}/"
+	python -m installer --destdir="${pkgdir}" dist/*.whl
+}

@@ -1,14 +1,21 @@
-# Maintainer: Dct Mei <dctxmei@yandex.com>
+# Maintainer: pngdeity <pngdeity@tutanota.com>
+# Contributor: willker <wz dot willker at gmail dot com>
+# Contributor: celeste <renzhewudi2013@outlook.com>
+
+_githubname="Loyalsoldier/geoip"
 
 pkgname=clash-geoip
-pkgver=202511270021
+changelog=clash-geoip.changelog
+pkgver=202612170015
 pkgrel=1
 pkgdesc="GeoIP files for Clash"
 arch=(any)
 url="https://github.com/Loyalsoldier/geoip"
 license=(CC-BY-SA-4.0 GPL-3.0-or-later)
-source=("${pkgname}-${pkgver}.mmdb::${url}/releases/download/${pkgver}/Country.mmdb")
-sha256sums=('875730720c3fb8523f9a868d11a94e08041f9bc4487cb80d2d207497b76a9294')
+source=(
+    "${pkgname}-${pkgver}.mmdb::${url}/releases/download/${pkgver}/Country.mmdb"
+)
+sha256sums=('5f1f154a7e42033876932006ecec6439569d021de000c7e00a6d32a7b7514cd9')
 
 package() {
     install -Dm0644 "${pkgname}-${pkgver}.mmdb" "${pkgdir}/etc/clash/Country.mmdb"

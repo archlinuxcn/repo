@@ -4,13 +4,13 @@
 # Maintainer: Miguel Revilla Rodríguez <yo at miguelrevilla.com>
 
 pkgname=scribus-svn
-pkgver=27398
+pkgver=28112
 pkgrel=1
 pkgdesc="A desktop publishing program - Version from SVN"
 arch=('i686' 'x86_64')
 license=('GPL' 'LGPL')
 url="http://www.scribus.net"
-depends=(	boost
+depends=(	boost-libs
 			cairo
 			fontconfig
 			freetype2
@@ -23,7 +23,7 @@ depends=(	boost
 			libcdr
 			libcups
 			libfreehand
-			libjpeg
+			libjpeg-turbo
 			libjxl
 			libmspub
 			libpagemaker
@@ -39,6 +39,8 @@ depends=(	boost
 			podofo
 			poppler
 			python
+            python-pillow
+			qt-advanced-docking-system
 			qt6-5compat
 			qt6-base
 			qt6-declarative
@@ -46,7 +48,7 @@ depends=(	boost
 			qt6-svg
 			zlib
 		)
-makedepends=(cmake subversion qt6-tools)
+makedepends=(cmake subversion qt6-tools boost)
 optdepends=()
 conflicts=('scribus')
 provides=('scribus')
@@ -64,7 +66,14 @@ pkgver() {
 prepare() {
   cd ${_svnmod}/Scribus
 
-  # Nothing done here. Keeping for future needs.
+  # Link the repository package instead of installing Scribus' bundled copy.
+  sed -i \
+    '/^add_subdirectory(Qt-Advanced-Docking-System)$/d' \
+    scribus/third_party/CMakeLists.txt
+  sed -i \
+    -e '/^target_link_libraries(${EXE_NAME} PUBLIC qtadvanceddocking-qt${QT_VERSION_MAJOR})$/i find_package(qtadvanceddocking-qt6 CONFIG REQUIRED)' \
+    -e 's/target_link_libraries(${EXE_NAME} PUBLIC qtadvanceddocking-qt${QT_VERSION_MAJOR})/target_link_libraries(${EXE_NAME} PUBLIC ads::qtadvanceddocking-qt6)/' \
+    scribus/CMakeLists.txt
 }
 
 build() {

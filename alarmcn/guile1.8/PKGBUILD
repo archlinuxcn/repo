@@ -2,12 +2,12 @@
 
 pkgname=guile1.8
 pkgver=1.8.8
-pkgrel=11
+pkgrel=12
 pkgdesc='Portable, embeddable Scheme implementation written in C. Legacy branch.'
 url="https://www.gnu.org/software/guile/"
 arch=(aarch64 x86_64)
 license=(GPL)
-depends=(gcc-libs glibc gmp libtool libcrypt.so libncursesw.so libreadline.so)
+depends=(glibc gmp libtool libcrypt.so libncursesw.so libreadline.so)
 makedepends=(texinfo)
 provides=(
   libguilereadline-v-17.so
@@ -34,7 +34,9 @@ prepare() {
 
 build() {
   cd guile-$pkgver
-  export CFLAGS+=" -O1"
+  # -std=gnu17: the code relies on unprototyped `SCM (*)()` function pointers,
+  # which mean `SCM (*)(void)` in C23 (the default since GCC 15)
+  export CFLAGS+=" -O1 -std=gnu17"
   export LANG=en_US.UTF-8 # suppress perl locale warning
   autoreconf -fi # For aarch64 support
   ./configure \

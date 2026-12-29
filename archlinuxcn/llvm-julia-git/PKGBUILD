@@ -2,8 +2,8 @@
 # Contributor: Jan "heftig" Steffens <jan.steffens@gmail.com>
 
 pkgname=(llvm-julia-git llvm-libs-julia-git)
-pkgver=21.1.6
-pkgrel=4
+pkgver=23.1.7
+pkgrel=3
 _archcn_rel=2
 _versioned_llvm=
 arch=(i686 x86_64 armv7h aarch64)
@@ -17,7 +17,7 @@ makedepends=('cmake' 'ninja' 'zlib' 'zstd' 'libffi' 'libedit' 'ncurses'
 options=('staticlibs' '!strip' '!lto')
 source=(https://github.com/yuyichao/llvm-project/archive/refs/tags/archcn-$pkgver-$_archcn_rel.tar.gz)
 repodir=llvm-project-archcn-$pkgver-$_archcn_rel
-sha256sums=('ee119f69d0838123db6b5ca8492d0770b98369f1b5d3fa631e8b423186c04fed')
+sha256sums=('30ee900351f0a912fb5c7ded3ef4e1b386a33d789496421cb9e2dd6b3f8f95e3')
 
 if [[ -z $_versioned_llvm ]]; then
   _llvm_prefix=/usr
@@ -130,6 +130,13 @@ package_llvm-julia-git() {
   # Remove documentation sources
   rm -r "$pkgdir"/${_llvm_prefix}/share/doc/llvm/html/{_sources,.buildinfo}
 
+  # Remove clang-* binary (provided by clang package)
+  rm -f "$pkgdir"/${_llvm_prefix}/bin/clang*
+
+  # Remove lit files
+  rm -f "$pkgdir"/${_llvm_prefix}/bin/lit
+  rm -rf "$pkgdir"/${_llvm_prefix}/lib/python*/site-packages/lit
+
   if [[ -n $_versioned_llvm ]]; then
     # Create versioned symlinks from /usr/bin/ to /usr/lib/llvm${_versioned_llvm}/bin/
     install -d "$pkgdir/usr/bin"
@@ -146,7 +153,7 @@ package_llvm-julia-git() {
 
 package_llvm-libs-julia-git() {
   pkgdesc="LLVM runtime libraries (with patch for julia)"
-  depends=(gcc-libs zlib libzstd.so libffi.so libedit libncursesw.so libxml2)
+  depends=(libgcc libstdc++ zlib libzstd.so libffi.so libedit libncursesw.so libxml2)
   conflicts=("llvm${_versioned_llvm}-libs")
   provides=("llvm${_versioned_llvm}-libs=$pkgver-$pkgrel")
   export LANG=en_US.UTF-8

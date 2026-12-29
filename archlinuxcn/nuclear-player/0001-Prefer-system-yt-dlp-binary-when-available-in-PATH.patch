@@ -1,0 +1,55 @@
+From 4ff0680397da3f46825722425b61540669f75d7b Mon Sep 17 00:00:00 2001
+From: DeepChirp <DeepChirp@outlook.com>
+Date: Wed, 9 Dec 2026 16:28:28 +0800
+Subject: [PATCH 1/2] Prefer system yt-dlp binary when available in PATH
+
+Signed-off-by: DeepChirp <DeepChirp@outlook.com>
+---
+ packages/player/src-tauri/src/ytdlp_setup.rs | 23 ++++++++++++++++++++
+ 1 file changed, 23 insertions(+)
+
+diff --git a/packages/player/src-tauri/src/ytdlp_setup.rs b/packages/player/src-tauri/src/ytdlp_setup.rs
+index c72d40fbc..7114c51d1 100644
+--- a/packages/player/src-tauri/src/ytdlp_setup.rs
++++ b/packages/player/src-tauri/src/ytdlp_setup.rs
+@@ -491,7 +491,25 @@ async fn record_installed_tag(ytdlp_dir: &Path) {
+     write_update_check(ytdlp_dir, &UpdateCheck::now(tag));
+ }
+ 
++fn find_system_binary() -> Option<PathBuf> {
++    #[cfg(target_os = "windows")]
++    let name = "yt-dlp.exe";
++    #[cfg(not(target_os = "windows"))]
++    let name = "yt-dlp";
++
++    std::env::var_os("PATH").and_then(|paths| {
++        std::env::split_paths(&paths)
++            .map(|dir| dir.join(name))
++            .find(|path| path.is_file())
++    })
++}
++
+ pub async fn ensure_binary(app_handle: &AppHandle) -> Result<PathBuf, String> {
++    if let Some(system_path) = find_system_binary() {
++        debug!("[yt-dlp] Using system binary at {:?}", system_path);
++        return Ok(system_path);
++    }
++
+     let ytdlp_dir = ytdlp_dir(app_handle)?;
+     let binary_path = ytdlp_dir.join(binary_name());
+ 
+@@ -510,6 +528,11 @@ pub async fn ensure_binary(app_handle: &AppHandle) -> Result<PathBuf, String> {
+ #[command]
+ #[specta::specta]
+ pub async fn ytdlp_ensure_installed(app_handle: AppHandle) -> Result<bool, String> {
++    if let Some(system_path) = find_system_binary() {
++        debug!("[yt-dlp] Using system binary at {:?}", system_path);
++        return Ok(true);
++    }
++
+     let ytdlp_dir = ytdlp_dir(&app_handle)?;
+     let already_installed = ytdlp_dir.join(binary_name()).exists();
+     let binary_path = ensure_binary(&app_handle).await?;
+-- 
+2.56.1
+

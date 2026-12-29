@@ -1,6 +1,6 @@
 pkgname=julia-git-diffeqcallbacks-src
-pkgver=4.12.0
-_commit=d11415403ff914521768bd895e5295dff2ba4a20
+pkgver=4.19.2
+_commit=91e4462ddc8a81017901b6c3f04b664676e25415
 pkgrel=1
 pkgdesc="DiffEqCallbacks.jl"
 url="https://github.com/SciML/DiffEqCallbacks.jl.git"
@@ -9,7 +9,7 @@ license=('MIT')
 makedepends=(git julia-pkg-scripts)
 depends=(julia-git)
 source=("git+https://github.com/SciML/DiffEqCallbacks.jl.git#commit=$_commit")
-sha256sums=('e430c02b6d914a1557ccbf67190f8e275506987e0c22b4085ecee4dcffc3ff0b')
+sha256sums=('27f8dfb4879fffd97d3d0313b6d5df17b98dcf590d8697fb9e1c01926d458afa')
 
 package() {
   cd DiffEqCallbacks.jl

@@ -1,71 +1,216 @@
-# Maintainer: Aleksej Kovura <aur-b1a3 at mekboy dot ru>
+# Maintainer: DeepChirp <deepchirp@archlinuxcn.org>
+# Contributor: Aleksej Kovura <aur-b1a3 at mekboy dot ru>
 
 pkgname=organicmaps
-pkgver=2026.01.16_8
-_tag="${pkgver%%_*}-${pkgver##*_}-android"
-pkgrel=1
-pkgdesc="Organic Maps: Offline Hike, Bike, Trails and Navigation"
-arch=(x86_64)
-makedepends=(cmake git jq gcc ninja mold)
-depends=(mesa libglvnd freetype2 sqlite icu qt6-svg qt6-base zlib libpng glibc
-  qt6-positioning gcc-libs harfbuzz libxrandr libxi libxcursor hicolor-icon-theme libxinerama python)
-optdepends=("ccache: faster re-compilation" "qt6-wayland: for Wayland users")
-license=("Apache-2.0")
+_appid=app.organicmaps.desktop
+pkgver=2026.12.02_5
+_pkgver=2026.12.02-5-android
+pkgrel=4
+pkgdesc="A privacy-focused offline maps & GPS app for hiking, cycling, biking, and driving"
+arch=('x86_64')
+# Reference: https://github.com/organicmaps/organicmaps/blob/master/docs/INSTALL.md
+depends=(
+    'glibc'
+    'hicolor-icon-theme'
+    'libgcc'
+    'libglvnd'
+    'libstdc++'
+    'qt6-base'
+    'qt6-positioning'
+    'qt6-svg'
+    'zlib'
+    # WITH_SYSTEM_PROVIDED_3PARTY
+    'expat'
+    'freetype2'
+    'gflags'
+    'harfbuzz'
+    'icu'
+    'libblake3'
+    'minizip-ng'
+    'pugixml'
+)
+makedepends=(
+    'cmake'
+    'ninja'
+    'git'
+    'librsvg'
+    'python'
+    'qt6-tools'
+    'qt6-translations'
+    # WITH_SYSTEM_PROVIDED_3PARTY
+    'boost'
+    'fast_float'
+    'glaze'
+    'glm'
+    'utf8cpp'
+    'vulkan-headers'
+)
+checkdepends=('gtest')
+license=('Apache-2.0 AND LicenseRef-OrganicMapsData')
 url="https://organicmaps.app"
-_source_url="https://github.com/organicmaps/organicmaps.git"
-source=(organicmaps.desktop)
-sha256sums=('e8aa7262cace4ee4da387bbad4fddff4c5c989a31324c9248b52157ad43769ab')
-conflicts=("${pkgname}-bin" "${pkgname}-git")
+source=(
+    "${pkgname}::git+https://github.com/organicmaps/organicmaps.git#tag=${_pkgver}"
+    "git+https://github.com/thisistherk/fast_obj"
+    "git+https://github.com/organicmaps/twine.git"
+    "0001-build-do-not-hardcode-compile-and-link-flags.patch"
+    "0002-build-respect-WITH_SYSTEM_PROVIDED_3PARTY-for-3party.patch"
+)
+sha256sums=('de29d6f2b9a660efcf6e03b3cc66d141e1e43b0d96e0093aa9ee0caf17de6056'
+            'SKIP'
+            'SKIP'
+            'e5b8d66fb5a957abbe7ef4ba8467083dddf142d03cedbacc232e45a544191f34'
+            '8fcac50753e95a7c7e55d07de16136624cb304fc63b45d39ed859e0c7ac84123')
+
 prepare() {
-  avail=$(df -P -B 1048576 $srcdir|awk 'NR>1 {print $4}')
-  if [ $avail -le 5120 ]; then
-    printf "need at least 5 GiB of free space\n"
-    exit 1
-  fi
-  src_url=$_source_url
-  if [ -n "$SOURCE_URL_REWRITER" ]; then
-    src_url=$($SOURCE_URL_REWRITER $_source_url)
-    case $src_url in
-      file://*)
-        git -C ${src_url#file://} fetch --depth=1 origin "$_tag"
-        ;;
-    esac
-  fi
-  if [ ! -d $pkgname ]; then
-    git clone --depth=1 --single-branch -b "$_tag" --filter=blob:limit=128k \
-      $src_url $pkgname
-  fi
-  if [ -n "$SOURCE_URL_REWRITER" ]; then
-    for submodule_path in $(git -C $pkgname submodule status|
-        awk '/icu/ || /harfbuzz/ || /expat/ {print $2}');
-    do
-      pin_commit=$(git -C $pkgname submodule status --cached $submodule_path|
-        awk '{sub("^-",""); print $1}')
-      remote=$(git -C $pkgname config --file=.gitmodules submodule.${submodule_path}.url)
-      local_remote=$($SOURCE_URL_REWRITER $remote)
-      case "$local_remote" in
-        file://*)
-          git -C ${local_remote#file://} fetch --depth=1 origin "$pin_commit"
-          git -C $pkgname submodule set-url $submodule_path "$local_remote"
-          ;;
-      esac
+    cd "${pkgname}"
+
+    # Use the system's flags to prevent them from being overwritten.
+    # Fix LDFLAGS overwriting and "Could NOT find Threads" errors.
+    # https://github.com/organicmaps/organicmaps/pull/12790
+    patch -p1 -i "${srcdir}/0001-build-do-not-hardcode-compile-and-link-flags.patch"
+
+    # Use system's libraries instead of the bundled one.
+    # However, upstream doesn't accept this patch.
+    # They believe that some distributions have older libraries.
+    # https://github.com/organicmaps/organicmaps/pull/12811
+    patch -p1 -i "${srcdir}/0002-build-respect-WITH_SYSTEM_PROVIDED_3PARTY-for-3party.patch"
+
+    local _disabled_submodules=(
+        # WITH_SYSTEM_PROVIDED_3PARTY
+        "3party/BLAKE3"
+        "3party/boost_headers"
+        "3party/expat"
+        "3party/fast_float"
+        "3party/freetype/freetype"
+        "3party/gflags"
+        "3party/glaze"
+        "3party/googletest"
+        "3party/glm"
+        "3party/harfbuzz/harfbuzz"
+        "3party/icu/icu"
+        "3party/minizip-ng"
+        "3party/pugixml/pugixml"
+        "3party/utfcpp"
+        "3party/Vulkan-Headers"
+        "3party/zlib-ng"
+        # Only used by dev_sandbox
+        "3party/CMake-MetalShaderSupport"
+        "3party/glfw"
+        "3party/imgui/imgui"
+        # Only used by map/style generation scripts
+        "tools/kothic"
+        "tools/osmctools"
+    )
+    for sub in "${_disabled_submodules[@]}"; do
+        git config "submodule.${sub}.update" none
     done
-  fi
-  cd $pkgname
-  git -c protocol.file.allow=always submodule update --init --recursive --depth=1
-  rm -f 3party/boost/b2
-  bash ./configure.sh
+
+    git submodule init
+
+    git config --file .gitmodules --get-regexp url | while read -r key url; do
+        local path="${key#submodule.}"
+        path="${path%.url}"
+
+        local _folder=$(basename "${url%.git}")
+
+        if [[ -d "${srcdir}/${_folder}" ]]; then
+            git config "submodule.$path.url" "${srcdir}/${_folder}"
+        fi
+    done
+
+    git -c protocol.file.allow=always submodule update
 }
+
 build() {
-  cd $pkgname
-  env CFLAGS="-fuse-ld=mold" CXXFLAGS="-fuse-ld=mold" CC=gcc CXX=g++ \
-    tools/unix/build_omim.sh -n $(nproc) -c -r desktop
+    cd "${pkgname}"
+
+    # Reference: tools/unix/build_omim.sh
+    local cmake_options=(
+        -B build
+        -G Ninja
+        -D CMAKE_BUILD_TYPE=Release # `CMakeLists.txt` enforces type checking, so `None` cannot be used here; however, we have previously removed O3 via patch
+        # Override CMake's default behavior to strip the built-in -O3 flag
+        -D CMAKE_C_FLAGS_RELEASE="-DNDEBUG"
+        -D CMAKE_CXX_FLAGS_RELEASE="-DNDEBUG"
+        -D CMAKE_INSTALL_PREFIX=/usr
+        -D CMAKE_UNITY_BUILD=OFF
+        -D WITH_SYSTEM_PROVIDED_3PARTY=ON
+        -D BUILD_DEV_SANDBOX=OFF
+        -D BUILD_TESTING=ON
+        -D SKIP_QT_GUI=OFF
+        -D SKIP_TOOLS=ON
+    )
+    cmake "${cmake_options[@]}"
+
+    cmake --build build
+
+    for res in 16 32 48 64 128 256 512 1024; do
+        mkdir -p "icons-build/${res}x${res}"
+        rsvg-convert -w "${res}" -h "${res}" "android/.idea/icon.svg" -o "icons-build/${res}x${res}/${pkgname}.png"
+    done
 }
+
+check() {
+    cd "${pkgname}"
+
+    # Reference: `omim-tests` preset in `CMakePresets.json`
+    # In addition, the following tests are also disabled:
+    # - osm_auth_tests: `server_api_test` fails due to no network access
+    # - map_tests: Unable to read system language, therefore can't find `localize.json`
+    # - routing_common_tests: `VehicleModelStub_MaxSpeed` initializes `IsOneWayChecker` singleton before `classificator::Load()` when `CMAKE_UNITY_BUILD=OFF`
+    ctest -j --test-dir build --stop-on-failure --output-on-failure -L "omim-test" -E "drape_tests|drape_frontend_tests|generator_integration_tests|routing_benchmarks|routing_integration_tests|routing_quality_tests|search_quality_tests|storage_integration_tests|shaders_tests|osm_auth_tests|map_tests|routing_common_tests"
+}
+
 package() {
- install -dm755 "$pkgdir/usr/share/${pkgname}"
- cp -Lr "${pkgname}/data" "$pkgdir/usr/share/${pkgname}/"
- install -dm777 "$pkgdir/usr/share/${pkgname}/data/$(jq '.v' $pkgname/data/countries.txt)"
- install -Dm644 "${pkgname}/android/.idea/icon.svg" "$pkgdir/usr/share/icons/hicolor/scalable/apps/${pkgname}.svg"
- install -Dm755 "omim-build-release/OMaps" "$pkgdir/usr/bin/OMaps"
- install -Dm644 "organicmaps.desktop" -t "$pkgdir/usr/share/applications"
+    cd "${pkgname}"
+
+    install -Dm755 "build/OrganicMaps" -t "${pkgdir}/usr/bin"
+
+    local _datadir="${pkgdir}/usr/share/${pkgname}/data"
+    install -dm755 "${_datadir}"
+
+    cp -r data/fonts "${_datadir}/"
+    cp -r data/symbols "${_datadir}/"
+    cp -r data/vulkan_shaders "${_datadir}/"     # Required for Vulkan rendering on Linux
+    cp -r data/countries-strings "${_datadir}/"  # Geographic translations
+    cp -r data/sound-strings "${_datadir}/"      # Navigation voice translations
+
+    # Essential Configuration & Metadata
+    install -Dm644 data/generator/timezone/timezone_info.json "${_datadir}/generator/timezone/timezone_info.json"
+    install -Dm644 data/countries.json "${_datadir}/"
+    install -Dm644 data/classificator.txt "${_datadir}/"
+    install -Dm644 data/types.txt "${_datadir}/"
+    install -Dm644 data/editor.config "${_datadir}/"
+    install -Dm644 data/categories.txt "${_datadir}/"
+    install -Dm644 data/categories_brands.txt "${_datadir}/"
+    install -Dm644 data/categories_cuisines.txt "${_datadir}/"
+
+    # Compiled Drawing Rules
+    install -Dm644 data/drules_default.bin "${_datadir}/"
+    install -Dm644 data/drules_outdoors.bin "${_datadir}/"
+    install -Dm644 data/drules_vehicle.bin "${_datadir}/"
+
+    # Geometry, Colors & Core Maps
+    install -Dm644 data/packed_polygons.bin "${_datadir}/"
+    install -Dm644 data/colors.txt "${_datadir}/"
+    install -Dm644 data/patterns.txt "${_datadir}/"
+    install -Dm644 data/transit_colors.txt "${_datadir}/"
+    install -Dm644 data/twm_grid.json "${_datadir}/"
+    install -Dm644 data/World.mwm "${_datadir}/"
+    install -Dm644 data/WorldCoasts.mwm "${_datadir}/"
+
+    # UI & Legal
+    install -Dm644 data/welcome.html "${_datadir}/"
+    install -Dm644 data/copyright.html "${_datadir}/"
+
+    install -Dm644 "android/.idea/icon.svg" "${pkgdir}/usr/share/icons/hicolor/scalable/apps/${pkgname}.svg"
+    for res in 16 32 48 64 128 256 512 1024; do
+        install -Dm644 "icons-build/${res}x${res}/${pkgname}.png" \
+            "${pkgdir}/usr/share/icons/hicolor/${res}x${res}/apps/${pkgname}.png"
+    done
+
+    install -Dm644 qt/res/linux/${_appid}.desktop -t "${pkgdir}/usr/share/applications"
+
+    install -Dm644 LICENSE NOTICE DATA_LICENSE.txt -t "${pkgdir}/usr/share/licenses/$pkgname/"
+    install -Dm644 packaging/${_appid}.metainfo.xml -t "${pkgdir}/usr/share/metainfo/"
 }

@@ -1,32 +1,43 @@
-# Maintainer: bgme <i@bgme.me>
+# Maintainer: RocketDev <ma2014119@outlook.com>
+# Contributor: bgme <i@bgme.me>
 # Contributor: gilcu3
 # Contributor: Y7n05h <Y7n05h@y7n05h.dev>
 
 pkgname=ecapture
-pkgver=1.5.2
+pkgver=2.12.2
 pkgrel=1
-pkgdesc="capture SSL/TLS text content without CA cert using eBPF"
-arch=("x86_64" "aarch64")
-url="https://github.com/gojue/ecapture"
+pkgdesc="Capture SSL/TLS plaintext with eBPF"
+arch=(x86_64)
+url="https://ecapture.cc"
 license=("Apache-2.0")
 provides=("ecapture")
 conflicts=("ecapture-bin")
-source=("${pkgname}::git+${url}#tag=v${pkgver}")
-sha256sums=('479c4075acf13483512dbf40a30636d84b6a6b996b01b78d02b5a9edecdc4a32')
+source=("${pkgname}::git+https://github.com/gojue/ecapture.git#tag=v${pkgver}")
+b2sums=('5e0afbb73444779a9fbfaa044ff4af5947186e31dc8f3bc6c97a33cc6f36aa0196e45ddf46a437c94ff090a5c2a87a939c5f436d9d8354202e989018fc331f11')
 
-depends=("glibc")
-makedepends=("clang" "go" "git" "bpf" "linux" "linux-headers" "libelf" "llvm" "pkgconf")
+depends=(glibc)
+makedepends=(
+    go
+    git
+    bpf
+    linux
+    linux-headers
+    libelf
+    clang
+    llvm
+    pkgconf
+)
 
 build() {
     cd "${srcdir}/${pkgname}"
     UNAME_R=$(cat "/usr/src/linux/version")
     HOST_VERSION_SHORT=$(echo "${UNAME_R}" | cut -d'-' -f 1)
-    make "UNAME_R=${UNAME_R}" "HOST_VERSION_SHORT=${HOST_VERSION_SHORT}"
+    make "UNAME_R=${UNAME_R}" "HOST_VERSION_SHORT=${HOST_VERSION_SHORT}" core
 }
 
 package() {
     cd "${srcdir}/${pkgname}"
     install -Dm755 "bin/${pkgname}" "${pkgdir}/usr/bin/${pkgname}"
-    install -Dm644 "README.md" "README_CN.md" "README_JA.md" -t "${pkgdir}/usr/share/doc/${pkgname}"
+    install -Dm644 "README.md" "README-zh_Hans.md" -t "${pkgdir}/usr/share/doc/${pkgname}"
     install -Dm644 "LICENSE" "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
 }

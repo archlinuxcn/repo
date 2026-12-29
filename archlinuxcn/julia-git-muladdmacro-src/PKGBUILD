@@ -1,7 +1,7 @@
 pkgname=julia-git-muladdmacro-src
-pkgver=0.2.4
-_commit=c26875586167063461e623d1f197109959a50178
-pkgrel=2
+pkgver=0.2.8
+_commit=d0fc9dd6928d3997501ee9c092126cbddaeb4476
+pkgrel=1
 pkgdesc="MuladdMacro.jl"
 url="https://github.com/SciML/MuladdMacro.jl.git"
 arch=('any')
@@ -9,7 +9,7 @@ license=('MIT')
 makedepends=(git julia-pkg-scripts)
 depends=(julia-git)
 source=("git+https://github.com/SciML/MuladdMacro.jl.git#commit=$_commit")
-sha256sums=('SKIP')
+sha256sums=('960fee9e86ab8ec18f3e368720e8035b82bc266e90d3c281b13a64d830f58738')
 
 package() {
   cd MuladdMacro.jl

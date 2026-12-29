@@ -1,6 +1,6 @@
 pkgname=julia-git-libarchive_jll-src
-pkgver=3.8.5+0
-_commit=5281fb3b4d47e925ea349d9595c7b1d780df1686
+pkgver=3.8.12+0
+_commit=0154267945147fb3918000adb99a98e7b9a078c1
 pkgrel=1
 pkgdesc="LibArchive_jll.jl"
 url="https://github.com/JuliaBinaryWrappers/LibArchive_jll.jl.git"
@@ -10,8 +10,8 @@ makedepends=(git julia-pkg-scripts)
 depends=(julia-git libarchive)
 source=("git+https://github.com/JuliaBinaryWrappers/LibArchive_jll.jl.git#commit=$_commit"
         jll.toml)
-sha256sums=('dc7123412a90cef5ee2315ed6d12867d4a4a40025d4404882ca259ab30381ef2'
-            'ab9c457cb6cb918d1439f14a47ad41878687a52b421a718ca99e85d01341eb97')
+sha256sums=('c127531d184217c075f08cbefa06194c720aa9f50f40f4d3d57103f6fa7c316b'
+            'e929192b77e33b32693f72a4af5053d59a1bb5a333ef2f79216eabe47cf50558')
 
 build() {
   cd LibArchive_jll.jl

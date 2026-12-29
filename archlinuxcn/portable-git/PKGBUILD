@@ -1,43 +1,42 @@
 # Maintainer: Kimiblock Moe
 pkgname=portable-git
 epoch=1
-pkgver=13.3.rc.r4.gd29a10ce
+pkgver=21.1.1.r11.g607a8074
 pkgrel=1
-epoch=
+epoch=1
 pkgdesc="Portable Sandboxing framework"
 arch=('x86_64' 'aarch64' 'loongarch64')
 url="https://github.com/Kraftland/portable"
 license=(GPL-3.0-or-later)
 provides=(portable)
 groups=()
-options=(!debug !strip)
+options=(!strip)
 conflicts=(portable)
 
 depends=(
-	"libnotify"
-	pipewire
-	"coreutils"
+	libseccomp
 	"zenity"
 	"xdg-dbus-proxy"
 	"bubblewrap"
-	"util-linux"
-	"systemd-libs"
 	"glibc"
-	"dbus"
-	"bash"
 	"xdg-desktop-portal-impl"
-	"grep"
+	libgcc
+	"systemd-libs"
 )
 
 optdepends=(
 	'at-spi2-core: accessibility'
 	'orca: screen reader'
+	'netsock: Per-app firewall'
+	'stashpak: Install Portable packages with ease'
+	'bawn: Transient sandbox generator'
 )
 
 makedepends+=(
 	"libarchive"
 	"git"
 	"go"
+	"rust"
 )
 
 checkdepends=()
@@ -62,4 +61,6 @@ function package() {
 	export pkgdir
 	cd "${srcdir}/portable"
 	lib/package.sh
+
+	rm "${pkgdir}/usr/bin/portable-packer" || true
 }

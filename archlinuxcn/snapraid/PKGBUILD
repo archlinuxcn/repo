@@ -1,7 +1,7 @@
 # Maintainer: Kyle McNally <kyle@kmcnally.net>
 # Contributor: John Williams <jwilliams4200 liamg reverse&remove moc>
 pkgname=snapraid
-pkgver=13.0
+pkgver=15.3
 pkgrel=1
 pkgdesc="tool for Snapshot RAID: generate parity files, maintain checksums on data, restore lost data"
 arch=('x86_64' 'i686')
@@ -10,9 +10,10 @@ license=('GPL3')
 depends=('libutil-linux' 'glibc')
 optdepends=(
   'smartmontools: needed for snapraid smart'
+  'snapraid-daemon: daemon for SnapRAID ux/ui'
 )
-source=("https://github.com/amadvance/snapraid/releases/download/v${pkgver}/snapraid-${pkgver}.tar.gz")
-sha256sums=('0282a9eec3301cd608dc45d9182b6d207f9fd4d25828c9deb329a015c77cb4e2')
+source=("https://github.com/amadvance/${pkgname}/releases/download/v${pkgver}/${pkgname}-${pkgver}.tar.gz")
+sha256sums=('2844cbfa7838dc9546ce7349820b56b4b17581d38844e899e4799a0f3abb4431')
 
 build() {
   cd "${srcdir}/${pkgname}-${pkgver}"

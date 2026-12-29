@@ -1,0 +1,104 @@
+From c6d7ea3ff326857a54d1b6c8b5dc225579019414 Mon Sep 17 00:00:00 2001
+From: Yichao Yu <yyc1992@gmail.com>
+Date: Mon, 7 Dec 2026 20:36:02 -0500
+Subject: [PATCH 4/4] Add support for more media formats in the frontend
+
+---
+ frontend/src/components/file-content-view/image.js | 2 +-
+ frontend/src/shared-file-view-image.js             | 2 +-
+ frontend/src/utils/constants.js                    | 3 +++
+ frontend/src/utils/utils.js                        | 8 ++++++--
+ 4 files changed, 11 insertions(+), 4 deletions(-)
+
+diff --git a/frontend/src/components/file-content-view/image.js b/frontend/src/components/file-content-view/image.js
+index a23e209..9bac843 100644
+--- a/frontend/src/components/file-content-view/image.js
++++ b/frontend/src/components/file-content-view/image.js
+@@ -57,7 +57,7 @@ class FileContent extends React.Component {
+     // request thumbnails for some files
+     // only for 'file view'. not for 'history/trash file view'
+     let thumbnailURL = '';
+-    const fileExtList = ['tif', 'tiff', 'psd', 'psb', 'heic'];
++    const fileExtList = ['tif', 'tiff', 'psd', 'psb', 'heic', 'heif'];
+     const shouldUseThumbnail = fileExtList.includes(fileExt) || (fileExt === 'avif' && enableThumbnailServer);
+     if (!repoEncrypted && shouldUseThumbnail) {
+       thumbnailURL = siteRoot + 'thumbnail/' + repoID + '/' + thumbnailSizeForOriginal + Utils.encodePath(filePath) + '?mtime=' + lastModificationTime;
+diff --git a/frontend/src/shared-file-view-image.js b/frontend/src/shared-file-view-image.js
+index 31aad67..128d326 100644
+--- a/frontend/src/shared-file-view-image.js
++++ b/frontend/src/shared-file-view-image.js
+@@ -40,7 +40,7 @@ class FileContent extends React.Component {
+ 
+     // some types of images, the browser can't preview them directly, so we need to get thumbnails for them
+     let thumbnailURL = '';
+-    const fileExtList = ['tif', 'tiff', 'psd', 'heic'];
++    const fileExtList = ['tif', 'tiff', 'psd', 'heic', 'heif'];
+     const shouldUseThumbnail = fileExtList.includes(fileExt) || (fileExt === 'avif' && enableThumbnailServer);
+     if (!repoEncrypted && shouldUseThumbnail) {
+       thumbnailURL = siteRoot + 'thumbnail/' + sharedToken + '/' + thumbnailSizeForOriginal + Utils.encodePath(filePath) + '?mtime=' + lastModified;
+diff --git a/frontend/src/utils/constants.js b/frontend/src/utils/constants.js
+index ec34a0d..65e6324 100644
+--- a/frontend/src/utils/constants.js
++++ b/frontend/src/utils/constants.js
+@@ -234,6 +234,9 @@ export const MimetypesKind = {
+   wav: 'audio/wav',
+   m3u8: 'application/x-mpegURL',
+   mpd: 'application/dash+xml',
++  avif: 'image/avif',
++  heic: 'image/heic',
++  heif: 'image/heif',
+   jpg: 'image/jpeg',
+   jpeg: 'image/jpeg',
+   gif: 'image/gif',
+diff --git a/frontend/src/utils/utils.js b/frontend/src/utils/utils.js
+index 93e47a0..9515e2d 100644
+--- a/frontend/src/utils/utils.js
++++ b/frontend/src/utils/utils.js
+@@ -88,10 +88,12 @@ export const Utils = {
+     'flv': 'video.png',
+     'wmv': 'video.png',
+     'rmvb': 'video.png',
++    'rm': 'video.png',
+     'm4v': 'video.png',
+     'mkv': 'video.png',
+ 
+     // music file
++    'm4a': 'music.png',
+     'mp3': 'music.png',
+     'oga': 'music.png',
+     'ogg': 'music.png',
+@@ -100,6 +102,7 @@ export const Utils = {
+     'opus': 'music.png',
+     'aac': 'music.png',
+     'ac3': 'music.png',
++    'caf': 'music.png',
+     'wma': 'music.png',
+ 
+     // image file
+@@ -111,6 +114,7 @@ export const Utils = {
+     'bmp': 'pic.png',
+     'ico': 'pic.png',
+     'heic': 'pic.png',
++    'heif': 'pic.png',
+     'tif': 'pic.png',
+     'tiff': 'pic.png',
+     'webp': 'pic.png',
+@@ -145,7 +149,7 @@ export const Utils = {
+       return false;
+     }
+     const file_ext = filename.substr(filename.lastIndexOf('.') + 1).toLowerCase();
+-    const image_exts = ['gif', 'jpeg', 'jpg', 'png', 'ico', 'bmp', 'tif', 'tiff', 'jfif', 'heic', 'webp', 'svg', 'avif'];
++    const image_exts = ['gif', 'jpeg', 'jpg', 'png', 'ico', 'bmp', 'tif', 'tiff', 'jfif', 'heic', 'heif', 'psd', 'webp', 'svg', 'avif'];
+     return image_exts.includes(file_ext);
+   },
+ 
+@@ -2156,5 +2160,5 @@ export const isImageRotateable = (fileExt) => {
+   if (typeof fileExt !== 'string') {
+     return false;
+   }
+-  return !['psd', 'heic', 'ico', 'svg', 'gif'].includes(fileExt.toLowerCase());
++  return !['psd', 'heic', 'heif', 'ico', 'svg', 'gif'].includes(fileExt.toLowerCase());
+ };
+-- 
+2.56.1
+

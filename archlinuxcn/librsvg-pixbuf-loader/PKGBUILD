@@ -4,17 +4,17 @@
 # Contributor: Jan de Groot <jgc@archlinux.org>
 
 pkgname=librsvg-pixbuf-loader
-pkgver=2.61.91
-pkgrel=1
+pkgver=2.63.5
+pkgrel=2
 pkgdesc="SVG GDK Pixbuf Loader library (from librsvg)"
 url="https://gitlab.gnome.org/GNOME/librsvg"
 arch=(x86_64)
 license=(LGPL-2.1-or-later)
 depends=(
-  gcc-libs
   gdk-pixbuf2
   glib2
   glibc
+  libgcc
   librsvg
 )
 makedepends=(
@@ -41,7 +41,7 @@ source=(
   "https://gitlab.gnome.org/GNOME/librsvg/-/archive/${pkgver}/librsvg-${pkgver}.tar.gz"
   install-tag.patch
 )
-sha256sums=('f48ccee19c41a4b9ed38f53de8cefb3358d8b42e2d0682b8c83684ef4b2276df'
+sha256sums=('6f197c8ea507ab0d13c4c42a393801da2c91d1c5cf5e3f811f1e1fcac1a15c79'
             '3b6d1dc3bda1b9387ac6b9e50dade552ab374b060dbc3a44af67b0e57f2d895d')
 
 # Use debug
@@ -66,7 +66,7 @@ build() {
 }
 
 check() {
-  meson test -C build --print-errorlogs --no-rebuild 'Rust tests (pixbufloader-svg)'
+  meson test -C build --print-errorlogs --no-rebuild pixbufloader-svg
 }
 
 package() {

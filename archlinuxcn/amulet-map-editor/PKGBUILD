@@ -7,11 +7,28 @@ url="https://www.amuletmc.com/"
 license=(LicenseRef-custom)
 
 arch=(any)
-pkgver=0.10.49
+pkgver=0.10.68
 pkgrel=1
 makedepends=(python-build python-installer python-wheel python-cython-lint python-versioneer git python-packaging)
 
-depends=(python python-numpy python-wxpython python-opengl python-amulet-nbt python-pymctranslate python-minecraft-model-reader python-amulet-core python-lz4 python-amulet-leveldb python-pillow glibc hicolor-icon-theme python-platformdirs)
+depends=(
+	python
+	python-numpy
+	python-wxpython
+	python-opengl
+	python-amulet-nbt
+	python-amulet-fault-handler
+	python-pymctranslate
+	python-minecraft-model-reader
+	python-amulet-core
+	python-lz4
+	python-amulet-leveldb
+	python-pillow
+	glibc
+	hicolor-icon-theme
+	python-platformdirs
+	python-amulet-rocksdb
+)
 
 source=(
 	amulet.desktop
@@ -19,7 +36,7 @@ source=(
 )
 
 sha256sums=('724383fa0a28be2ab92785365b7a3695aae5ee7849fc7841b492da73ce60c829'
-            '007b7883740526407e04d2d1ee24dc834151a8b4dba767b8d815310b51f23789')
+            '5c114d9c84e39cf26980f3fd5e6dc2be6ab8eaf356b23004a028ee32c0a7e3b4')
 
 function prepare() {
 	sed -i 's/versioneer-518/versioneer/g' "${srcdir}/Amulet-Map-Editor/pyproject.toml"

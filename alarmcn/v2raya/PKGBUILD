@@ -2,31 +2,25 @@
 
 pkgname=v2raya
 _pkgname=v2rayA
-pkgver=2.2.7.4
+pkgver=2.5.18
 pkgrel=1
 pkgdesc="A web GUI client of Project V which supports VMess, VLESS, SS, SSR, Trojan and Pingtunnel protocols"
 arch=('x86_64' 'aarch64')
 url="https://github.com/v2rayA/v2rayA"
 license=('AGPL3')
 depends=('glibc')
-makedepends=('git' 'go>=2:1.17.0-1' 'nodejs>=14' 'yarn' 'fnm')
+makedepends=('git' 'go>=2:1.17.0-1' 'nodejs-lts-jod' 'yarn')
 backup=("etc/default/v2raya")
 install="${pkgname}.install"
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/v${pkgver}.tar.gz"
 	"v2raya.default")
-b2sums=('5c87de29444418a1356ed4e0932c6bdadba3d3192611374f8f645b91146cf1d4e6e9112ce85d7afdb8fab77e455301b43dc8863e81b1e398e97692d131aa4171'
+b2sums=('5d6d8cfb6d1f8a0842058be92dcce2780f1cece9f47baca311ab45202631f8ccbe35d5d5c5bdcdf0cfdc1860c90a6bcd241d2eed1cd4c2d04061740aa734f272'
         '3a7be361041f2eda3fe36bb69268c316caf307bf3ec4f5d7b05bd994dd27032b2fc812d7776a669db471dda61594cc3f4fb98570e1abfe29758e1f4b8aea94b6')
 
 build() {
 	cd "${srcdir}"/"${_pkgname}-${pkgver}"/gui/
 
-	fnm install 20.9.0
-	eval "$(fnm env --use-on-cd --shell=bash)"
-	fnm use 20.9.0
-
 	export OUTPUT_DIR="${srcdir}/${_pkgname}-${pkgver}/service/server/router/web/"
-	# https://github.com/webpack/webpack/issues/14532#issuecomment-947012063
-	export NODE_OPTIONS="--openssl-legacy-provider"
 	yarn cache clean
 	yarn install
 	yarn build
@@ -44,7 +38,7 @@ build() {
 }
 
 package() {
-	depends+=('v2ray>=5.0.0')
+	depends+=('v2raya-core')
 
 	cd "${srcdir}"/"${_pkgname}-${pkgver}"/
 	install -Dm 644 LICENSE -t "${pkgdir}"/usr/share/licenses/v2raya/

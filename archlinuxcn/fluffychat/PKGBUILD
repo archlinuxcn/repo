@@ -1,4 +1,4 @@
-# Maintainer:
+# Maintainer: aur.chaotic.cx
 # Contributor: The one with the braid <info@braid.business>
 
 : ${FVM_CACHE_PATH:=$SRCDEST/fvm-cache}
@@ -7,7 +7,7 @@ export FVM_CACHE_PATH RUSTUP_TOOLCHAIN
 
 _pkgname="fluffychat"
 pkgname="$_pkgname"
-pkgver=2.4.1
+pkgver=2.12.1
 pkgrel=1
 pkgdesc="The cutest instant messenger in the [matrix]"
 url="https://github.com/krille-chan/fluffychat"
@@ -16,8 +16,10 @@ arch=('x86_64' 'aarch64')
 
 depends=(
   'gtk3'
+  'libpulse'  # flutter_webrtc
   'libsecret' # flutter_secure_storage
-  'openssl'   # sqlite encryption
+  'mpv'
+  'openssl' # sqlite encryption
   'webkit2gtk-4.1'
   'xdg-user-dirs' # path_provider
 )
@@ -45,10 +47,8 @@ source=(
   "$_pkgsrc.$_pkgext"::"$url/archive/refs/tags/v$pkgver.$_pkgext"
   '0000-fix-wayland-gtk-csd.patch'
 )
-sha256sums=(
-  'edda1512d7520fb3111bcfb0c0832513d985f07ae76fa531c4818fcd3e9ed29f'
-  '04a373c2c25a9be1617ab1ccb19da48ae379ff392bb59a3938bcdec00ab82230'
-)
+sha256sums=('ebdb957570c342235eb0164f0a562a60f7e62fc43ed1899539802b4c3ebb7330'
+  '04a373c2c25a9be1617ab1ccb19da48ae379ff392bb59a3938bcdec00ab82230')
 
 prepare() (
   for src in "${source[@]}"; do
@@ -63,26 +63,40 @@ prepare() (
 )
 
 build() {
+  local _units=$(($(nproc) > 16 ? $(nproc) : 16))
+  export CARGO_PROFILE_RELEASE_LTO=false
+  export CARGO_PROFILE_RELEASE_CODEGEN_UNITS=$_units
+
+  export CC=clang
+  export CXX=clang++
+
   export CFLAGS CXXFLAGS
-  CFLAGS+=" -Wno-error=deprecated-literal-operator"
-  CXXFLAGS+=" -Wno-error=deprecated-literal-operator"
+  local f _flags=(
+    -Wno-error=unused-but-set-global
+  )
+  for f in "${_flags[@]}"; do
+    CFLAGS+=" ${f}"
+    CXXFLAGS+=" ${f}"
+  done
 
   # fix incompatible flags on ARM
   if [ "${CARCH::1}" != "x" ]; then
-    local _unwanted=(
+    local _regex _unwanted=(
       -fstack-protector-strong
       -fstack-clash-protection
     )
 
-    for i in "${_unwanted[@]}"; do
-      CFLAGS=$(sed -E -e "s&${i}&&g" -e 's&\s+& &g' <<< "$CFLAGS")
-      CXXFLAGS=$(sed -E -e "s&${i}&&g" -e 's&\s+& &g' <<< "$CXXFLAGS")
+    for f in "${_unwanted[@]}"; do
+      _regex="s&\s+& &g;"
+      _regex+="s&${f}&&g;"
+      CFLAGS=$(sed -E -e "$_regex" <<< "$CFLAGS")
+      CXXFLAGS=$(sed -E -e "$_regex" <<< "$CXXFLAGS")
     done
   fi
 
   cd "$_pkgsrc"
 
-  : ${_fvm_version=$(grep -Pom1 '(?<=FLUTTER_VERSION=)[0-9\.]+' ".github/workflows/versions.env")}
+  : ${_fvm_version=$(grep -Pom1 '"flutter": "\K[0-9\.]+' ".fvmrc")}
 
   fvm install "$_fvm_version"
   fvm use "$_fvm_version" --force
@@ -94,23 +108,23 @@ build() {
 }
 
 package() {
-  pushd "$_pkgsrc"/build/linux/*/release
+  pushd "$_pkgsrc"/build/linux/*/release &> /dev/null
   cmake -DCMAKE_INSTALL_PREFIX="/usr/lib/$_pkgname" .
   DESTDIR="$pkgdir" cmake -P cmake_install.cmake
-  popd
+  popd &> /dev/null
 
   # rpath
   patchelf --set-rpath '$ORIGIN' "$pkgdir/usr/lib/$_pkgname/lib"/*.so
 
   # symlink
-  install -dm755 "$pkgdir/usr/bin"
+  mkdir -pm755 "$pkgdir/usr/bin"
   ln -s "/usr/lib/$_pkgname/$_pkgname" "$pkgdir/usr/bin/$_pkgname"
 
   # license
   install -Dm644 "$_pkgsrc/LICENSE" -t "$pkgdir/usr/share/licenses/$pkgname/"
 
   # icon
-  install -Dm644 "$_pkgsrc/assets/favicon.png" "$pkgdir/usr/share/pixmaps/$_pkgname.png"
+  install -Dm644 "$_pkgsrc/assets/logo/vector/logo_standalone.svg" "$pkgdir/usr/share/icons/hicolor/scalable/apps/$_pkgname.png"
 
   # launcher
   install -Dm644 /dev/stdin "$pkgdir/usr/share/applications/$_pkgname.desktop" << END

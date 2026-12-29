@@ -2,7 +2,7 @@
 
 pkgname=zju-connect-bin
 _pkgname=zju-connect
-pkgver=0.9.0
+pkgver=1.3.1
 pkgrel=1
 pkgdesc="Go client for ZJU RVPN"
 arch=("x86_64")
@@ -15,9 +15,9 @@ provides=("zju-connect")
 source=("$pkgname-$pkgver-amd64.zip::https://github.com/Mythologyli/${_pkgname}/releases/download/v${pkgver}/${_pkgname}-linux-amd64.zip"
         "${_pkgname}.service"
 	"config.toml::https://raw.githubusercontent.com/Mythologyli/zju-connect/main/config.toml.example")
-sha256sums=('3fe50264e022883fa3e53927acaf88018558d0a754afe41c27e9d922693afe1a'
+sha256sums=('d7cd61a580b085570a364202c97d32fd9f07b38eb0dda75675a44067b9764238'
             '96f9145b783e770d6c448d9db7e43796b79c19f984f2b1387333a64c1874a74a'
-            '0d2e6a86f265d9a522cd540312bb1185526b0398b9abada338e68605fd252915')
+            'bc19367d9709fbb528001b066c3a3462170004d87483e087e45bccd3e20f7d35')
 
 package() {
 	cd ${srcdir}

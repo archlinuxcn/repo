@@ -1,0 +1,18 @@
+pkgname=julia-git-smallcollections-src
+pkgver=0.6.4
+_commit=3db991e9ee3ba2c0916f942e03d6b71f32374596
+pkgrel=1
+pkgdesc="SmallCollections.jl"
+url="https://github.com/matthias314/SmallCollections.jl.git"
+arch=('any')
+license=('MIT')
+makedepends=(git julia-pkg-scripts)
+depends=(julia-git)
+source=("git+https://github.com/matthias314/SmallCollections.jl.git#commit=$_commit")
+sha256sums=('2df344392c216b7c1974b429696a2bea8fef20acc1bdf999b90faa5f2ec15741')
+
+package() {
+  cd SmallCollections.jl
+
+  JULIA_INSTALL_SRCPKG=1 . /usr/lib/julia/julia-install-pkg.sh SmallCollections "${pkgdir}" "${pkgname}" julia-git
+}

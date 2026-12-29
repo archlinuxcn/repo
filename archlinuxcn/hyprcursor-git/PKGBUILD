@@ -3,16 +3,17 @@
 
 pkgname=hyprcursor-git
 _pkgname=${pkgname%-git}
-pkgver=0.1.13.r0.44e91d4
-pkgrel=1
+pkgver=0.1.14.r7.1a81f2f
+pkgrel=2
 pkgdesc="The hyprland cursor format, library and utilities"
 arch=('x86_64' 'aarch64')
 url="https://github.com/hyprwm/${_pkgname}"
 license=('BSD-3-Clause')
 depends=('cairo'
-	'gcc-libs'
 	'hyprlang-git'
+	'libgcc'
 	'librsvg'
+	'libstdc++'
 	'libzip'
 	'tomlplusplus')
 makedepends=('git' 'cmake')

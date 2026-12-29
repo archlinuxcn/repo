@@ -1,6 +1,6 @@
 pkgname=julia-git-abstractalgebra-src
-pkgver=0.48.3
-_commit=7fa5e0448a51bab356df749f13e3e35977ec9d43
+pkgver=0.51.4
+_commit=4f6981b936ddd37efda7064e71bb81578ed8d058
 pkgrel=1
 pkgdesc="AbstractAlgebra.jl"
 url="https://github.com/Nemocas/AbstractAlgebra.jl.git"
@@ -9,7 +9,7 @@ license=('MIT')
 makedepends=(git julia-pkg-scripts)
 depends=(julia-git)
 source=("git+https://github.com/Nemocas/AbstractAlgebra.jl.git#commit=$_commit")
-sha256sums=('78b1d13f3eb28fa4197544b342fc3f1a8e770065239222b621556fdddf72e136')
+sha256sums=('093d08b11aaadad141ec810e600b218249a0c78ac707168a80f774052776c36d')
 
 package() {
   cd AbstractAlgebra.jl

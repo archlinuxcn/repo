@@ -1,0 +1,18 @@
+pkgname=julia-git-documenter-src
+pkgver=1.20.0
+_commit=785d219105849224911315767d9a0e91550e73d1
+pkgrel=1
+pkgdesc="Documenter.jl"
+url="https://github.com/JuliaDocs/Documenter.jl.git"
+arch=('any')
+license=('MIT')
+makedepends=(git julia-pkg-scripts)
+depends=(julia-git)
+source=("git+https://github.com/JuliaDocs/Documenter.jl.git#commit=$_commit")
+sha256sums=('2348917aa2324ff44dd6f0c78ec2be10b32a0f4be6dcd50476f02d1e23dae5c8')
+
+package() {
+  cd Documenter.jl
+
+  JULIA_INSTALL_SRCPKG=1 . /usr/lib/julia/julia-install-pkg.sh Documenter "${pkgdir}" "${pkgname}" julia-git
+}

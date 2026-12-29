@@ -1,0 +1,42 @@
+# Maintainer: Gavin Luo <lunt.luo@gmail.com>
+
+pkgname=gnome-shell-extension-chinese-calendar
+_shortname=${pkgname#gnome-shell-extension-}
+pkgver=1.9
+pkgrel=1
+pkgdesc='展示中国农历和节假日信息的gnome-shell扩展'
+arch=('any')
+url="https://github.com/tigertall/chinese-calendar"
+license=('MIT')
+depends=('gnome-shell>=45' 'dconf')
+makedepends=('npm' 'gettext' 'zip')
+
+_get_uuid() {
+    grep -oP '"uuid":\s*"\K[^"\s]+' "$1/metadata.json"
+}
+
+source=("${pkgver}.tar.gz"::"${url}/archive/refs/tags/v${pkgver}.tar.gz")
+b2sums=('b0ee5773162a03dd281dd7bd9999aea44f543ddec48dafbf2bdfd798e01309dc5519bd92093b62893546fd85013f8ea2e3576df99141963b2918c431125ce7eb')
+
+build() {
+    cd "${_shortname}-${pkgver}"
+
+    npm install --cache "${srcdir}/npm-cache"
+    npm run build
+
+    uuid=$(_get_uuid .)
+    rm -rf "${srcdir}/dist" && unzip -d "${srcdir}/dist" "${uuid}.zip"
+}
+
+package() {
+    cd "${srcdir}/dist"
+
+    uuid=$(_get_uuid .)
+
+    find "schemas" -type f -exec install -Dvm644 {} "${pkgdir}/usr/share/glib-2.0/{}" \;
+    find "locale" -type f -exec install -Dvm644 {} "${pkgdir}/usr/share/{}" \;
+
+    install -Dvm644 *.{js,json,css} -t "${pkgdir}/usr/share/gnome-shell/extensions/${uuid}/"
+
+    install -Dvm644 "LICENSE" "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
+}

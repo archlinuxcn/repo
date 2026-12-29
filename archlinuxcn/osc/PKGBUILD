@@ -7,8 +7,8 @@
 # Contributor : Patrick McCarty  <pnorcks at gmail dot com>
 
 pkgname=osc
-pkgver=1.23.0
-pkgrel=2
+pkgver=1.28.0
+pkgrel=1
 pkgdesc="Command line client for the openSUSE Build Service"
 arch=('any')
 url="https://github.com/openSUSE/${pkgname}"
@@ -23,7 +23,7 @@ optdepends=('obs-build: required to run local builds'
 	'python-distro: Linux OS platform information API'
 )
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/${pkgver}.tar.gz")
-sha256sums=('de2b2942cd7cc23bba76b566fbc5ecf3deed1f1a76dc6f3f26748eb1918ce074')
+sha256sums=('c2c6b0a11991250a4beb26b02628d9c668d94591f65e03a5f903b29c699084c1')
 
 build() {
 	cd "${pkgname}-${pkgver}/"

@@ -1,7 +1,7 @@
 # Maintainer: Mark Wagie <mark dot wagie at proton dot me>
 pkgname=packet
-pkgver=0.5.4
-pkgrel=7
+pkgver=0.7.3
+pkgrel=1
 pkgdesc="A Quick Share client for Linux"
 arch=('x86_64')
 url="https://github.com/nozwock/packet"
@@ -16,7 +16,7 @@ depends=(
 	python
 	gtk4
 	dbus
-	gcc-libs
+	libgcc
 	glib2
 	glibc
 	dconf
@@ -30,7 +30,7 @@ makedepends=(
 )
 
 source=("git+https://github.com/nozwock/packet.git#tag=$pkgver")
-sha256sums=('4d34845f96ea8601f48672cb549b8ca72c8b24066eaac0d31d4383e93d8fb242')
+sha256sums=('9629cab2daf01b360b9f88210e6f0c910f096c1310635ed6641ad86e7b300c13')
 
 prepare() {
   cd "$pkgname"

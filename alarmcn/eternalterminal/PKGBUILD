@@ -6,7 +6,7 @@ _tarname='et'
 pkgbase='eternalterminal'
 pkgname=('eternalterminal-client' 'eternalterminal-server'
          'eternalterminal-htm' 'eternalterminal')
-pkgver=6.2.11
+pkgver=7.1.1
 pkgrel=5
 arch=('i686' 'x86_64' 'armv7h' 'aarch64')
 depends=(
@@ -22,7 +22,7 @@ license=('Apache')
 source=(
   "https://github.com/MisterTea/EternalTerminal/archive/et-v${pkgver}.tar.gz"
 )
-sha256sums=('e8e80800babc026be610d50d402a8ecbdfbd39e130d1cfeb51fb102c1ad63b0f')
+sha256sums=('7f5ab26f5cc18e66184d806648a2437c447b549ca106a7e6107f793435e39270')
 
 prepare() {
   cd EternalTerminal-et-v${pkgver}

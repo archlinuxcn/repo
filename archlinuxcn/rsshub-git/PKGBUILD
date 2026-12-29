@@ -1,9 +1,9 @@
 # Maintainer: spiritomb <spiritomb@protonmail.com>
-# Contributor: Chih-Hsuan Yen <yan12125@gmail.com>
+# Contributor: Chih-Hsuan Yen <base64_decode("eXUzYWN0eHQydHR0ZmlteEBjaHllbi5jYwo=")>
 # Contributor: YuutaW <i@yuuta.moe>
 
 pkgname=rsshub-git
-pkgver=r15950.2f6303fcaf
+pkgver=r21137.61c7c54809
 pkgrel=1
 pkgdesc="Everything is RSSible"
 # The built package bundles native Node.js extensions like OpenCC
@@ -49,6 +49,10 @@ build() {
     PUPPETEER_SKIP_CHROMIUM_DOWNLOAD=true pnpm install --store-dir "${srcdir}/pnpm-store"
 
     pnpm build
+
+    rm -rf node_modules/
+
+    PUPPETEER_SKIP_CHROMIUM_DOWNLOAD=true pnpm install --store-dir "${srcdir}/pnpm-store" --prod
 
     rm -rf node_modules/.cache
 }

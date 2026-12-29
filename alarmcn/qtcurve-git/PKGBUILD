@@ -2,15 +2,15 @@
 
 pkgname=qtcurve-git
 _realver=1.8.18
-pkgver=1.9.0.rc1.282.gfe78541c
-pkgrel=1
+pkgver=1.9.0.rc1.325.g7a585897
+pkgrel=2
 pkgdesc='A configurable set of widget styles for KDE and Gtk.'
 arch=(i686 x86_64 armv7h aarch64)
 url="https://github.com/QtCurve/qtcurve"
 license=('GPL')
 # groups=(qtcurve)
 depends=(qt5-base qt5-svg libxcb qt5-x11extras qt6-base qt6-svg
-         libx11 gcc-libs karchive5 kconfig5 kconfigwidgets5
+         libx11 libgcc libstdc++ karchive5 kconfig5 kconfigwidgets5
          frameworkintegration5 ki18n5
          kguiaddons5 kio5 kiconthemes5 kwidgetsaddons5 kwindowsystem5 kxmlgui5)
 makedepends=(cmake git python mesa extra-cmake-modules qt6-xcb-private-headers)

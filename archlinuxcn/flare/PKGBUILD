@@ -2,22 +2,42 @@
 # Contributor: Julian <juliannfairfax@protonmail.com>
 
 pkgname=flare
-pkgver=0.18.1
+pkgver=0.23.4
 pkgrel=1
 epoch=1
 pkgdesc="Chat with your friends on Signal"
 url="https://gitlab.com/schmiddi-on-mobile/${pkgname}"
-arch=("i686" "x86_64" "armv6h" "armv7h" "aarch64")
+arch=('x86_64' 'aarch64')
 license=("AGPL-3.0-or-later")
 makedepends=("blueprint-compiler" "cargo" "meson")
-depends=("libadwaita" "libsecret" "protobuf" "gtksourceview5" "libspelling")
+depends=(
+	'dconf'
+	'gdk-pixbuf2'
+	'glib2'
+	'glibc'
+	'gtk4'
+	'gtksourceview5'
+	'hicolor-icon-theme'
+	'libadwaita'
+	'libgcc'
+	'libsecret'
+	'libspelling'
+	'pango'
+	'protobuf'
+	'sqlcipher'
+)
 optdepends=("feedbackd: for vibrating notifications")
 source=("${url}/-/archive/${pkgver}/${pkgname}-${pkgver}.tar.gz")
-sha256sums=('a6cee2cef6c57c9f24a44c0979790e03e4ac3dab6d4f2c49e03ce18053278948')
+sha256sums=('c5e6c0d32ade13eeaf4e8032ba44577feb2b9b4ee8beaebc1e3ec72af260d673')
 
 build() {
+	export LIBSQLITE3_SYS_USE_PKG_CONFIG=1
+	export CFLAGS+=" -ffat-lto-objects"
+	export CARGO_PROFILE_RELEASE_LTO=true
+	export CARGO_PROFILE_RELEASE_CODEGEN_UNITS=1
+
 	arch-meson "${pkgname}-${pkgver}" build
-	CFLAGS+=" -ffat-lto-objects" meson compile -C build
+	meson compile -C build
 }
 
 check() {

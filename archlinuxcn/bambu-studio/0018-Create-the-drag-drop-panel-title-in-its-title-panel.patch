@@ -1,0 +1,11 @@
+--- a/src/slic3r/GUI/DragDropPanel.cpp
++++ b/src/slic3r/GUI/DragDropPanel.cpp
+@@ -284,7 +284,7 @@
+         auto title_sizer = new wxBoxSizer(wxHORIZONTAL);
+         title_panel->SetSizer(title_sizer);
+ 
+-        m_title_label = new Label(this, label);
++        m_title_label = new Label(title_panel, label);
+         m_title_label->SetFont(is_sub ? Label::Body_12 : Label::Head_13);
+         m_title_label->SetForegroundColour(is_sub ? 0x6B6B6B : 0x000000);
+         m_title_label->SetBackgroundColour(is_sub ? 0xF8F8F8 : 0xEEEEEE);

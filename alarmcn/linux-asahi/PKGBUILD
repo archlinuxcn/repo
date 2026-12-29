@@ -1,7 +1,7 @@
 # AArch64 Apple Silicon (Asahi Linux)
 # Maintainer: Janne Grunau <j@jannau.net>
 
-pkgver=6.18.9.asahi1
+pkgver=7.3.11.asahi1
 pkgrel=1
 
 [[ $pkgver =~ ([.0-9]+)\.asahi([0-9]+) ]]
@@ -20,36 +20,27 @@ url="http://www.kernel.org/"
 license=('GPL2')
 
 makedepends=(
-  bc dtc kmod libelf pahole cpio perl rustup tar xz xmlto clang python
+  bc dtc kmod libelf pahole cpio perl rust rust-src rust-bindgen tar xz xmlto clang python
 )
 options=('!strip')
 source=(
   https://github.com/AsahiLinux/linux/archive/${_commit_id}.tar.gz
   config         # the main kernel config file
 )
-sha256sums=('36ba3a3e4c5308d4e3c9c91aba98f727fc03ee5cd015cb8ffb522fa4e7265425'
-            '94f9ff92b7eb16d2a43959dfaf69a44e8ea4eb208a7236dfa116115a1d678734')
-b2sums=('71086f37931ec079c463dac2fdadc10c881c66e597b51c0ce3f6fac7df638f834eb293f88cfa32f4f9763e6cf2b7ab9ec128d00b3ba506b8ce1b5cb2355e6c18'
-        '9c95d77895f5151cc980a65eb7be15c817889e4b07913eb7a42dde7ad9815345ccb5c1f630a5bd82fa21dd4b8a9113009cfd5bda58435fc01c83afceb9ac3437')
+sha256sums=('5fbdd08b86fc099b0e2009ae51fc0ca5b8d152be8060682d03e45d853d0ebf7e'
+            'bb38f95bdabffd11b7a803f5bb31adfad1a73d8febfd6dbae0e4164c3af176be')
+b2sums=('ac305b77c4074c36aec333c6f781c95de7149690b1b15d827ede62488f427a41c55d22fcb11563415e27b3e5ff6fa071095f316e900d21ac93b0f9b2cf7144da'
+        'e0dbf4ea9ae49d9a15241722d21065d27429a7f772d69af86af12578e1efeab642181f0443f6ac68f78b7f02520a0634518dfb4e669705163e18a3f18d2b762b')
 export KBUILD_BUILD_HOST=archlinux
 export KBUILD_BUILD_USER=$pkgbase
 export KBUILD_BUILD_TIMESTAMP="$(date -Ru${SOURCE_DATE_EPOCH:+d @$SOURCE_DATE_EPOCH})"
 
-_rust_ver=1.91.1
-
-_set_cargo_path() {
-  PATH="$HOME/.cargo/bin:$HOME/.rustup/toolchains/${_rust_ver}-$(uname -m)-unknown-linux-gnu/bin:$PATH"
-}
-
 prepare() {
   cd $_srcname
 
-  rustup install ${_rust_ver}
-  rustup component add rust-src
-  _path=$PATH
-  PATH="$HOME/.rustup/toolchains/${_rust_ver}-$(uname -m)-unknown-linux-gnu/bin:$_path"
-  cargo install --locked --version 0.72.0 bindgen-cli
-  PATH="$HOME/.cargo/bin:$HOME/.rustup/toolchains/${_rust_ver}-$(uname -m)-unknown-linux-gnu/bin:$_path"
+  # for f in tools/lib/*/*.c; do
+  #   sed -i '1i #define __u128 __uint128_t' "$f"
+  # done
 
   echo "Setting version..."
   echo "-$_asahirel-$pkgrel" > localversion.10-pkgrel
@@ -77,16 +68,12 @@ prepare() {
 }
 
 build() {
-  _set_cargo_path
-
   cd $_srcname
   echo "Building base..."
   make all O=$PWD/build/base
 }
 
 _package_kernel() {
-  _set_cargo_path
-
   pkgdesc="The $pkgdesc kernel and modules"
   depends=(coreutils kmod initramfs $2 "m1n1>=$_m1n1_version")
   optdepends=('crda: to set the correct wireless channels of your country'
@@ -166,6 +153,9 @@ _package-headers() {
 
   echo "Installing KConfig files..."
   find . -name 'Kconfig*' -exec install -Dm644 {} "$builddir/{}" \;
+
+  echo "Installing unstripped VDSO..."
+  make O="$O" INSTALL_MOD_PATH="$pkgdir/usr" vdso_install link=
 
   echo "Removing unneeded architectures..."
   local arch

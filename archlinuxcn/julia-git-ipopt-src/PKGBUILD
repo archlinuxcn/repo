@@ -1,6 +1,6 @@
 pkgname=julia-git-ipopt-src
-pkgver=1.14.0
-_commit=b9a1fa4f0599032f1317d1089d42206b2eddc2b6
+pkgver=1.17.3
+_commit=bd23c8ca6f710db9141ffe3de85097f42dfcb328
 pkgrel=1
 pkgdesc="Ipopt.jl"
 url="https://github.com/jump-dev/Ipopt.jl.git"
@@ -9,7 +9,7 @@ license=('MIT')
 makedepends=(git julia-pkg-scripts)
 depends=(julia-git)
 source=("git+https://github.com/jump-dev/Ipopt.jl.git#commit=$_commit")
-sha256sums=('eecbf006688e1dad64acc1c17dd4257e34167664dadec3158ed036f32f9967c3')
+sha256sums=('730a4682775164cc6ea42ee80f76d421bc1e0370a4c0b5b40500a3267f7b0b5b')
 
 package() {
   cd Ipopt.jl

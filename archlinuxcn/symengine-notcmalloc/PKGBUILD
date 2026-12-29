@@ -2,35 +2,36 @@
 # Contributor: Michael Schubert <mschu.dev at gmail>
 
 pkgname=symengine-notcmalloc
-pkgver=0.14.0
-pkgrel=8
+pkgver=0.16.1
+pkgrel=1
 pkgdesc='Fast symbolic manipulation library, written in C++'
 url='http://sympy.org/'
 arch=(aarch64 x86_64)
 license=(MIT)
-depends=(flint
-         gcc-libs
-         glibc
-         gmp
-         gmp-ecm
-         gperftools
-         libmpc
-         llvm-libs
-         mpfr
-         primesieve)
-makedepends=(boost
-             cereal
-             cmake
-             git
-             llvm)
-source=(git+https://github.com/symengine/symengine#tag=v$pkgver
-        llvm-shared.patch)
-sha256sums=('fc1e0aa9f3cbcfdadcf18e69117869c2062302b94931781b53d85866cb1a4df4'
-            '3b2eb5bad4c2a2dc4f3a32e56c40df86c009bf9c1005759e0cb349f5256ee947')
-
-prepare() {
-  patch -d symengine -p1 < llvm-shared.patch
-}
+depends=(
+  flint
+  glibc
+  gmp
+  gmp-ecm
+  gperftools
+  libgcc
+  libmpc
+  libstdc++
+  llvm-libs
+  mpfr
+  primesieve
+)
+makedepends=(
+  boost
+  cereal
+  cmake
+  git
+  llvm
+)
+source=(
+  git+https://github.com/symengine/symengine#tag=v$pkgver
+)
+sha256sums=('45839e270ef0718fa8596a5ec652b169a32bf66abaee843c0076367b6c821698')
 
 build() {
   cmake -B build -S symengine \
@@ -46,8 +47,8 @@ build() {
     -DWITH_MPC=ON \
     -DWITH_PRIMESIEVE=ON \
     -DWITH_BOOST=ON \
-    -DWITH_COTIRE=OFF \
-    -DWITH_SYSTEM_CEREAL=ON
+    -DWITH_SYSTEM_CEREAL=ON \
+    -DWITH_LLVM_DYLIB=ON
   cmake --build build
 }
 

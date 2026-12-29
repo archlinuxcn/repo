@@ -1,0 +1,18 @@
+pkgname=julia-git-symplecticmatrices-src
+pkgver=0.1.4
+_commit=4e61848fa437b24963982e22e7c95bfe1d8b72a3
+pkgrel=1
+pkgdesc="SymplecticMatrices.jl"
+url="https://github.com/apkille/SymplecticMatrices.jl.git"
+arch=('any')
+license=('MIT')
+makedepends=(git julia-pkg-scripts)
+depends=(julia-git)
+source=("git+https://github.com/apkille/SymplecticMatrices.jl.git#commit=$_commit")
+sha256sums=('5e1e59a3f5f22aee3b8212589081de180b2025f64e3fe8d4a2d54c27ed578e24')
+
+package() {
+  cd SymplecticMatrices.jl
+
+  JULIA_INSTALL_SRCPKG=1 . /usr/lib/julia/julia-install-pkg.sh SymplecticMatrices "${pkgdir}" "${pkgname}" julia-git
+}

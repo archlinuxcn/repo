@@ -8,25 +8,34 @@
 # Contributor: Jon Gjengset <jon@tsp.io>
 _pkgname=elan
 pkgname=${_pkgname}-lean
-pkgver=4.1.2
-pkgrel=1
+pkgver=4.5.0
+pkgrel=2
 pkgdesc="A Lean version manager"
 arch=('x86_64' 'aarch64')
 url="https://github.com/leanprover/elan"
 license=('MIT OR Apache-2.0')
-depends=('glibc' 'gcc-libs' 'curl' 'bzip2')
+depends=('glibc' 'libgcc' 'curl' 'zstd')
 makedepends=('cargo')
-provides=('lean-community')
-conflicts=('lean-bin' 'lean-git' 'lean4' 'lean-community' )
+provides=('lean-community' 'lean4')
+conflicts=('lean-bin' 'lean-git' 'lean4' 'lean-community')
 install='post.install'
 source=("elan-${pkgver}.tar.gz::https://github.com/leanprover/elan/archive/v${pkgver}.tar.gz")
-_binlinks=('lean' 'leanpkg' 'leanchecker' 'leanc' 'leanmake' 'lake')
-sha512sums=('4e0433539be2600db0fc075364db72fed717a6c9d0773613c0102eb00cdf0441a2f16db902765f825b2f58a565a69be7dcef74d7bb75018c046063d9724e8bf8')
-options=(!lto)
+_binlinks=('lean' 'leanpkg' 'leanchecker' 'leanc' 'leanmake' 'lake' 'lean-beam' 'lean-beam-mcp')
+sha512sums=('f503c693e33327e9750339cd25c32cca5c29684f2d23c2b1b9b96dc93090ec363370f4da325eeb14c43febbe4c8fd9c543145a33960ea567693ca02057e1d81d')
+options=('!lto')
+
+prepare() {
+    cd "$_pkgname-${pkgver}"
+    export RUSTUP_TOOLCHAIN=stable
+    cargo fetch --locked --target "$(rustc -vV | sed -n 's/host: //p')"
+}
 
 build() {
-    cd "$srcdir/$_pkgname-${pkgver}"
-    cargo build --release --features no-self-update --bin elan-init
+    cd "$_pkgname-${pkgver}"
+    export RUSTUP_TOOLCHAIN=stable
+    export CARGO_TARGET_DIR=target
+    export ZSTD_SYS_USE_PKG_CONFIG=1
+    cargo build --frozen --release --features no-self-update --bin elan-init
 }
 
 package() {

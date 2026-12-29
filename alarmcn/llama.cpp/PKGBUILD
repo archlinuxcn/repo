@@ -1,0 +1,63 @@
+# Maintainer: lilydjwg <lilydjwg@gmail.com>
+# Contributor: Orion-zhen <https://github.com/Orion-zhen>
+# Contributor: txtsd <aur.archlinux@ihavea.quest>
+
+pkgname=llama.cpp
+pkgver=b13723
+pkgrel=1
+pkgdesc="LLM inference in C/C++ (with system ggml)"
+arch=(x86_64 armv7h aarch64)
+url='https://github.com/ggml-org/llama.cpp'
+license=('MIT')
+depends=(
+  curl
+  libgcc
+  libstdc++
+  python
+  'ggml>=1.1.1'
+)
+makedepends=(
+  cmake
+  git
+  vulkan-asahi # choose the right one for the building system
+)
+optdepends=(
+  'python-numpy: needed for convert_hf_to_gguf.py'
+  'python-safetensors: needed for convert_hf_to_gguf.py'
+  'python-sentencepiece: needed for convert_hf_to_gguf.py'
+  'python-pytorch: needed for convert_hf_to_gguf.py'
+  'python-transformers: needed for convert_hf_to_gguf.py'
+)
+provides=(llama-cpp)
+source=("${pkgname}-${pkgver}.tar.gz::https://github.com/ggml-org/llama.cpp/archive/refs/tags/${pkgver}.tar.gz")
+sha256sums=('434131e83b167c3660f643f440e013be8c7b3c68cc3555ed13b50b2d67bbb622')
+
+prepare() {
+  ln -sf "${pkgname}-${pkgver}" llama.cpp
+}
+
+build() {
+  local _cmake_options=(
+    -B build
+    -S "${pkgname}"
+    -DCMAKE_BUILD_TYPE=None
+    -DCMAKE_INSTALL_PREFIX='/usr'
+    -DBUILD_SHARED_LIBS=ON
+    -DLLAMA_CURL=ON
+    -DLLAMA_BUILD_TESTS=OFF
+    -DLLAMA_BUILD_EXAMPLES=OFF
+    -DLLAMA_USE_SYSTEM_GGML=ON
+    -Wno-dev
+  )
+  CFLAGS="-DNDEBUG $CFLAGS"
+  CXXFLAGS="-DNDEBUG $CXXFLAGS"
+
+  cmake "${_cmake_options[@]}"
+  cmake --build build
+}
+
+package() {
+  DESTDIR="${pkgdir}" cmake --install build
+
+  install -Dm644 "${pkgname}/LICENSE" "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
+}

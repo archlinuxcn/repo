@@ -1,38 +1,40 @@
 # Maintainer: Alexandre Bouvier <contact@amb.tf>
 _pkgname=cemu
 pkgname=$_pkgname-git
-pkgver=2.6.r148.g3b5c6f5
+epoch=1
+pkgver=2.6.r456.gf1e764e
 pkgrel=1
 pkgdesc="Nintendo Wii U emulator"
 arch=('x86_64')
 url="https://cemu.info/"
 license=('MPL-2.0')
 depends=(
-	'gcc-libs'
 	'glibc'
 	'glslang>=14'
 	'hicolor-icon-theme'
 	'libx11'
 	'pugixml'
-	'sdl2'
+	'sdl2-compat'
+	'sdl3>=3.4.2'
 	'wxwidgets-gtk3-git'
 )
 makedepends=(
 	'bluez-libs'
 	'boost'
+	'boost-libs'
 	'cmake>=3.21.1'
 	'cubeb'
 	'curl'
-    'gspell'
 	'fmt>=9'
 	'git'
 	'glib2'
 	'glm'
 	'glu'
 	'gtk3'
-	'hidapi'
+	'libgcc'
 	'libgl'
 	'libpng'
+	'libstdc++'
 	'libusb'
 	'libzip'
 	'nasm'
@@ -44,17 +46,17 @@ makedepends=(
 	'zarchive>=0.1.2'
 	'zlib'
 	'zstd'
+	'gspell' 'libwebp' 'gst-plugins-bad-libs' # needed by wxwidgets-gtk3-git?
 )
 provides=("$_pkgname")
 conflicts=("$_pkgname")
 source=(
 	"$_pkgname::git+https://github.com/cemu-project/Cemu.git"
 	'imgui::git+https://github.com/ocornut/imgui.git'
+	'0001-undef-X11-Always-macro.patch'
 )
-b2sums=(
-	'SKIP'
-	'SKIP'
-)
+b2sums=('SKIP' 'SKIP'
+        'c8d3601b642097956e6961ddeb58e0fecd4f4a7189b14960094a3ad82e9e9755bfeb4f24368aff9a5438f57b64fc61b412f1ef85e5744879bc9b4716351e50d0')
 
 pkgver() {
 	cd $_pkgname
@@ -65,21 +67,25 @@ prepare() {
 	cd $_pkgname
 	git config submodule.dependencies/imgui.url ../imgui
 	git -c protocol.file.allow=always submodule update
+	patch -Np1 -i "$srcdir/0001-undef-X11-Always-macro.patch"
 	sed -i '/CMAKE_INTERPROCEDURAL_OPTIMIZATION/d' CMakeLists.txt
 	sed -i '/FMT_HEADER_ONLY/d' src/Common/precompiled.h
-    sed -i '/ZLIB::ZLIB/a zstd::zstd' src/Cafe/CMakeLists.txt
 }
 
 build() {
 	local options=(
+		-B build
 		-D ALLOW_PORTABLE=OFF
 		-D CMAKE_BUILD_TYPE=Release
 		-D CMAKE_C_FLAGS_RELEASE="-DNDEBUG"
 		-D CMAKE_CXX_FLAGS_RELEASE="-DNDEBUG"
+		-D ENABLE_SDL=ON
 		-D ENABLE_VCPKG=OFF
-		-Wno-dev
+		# wxwidgets-gtk3-git installs a versioned wx-config outside CMake's search list.
+		-D wxWidgets_CONFIG_EXECUTABLE=/usr/bin/wx-config-3.9
+		-W no-dev
 	)
-	cmake "${options[@]}" -B build -S $_pkgname
+	cmake "${options[@]}" $_pkgname
 	cmake --build build
 }
 
@@ -91,11 +97,12 @@ package() {
 		'libcubeb.so'
 		'libcurl.so'
 		'libfmt.so'
+		'libgcc_s.so'
 		'libgdk-3.so'
 		'libgobject-2.0.so'
 		'libgtk-3.so'
-		'libhidapi-hidraw.so'
 		'libssl.so'
+		'libstdc++.so'
 		'libusb-1.0.so'
 		'libwayland-client.so'
 		'libz.so'
@@ -103,6 +110,7 @@ package() {
 		'libzip.so'
 		'libzstd.so'
 	)
+
 	cd $_pkgname
 	# shellcheck disable=SC2154
 	install -d "$pkgdir"/usr/{bin,share/Cemu}

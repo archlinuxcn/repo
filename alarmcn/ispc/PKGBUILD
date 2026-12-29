@@ -3,13 +3,21 @@
 # Maintainer: Torsten Keßler <tpkessler@archlinux.org>
 
 pkgname=ispc
-pkgver=1.30.0
+pkgver=1.32.0
 pkgrel=1
 pkgdesc="Compiler for high-performance SIMD programming on the CPU"
 arch=(aarch64 x86_64)
 url="https://ispc.github.io/"
 license=(BSD-3-Clause)
-depends=(clang gcc-libs glibc llvm-libs spirv-llvm-translator onetbb)
+depends=(
+  clang
+  libgcc
+  libstdc++
+  glibc
+  llvm-libs
+  spirv-llvm-translator
+  onetbb
+)
 makedepends=(cmake git level-zero-headers level-zero-loader  llvm openmp python vc-intrinsics)
 _checkdepends=(intel-compute-runtime)
 optdepends=(
@@ -24,7 +32,7 @@ source=(
   $pkgname-benchmark::git+https://github.com/google/benchmark.git
   $pkgname-googletest::git+https://github.com/google/googletest.git
 )
-sha256sums=('a040d691073a40930274cabee51c7954eedaa2ae39f367af66a935128c37e190'
+sha256sums=('ade11012a8973b1c58e9f8175dcabde8cb5554c781f640abe87f1b7f8f441ff6'
             'SKIP'
             'SKIP')
 
@@ -34,6 +42,11 @@ prepare() {
   git config submodule.benchmarks/vendor/google/benchmark.url "$srcdir/$pkgname-benchmark"
   git config submodule.ispcrt/tests/vendor/google/googletest.url "$srcdir/$pkgname-googletest"
   git -c protocol.file.allow=always submodule update
+
+# Support LLVM 23
+  git cherry-pick -n 63ac821ed7c5c10cdfc41effedc5ce357deac4ae \
+                     db61d25379b4627f3c0f695412233012632b5729 \
+                     32217788b98b6e8d532799d7b10792fb7c1c732c
 }
 
 build() {

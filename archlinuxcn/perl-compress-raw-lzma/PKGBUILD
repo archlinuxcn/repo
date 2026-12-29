@@ -3,8 +3,8 @@
 # Contributor: Asger Hautop Drewsen <asgerdrewsen@gmail.com>
 
 pkgname='perl-compress-raw-lzma'
-pkgver=2.217
-pkgrel=1
+pkgver=2.225
+pkgrel=2
 pkgdesc="Low-Level Perl Interface to lzma compression library"
 _dist=Compress-Raw-Lzma
 arch=('i686' 'x86_64')
@@ -13,8 +13,8 @@ license=('GPL-1.0-or-later' 'Artistic-1.0-Perl')
 options=('!emptydirs' 'purge')
 depends=('glibc' 'perl' 'perl-pod-markdown' 'xz')
 source=("https://cpan.metacpan.org/authors/id/P/PM/PMQS/$_dist-$pkgver.tar.gz")
-md5sums=('bd368c8ab5fb221d498415220e1a3701')
-sha512sums=('96ac659782d731e2fd8d53a265a9560e03fcecbcf136553d23cf6f5f378df0c3b3ef64959dc3942f8201b9a6aed1a9c77541bcb8727c6ebc536288c75bc9366b')
+md5sums=('d84c6cdea1dec2b6791f55b8baa2a042')
+sha512sums=('c1b3156f86b7ab123c7ff233adc3bd5727781b0267ef28005006700fb009d847b0ee1a8b0d5879a36eb1448a9dec7476d26b244ac9935471418c5f76f6570f03')
 
 build() {
   cd $_dist-$pkgver

@@ -1,5 +1,5 @@
 pkgname=pandoc-bin
-pkgver=3.9
+pkgver=3.15
 pkgrel=1
 pkgdesc="Pandoc - executable only, without 750MB Haskell depends/makedepends"
 url="https://pandoc.org"
@@ -11,12 +11,12 @@ optdepends=('texlive-core: for pdf output')
 
 # The binary release doesn't have the datafiles, so we need to yoink those out of the source tarball, too.
 source=("$pkgname-source-$pkgver.tar.gz::https://github.com/jgm/pandoc/archive/${pkgver}.tar.gz")
-source_x86_64=("$pkgname-bin-$pkgver.tar.gz::https://github.com/jgm/pandoc/releases/download/${pkgver}/pandoc-${pkgver}-linux-amd64.tar.gz")
-source_aarch64=("$pkgname-bin-$pkgver.tar.gz::https://github.com/jgm/pandoc/releases/download/${pkgver}/pandoc-${pkgver}-linux-arm64.tar.gz")
+source_x86_64=("$pkgname-bin-$pkgver-linux-amd64.tar.gz::https://github.com/jgm/pandoc/releases/download/${pkgver}/pandoc-${pkgver}-linux-amd64.tar.gz")
+source_aarch64=("$pkgname-bin-$pkgver-linux-arm64.tar.gz::https://github.com/jgm/pandoc/releases/download/${pkgver}/pandoc-${pkgver}-linux-arm64.tar.gz")
 
-sha256sums=('d8da16e1ad1f685123fbc1a5a83b74766bcfd939dc6989484822f023bb70438f')
-sha256sums_x86_64=('872a10c7ec29d5278831d855b11bd4ade0df4d5ec9a089a3197bc63a37eb4003')
-sha256sums_aarch64=('872a10c7ec29d5278831d855b11bd4ade0df4d5ec9a089a3197bc63a37eb4003')
+sha256sums=('c41e209961b9efa4323996253178e2f649920c780539de7f4625db49c31cbb50')
+sha256sums_x86_64=('b1b952cf00581713d9141f571b1855bc40fc766061ea97e51bba6f48efa0ddac')
+sha256sums_aarch64=('715e5137b7594c243c4f5462ebae6d62d9d3f5bfa826f4ae833ade5e40a07052')
 
 package() {
   cd "${srcdir}/pandoc-${pkgver}"

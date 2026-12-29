@@ -1,47 +1,75 @@
 # Maintainer: marmis <tiagodepalves@gmail.com>
 # Contributor: Benzy
 # Contributor: Kudlaty
-# Contributor: marmis <tiagodepalves@gmail.com>
+# Contributor: "marmis" Tiago de Paula <tiagodepalves@gmail.com>
 # Contributor: vitor_hideyoshi <vitor.h.n.batista@gmail.com>
 # Contributor: katt <magunasu.b97@gmail.com>
 # Contributor: Yangtse Su <i@yangtse.me>
 
 pkgname=xpadneo-dkms
-pkgver=0.9.8
-pkgrel=1
 pkgdesc='Advanced Linux Driver for Xbox One Wireless Gamepad'
-arch=('any')
+pkgver=0.10.6
+pkgrel=1
 url='https://github.com/atar-axis/xpadneo'
-license=('GPL-3.0-or-later')
-depends=('dkms' 'bluez' 'bluez-utils')
-source=("xpadneo-v${pkgver}.tar.gz::${url}/archive/v${pkgver}.tar.gz"
-        '0001-drop-etc-files.patch')
-b2sums=('1cddb91cdd4b055fda5c09112af5441da621c07b14f61a0094cbfffa9a7b746491bff6ea0858a28b1e91a204af2822d005a28ed3b1354b6a367a3eee0fc7250c'
-        '72d59fc99c8fdd66b3b6bfa45a302114e54e7d1621addde8086723a7c18a6ecc080da7497ac7d43de19c460424a05bba35c51ea0d92cf86498fe9223aceba453')
+arch=(any)
+license=('GPL-2.0-only AND GPL-3.0-or-later')
+checkdepends=('dkms' 'fakeroot' 'LINUX-HEADERS')
+source=("xpadneo-v${pkgver}.tar.gz::${url}/archive/v${pkgver}.tar.gz")
+b2sums=('5e89f6ed4e58ff0bcba0ec4874b0f1098f3261f1e43eec67c22c094394b446870cfe5f0327aa183a0209161bb36aee45e2fd1f5ddb803e31ca9be5d2d38637bb')
 
-prepare() {
-  cd "xpadneo-${pkgver}/hid-xpadneo"
+build() {
+  cd "xpadneo-${pkgver}"
 
-  # Upstream uses dkms.post_install to create modprobe and udev files in
-  # /etc. In Arch, it makes more sense to create these files in /usr/lib
-  # and let pacman take care of them. Won't be needed on v0.10+
-  patch -i "${srcdir}/0001-drop-etc-files.patch"
+  make VERSION="v${pkgver}" VERSION
+  make build
+}
 
-  # Set the current version in DKMS config file.
-  sed "s/@DO_NOT_CHANGE@/v${pkgver}/" dkms.conf.in > dkms.conf
+check() {
+  local dkms_ver
+  dkms_ver=$(cat "xpadneo-${pkgver}/VERSION")
+
+  local kernels=(/usr/lib/modules/*/build)
+  if [[ ! -d ${kernels[0]} ]]; then
+    echo LINUX-HEADERS required to run check > /dev/stderr
+    return 0
+  fi
+
+  local kver="${kernels[0]}"
+  kver=$(dirname "${kver}")
+  kver=$(basename "${kver}")
+  echo "## Checking if hid-xpadneo ${dkms_ver} builds on Linux ${kver}..."
+  echo
+
+  mkdir -p check/dkms check/src
+  local dkms_options=(
+    --dkmstree "${PWD}/check/dkms"
+    --sourcetree "${PWD}/check/src"
+    -k "${kver}"
+  )
+
+  fakeroot dkms "${dkms_options[@]}" add "xpadneo-${pkgver}/hid-xpadneo"
+  fakeroot dkms "${dkms_options[@]}" build "hid-xpadneo/${dkms_ver}"
 }
 
 package() {
-  cd "xpadneo-${pkgver}/hid-xpadneo"
+  depends=('dkms' 'bluez' 'bluez-utils')
 
-  # Module source
-  install -Dm0644 -t "${pkgdir}/usr/src/hid-xpadneo-v${pkgver}/src" src/*
+  cd "xpadneo-${pkgver}"
+
+  # Add modprobe and udev files
+  make PREFIX="${pkgdir}" ETC_PREFIX='/usr/lib' install
+
+  # License applicability
+  local license_dir="${pkgdir}/usr/share/licenses/${pkgname}"
+  install -vD -t "${license_dir}/" -m644 LICENSE.md LICENSES/*.txt
 
   # DKMS files
-  install -Dm0644 -t "${pkgdir}/usr/src/hid-xpadneo-v${pkgver}" Makefile dkms.conf
-  install -Dm0755 -t "${pkgdir}/usr/src/hid-xpadneo-v${pkgver}" dkms.post_install dkms.post_remove
+  local target_dir="${pkgdir}/usr/src/hid-xpadneo-v${pkgver}"
+  install -vD -t "${target_dir}" -m644 hid-xpadneo/{Makefile,dkms.conf}
+  install -vD -t "${target_dir}" -m755 hid-xpadneo/dkms.post_{install,remove}
 
-  # Module dependencies
-  install -Dm0644 -t "${pkgdir}/usr/lib/modprobe.d" etc-modprobe.d/*
-  install -Dm0644 -t "${pkgdir}/usr/lib/udev/rules.d" etc-udev-rules.d/*
+  # Module source
+  cd hid-xpadneo
+  find src/ -type f -not -path '*/.*' -not -name '*.md' \
+    -exec install -vD -m644 {} -T "${target_dir}/{}" \;
 }

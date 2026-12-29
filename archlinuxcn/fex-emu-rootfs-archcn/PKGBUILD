@@ -1,0 +1,55 @@
+# Maintainer: Yichao Yu
+
+# x86_64 Arch Linux rootfs image for FEX-Emu, built weekly by
+# https://github.com/yuyichao/archcn-fex-emu-rootfs from binary packages
+# (core/extra/multilib/archlinuxcn). It contains no mesa drivers, those come
+# from the mesa-fex-emu-overlay-* packages. muvm stacks the overlays on top of
+# the rootfs itself; for FEX-Emu without muvm, fex-emu-rootfs.service does the
+# same at /run/fex-emu/rootfs.
+#
+# Nothing is compiled: download + decompress, hence arch=(any).
+
+pkgname=fex-emu-rootfs-archcn
+pkgver=20261123
+pkgrel=1
+pkgdesc='Arch Linux x86_64 rootfs image for FEX-Emu'
+arch=(any)
+url='https://github.com/yuyichao/archcn-fex-emu-rootfs'
+# Aggregate of the Arch Linux packages listed in pkglist, their licenses are
+# in /usr/share/licenses inside the image.
+license=('LicenseRef-custom')
+depends=(erofsfuse) # for kernels without erofs
+makedepends=(zstd)
+optdepends=('fex-emu: run x86 programs with this rootfs'
+            'muvm: run x86 programs in a microVM with this rootfs'
+            'mesa-fex-emu-overlay-x86_64: GPU drivers (required by muvm)'
+            'mesa-fex-emu-overlay-i386: 32-bit GPU drivers (required by muvm)')
+conflicts=(fex-emu-rootfs-arch)
+options=(!strip !debug)
+install=$pkgname.install
+source=("$pkgname-$pkgver.erofs.zst::$url/releases/download/$pkgver/default.erofs.zst"
+        "$pkgname-$pkgver.pkglist::$url/releases/download/$pkgver/pkglist.txt"
+        fex-emu-rootfs-stack
+        fex-emu-rootfs.service
+        fex-emu-rootfs.hook)
+noextract=("$pkgname-$pkgver.erofs.zst")
+sha256sums=('0402ef92370cf79d7add5fb534c794ce8ed3990d703464ce92a57dd77215751d'
+            '8f5d8393009551eb16bcf183be87e615da9a92c16809891a8b3299e7606f6d48'
+            '6b23491b91703f06a7a8e9928303c621b0913878d3e49483c24c1a401a5ca1ba'
+            '9a32d5759ee2ad24c359d3a108b943900335c24cbcd85adfcd6591da14ff20d3'
+            '44d607d9cb8cb9436f4ba69d4bbce6e23ff41ed733b3d45d4332d3bce92dda31')
+
+prepare() {
+  zstd -d -f "$pkgname-$pkgver.erofs.zst" -o default.erofs
+}
+
+package() {
+  install -Dpm0644 default.erofs "$pkgdir/usr/share/fex-emu/RootFS/default.erofs"
+  # Kept out of RootFS/ so that it's not mistaken for a rootfs.
+  install -Dpm0644 "$pkgname-$pkgver.pkglist" "$pkgdir/usr/share/doc/$pkgname/pkglist.txt"
+
+  install -Dm0755 fex-emu-rootfs-stack -t "$pkgdir/usr/lib/fex-emu-rootfs/"
+  install -Dm0644 fex-emu-rootfs.service -t "$pkgdir/usr/lib/systemd/system/"
+  # Restack when the rootfs or an overlay image changes
+  install -Dm0644 fex-emu-rootfs.hook -t "$pkgdir/usr/share/libalpm/hooks/"
+}

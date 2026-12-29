@@ -3,16 +3,16 @@
 
 _name=asahi-installer
 pkgname=asahi-fwextract
-pkgver=0.7.9
-pkgrel=3
+pkgver=0.9.2
+pkgrel=1
 pkgdesc='Asahi Linux firmware extractor'
 arch=('any')
 url='http://asahilinux.org'
 license=('MIT')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/AsahiLinux/${_name}/archive/refs/tags/v${pkgver}.tar.gz")
 install=asahi-fwextract.install
-sha256sums=('b41f39360ce6cd6de299c4f25cd69718530a5619b16fb7a1eed666083bd909e1')
-b2sums=('1b6754652116da28d0ad3ba7c26f0d41f269da7c4d11bd776953088ba5765546add0e853106b1c39da5238be0f0e01e8be838630f0c03ec52c035aabbfaff68c')
+sha256sums=('898cdccca5c6627299c97251532023e123829bf4e764fbd644caab78c587a9d7')
+b2sums=('73d550a91b9d29ad59b4c37b5ba6e50ff50eb3719e7006bc65729c37041cf26e5c6213849d8fd13ef1a8e4114ee9fbe24fc297f1423d5b7e45301afde6c8844e')
 depends=(python "asahi-scripts>=20230606-1" lzfse)
 makedepends=(python-build python-installer python-wheel python-setuptools)
 

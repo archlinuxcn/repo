@@ -1,0 +1,63 @@
+From 7943bdb4a2839b0badc633147df22f8c3dfa7030 Mon Sep 17 00:00:00 2001
+From: DeepChirp <DeepChirp@outlook.com>
+Date: Wed, 30 Sep 2026 14:40:31 +0800
+Subject: [PATCH] [build] do not hardcode compile and link flags
+
+Hardcoding `-ffast-math`, `-O3`, and specific linkers (`-fuse-ld=...`)
+overrides user- or toolchain-provided flags (e.g., via `CMAKE_CXX_FLAGS`
+or `LDFLAGS`) and breaks IEEE 754 NaN/Infinity checks under LTO. Remove
+them to respect the external build environment.
+---
+ CMakeLists.txt | 22 +---------------------
+ 1 file changed, 1 insertion(+), 21 deletions(-)
+
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index 58f742640c..2e1717b963 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -94,8 +94,7 @@ if (MSVC)
+   add_compile_options($<$<COMPILE_LANGUAGE:C,CXX>:/bigobj>)
+   add_link_options(/INCREMENTAL:NO)
+ else()
+-  # Sailfish Harbour forbids libmvec, which GCC can use with -ffast-math on aarch64.
+-  add_compile_options($<$<NOT:$<BOOL:${PLATFORM_SAILFISH}>>:-ffast-math> $<$<CXX_COMPILER_ID:GNU>:-Wno-psabi>)
++  add_compile_options($<$<CXX_COMPILER_ID:GNU>:-Wno-psabi>)
+ endif()
+ 
+ if (PLATFORM_WIN)
+@@ -112,12 +111,6 @@ add_compile_definitions(
+   $<$<CONFIG:Debug>:DEBUG>
+   $<$<OR:$<CONFIG:Release>,$<CONFIG:RelWithDebInfo>,$<CONFIG:MinSizeRel>>:RELEASE>
+ )
+-if (NOT MSVC)
+-  add_compile_options(
+-    $<$<CONFIG:Debug>:-fno-omit-frame-pointer>
+-    $<$<OR:$<CONFIG:Release>,$<CONFIG:RelWithDebInfo>,$<CONFIG:MinSizeRel>>:-O3>
+-  )
+-endif()
+ 
+ # For single-config generators we can still validate CMAKE_BUILD_TYPE early.
+ get_property(_is_multi_config GLOBAL PROPERTY GENERATOR_IS_MULTI_CONFIG)
+@@ -130,20 +123,6 @@ else()
+   message(STATUS "Multi-config generator: build type selected per-build (Debug/Release/RelWithDebInfo/MinSizeRel)")
+ endif()
+ 
+-if (PLATFORM_LINUX OR PLATFORM_ANDROID)
+-  find_program(LLD_FOUND ld.lld)
+-  if (LLD_FOUND)
+-    message(STATUS "Using ld.lld linker")
+-    add_link_options(-fuse-ld=lld)
+-  else()
+-    find_program(GOLD_FOUND ld.gold)
+-    if (GOLD_FOUND)
+-      message(STATUS "Using ld.gold")
+-      add_link_options(-fuse-ld=gold)
+-    endif()
+-  endif()
+-endif()
+-
+ set(OMIM_OPTIMIZED_CONFIG "$<OR:$<CONFIG:Release>,$<CONFIG:RelWithDebInfo>,$<CONFIG:MinSizeRel>>")
+ if (MSVC)
+   add_compile_options("$<$<AND:$<COMPILE_LANGUAGE:C,CXX>,${OMIM_OPTIMIZED_CONFIG}>:/Gy;/Gw>")
+-- 
+2.55.0

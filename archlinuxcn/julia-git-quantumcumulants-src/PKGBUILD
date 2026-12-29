@@ -1,6 +1,6 @@
 pkgname=julia-git-quantumcumulants-src
-pkgver=0.4.2
-_commit=449a44f3fb1bf9fd207286bc7936a863e2c5ab9e
+pkgver=0.7.1
+_commit=fe322f971e75ab217374bbb063ad527b912607e8
 pkgrel=1
 pkgdesc="QuantumCumulants.jl"
 url="https://github.com/qojulia/QuantumCumulants.jl.git"
@@ -9,7 +9,7 @@ license=('MIT')
 makedepends=(git julia-pkg-scripts)
 depends=(julia-git)
 source=("git+https://github.com/qojulia/QuantumCumulants.jl.git#commit=$_commit")
-sha256sums=('f7cef0c8c5ea66cf52b5888bfc246396fbdbff5868aebb9d7adfe2a4d75d08c3')
+sha256sums=('8e9c0a54aa601bd6be08d171707073e71b39726d0aa778817d62641906e8da8e')
 
 package() {
   cd QuantumCumulants.jl

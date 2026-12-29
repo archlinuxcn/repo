@@ -1,7 +1,7 @@
 # Maintainer: Eric Engestrom <aur@engestrom.ch>
 
 pkgname=fex-emu
-pkgver=2601
+pkgver=2612
 pkgrel=1
 pkgdesc='Fast usermode x86 and x86-64 emulator for Arm64'
 url=https://fex-emu.com
@@ -9,7 +9,7 @@ arch=(aarch64)
 license=(MIT)
 makedepends=(git cmake ninja clang lld llvm python-setuptools)
 depends=(qt6-declarative qt6-base squashfs-tools squashfuse
-         erofs-utils libxxhash.so)
+         erofs-utils libxxhash.so libfmt.so)
 source=("git+https://github.com/FEX-Emu/FEX#tag=FEX-$pkgver"
         "git+https://github.com/catchorg/Catch2"
         "git+https://github.com/KhronosGroup/Vulkan-Headers"
@@ -26,7 +26,7 @@ source=("git+https://github.com/FEX-Emu/FEX#tag=FEX-$pkgver"
         "git+https://github.com/herumi/xbyak"
         "git+https://github.com/Cyan4973/xxhash"
         )
-sha256sums=('7777e08e14633d18a323e95d8b7eb015d3404d27d7b0a93ed164ba500805f0bb'
+sha256sums=('c7b279debe7695f258a2eb0f34d6dea9fc933c3ab8f039fdf75f99b8b6b48608'
             'SKIP'
             'SKIP'
             'SKIP'
@@ -80,6 +80,11 @@ prepare() {
 }
 
 build() {
+  # FEX requires the crc extension, but since FEX-2612 it no longer adds
+  # -march=armv8-a+crc itself when CFLAGS already contains -march
+  CFLAGS+=" -mcrc"
+  CXXFLAGS+=" -mcrc"
+
   CC=clang \
   CXX=clang++ \
   cmake \
@@ -91,7 +96,8 @@ build() {
     -DBUILD_TESTING=Off \
     -DUSE_LINKER=lld \
     -DENABLE_LTO=On \
-    -DTUNE_CPU=apple-m1
+    -DTUNE_ARCH=generic \
+    -DTUNE_CPU=none
   ninja -C build
 }
 

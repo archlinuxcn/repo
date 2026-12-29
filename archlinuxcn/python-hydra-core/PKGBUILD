@@ -2,8 +2,8 @@
 
 _pkgname=hydra
 pkgname=python-hydra-core
-pkgver=1.3.2
-pkgrel=5
+pkgver=1.4.0rc3
+pkgrel=1
 pkgdesc='A framework for elegantly configuring complex applications'
 arch=('any')
 url='https://hydra.cc'
@@ -20,7 +20,7 @@ makedepends=(
   python-wheel
 )
 source=("${_pkgname}-${pkgver}.tar.gz::https://github.com/facebookresearch/hydra/archive/refs/tags/v${pkgver}.tar.gz")
-sha512sums=('09e700ed9ec043d6f4fc8be4475a513ccb9a7eb1bfa5f42b31785995b83c229f14191e222c445cc2de96611d42fec18e9b5c09a8da4e5c5a29b7be2e2e1cb66e')
+sha512sums=('f8c5343f982f5e46a87e472fb4be7c66649275f08ea133ab40a42deaf41e030bc3dfa095436bddc1f96acc0ca3d4cb2dc333a74ef16b3c9baaf017c6c947eb70')
 
 prepare() {
   # use system antlr4

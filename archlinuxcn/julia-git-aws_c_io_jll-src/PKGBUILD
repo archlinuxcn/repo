@@ -1,6 +1,6 @@
 pkgname=julia-git-aws_c_io_jll-src
-pkgver=0.26.1+0
-_commit=faf16033feb16556d945b850815bdea6382a463f
+pkgver=1.1.0+0
+_commit=8ab3c659dd6dc20654ac502eed771addffb84a34
 pkgrel=1
 pkgdesc="aws_c_io_jll.jl"
 url="https://github.com/JuliaBinaryWrappers/aws_c_io_jll.jl.git"
@@ -10,7 +10,7 @@ makedepends=(git julia-pkg-scripts)
 depends=(julia-git aws-c-io)
 source=("git+https://github.com/JuliaBinaryWrappers/aws_c_io_jll.jl.git#commit=$_commit"
         jll.toml)
-sha256sums=('6a6a3c5adb023a7f81fe285220612f175b2d5d53ae4dbe193c6809522ee871fd'
+sha256sums=('bbded339f8466d7fb2edd2915373fb43caccf01b62c31e0f0f141e5ed3343a11'
             '549c70955f35c35c70166a442bc634bb2217af8967809704755988eac7567547')
 
 build() {

@@ -1,0 +1,13 @@
+maintainers:
+  - github: DeepChirp
+    email: DeepChirp <deepchirp@archlinuxcn.org>
+
+pre_build_script: aur_pre_build(maintainers=['loathingkernel'])
+post_build: aur_post_build
+repo_depends:
+  - afdko
+  - mingw-w64-tools
+
+update_on:
+  - source: aur
+    aur: proton-cachyos-native

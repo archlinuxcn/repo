@@ -9,8 +9,8 @@
 
 _pkgname="hyprland"
 pkgname="$_pkgname-hidpi-xprop-git"
-pkgver=0.53.0.r127.g81a029e
-pkgrel=2
+pkgver=0.57.0.r579.g264cd9e
+pkgrel=1
 pkgdesc="Hyprland is an independent, highly customizable, dynamic tiling Wayland compositor that doesn't sacrifice on its looks"
 arch=("i686" "x86_64" "arm" "armv6h" "armv7h" "aarch64")
 url="https://github.com/hyprwm/Hyprland"
@@ -19,16 +19,20 @@ license=('BSD-3-Clause')
 depends=(
   aquamarine-git
   cairo
-  gcc-libs
+  libgcc
+  'libstdc++'
   glib2
   glibc
   glslang
   hyprcursor-git
   hyprgraphics-git
   hyprland-guiutils-git
-  hyprlang-git
+  hyprtoolkit-git
+  hyprtoolkit-lua-git
   hyprutils-git
   hyprwire-git
+  lcms2
+  libcanberra
   libdisplay-info
   libdrm
   libglvnd
@@ -41,6 +45,7 @@ depends=(
   libxfixes
   libxkbcommon
   libxrender
+  lua
   mesa
   muparser
   opengl-driver
@@ -49,6 +54,7 @@ depends=(
   polkit
   re2
   seatd
+  sdbus-cpp
   systemd-libs
   tomlplusplus
   util-linux-libs
@@ -67,6 +73,7 @@ makedepends=(
   cmake
   git
   glaze
+  hyprland-protocols
   hyprwayland-scanner-git
   ninja
   #patch
@@ -90,10 +97,8 @@ _pkgsrc=$_pkgname
 source=(
   "$_pkgsrc::git+$url.git"
   "udis86::git+https://github.com/canihavesomecoffee/udis86.git"
-  "git+https://github.com/hyprwm/hyprland-protocols.git"
 )
 sha256sums=(
-  'SKIP'
   'SKIP'
   'SKIP'
 )
@@ -108,7 +113,6 @@ prepare() {
   cd "$_pkgsrc"
   git submodule init
   git config submodule.subprojects/udis86.url "$srcdir/udis86"
-  git config submodule.subprojects/hyprland-protocols.url "$srcdir/hyprland-protocols"
   git config submodule.subprojects/tracy.update none
   git -c protocol.file.allow=always submodule update
 

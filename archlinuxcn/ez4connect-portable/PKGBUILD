@@ -1,0 +1,57 @@
+pkgname=ez4connect-portable
+pkgver=1.9.1
+pkgrel=2
+pkgdesc="Imporved Qt-based ZJU-Connect GUI, sandboxed by Portable to improve security."
+arch=("x86_64")
+url='https://github.com/chenx-dust/EZ4Connect'
+license=('GPL-3.0-or-later')
+depends=('hicolor-icon-theme' 'qt6-base>6.8.0' 'qt6-5compat>=6.8.0' 'qt6-webengine>=6.8.0' 'qt6-svg>=6.8.0' "portable")
+makedepends=('make' 'qt6-tools' 'gcc' 'cmake' 'extra-cmake-modules' 'git' 'zju-connect-bin')
+provides=('ez4connect')
+conflicts=('ez4connect')
+_appname='EZ4Connect'
+
+source=(
+	"source::git+${url}#tag=v${pkgver}"
+	desktop.file
+	config.toml
+)
+
+sha256sums=('ef2865ce56413c0a3ec234004ec5c23bf73d336f20830e8d551f13b74f036f88'
+            '823ef021c548d81922c750385b8ad9f601c6c5130ee261faedee078bf333c204'
+            '98e1dfaab34f8db3dca741365acff03faf7fc550e7758de1bf32237a6690f124')
+
+build(){
+	cd source
+	mkdir -p build
+	cmake -DNIGHTLY_BUILD=OFF -DREL_VER=${pkgver} -S . -B build
+	cmake --build build --target ${_appname}
+}
+package() {
+	cd source
+
+	install \
+		-vDm755 \
+		"/usr/bin/zju-connect" \
+		-t "${pkgdir}/usr/bin"
+
+	install \
+		-vDm755 \
+		"build/${_appname}" \
+		"${pkgdir}/usr/bin/ez4connect"
+	install \
+		-vDm644 \
+		"resource/icon.png" \
+		"${pkgdir}/usr/share/icons/hicolor/scalable/apps/EZ4Connect.png"
+
+	export pkgdir
+	export pkgname
+	export srcdir
+	portable-packer \
+		-v \
+		--distro arch \
+		--mode post \
+		--hash true \
+		--config-ng "${srcdir}/config.toml" \
+		--desktop-file "${srcdir}/desktop.file"
+}

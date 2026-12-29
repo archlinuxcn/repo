@@ -1,6 +1,6 @@
 pkgname=julia-git-computepipeline-src
-pkgver=0.1.6
-_commit=f9b432dd4409e51962a4d331a74db6f3faab06b4
+pkgver=0.1.9
+_commit=9da75b90ff66c82df2721cff36327f4f3203a5c6
 pkgrel=1
 pkgdesc="ComputePipeline.jl"
 url="https://github.com/MakieOrg/Makie.jl.git"
@@ -9,7 +9,7 @@ license=('MIT')
 makedepends=(git julia-pkg-scripts)
 depends=(julia-git)
 source=("git+https://github.com/MakieOrg/Makie.jl.git#commit=$_commit")
-sha256sums=('a25ec0644da73187df99b9b7e06351b352a62b8ad03c1dd7990316b4f342d1b4')
+sha256sums=('dabaecf09d96542603484a92e9ba9110346fa6ed841915e1529f6078ff0da05c')
 
 package() {
   cd Makie.jl/ComputePipeline

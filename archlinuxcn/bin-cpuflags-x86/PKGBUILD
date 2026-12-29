@@ -1,16 +1,16 @@
 # Maintainer: Integral <integral@archlinuxcn.org>
 
 pkgname=bin-cpuflags-x86
-pkgver=1.0.8
-pkgrel=1
+pkgver=1.0.10
+pkgrel=2
 pkgdesc="A small CLI tool to detect CPU flags (instruction sets) of X86 binaries"
 arch=('x86_64')
 url="https://github.com/HanabishiRecca/${pkgname}"
 license=('MIT')
-depends=('gcc-libs')
+depends=('libgcc')
 makedepends=('cargo')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('6364fef62e407c359329376d9e340cd363bedeeec8b85360689f166330110cc5')
+sha256sums=('1222619740fbb52cc87ff91a22f2a24106181c88bab52e3d780f39eedf7d2001')
 
 prepare() {
 	cd "${pkgname}-${pkgver}/"

@@ -2,7 +2,7 @@
 
 _pkgname=pocket-id
 pkgname="${_pkgname}-git"
-pkgver=2.2.0.r22.gadbdfcf9
+pkgver=2.19.1.r36.ge681b53e
 pkgrel=1
 pkgdesc="A simple and easy-to-use OIDC provider that allows users to authenticate with their passkeys to your services."
 arch=('x86_64')
@@ -25,7 +25,8 @@ function prepare() {
 	cd "${srcdir}/${_pkgname}"
 	git reset --hard
 	git clean -fdx
-	pnpm --filter pocket-id-frontend install --frozen-lockfile
+	pnpm --filter pocket-id-frontend add tw-animate-css
+	pnpm install
 }
 
 function build() {
@@ -37,7 +38,9 @@ function build() {
 	mkdir -p .bin
 	pocket_id_version=$(cat ../.version | sed 's/^\s*\|\s*$//g')
 	export GOFLAGS="-buildmode=pie -trimpath -mod=readonly -modcacherw"
-	go build -o build ./cmd/...
+	go build \
+		-o build/pocket-id \
+		./cmd
 }
 
 function package() {

@@ -1,0 +1,189 @@
+# Maintainer: Leo LI <i@hardrain980.com>
+_raw_pkgver=02.09.02.65
+# OpenMeshCraft commit pinned by deps/OpenMeshCraft/OpenMeshCraft.cmake
+_omc_commit=0e8d12c3df54804393593ab5d86c05caa340cbee
+
+pkgname=bambu-studio
+pkgver=2.9.2.65
+pkgrel=3
+pkgdesc="PC Software for BambuLab and other 3D printers"
+arch=('aarch64' 'x86_64')
+url="https://github.com/bambulab/BambuStudio"
+# OpenMeshCraft (statically linked) is GPL-3.0-only
+license=('AGPL-3.0-or-later AND GPL-3.0-only')
+groups=()
+depends=(
+  'at-spi2-core' 'bzip2' 'cairo' 'dbus' 'ffmpeg' 'fontconfig'
+  'gdk-pixbuf2' 'glib2' 'glibc' 'glu' 'glslang' 'gstreamer' 'gtk3'
+  'harfbuzz' 'imath' 'libgcc' 'libglvnd' 'libice' 'libjpeg-turbo'
+  'libsecret' 'libsm' 'libsoup3' 'libstdc++' 'libtiff' 'libx11' 'libxext'
+  'mesa' 'openssl' 'pango' 'wayland' 'webkit2gtk-4.1' 'xz' 'zlib' 'zstd'
+  'expat' 'gmp' 'mpfr' 'libpng' 'wxwidgets-common'
+  'boost-libs' 'onetbb' 'glew' 'glfw' 'cereal' 'nlopt' 'openvdb' 'libnoise'
+  'cgal' 'opencv' 'assimp' 'opencascade' 'wxwidgets-gtk3' 'libharu' 'curl'
+)
+optdepends=('open-bamboo-networking: open-source network plugin, used when the official one is not installed')
+makedepends=('eigen' 'parallel-hashmap' 'cmake' 'extra-cmake-modules' 'git' 'libxkbcommon' 'libxkbcommon-x11' 'wayland-protocols' 'nasm' 'yasm' 'boost' 'nodejs' 'pnpm')
+# add '!lto' or ffmpeg build fails exact the same way described in this thread
+# https://bbs.archlinux.org/viewtopic.php?id=305489
+options=(!lto debug)
+source=(
+  "BambuStudio-$_raw_pkgver.tar.gz::https://github.com/bambulab/BambuStudio/archive/refs/tags/v$_raw_pkgver.tar.gz"
+  'BambuStudio.desktop'
+  '0001-src-slic3r-CMakeLists.txt-avoid-linking-to-the-depre.patch'
+  '0002-Fix-build-with-CGAL-6.patch'
+  '0003-Fix-linking-with-system-libraries.patch'
+  '0004-Fix-build-with-newer-Boost.patch'
+  '0005-Support-system-libharu-header-layout.patch'
+  '0006-Disable-wxWidgets-sizer-consistency-checks.patch'
+  '0007-Fix-null-window-in-topbar-button-bitmap-lookup.patch'
+  '0008-Load-the-network-plugin-from-a-system-directory.patch'
+  '0009-Fix-size_t-arguments-to-d-in-wxString-Format.patch'
+  '0010-Detach-printer-preset-widgets-before-relayout.patch'
+  '0011-Treat-invalid-filament-colours-as-transparent.patch'
+  '0012-Pass-a-double-to-f-in-the-PA-calibration-range.patch'
+  '0013-Accept-a-GLX-only-GLEW-with-an-EGL-context.patch'
+  '0014-Do-not-capture-the-mouse-twice-in-the-topbar.patch'
+  '0015-Use-the-dialog-DoSetSize-in-ProgressDialog.patch'
+  '0016-Paint-the-nozzle-rack-panel-background-itself.patch'
+  '0017-Do-not-add-the-cutter-image-to-a-stray-laser-sizer.patch'
+  '0018-Create-the-drag-drop-panel-title-in-its-title-panel.patch'
+  '0019-Do-not-shape-popups-on-GTK.patch'
+  '0020-Fix-build-with-wxWidgets-3.4.patch'
+  "OpenMeshCraft-$_omc_commit.tar.gz::https://github.com/bambulab/OpenMeshCraft/archive/$_omc_commit.tar.gz"
+  'openmeshcraft-system-deps.patch'
+)
+sha256sums=('af853b7075bfe4c51822216708082554e869e5c3419389066cb0a4990d552721'
+            '06137b1a4034f23fb5e55f9f291a30b28ed48c8d019982f53d182b4232d2cb41'
+            '8c5bbec0d2695d9d45b32fa77567b4293efe5e93a204c2a22bae10313b4b7352'
+            '2d932dfa00bc41cde4ec0cb3dde4f12ec31ab6931fe3344bef8d66ae14813c13'
+            'dbb4a04ce6aeac2d3d2113767ae1c383e373e207a056e022ac500f09b0769863'
+            '4742a5dd139566cb2f35137d11ce53d0207d198c8d5ad8ee16d0915272d92eb3'
+            '97b9d618ac22aa00231c9568e899fcefed56882d6a9c7fbf56abd6e683009af7'
+            '3c1171059ab0cee5ba45842b5bef3bd77ed5025df9e934147f339f3848d1765a'
+            'e3d1fa28eddd753c7b7846cd2a34abc0c918d5a1a770225f4f45bf8c8a4bf4b9'
+            'a04def60c7d2a783d902bf4afcc8d336a9d4d66413a22b3481742cdee59f0710'
+            '687dc73623c21c042baee868e77bb65c3ff449c4d895c834e5852dbcf82e2e3d'
+            '4bd7a2a34e1b7855fea4c5580e64799fe4d47a43efe682051fd222a9d57d93a6'
+            'f53395cdc5f305a29d71f76c28c5ea556cb79ad912ca2cf22f800f29e4e0850c'
+            'ca292d25a8fb8b9eaf0704e9b5abfea6b37e979d6b094d6226acb656edabd718'
+            '10a4d22971bc14102502c711d05262445463662e039f35ac3a39480f24bbd823'
+            '6f5df43b398300297568ea7d798385376bbb8287553915cbd723a6316d11e1eb'
+            'baf1f5a16daf33779eb93e54955c0cf52f1bb8a5e5c12a19c641aa545b2d9253'
+            '5ffd9f1f3049f09336f609b1e1827e164f67fb99fbe7a642a06ae13331bdcd3c'
+            'cf5de80ca92564fceb90ce5643d648deb2787e057103a4c7d48ec2a6c043120e'
+            '7e4df86b491b763cac74b649d4b638c7295b5b1ac2df553adc79e23f07b6d8c7'
+            'eff5fc69f8feb8876e92cb9c795787dee6dd5dfd66cda7d1ebe5900fee06ac5d'
+            '35d90035d4f28e3e9a61d008fae695b1edf8bf2693b22017b20ddcdf44f6bd3d'
+            'b8978c9258b400b101ca6828633f9a76dfef3dd3f776da80d57e15760a48a207'
+            'ea7442716608a58c53f8e8dc3b72d97e3635885088b7f6b2e3c9228e05485b69')
+
+prepare() {
+  patch -Np1 -d BambuStudio-$_raw_pkgver < 0001-src-slic3r-CMakeLists.txt-avoid-linking-to-the-depre.patch
+  patch -Np1 -d BambuStudio-$_raw_pkgver < 0002-Fix-build-with-CGAL-6.patch
+  patch -Np1 -d BambuStudio-$_raw_pkgver < 0003-Fix-linking-with-system-libraries.patch
+  patch -Np1 -d BambuStudio-$_raw_pkgver < 0004-Fix-build-with-newer-Boost.patch
+  patch -Np1 -d BambuStudio-$_raw_pkgver < 0005-Support-system-libharu-header-layout.patch
+  patch -Np1 -d BambuStudio-$_raw_pkgver < 0006-Disable-wxWidgets-sizer-consistency-checks.patch
+  patch -Np1 -d BambuStudio-$_raw_pkgver < 0007-Fix-null-window-in-topbar-button-bitmap-lookup.patch
+  patch -Np1 -d BambuStudio-$_raw_pkgver < 0008-Load-the-network-plugin-from-a-system-directory.patch
+  patch -Np1 -d BambuStudio-$_raw_pkgver < 0009-Fix-size_t-arguments-to-d-in-wxString-Format.patch
+  patch -Np1 -d BambuStudio-$_raw_pkgver < 0010-Detach-printer-preset-widgets-before-relayout.patch
+  patch -Np1 -d BambuStudio-$_raw_pkgver < 0011-Treat-invalid-filament-colours-as-transparent.patch
+  patch -Np1 -d BambuStudio-$_raw_pkgver < 0012-Pass-a-double-to-f-in-the-PA-calibration-range.patch
+  patch -Np1 -d BambuStudio-$_raw_pkgver < 0013-Accept-a-GLX-only-GLEW-with-an-EGL-context.patch
+  patch -Np1 -d BambuStudio-$_raw_pkgver < 0014-Do-not-capture-the-mouse-twice-in-the-topbar.patch
+  patch -Np1 -d BambuStudio-$_raw_pkgver < 0015-Use-the-dialog-DoSetSize-in-ProgressDialog.patch
+  patch -Np1 -d BambuStudio-$_raw_pkgver < 0016-Paint-the-nozzle-rack-panel-background-itself.patch
+  patch -Np1 -d BambuStudio-$_raw_pkgver < 0017-Do-not-add-the-cutter-image-to-a-stray-laser-sizer.patch
+  patch -Np1 -d BambuStudio-$_raw_pkgver < 0018-Create-the-drag-drop-panel-title-in-its-title-panel.patch
+  patch -Np1 -d BambuStudio-$_raw_pkgver < 0019-Do-not-shape-popups-on-GTK.patch
+  patch -Np1 -d BambuStudio-$_raw_pkgver < 0020-Fix-build-with-wxWidgets-3.4.patch
+
+  mkdir -p BambuStudio-$_raw_pkgver/build
+
+  # OpenMeshCraft is set up the same way as the PATCH_COMMAND in
+  # deps/OpenMeshCraft/OpenMeshCraft.cmake, except that the submodules it
+  # would fill in come from the system and {fmt} is replaced by std::format.
+  # The recipe's patches are applied with patch instead of git apply, which
+  # skips files when run inside another git work tree.
+  local recipe="$srcdir/BambuStudio-$_raw_pkgver/deps/OpenMeshCraft"
+  if ! grep -q "OpenMeshCraft/archive/$_omc_commit\.zip" "$recipe/OpenMeshCraft.cmake"; then
+    echo "Bambu Studio $_raw_pkgver does not use OpenMeshCraft $_omc_commit" >&2
+    return 1
+  fi
+  cd OpenMeshCraft-$_omc_commit
+  cp "$recipe/CMakeLists.txt.in" CMakeLists.txt
+  cp "$recipe/OpenMeshCraftConfig.cmake.in" OpenMeshCraftConfig.cmake.in
+  cp -r "$recipe/wrapper" bambu_wrapper
+  # The external/CMakeLists.txt overlay is embedded in the recipe
+  sed -n '/^file(WRITE "${_OMC_GEN_DIR}\/external_CMakeLists.txt" \[=\[$/,/^\]=\])$/p' \
+      "$recipe/OpenMeshCraft.cmake" | sed '1d;$d' > external/CMakeLists.txt
+  if [[ ! -s external/CMakeLists.txt ]]; then
+    echo "Cannot find the external/CMakeLists.txt overlay in the recipe" >&2
+    return 1
+  fi
+  patch -Np1 < ../openmeshcraft-system-deps.patch
+  local omc_patch
+  for omc_patch in "$recipe"/0*.patch; do
+    patch -Np1 -l < "$omc_patch"
+  done
+}
+
+_build_openmeshcraft() {
+  # Only use the baseline instruction set of each architecture
+  # (Arch still supports x86_64 CPUs without AVX)
+  local simd=(-DOMC_CMAKE_ENABLE_AVX=OFF -DOMC_CMAKE_ENABLE_AVX2=OFF -DOMC_CMAKE_ENABLE_FMA=OFF)
+  if [[ $CARCH == x86_64 ]]; then
+    simd+=(-DOMC_CMAKE_ENABLE_SSE2=ON)
+  else
+    simd+=(-DOMC_CMAKE_ENABLE_SSE2=OFF)
+  fi
+
+  # Static libraries, installed into a private prefix for bambu-studio
+  cmake -B "$srcdir/openmeshcraft-build" -S "$srcdir/OpenMeshCraft-$_omc_commit" \
+        -DCMAKE_BUILD_TYPE=None \
+        -DCMAKE_INSTALL_PREFIX="$srcdir/openmeshcraft" \
+        -DCMAKE_POSITION_INDEPENDENT_CODE=ON \
+        -DOMC_BUILD_TEST=OFF \
+        -DOMC_MASTER_PROJECT=OFF \
+        -DOMC_BUILD_PREDICATES_GENERATOR=OFF \
+        -DOMC_CMAKE_ENABLE_DEBUG_INFO=OFF \
+        -DOMC_USE_STD_FORMAT=ON \
+        "${simd[@]}"
+  cmake --build "$srcdir/openmeshcraft-build"
+  cmake --install "$srcdir/openmeshcraft-build"
+}
+
+build() {
+  # Burrr, BBL is sticking with an old version of cmake ...
+  export CMAKE_POLICY_VERSION_MINIMUM=3.5
+  # GCC 15 defaults to c23, which breaks some old code ...
+  export CC='gcc -std=gnu99'
+
+  _build_openmeshcraft
+
+  cd BambuStudio-$_raw_pkgver/build
+  cmake ../ \
+        -DSLIC3R_STATIC=0 \
+        -DSLIC3R_GTK=3 \
+        -DSLIC3R_FHS=1 \
+        -DBBL_RELEASE_TO_PUBLIC=1 \
+        -DBBL_INTERNAL_TESTING=0 \
+        -DCMAKE_INSTALL_PREFIX=/usr \
+        -DCMAKE_BUILD_TYPE=Release \
+        -DOPENSSL_ROOT_DIR=/usr \
+        -DLIBNOISE_INCLUDE_DIR=/usr/include/noise \
+        -DLIBNOISE_LIBRARY=/usr/lib/libnoise.so \
+        -DFLATPAK=On \
+        -DSLIC3R_SYSTEM_PLUGIN_DIR=/usr/lib/bambu-studio/plugins \
+        -DCMAKE_PREFIX_PATH="$srcdir/openmeshcraft"
+  cmake --build . --config Release
+}
+
+package() {
+  cd BambuStudio-$_raw_pkgver/build
+  # Only install bambu-studio itself, not the headers and docs of the bundled mcut
+  DESTDIR="$pkgdir" cmake --install . --component Unspecified
+  install -Dm0644 "$srcdir"/BambuStudio-$_raw_pkgver/LICENSE "$pkgdir"/usr/share/licenses/BambuStudio/LICENSE
+}

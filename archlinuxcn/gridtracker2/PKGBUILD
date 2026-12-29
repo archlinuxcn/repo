@@ -1,46 +1,49 @@
 # Maintainer: Cryolitia <cryolitia at gmail dot com>
 
 pkgname=gridtracker2
-pkgver=2.260111.0
-pkgrel=1
-_electronver=35
+pkgver=2.261224.1
+pkgrel=3
 pkgdesc="An Amateur Radio Companion"
-arch=('any')
+arch=('x86_64')
 url="https://gridtracker.org"
 license=('BSD-3-Clause')
-makedepends=('npm')
-depends=("electron${_electronver}" 'libxss' 'libappindicator-gtk3' 'libxtst' 'at-spi2-core' 'util-linux-libs' 'libsecret')
+makedepends=('npm' 'node-gyp' 'python')
+depends=('bash' 'electron' 'glibc' 'libgcc' 'libstdc++')
+optdepends=('libpulse: adjust audio input levels with pactl'
+            'polkit: adjust the system clock with pkexec'
+            'systemd: enumerate serial ports with udevadm')
 source=("https://gitlab.com/gridtracker.org/${pkgname}/-/archive/v${pkgver}/${pkgname}-v${pkgver}.tar.gz"
         "gridtracker2.desktop"
         "gridtracker2.sh")
-sha512sums=('455ee13057ab94324773657830c961b7109192b2e6e4890f504b2f8339229d9fea2d864dec5e3343e209ef29add06f0edb2eeb3db32a8e29fca8c27c888b7e73'
-            'd0b2a0aa0a1ef8826d594bfab433ce38bd2ba9c6db1fa290552e7cd72312d7de88fb5912b8a0459ba4a137251cc91fb1f981ffcf21d98234555d5fc59fca219f'
-            'bc530bac0b04211bbf1f81851a3c23869a519d9ed6b77c56fcc13b43b56cf855bb01497aa453c69a2a141e17a6003bc534bc75bc3591dcc1e666d5c66202cd53')
+sha512sums=('a5ba8a5e197451f34d51ac52d80f28777960ad11a09b047e46b47dff45ba4108b76cbd82a02cc7c91ec35d7958be490bacd91539f32a5232ee650ae7f0359d18'
+            '2bc3c1eeaa73b6b83834634c22a0082915539b11c348d4ab7c33e05a7f00383f4c0745d8b24e435e5c7259fdd8ec746cce5e9096d4f22aeba0d10c2cb33b0bfe'
+            '094ae7533ad9b0404c8ffcce42015bb508fef7e5c8562f0615ffe75254c1d6474a90fb4fa3b562489f75ec529090ea212071411c10fcd2f239b0029b62803d06')
 
 prepare() {
-  cd ${pkgname}-v$pkgver
+  cd "${pkgname}-v$pkgver"
 
-  sed -i "s/@_electronver@/$_electronver/" "$srcdir/${pkgname}.sh"
-  grep -q "\"electron\": \"$_electronver\." package.json \
-    || ( echo "Electron version mismatch in package.json"; exit 1 )
-
-  npm install
+  npm ci --ignore-scripts --no-audit --no-fund --cache "$srcdir/npm-cache"
+  # Build the Node-API binding locally instead of shipping foreign binaries.
+  rm -rf node_modules/@serialport/bindings-cpp/prebuilds
 }
 
 build() {
-  cd ${pkgname}-v$pkgver
-  ./node_modules/.bin/electron-builder --linux --x64 --dir \
-     -c.electronDist=/usr/lib/electron$_electronver \
-     -c.electronVersion=$_electronver
+  cd "${pkgname}-v$pkgver"
+  local electronver
+  electronver=$(< /usr/lib/electron/version)
+
+  node-gyp rebuild --nodedir=/usr --directory node_modules/@serialport/bindings-cpp
+  ./node_modules/.bin/electron-builder --linux --x64 --dir --publish never \
+     -c.electronDist=/usr/lib/electron \
+     -c.electronVersion="$electronver"
 }
 
 package() {
-  cd ${pkgname}-v$pkgver
+  cd "${pkgname}-v$pkgver"
 
-  install -Dvm644 -t "${pkgdir}/usr/share/${pkgname}/resources" \
-    ./dist/linux-unpacked/resources/*
-  install -Dvm644 -t "${pkgdir}/usr/share/${pkgname}/locales" \
-    ./dist/linux-unpacked/locales/*
+  install -d "$pkgdir/usr/lib/$pkgname/resources"
+  cp -r dist/linux-unpacked/resources/app.asar{,.unpacked} "$pkgdir/usr/lib/$pkgname/resources/"
+  install -Dm644 -t "$pkgdir/usr/lib/udev/rules.d" build/linux/60-gridtracker2-streamdeck.rules
   install -Dvm644 -t "${pkgdir}/usr/share/applications" \
     "${srcdir}/gridtracker2.desktop"
   install -Dvm755 "${srcdir}/gridtracker2.sh" \

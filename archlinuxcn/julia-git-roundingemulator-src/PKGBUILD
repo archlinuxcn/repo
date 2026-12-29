@@ -1,7 +1,7 @@
 pkgname=julia-git-roundingemulator-src
-pkgver=0.2.1
-_commit=1e8f5271894fa5360a7a8fe1b7cf9735c1673b77
-pkgrel=2
+pkgver=0.2.2
+_commit=aafd616c2b51deebf0af6e97f87ff22ebc1625b2
+pkgrel=1
 pkgdesc="RoundingEmulator.jl"
 url="https://github.com/matsueushi/RoundingEmulator.jl.git"
 arch=('any')
@@ -9,7 +9,7 @@ license=('MIT')
 makedepends=(git julia-pkg-scripts)
 depends=(julia-git)
 source=("git+https://github.com/matsueushi/RoundingEmulator.jl.git#commit=$_commit")
-sha256sums=('SKIP')
+sha256sums=('0022bba392a3f43e4ea38d8e13e716410c62e4a0853a5db10575564bb34a95af')
 
 package() {
   cd RoundingEmulator.jl

@@ -1,0 +1,26 @@
+pkgname=julia-git-mpiabi_jll-src
+pkgver=1.0.2+0
+_commit=585946778d31080cd63a1247baf0ff3143e18deb
+pkgrel=1
+pkgdesc="MPIABI_jll.jl"
+url="https://github.com/JuliaBinaryWrappers/MPIABI_jll.jl.git"
+arch=('any')
+license=('MIT')
+makedepends=(git julia-pkg-scripts)
+depends=(julia-git mpich)
+source=("git+https://github.com/JuliaBinaryWrappers/MPIABI_jll.jl.git#commit=$_commit"
+        jll.toml)
+sha256sums=('0c54112b1fd32447027f9026ea9f2883665e8aa5e532bbfc572100abeca966fc'
+            '1152bf4567b5080bc365ecd6b8232c57ef20eae54b98cb2dd9588bbc046c3a38')
+
+build() {
+  cd MPIABI_jll.jl
+
+  julia /usr/lib/julia/julia-gen-jll.jl MPIABI_jll ../jll.toml
+}
+
+package() {
+  cd MPIABI_jll.jl
+
+  JULIA_INSTALL_SRCPKG=1 . /usr/lib/julia/julia-install-pkg.sh MPIABI_jll "${pkgdir}" "${pkgname}" julia-git
+}

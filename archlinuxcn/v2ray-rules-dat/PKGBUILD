@@ -1,11 +1,11 @@
-# Maintainer: DeepChirp <DeepChirp@outlook.com>
+# Maintainer: DeepChirp <deepchirp@archlinuxcn.org>
 # Maintainer: hour-keeper <lok-ation@outlook.com>
 # Contributor: lilydjwg <lilydjwg@gmail.com>
 # Contributor: Zenvie <134689569+Zenvie@users.noreply.github.com>
 # Contributor: Felix Yan <felixonmars@archlinux.org>
 
 pkgname=v2ray-rules-dat
-pkgver=202602112224
+pkgver=202612290344
 pkgrel=1
 pkgdesc="Enhanced edition of V2Ray rules dat files."
 arch=('any')
@@ -16,8 +16,8 @@ provides=('v2ray-domain-list-community' 'v2ray-geoip' 'xray-geoip' 'xray-geosite
 conflicts=('v2ray-domain-list-community' 'v2ray-geoip' 'xray-geoip' 'xray-geosite')
 source=("geoip-$pkgver.dat::${url}/releases/download/${pkgver}/geoip.dat"
         "geosite-$pkgver.dat::${url}/releases/download/${pkgver}/geosite.dat")
-sha256sums=('8cf3dac7d99e428a380bd3aa1330f57718a794d45fe4f9dd20077c010dc0bcdb'
-            '97226983b77db88a16d529003d4e3587521839d0a8d20a22427c3b37fd8645f2')
+sha256sums=('ee2eef2e340ee28729eb2a81929e20fc4662a98151f893f1a04bf4b275606ffc'
+            'ec84273c9e8512618f0d0afd3b582034b35748b64d903990ba48eb7e9af694dd')
 
 package() {
     local d

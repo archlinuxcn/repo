@@ -3,25 +3,19 @@
 
 pkgname=idescriptor
 _srcname=iDescriptor
-pkgver=0.2.0
+pkgver=0.6.2
 pkgrel=2
 pkgdesc="A free, open-source, and cross-platform iDevice management tool"
 arch=('x86_64' 'aarch64' 'riscv64')
 url="https://github.com/${_srcname}/${_srcname}"
 license=('AGPL-3.0-or-later')
 depends=(
-	'libimobiledevice>=1.4.0'
-	'libtatsu>=1.0.5'
-	'libimobiledevice-glue'
-	'libirecovery'
 	'libplist'
 	'usbmuxd'
 	'libusbmuxd'
 	'openssl'
 	'libssh'
 	'libusb'
-	'pugixml'
-	'qrencode'
 	'libheif'
 	'libzip'
 	'qt6-base'
@@ -30,59 +24,68 @@ depends=(
 	'qt6-serialport'
 	'qt6-positioning'
 	'qt6-location'
-	'qtermwidget'
+	'qt6-5compat'
+	'qt6-svg'
 	'avahi'
 	'libsecret'
-	'gnome-keyring'
+	'org.freedesktop.secrets'
 	'ffmpeg'
-	'ifuse'
 	'gstreamer'
 	'gst-plugins-base-libs'
+	'gst-plugin-qml6'
 	'gst-plugins-good'
 	'gst-plugins-bad'
-	'gst-plugins-ugly'
 	'gst-libav'
+	'hicolor-icon-theme'
+	'libssh2'
+	'sqlite'
+	'zstd'
 )
-makedepends=('git' 'cmake' 'go')
-source=("git+${url}.git#tag=v${pkgver}"
-	"git+https://github.com/iDescriptor/uxplay.git"
-	"git+https://github.com/uncor3/libipatool-go.git"
-	"git+https://github.com/libZQT/ZUpdater.git")
-sha256sums=('554bc489048c4a1a0c93a4c40996021ccc486138a96af5acb6dba0f9766b1246'
-            'SKIP'
+optdepends=('ifuse: use ifuse provided by libimobiledevice instead of Rust implementation')
+makedepends=('git' 'cargo' 'cmake')
+source=(
+	"git+${url}.git#tag=v${pkgver}"
+	"git+https://github.com/${_srcname}/uxplay.git"
+	"git+https://github.com/uncor3/idevice.git"
+)
+sha256sums=('40d5216741555d5d5a33250cac1139f1f1ca3a2f6734f9aff22cd0172ba3993b'
             'SKIP'
             'SKIP')
 
 prepare() {
 	cd "${_srcname}/"
-	git rm lib/win-ifuse
 
 	git submodule init
 	git config submodule.lib/uxplay.url "${srcdir}/uxplay"
-	git config submodule.lib/ipatool-go.url "${srcdir}/libipatool-go"
-	git config submodule.lib/zupdater.url "${srcdir}/ZUpdater"
+	git config submodule.lib/idevice-rs.url "${srcdir}/idevice"
 	git -c protocol.file.allow=always submodule update
 
-	cd lib/ipatool-go
-	export GOPATH="${srcdir}"
-	go mod download -modcacherw -x
+	export RUSTUP_TOOLCHAIN=stable
+	cargo fetch --locked --target host-tuple
 }
 
 build() {
-	local cmake_options=(
-		-B build
-		-S "${_srcname}"
-		-D CMAKE_BUILD_TYPE=None
-		-D CMAKE_INSTALL_PREFIX=/usr
-		-D PACKAGE_MANAGER_MANAGED=ON
-		-D ENABLE_RECOVERY_DEVICE_SUPPORT=ON
-		-D NO_MARCH_NATIVE=ON
-	)
-
-	cmake "${cmake_options[@]}"
-	cmake --build build
+	cd "${_srcname}/"
+	export RUSTUP_TOOLCHAIN=stable
+	export CARGO_TARGET_DIR=target
+	export LIBSSH2_SYS_USE_PKG_CONFIG=1
+	export LIBSQLITE3_SYS_USE_PKG_CONFIG=1
+	export ZSTD_SYS_USE_PKG_CONFIG=1
+	export CFLAGS+=" -ffat-lto-objects"
+	export CXXFLAGS+=" -ffat-lto-objects"
+	cargo build --release --features package_manager
 }
 
 package() {
-	DESTDIR="${pkgdir}" cmake --install build
+	cd "${_srcname}/"
+	local _app_id="io.github.${pkgname}.${_srcname}"
+
+	install -Dm755 "target/release/${pkgname}" -t "${pkgdir}/usr/bin/"
+	install -Dm644 "${_app_id}.desktop" -t "${pkgdir}/usr/share/applications/"
+	install -Dm644 "${_app_id}.metainfo.xml" -t "${pkgdir}/usr/share/metainfo/"
+
+	for r in 16 32 256 512; do
+		install -Dm644 "packaging/shared/resources/app-icon/icon-${r}.png" \
+			"${pkgdir}/usr/share/icons/hicolor/${r}x${r}/apps/${_app_id}.png"
+	done
 }

@@ -1,25 +1,30 @@
 # Maintainer: Damjan Georgievski <gdamjan@gmail.com>
 
 pkgname=sdkmanager
-pkgver=0.6.11
-pkgrel=2
+pkgver=0.7.1
+pkgrel=1
 pkgdesc="A drop-in replacement for sdkmanager from the Android SDK written in Python"
 arch=('any')
 url="https://gitlab.com/fdroid/${pkgname}"
 license=('AGPL-3.0-or-later')
 depends=('python-argcomplete' 'python-requests' 'python-looseversion')
 optdepends=('gnupg')
-makedepends=('python-setuptools')
+makedepends=('python-build' 'python-installer' 'python-setuptools')
+checkdepends=('python-pytest' 'python-defusedxml')
 source=("${url}/-/archive/${pkgver}/${pkgname}-${pkgver}.tar.gz")
-sha256sums=('a92d43014010e5b7e604e48fa20933df896dffa4d3358593bde70751c57cf056')
+sha256sums=('68ec4f15d880d93ba94ced17522099ebfd8ae88d284c39529350191775adec22')
 
 build() {
 	cd "${pkgname}-${pkgver}/"
-	python -m compileall .
-	python -O -m compileall .
+	python -m build --wheel --no-isolation
+}
+
+check() {
+	cd "${pkgname}-${pkgver}/"
+	pytest
 }
 
 package() {
 	cd "${pkgname}-${pkgver}/"
-	python setup.py install --root="${pkgdir}" --optimize=1
+	python -m installer --destdir="${pkgdir}" dist/*.whl
 }

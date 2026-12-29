@@ -5,7 +5,7 @@
 # Contributor: Jon Nordby <jononor@gmail.com>
 
 pkgname=obs-build
-pkgver=20260202
+pkgver=20261221
 pkgrel=1
 license=('GPL-2.0-or-later')
 pkgdesc="OBS build script, can be used with OBS or stand alone"
@@ -13,7 +13,7 @@ url="https://github.com/openSUSE/${pkgname}"
 arch=('any')
 depends=('perl')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/${pkgver}.tar.gz")
-sha256sums=('a70ebe570aab9fb9c32782d9c16c185ebabbfd067316a171af12420063def65b')
+sha256sums=('ab9ec380efc94e68a3d9c4931e45ac18caa0cc55440853a1c6c90a94c90c2214')
 
 package() {
 	cd "${pkgname}-${pkgver}/"

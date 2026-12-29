@@ -7,7 +7,7 @@ pkgname=(
     otf-chiron-sung-hk-vf
     ttf-chiron-sung-hk-vf
 )
-pkgver=1.023
+pkgver=1.025
 pkgrel=1
 pkgdesc='昭源宋體：現代筆形風格，平衡標準字形和印刷體慣用筆形的免費開源宋體字型'
 url='https://github.com/chiron-fonts/chiron-sung-hk'
@@ -16,7 +16,7 @@ license=('OFL-1.1')
 source=(
     $pkgbase-$pkgver.tar.gz::https://github.com/chiron-fonts/chiron-sung-hk/archive/refs/tags/v$pkgver.tar.gz
 )
-b2sums=('585b0a2ce84a5b405191d2a8f196d9fc56b0a82db35a796bcc4e494cee8497cadd4c5885eefa99d06b1076c90e2a1343d5832b2a05a49998fa59b20251edac51')
+b2sums=('1d6af329d501a3ac65db0e2321d91862ad81515cca3dd9b9474f9bfd17ff6d96c62201d7fe256cb6187699194c8414d70491a1e6c9438a0bf1532bb97c4e723e')
 
 prepare() {
     cd chiron-sung-hk-$pkgver

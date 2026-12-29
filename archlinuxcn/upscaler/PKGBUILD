@@ -2,7 +2,7 @@
 # Contributor: Igor Dyatlov <dyatlov.igor@protonmail.com>
 
 pkgname=upscaler
-pkgver=1.6.3
+pkgver=1.6.5
 pkgrel=1
 pkgdesc="Upscale and enhance images"
 arch=('x86_64')
@@ -22,7 +22,7 @@ makedepends=(git
              meson)
 checkdepends=(appstream-glib)
 source=("git+https://gitlab.gnome.org/World/Upscaler.git#tag=${pkgver}")
-b2sums=('841220ef114f34b922a0d682f301712e8a7718d43519be37570360079eb21c7d0af87f816d194392b8722f034e7c5d669bff4d65a0cdccbb3295c0ece90d22fb')
+b2sums=('6116cc2755d07ef1d81b98b2b0235115c09aebef4521660abcb2190a74a5d0ccad976fb9200221027809a4509fae07f1e15fcfd0a084fa2b50c8e2af925d51a2')
 
 build() {
   arch-meson Upscaler build

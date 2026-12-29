@@ -2,16 +2,16 @@
 
 pkgname=fava
 pkgdesc='Web interface for beancount'
-pkgver=1.30.10
-pkgrel=1
+pkgver=1.31
+pkgrel=2
 arch=('any')
 url='https://github.com/beancount/fava'
 license=('MIT')
 source=("https://files.pythonhosted.org/packages/source/${pkgname::1}/${pkgname}/${pkgname}-${pkgver}.tar.gz")
 noextract=("fava-${pkgver}-py3-none-any.whl")
-b2sums=('d662632f16cf4299aea63b9947ea3795f6e98cf0bceb34cd009ebfe51682d2d00376d8aa8d94931ee641618e4ab572a4a116a94d79cd872814df8f305da42929')
-depends=('beancount' 'beanquery' 'beangulp' 'python-click' 'python-markdown2' 'python-flask' 'python-flask-babel' 'python-cheroot' 'python-ply' 'python-simplejson' 'python-watchfiles')
-makedepends=("python-build" "python-installer" "python-wheel" "python-setuptools-scm" "npm")
+b2sums=('ef1e970e2a83018b269c6a01843c7a44417ec7f3e59ddec59b7fee440083c31a6c6891fc056f2d3aaae1152d718b03702203c97bc64fb721cfa550fd7d8fbee3')
+depends=('beancount' 'beanquery' 'beangulp' 'python-click' 'python-markdown-it-py' 'python-flask' 'python-flask-babel' 'python-cheroot' 'python-watchfiles' 'python-msgspec')
+makedepends=("python-build" "python-installer" "python-hatchling" "python-hatch-vcs" "npm")
 
 build() {
   cd "${pkgname}-${pkgver}"

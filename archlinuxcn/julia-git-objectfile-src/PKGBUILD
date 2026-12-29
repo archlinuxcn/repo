@@ -1,6 +1,6 @@
 pkgname=julia-git-objectfile-src
-pkgver=0.5.0
-_commit=1c5a0fe14c73c0bf964eec71d35f9def87f7998f
+pkgver=0.6.5
+_commit=4129098d2b1c89bf7e9e3df33eb76993916a3673
 pkgrel=1
 pkgdesc="ObjectFile.jl"
 url="https://github.com/staticfloat/ObjectFile.jl.git"
@@ -9,7 +9,7 @@ license=('MIT')
 makedepends=(git julia-pkg-scripts)
 depends=(julia-git)
 source=("git+https://github.com/staticfloat/ObjectFile.jl.git#commit=$_commit")
-sha256sums=('b1a9cc14fce0d5e6628356cc328a6e30311135adc39c4a21cd24d6cdb3d31aa6')
+sha256sums=('bb08ec82eda2e4a398124695ac09d2ad89ab9f74690a1c27eed53dd3f27e8a06')
 
 package() {
   cd ObjectFile.jl

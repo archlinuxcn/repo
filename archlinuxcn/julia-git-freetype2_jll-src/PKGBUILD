@@ -1,7 +1,7 @@
 pkgname=julia-git-freetype2_jll-src
-pkgver=2.13.4+0
-_commit=4f198661266c18321637b9f36cd593dc332d8f86
-pkgrel=2
+pkgver=2.15.0+0
+_commit=61f9e9c3d9ce036cd32911dc60730a52919f55d7
+pkgrel=1
 pkgdesc="FreeType2_jll.jl"
 url="https://github.com/JuliaBinaryWrappers/FreeType2_jll.jl.git"
 arch=('any')
@@ -10,7 +10,7 @@ makedepends=(git julia-pkg-scripts)
 depends=(julia-git freetype2)
 source=("git+https://github.com/JuliaBinaryWrappers/FreeType2_jll.jl.git#commit=$_commit"
         jll.toml)
-sha256sums=('a2bfcd78de72bde772cc657f78b009c75016db636cd28132a60187426339f079'
+sha256sums=('0263efea18886bcb693115a33d15c1fdfdbaafa145f17cff5738e899dff7b385'
             'bd75e0ff06636407cbfb8dfd0426437d45e22b38a3471d4a66a51711d01098e5')
 
 build() {

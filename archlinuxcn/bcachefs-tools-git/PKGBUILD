@@ -2,7 +2,7 @@
 
 pkgname=bcachefs-tools-git
 _pkgname=${pkgname%-git}
-pkgver=1.36.1.r133.gb2ed0c3
+pkgver=1.40.2.r475.g74ba3a8
 pkgrel=1
 epoch=1
 pkgdesc="BCacheFS filesystem utilities"
@@ -17,6 +17,7 @@ depends=(
 	libblkid.so libuuid.so util-linux-libs
 	libkeyutils.so keyutils
 	libsodium.so libsodium
+	libunwind
 	liburcu
 	libz.so zlib
 	libzstd.so zstd
@@ -30,6 +31,7 @@ makedepends=(
 	clang
 	llvm
 	pkgconf
+	rust-bindgen
 	valgrind
 )
 source=("git+https://github.com/koverstreet/${_pkgname}.git")

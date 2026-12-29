@@ -1,0 +1,13 @@
+maintainers:
+  - github: everyx
+
+post_build_script: git_pkgbuild_commit()
+
+update_on:
+  - source: github
+    github: libvips/vipsdisp
+    use_max_tag: true
+    prefix: v
+
+  - source: alpm
+    alpm: libvips

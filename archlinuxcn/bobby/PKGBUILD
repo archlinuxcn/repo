@@ -1,0 +1,32 @@
+pkgname=bobby
+pkgver=51.0.2
+pkgrel=2
+pkgdesc="Browse SQLite database files"
+arch=('x86_64' 'aarch64')
+url="https://github.com/hbons/Bobby"
+license=('GPL-3.0-or-later')
+depends=('libgcc' 'glibc' 'gtk4' 'libadwaita' 'sqlite')
+makedepends=('cargo' 'meson' 'ninja' 'git')
+source=(
+	"source::git+https://github.com/hbons/Bobby.git#tag=v${pkgver}"
+)
+
+sha256sums=('08c4191ab9c89ea54abda148dc63d2618d4c54041f924de96a3b23dd58c23ac4')
+
+prepare() {
+	cd source
+	sed -i 's/rusqlite = { version = "0.37.0", features = \["bundled"\] }/rusqlite = "0.37.0"/' Cargo.toml
+}
+
+build() {
+	arch-meson source build
+	ninja -C build
+}
+
+check() {
+	meson test -C build --print-errorlogs
+}
+
+package() {
+	DESTDIR="${pkgdir}" ninja -C build install
+}

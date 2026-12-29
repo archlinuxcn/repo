@@ -1,6 +1,6 @@
 pkgname=julia-git-multivariatepolynomials-src
-pkgver=0.5.9
-_commit=0a3aea5954d1d25993dca65d7ea546aceec2e326
+pkgver=0.5.20
+_commit=7acc822d1b98f013c022d9961ffd72ee3605a43f
 pkgrel=1
 pkgdesc="MultivariatePolynomials.jl"
 url="https://github.com/JuliaAlgebra/MultivariatePolynomials.jl.git"
@@ -9,7 +9,7 @@ license=('MIT')
 makedepends=(git julia-pkg-scripts)
 depends=(julia-git)
 source=("git+https://github.com/JuliaAlgebra/MultivariatePolynomials.jl.git#commit=$_commit")
-sha256sums=('4594caa4f7153eddd15f87699ae533c3265442536a9da7253f57193e7b806e02')
+sha256sums=('be64bd64e64ea7fee77faff694cb5c2f11997f0d12724cd15265e14fd6e11bba')
 
 package() {
   cd MultivariatePolynomials.jl

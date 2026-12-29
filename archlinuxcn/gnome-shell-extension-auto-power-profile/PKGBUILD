@@ -1,0 +1,36 @@
+# Maintainer: Gavin Luo <lunt.luo@gmail.com>
+
+pkgname=gnome-shell-extension-auto-power-profile
+_shortname=${pkgname#gnome-shell-extension-}
+pkgver=36
+pkgrel=1
+pkgdesc='Automatically switch between power profiles based on power supply'
+arch=('any')
+url='https://github.com/dmy3k/auto-power-profile'
+license=('GPL-3.0-or-later')
+depends=('gnome-shell' 'power-profiles-daemon')
+source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
+b2sums=('65f879226927b57a24c3055fee9cf1a18cc751c8b1a2e397c1188d69e48cfad720d8e40a958b2aa5673bcaa7aeda1e77ad1dd329486e65575d93592f0fa00781')
+
+build() {
+    cd "${_shortname}-${pkgver}"
+
+    make build
+}
+
+package() {
+    cd "${_shortname}-${pkgver}"
+
+    local _uuid='auto-power-profile@dmy3k.github.io'
+    local _ext_dir="${pkgdir}/usr/share/gnome-shell/extensions/${_uuid}"
+
+    install -Dm644 LICENSE -t "${pkgdir}/usr/share/licenses/${pkgname}/"
+
+    install -d "${_ext_dir}"
+    bsdtar --uid 0 --gid 0 -xf "${_uuid}.shell-extension.zip" -C "${_ext_dir}"
+
+    install -Dm644 "${_ext_dir}/schemas/"*.gschema.xml -t "${pkgdir}/usr/share/glib-2.0/schemas/"
+    rm -rf "${_ext_dir}/schemas"
+
+    mv "${_ext_dir}/locale" "${pkgdir}/usr/share/locale"
+}

@@ -1,18 +1,14 @@
 pkgname=libllvmextra_jll
-pkgver=9.4.6
-_commit=4d6741a7727aecf72352cdfe63a98014c97813b5
+pkgver=10.14.1
+_commit=49017e0fd611450a1d8390b1e078269c24f4767b
 pkgrel=1
 pkgdesc="LLVM.jl"
 url="https://github.com/maleadt/LLVM.jl.git"
 arch=(aarch64 armv7h x86_64)
 license=('MIT')
 makedepends=(git cmake llvm-julia-git)
-source=("git+https://github.com/maleadt/LLVM.jl.git#commit=$_commit"
-        0001-Support-LLVM-21-in-LLVMExtra.patch
-        0002-Generate-wrappers-for-LLVM-21.patch)
-sha256sums=('a65dc47d308cb49879c383912f7c0edaf28c21343d05f74ec986d757dc78bab7'
-            '784dd1e8c28f4a455cd38f1e696969d3f57ca014ba2f6e5f9efadb37d1837405'
-            '1f5d4ff81200780bfc5d21e5613dcebc8d431218217d78af91c4a7293d69eaaf')
+source=("git+https://github.com/maleadt/LLVM.jl.git#commit=$_commit")
+sha256sums=('b075fcf7e40bbcf4c826fb4e301bda2a0f181b9288eb4b6576d39217ebff64cc')
 options=('debug')
 
 _versioned_llvm=
@@ -20,8 +16,7 @@ _versioned_llvm=
 prepare() {
   cd LLVM.jl
 
-  patch -Np1 --no-backup-if-mismatch < ../0001-Support-LLVM-21-in-LLVMExtra.patch
-  patch -Np1 --no-backup-if-mismatch < ../0002-Generate-wrappers-for-LLVM-21.patch
+  # patch -Np1 --no-backup-if-mismatch < "../LLVM.jl-v9.13.2-llvm23.patch"
 }
 
 build() {

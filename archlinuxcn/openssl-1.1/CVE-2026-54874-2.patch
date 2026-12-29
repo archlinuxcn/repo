@@ -1,0 +1,120 @@
+From: Matt Caswell <matt@openssl.foundation>
+Date: Tue, 4 Aug 2026 11:58:39 +0100
+Subject: ssl/record: lower the DTLS unprocessed_rcds queue limit
+
+100 buffered next-epoch records is far more than a normal handshake
+ever needs. A peer that has already completed its side of the epoch
+transition may send more than one record under the new epoch before
+we catch up and bump our own receive epoch - for example, application
+data sent immediately once the peer considers the handshake done -
+but real-world bursts like that are still small. Now that each entry
+only costs as much memory as the record actually received, the limit
+mainly serves as a ceiling on worst-case per-connection memory use, so
+lower it to 16 to keep that ceiling smaller while still leaving ample
+headroom over legitimate usage.
+
+dtls1_buffer_record() serves three queues here, so take the limit as an
+argument rather than tightening all of them. Only unprocessed_rcds gets
+the lower limit: processed_rcds is filled from unprocessed_rcds and so
+cannot exceed it in any case, and buffered_app_data holds application
+data that arrived between ChangeCipherSpec and Finished, which is not
+the queue this ceiling is aimed at.
+
+Assisted-by: Claude:claude-opus-5
+Reviewed-by: Milan Broz <mbroz@openssl.org>
+Reviewed-by: Andrew Dinh <andrewd@openssl.org>
+Merge-date: Mon Aug 24 15:40:45 2026
+---
+ ssl/record/rec_layer_d1.c | 11 +++++++----
+ ssl/record/record_local.h | 11 ++++++++++-
+ ssl/record/ssl3_record.c  |  5 +++--
+ 3 files changed, 20 insertions(+), 7 deletions(-)
+
+diff --git a/ssl/record/rec_layer_d1.c b/ssl/record/rec_layer_d1.c
+index 84dba422c119..d2dd154bdbe1 100644
+--- a/ssl/record/rec_layer_d1.c
++++ b/ssl/record/rec_layer_d1.c
+@@ -172,13 +172,14 @@ static int dtls1_copy_record(SSL *s, pitem *item)
+     return 1;
+ }
+ 
+-int dtls1_buffer_record(SSL *s, record_pqueue *queue, unsigned char *priority)
++int dtls1_buffer_record(SSL *s, record_pqueue *queue, unsigned char *priority,
++    size_t limit)
+ {
+     DTLS1_RECORD_DATA *rdata;
+     pitem *item;
+ 
+     /* Limit the size of the queue to prevent DOS attacks */
+-    if (pqueue_size(queue->q) >= 100)
++    if (pqueue_size(queue->q) >= limit)
+         return 0;
+ 
+     rdata = OPENSSL_malloc(sizeof(*rdata));
+@@ -347,7 +348,8 @@ int dtls1_process_buffered_records(SSL *s)
+             }
+ 
+             if (dtls1_buffer_record(s, &(s->rlayer.d->processed_rcds),
+-                    SSL3_RECORD_get_seq_num(s->rlayer.rrec)) < 0) {
++                    SSL3_RECORD_get_seq_num(s->rlayer.rrec),
++                    DTLS1_MAX_BUFFERED_RECORDS) < 0) {
+                 /* SSLfatal() already called */
+                 return 0;
+             }
+@@ -509,7 +511,8 @@ int dtls1_read_bytes(SSL *s, int type, int *recvd_type, unsigned char *buf,
+          * data for later processing rather than dropping the connection.
+          */
+         if (dtls1_buffer_record(s, &(s->rlayer.d->buffered_app_data),
+-                                SSL3_RECORD_get_seq_num(rr)) < 0) {
++                                SSL3_RECORD_get_seq_num(rr),
++                                DTLS1_MAX_BUFFERED_RECORDS) < 0) {
+             /* SSLfatal() already called */
+             return -1;
+         }
+diff --git a/ssl/record/record_local.h b/ssl/record/record_local.h
+index 5e8dd7f70442..910ff30bb1dd 100644
+--- a/ssl/record/record_local.h
++++ b/ssl/record/record_local.h
+@@ -41,9 +41,18 @@ __owur int ssl3_read_n(SSL *s, size_t n, size_t max, int extend, int clearold,
+ 
+ DTLS1_BITMAP *dtls1_get_bitmap(SSL *s, SSL3_RECORD *rr,
+                                unsigned int *is_next_epoch);
++/*
++ * Limits on the number of records dtls1_buffer_record() will hold, to prevent
++ * DOS attacks. Records arriving early for the next epoch get a tighter limit:
++ * a legitimate peer only ever has a small burst of those in flight.
++ */
++#define DTLS1_MAX_UNPROCESSED_RECORDS 16
++#define DTLS1_MAX_BUFFERED_RECORDS 100
++
+ int dtls1_process_buffered_records(SSL *s);
+ int dtls1_retrieve_buffered_record(SSL *s, record_pqueue *queue);
+-int dtls1_buffer_record(SSL *s, record_pqueue *q, unsigned char *priority);
++int dtls1_buffer_record(SSL *s, record_pqueue *q, unsigned char *priority,
++    size_t limit);
+ void ssl3_record_sequence_update(unsigned char *seq);
+ 
+ /* Functions provided by the DTLS1_BITMAP component */
+diff --git a/ssl/record/ssl3_record.c b/ssl/record/ssl3_record.c
+index fe64f4597676..f2fa4a69c29e 100644
+--- a/ssl/record/ssl3_record.c
++++ b/ssl/record/ssl3_record.c
+@@ -2022,7 +2022,7 @@ int dtls1_get_record(SSL *s)
+         if ((SSL_in_init(s) || ossl_statem_get_in_handshake(s))) {
+             if (dtls1_buffer_record (s,
+                     &(DTLS_RECORD_LAYER_get_unprocessed_rcds(&s->rlayer)),
+-                    rr->seq_num) < 0) {
++                    rr->seq_num, DTLS1_MAX_UNPROCESSED_RECORDS) < 0) {
+                 /* SSLfatal() already called */
+                 return -1;
+             }
+@@ -2065,7 +2065,8 @@ int dtls_buffer_listen_record(SSL *s, size_t len, unsigned char *seq, size_t off
+     rr->data = s->rlayer.packet + DTLS1_RT_HEADER_LENGTH;
+ 
+     if (dtls1_buffer_record(s, &(s->rlayer.d->processed_rcds),
+-                            SSL3_RECORD_get_seq_num(s->rlayer.rrec)) <= 0) {
++                            SSL3_RECORD_get_seq_num(s->rlayer.rrec),
++                            DTLS1_MAX_BUFFERED_RECORDS) <= 0) {
+         /* SSLfatal() already called */
+         return 0;
+     }

@@ -5,7 +5,7 @@
 
 pkgname=hyprland-git
 _pkgname=${pkgname%-git}
-pkgver=0.53.0.r127.81a029e50
+pkgver=0.57.0.r579.264cd9e68
 pkgrel=1
 pkgdesc="A dynamic tiling Wayland compositor based on wlroots that doesn't sacrifice on its looks."
 arch=(x86_64 aarch64)
@@ -14,6 +14,7 @@ license=('BSD-3-Clause')
 depends=(cairo
 	glib2
 	glslang
+	libcanberra
 	libdisplay-info
 	libdrm
 	libglvnd
@@ -25,10 +26,12 @@ depends=(cairo
 	libxfixes
 	libxkbcommon
 	libxrender
+	lua
 	opengl-driver
 	pango
 	pixman
 	polkit
+	sdbus-cpp
 	seatd
 	systemd-libs
 	vulkan-icd-loader
@@ -42,7 +45,8 @@ depends=(cairo
 	xcb-util-wm
 	xorg-xwayland
 	tomlplusplus
-	hyprlang-git
+	hyprtoolkit-git
+	hyprtoolkit-lua-git
 	hyprcursor-git
 	hyprutils-git
 	xcb-util-image
@@ -60,6 +64,7 @@ makedepends=(
 	ninja
 	meson
 	xorgproto
+	hyprland-protocols
 	hyprwayland-scanner-git
 	glaze
 )
@@ -67,11 +72,9 @@ provides=("${_pkgname}=${pkgver%%.r*}")
 conflicts=("${_pkgname}")
 replaces=("${_pkgname}-nvidia-git")
 source=("git+https://github.com/hyprwm/Hyprland.git"
-	"git+https://github.com/hyprwm/hyprland-protocols.git"
 	"git+https://github.com/canihavesomecoffee/udis86.git"
 	"git+https://github.com/wolfpld/tracy.git")
 sha256sums=('SKIP'
-            'SKIP'
             'SKIP'
             'SKIP')
 
@@ -79,7 +82,6 @@ prepare() {
 	cd Hyprland
 
 	git submodule init
-	git config submodule.subprojects/hyprland-protocols.url "${srcdir}/hyprland-protocols"
 	git config submodule.subprojects/udis86.url "${srcdir}/udis86"
 	git config submodule.subprojects/tracy.url "${srcdir}/tracy"
 	git -c protocol.file.allow=always submodule update
@@ -90,15 +92,20 @@ pkgver() {
 }
 
 build() {
-	make -C Hyprland PREFIX=/usr all
+	cmake -B build \
+		-S Hyprland \
+		-G Ninja \
+		-D CMAKE_BUILD_TYPE=None \
+		-D CMAKE_INSTALL_PREFIX=/usr
+
+	cmake --build build
 }
 
 package() {
-	cd Hyprland
-	make DESTDIR="${pkgdir}" install
+	DESTDIR="${pkgdir}" cmake --install build
 
 	# Avoid conflict with xdg-desktop-portal-hyprland
 	rm -rfv "${pkgdir}/usr/share/xdg-desktop-portal"
 
-	install -Dm644 LICENSE -t "${pkgdir}/usr/share/licenses/${pkgname}"
+	install -Dm644 Hyprland/LICENSE -t "${pkgdir}/usr/share/licenses/${pkgname}"
 }

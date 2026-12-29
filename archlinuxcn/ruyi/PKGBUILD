@@ -1,7 +1,7 @@
 # Maintainer: weilinfox <sakurakaze.fox at gmail.com>
 
 pkgname=ruyi
-pkgver=0.46.0
+pkgver=1.0.0
 pkgrel=1
 pkgdesc="RuyiSDK Package Manager"
 arch=(any)
@@ -15,7 +15,10 @@ depends=(
   'python-certifi'
   'python-fastjsonschema'
   'python-jinja'
+  'python-lz4'
   'python-packaging'
+  'python-pathspec'
+  'python-pyelftools'
   'python-pygit2'
   'python-requests'
   'python-rich'
@@ -23,13 +26,17 @@ depends=(
   'python-tomlkit'
   'python-typing_extensions'
   'python-yaml'
+  'python-zstandard'
 )
 makedepends=(
   'python-build'
   'python-installer'
   'python-poetry-core'
 )
-checkdepends=('python-pytest')
+checkdepends=(
+  'python-pytest'
+  'unzip'
+)
 optdepends=(
   'android-tools: fastboot support'
   'bash: ruyi use bash as default shell'
@@ -49,7 +56,7 @@ source=(
   "config.toml"
   "ruyi-completion"
 )
-sha512sums=('a9506af6e1a225997f9b5dbbc102270bf3436c7311617be8548e2aba354e4a552f80b07e12700a0456af395b9d6029795965d06ef3b2904903d0e104c77f9030'
+sha512sums=('2bb0caff39c20b62983ac99d873831158f91efe09eab2e087b7aa2bf5380ef8a06521d7f870a96a0eee3a4494ad89c0150cd8fd242226f622ed359185e6fae50'
             '03b9a18c495c37203e5c56518e1ab94118b3bf99e83c99924f3eeca7be64ac3b03d744c105ac99ab703c40e570195a7ed39785e5beef5f619bdf868bd6add6f6'
             '8fb7bdd45b70ee740fcf279037a62463e13da589221bb52793a074e4063bf8b7d306fef0879980a1be893d76a0536c4ab6b124aec576b96372a8898f5307d609')
 provides=(python-ruyi)

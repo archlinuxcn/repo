@@ -1,6 +1,6 @@
 pkgname=julia-git-scimloperators-src
-pkgver=1.15.1
-_commit=22ce5f5b5acc5af1bc35cf43647d6f3cd51238de
+pkgver=1.31.0
+_commit=4f8a981ae668d5aa845e0df10a59b900236a318f
 pkgrel=1
 pkgdesc="SciMLOperators.jl"
 url="https://github.com/SciML/SciMLOperators.jl.git"
@@ -9,7 +9,7 @@ license=('MIT')
 makedepends=(git julia-pkg-scripts)
 depends=(julia-git)
 source=("git+https://github.com/SciML/SciMLOperators.jl.git#commit=$_commit")
-sha256sums=('b78e12d92a44430eabe4b1563567c6a7326aba53240d8b0f36781ecb4399f242')
+sha256sums=('596fcad304d4b782bfd1a2483119c15f2a4c98eafe7594db5b93f27337f42232')
 
 package() {
   cd SciMLOperators.jl

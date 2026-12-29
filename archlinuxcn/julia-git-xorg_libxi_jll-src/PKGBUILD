@@ -1,7 +1,7 @@
 pkgname=julia-git-xorg_libxi_jll-src
-pkgver=1.8.3+0
-_commit=3bb658f62ad7281823e116cbf695691b3ff0b461
-pkgrel=2
+pkgver=1.8.5+0
+_commit=a29e24803b9a26a7c364f09f1eab8446d831ad86
+pkgrel=1
 pkgdesc="Xorg_libXi_jll.jl"
 url="https://github.com/JuliaBinaryWrappers/Xorg_libXi_jll.jl.git"
 arch=('any')
@@ -10,7 +10,7 @@ makedepends=(git julia-pkg-scripts)
 depends=(julia-git libxi)
 source=("git+https://github.com/JuliaBinaryWrappers/Xorg_libXi_jll.jl.git#commit=$_commit"
         jll.toml)
-sha256sums=('d0e56b50c8c0d8a3aa884740522853c7fb865ccc18afbcd75d9eeb866c09f3e8'
+sha256sums=('e9eb91a4ea8311011b76106b01459ca49218ce8c3b42eb1372e9652152735821'
             '9e8b8269864cc93e095e9d526b308ad048dbdf68c6f3248f86dcac1ba881295c')
 
 build() {

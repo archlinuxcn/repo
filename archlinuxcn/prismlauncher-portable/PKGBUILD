@@ -1,7 +1,7 @@
 # Maintainer: Kimiblock Moe
 
 pkgname=prismlauncher-portable
-pkgver=10.0.2
+pkgver=12.0.0
 pkgrel=1
 provides=(prismlauncher prismlauncher-portable prismlauncher-bwrap)
 replaces=(prismlauncher-bwrap)
@@ -11,15 +11,34 @@ arch=(x86_64)
 url='https://prismlauncher.org'
 license=('GPL-3.0-only AND LGPL-3.0-or-later AND LGPL-2.0-or-later AND Apache-2.0 AND MIT AND LicenseRef-Batch AND OFL-1.1')
 depends=(
-glibc  gcc-libs  java-runtime  libgl  qt6-base  qt6-5compat  qt6-svg  qt6-imageformats  qt6-networkauth  quazip-qt6  zlib  hicolor-icon-theme tomlplusplus cmark portable)
-makedepends=(desktop-file-utils prismlauncher)
+	glibc
+	mesa-utils
+	libarchive
+	libgl
+	pciutils
+	qrencode
+	qt6-base
+	qt6-imageformats
+	qt6-networkauth
+	qt6-svg
+	zlib
+	hicolor-icon-theme
+	tomlplusplus
+	cmark
+	libstdc++
+	libgcc
+	portable
+	flite
+)
+options=(!lto)
+makedepends=(portable-packer prismlauncher)
 optdepends=('visualvm: Profiling support')
 source=(
-	portable-config
+	config.toml
 	desktop.file
 )
-b2sums=('9207b8b3001285fae586f40e0284873173de8ee52e3a4407e67197ed3fac064de44b0ea90c252f7dfe834a85aa7149d270f9906ee2d2618a814b1803108b804c'
-        '8370d9a7b7f60ec115cad0c2c4d86cdaebbd2f1e5cd5c4d5b8525310aac8751397d59a09440058db67e9a6f1adbd5b227333f6cd03c7eb4cab66dad2c9035f2c')
+b2sums=('0cd2247b12fbf7da96164af307e964f2d0a41ff9781979b74953bb0c02caf12d0550927da303575e966ceca850001951fa4961185238499f06b6b38412ac0bcc'
+        '8e9d319008ddc3df25008141cbb8d562d7c27d0511c0665a2aa69e5b0cf7d5dff4b0cd106e1e432c7dd36ed77b2ce18e1c94ec6739c801fcd77a67141032d294')
 
 package() {
 	export pkgdir
@@ -30,9 +49,8 @@ package() {
 		--distro arch \
 		--mode copy prismlauncher \
 		--hash true \
-		--config "${srcdir}/portable-config" \
+		--config-ng "${srcdir}/config.toml" \
 		--desktop-file "${srcdir}/desktop.file"
 
-	install -vDm755 "/usr/bin/prismlauncher" -t "${pkgdir}/usr/lib/portable/overlay-usr"
 	ln -srf "${pkgdir}/usr/bin/prismlauncher-portable" "${pkgdir}/usr/bin/prismlauncher"
 }

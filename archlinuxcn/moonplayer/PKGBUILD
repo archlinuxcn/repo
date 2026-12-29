@@ -1,23 +1,26 @@
-# maintainer: hzy068808 at gmail.com
-# contributer: a304yuanyuan at gmail.com
-# contributer: rob.til.freedman@googlemail.com
+# Maintainer: hzy068808 at gmail.com
+# Contributor: a304yuanyuan at gmail.com
+# Contributor: rob.til.freedman@googlemail.com
 
 pkgname=moonplayer
 pkgver=4.3
-pkgrel=23
+pkgrel=29
 pkgdesc="A qt font-end for mplayer with the abilities of watching and downloading videos from chinese network"
 arch=('i686' 'x86_64')
 url="https://github.com/coslyk/moonplayer"
-license=('GPL')
-depends=('python' 'qt6-declarative' 'mpv')
+license=('GPL-3.0-or-later')
+depends=('python' 'qt6-declarative' 'mpv' 'openssl')
 makedepends=('cmake' 'git' 'qt6-tools' 'clang')
 source=(
 	git+https://github.com/coslyk/moonplayer.git#tag=v$pkgver
+	qt6-native-interface.patch
 	)
-sha1sums=('SKIP')
+sha1sums=('cfc6c528f6d4c5efbe86ab44a2c5f81c779ca987'
+          'f00950949b2e6bac10f9a80bc8cebb2f3aead213')
 
 prepare() {
   cd $srcdir/$pkgname
+  patch -Np1 -i ../qt6-native-interface.patch
   git submodule update --init --recursive
 }
 

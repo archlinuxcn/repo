@@ -8,7 +8,7 @@
 
 pkgname=megasync-oldherl
 pkgver=6.0.0.3
-pkgrel=4
+pkgrel=7
 pkgdesc='MEGA desktop application for syncing with MEGA Cloud Drive. Enable Wayland'
 arch=('x86_64')
 url='https://github.com/meganz/MEGAsync/'
@@ -16,11 +16,12 @@ license=('LicenseRef-Mega-Limited-Code-License')
 depends=(
     'crypto++'
     'curl'
-    'gcc-libs'
     'glibc'
     'hicolor-icon-theme'
     'icu'
+    'libgcc'
     'libmediainfo'
+    'libstdc++'
     'libsodium'
     'libuv'
     'libxcb'

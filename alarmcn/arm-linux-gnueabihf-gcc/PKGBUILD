@@ -7,10 +7,10 @@
 _target="arm-linux-gnueabihf"
 pkgbase="${_target}-gcc"
 _pkgname=(gcc gcc-libs gcc-fortran gcc-objc)
-pkgver=15.2.1+r447+g6a64f6c3ebb8
+pkgver=16.1.1+r12+g301eb08fa2c5
 _gccver=${pkgver%%+*}
 _majorver=${_gccver%%.*}
-pkgrel=1
+pkgrel=2
 pkgdesc="The GNU Compiler Collection (${_target})"
 arch=(armv7h aarch64 i686 x86_64)
 license=(GPL LGPL FDL custom)
@@ -20,6 +20,7 @@ makedepends=(${_target}-binutils
              libisl
              libmpc
              libxcrypt
+             tar
              zstd
              git)
 if [[ "$pkgver" =~ \+g([0-9a-f]*)$ ]]; then
@@ -30,7 +31,7 @@ fi
 options=(!emptydirs !distcc debug)
 source=("git+https://gcc.gnu.org/git/gcc.git#${_git_ref}"
         gcc-ada-repro.patch)
-sha256sums=('adeb3a940db8da675a596af35aeeb05be1308b26d9a80f105dc6e2487d3ac4f0'
+sha256sums=('e7641bfddebaada298ca0a631183ef8d81bb3c5dfd3aef30bc7d4223f1c0e450'
             '1773f5137f08ac1f48f0f7297e324d5d868d55201c03068670ee4602babdef2f')
 
 _libdir="usr/lib/gcc/${_target}/${_gccver}"
@@ -57,6 +58,8 @@ build() {
   CXXFLAGS=${CXXFLAGS/-Werror=format-security/}
   ASMFLAGS+=" -ffile-prefix-map=${srcdir}=${DBGSRCDIR:-/usr/src/debug}"
   export ASMFLAGS
+  export FFLAGS=
+  export FCFLAGS=
 
   "$srcdir/gcc/configure" \
     --prefix=/usr \
@@ -101,8 +104,7 @@ build() {
     --with-float=hard \
     --with-fpu=vfp
 
-  # Fills up /tmp on build machine otherwise...
-  make -j1
+  make
 }
 
 package_gcc-libs() {
@@ -151,7 +153,7 @@ package_gcc() {
   install -m755 -t "$pkgdir/${_libdir}/" gcc/{cc1,cc1plus,collect2,lto1}
 
   make -C $_target/libgcc DESTDIR="${pkgdir}" install
-  rm "${pkgdir}"/usr/${_target}/lib/libgcc_s.so*
+  rm "${pkgdir}"/usr/${_target}/lib/libgcc_s{,_asneeded}.so*
 
   make -C $_target/libstdc++-v3/src DESTDIR="${pkgdir}" install
   make -C $_target/libstdc++-v3/include DESTDIR="${pkgdir}" install

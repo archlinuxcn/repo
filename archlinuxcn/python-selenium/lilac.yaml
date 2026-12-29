@@ -2,7 +2,12 @@ maintainers:
   - github: Xeonacid
     email: xeonacid@archlinuxcn.org
 
-pre_build_script: aur_pre_build(maintainers=['carsme', 'txtsd'])
+pre_build_script: |
+  aur_pre_build(maintainers=['carsme', 'txtsd'])
+  for line in edit_file('PKGBUILD'):
+    if line.strip() == 'gcc-libs':
+      line = line.replace('gcc-libs', 'libgcc')
+    print(line)
 
 post_build: aur_post_build
 

@@ -5,19 +5,15 @@ maintainers:
 build_prefix: archlinuxcn-x86_64
 
 pre_build_script: |
-    pkgver, pkgrel = get_pkgver_and_pkgrel()
-    assert pkgver is not None and pkgrel is not None
     newver = _G.newver
+    update_pkgver_and_pkgrel(newver.replace('-', ''), updpkgsums=False)
 
     for line in edit_file('PKGBUILD'):
-      if line.startswith('_pkgver=') and pkgver != newver:
-          line = f'_pkgver={newver}'
-      elif line.startswith('pkgrel='):
-        if pkgver != newver:
-          line = 'pkgrel=1'
-        else:
-          line = f'pkgrel={_next_pkgrel(pkgrel)}'
-      print(line)
+        if line.startswith('_pkgver='):
+            line = f'_pkgver={newver}'
+        elif line.startswith('pkgver='):
+            line = 'pkgver=${_pkgver//-/}'
+        print(line)
 
     run_protected(["updpkgsums"])
 
@@ -30,4 +26,12 @@ update_on:
     github: MaaAssistantArknights/MaaAssistantArknights
     prefix: v
     use_max_tag: true
-    include_regex: 'v(\d+.\d+.\d+)(-beta.\d+)?'
+    include_regex: 'v\d+\.\d+\.\d+(-beta\.\d+)?'
+  # OrtGetApiBase is versioned even when the SONAME stays libonnxruntime.so.1.
+  - source: alpm
+    alpm: onnxruntime-cpu
+    strip_release: true
+  - source: alpmfiles
+    pkgname: opencv
+    strip_dir: true
+    filename: 'libopencv_core\.so\.\d+$'

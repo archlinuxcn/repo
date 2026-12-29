@@ -3,13 +3,13 @@
 
 pkgname=rnote-git
 _pkgname=${pkgname%-git}
-pkgver=0.13.1.r18.gbd4ba2138
+pkgver=0.14.2.r71.g0eb3da68c
 pkgrel=1
 pkgdesc="A simple drawing application to create handwritten notes"
 arch=('x86_64')
 url="https://github.com/flxzt/rnote"
 license=('GPL-3.0-or-later')
-depends=('gtk4' 'glib2' 'libadwaita' 'poppler-glib' 'gstreamer' 'alsa-lib')
+depends=('appstream' 'gtk4' 'glib2' 'libadwaita' 'poppler-glib' 'gstreamer' 'alsa-lib')
 makedepends=('meson' 'cargo' 'cmake' 'clang' 'git')
 provides=("${_pkgname}")
 conflicts=("${_pkgname}")

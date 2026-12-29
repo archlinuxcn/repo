@@ -2,7 +2,7 @@
 
 _pkgname=gdown
 pkgname=gdown
-pkgver=5.2.1
+pkgver=7.0.1
 pkgrel=1
 pkgdesc='Download a large file from Google Drive'
 arch=('any')
@@ -26,7 +26,7 @@ makedepends=(
   python-wheel
 )
 source=("${_pkgname}-${pkgver}.tar.gz::https://github.com/wkentaro/gdown/archive/refs/tags/v${pkgver}.tar.gz")
-sha512sums=('9f95f572f0c1d215f530a07f27b351c5675c8e166a3c110e5734a4492e70e1f396cabe70dc0bea379d1d3495e7ded269d29206462b59651937fc4612a6a6187e')
+sha512sums=('c09d2239011f3a25d25de95d59a9ef0e1be7ab38717a96a4a33c832ba9d4ff401b50b2cd22b9c1d38fbac44545c5b6efdabbd69bdd6dd2d2f90e8bd5562cc967')
 
 build() {
   cd "${_pkgname}-${pkgver}"

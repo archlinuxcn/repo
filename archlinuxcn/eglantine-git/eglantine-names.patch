@@ -1,0 +1,108 @@
+--- a/src/CMakeLists.txt
++++ b/src/CMakeLists.txt
+@@ -262,7 +262,7 @@
+ 
+ if(YUZU_CMD)
+     add_subdirectory(yuzu_cmd)
+-    set_target_properties(yuzu-cmd PROPERTIES OUTPUT_NAME "eden-cli")
++    set_target_properties(yuzu-cmd PROPERTIES OUTPUT_NAME "eglantine-cli")
+ endif()
+ 
+ if(ENABLE_QT)
+--- a/dist/dev.eglantine.eglantine.metainfo.xml
++++ b/dist/dev.eglantine.eglantine.metainfo.xml
+@@ -36,7 +36,7 @@
+   <launchable type="desktop-id">dev.eglantine.eglantine.desktop</launchable>
+   <provides>
+     <binary>eglantine</binary>
+-    <binary>eden-cli</binary>
++    <binary>eglantine-cli</binary>
+   </provides>
+   <supports>
+     <control>pointing</control>
+--- a/src/yuzu_cmd/mcp_host_cli.cpp
++++ b/src/yuzu_cmd/mcp_host_cli.cpp
+@@ -25,7 +25,7 @@
+     : system{system_}, input{input_} {}
+ 
+ std::string CliMcpHost::FrontendName() const {
+-    return "eden-cli";
++    return "eglantine-cli";
+ }
+ 
+ Mcp::PerfSnapshot CliMcpHost::GetPerfSnapshot() {
+@@ -38,7 +38,7 @@
+ }
+ 
+ std::string CliMcpHost::BootGame(const std::string&) {
+-    return "eden-cli runs the game given on its command line; relaunch it with another game";
++    return "eglantine-cli runs the game given on its command line; relaunch it with another game";
+ }
+ 
+ std::string CliMcpHost::RunOnMain(std::function<std::string()> fn) {
+--- a/src/yuzu/main.cpp
++++ b/src/yuzu/main.cpp
+@@ -256,7 +256,7 @@
+     Breakpad::InstallCrashHandler();
+ #endif
+ 
+-    QCoreApplication::setOrganizationName(QStringLiteral("eden"));
++    QCoreApplication::setOrganizationName(QStringLiteral("eglantine"));
+     QCoreApplication::setApplicationName(QStringLiteral("Eglantine"));
+ 
+ #ifdef _WIN32
+--- a/src/qt_common/util/content.cpp
++++ b/src/qt_common/util/content.cpp
+@@ -6,6 +6,7 @@
+ #include "qt_common/util/game.h"
+ 
+ #include "common/fs/fs.h"
++#include "common/fs/fs_paths.h"
+ #include "core/hle/service/acc/profile_manager.h"
+ #include "frontend_common/content_manager.h"
+ #include "frontend_common/data_manager.h"
+@@ -175,7 +176,7 @@
+ 
+ QString UnzipFirmwareToTmp(const QString& location) {
+     namespace fs = std::filesystem;
+-    fs::path tmp{fs::temp_directory_path() / "eden" / "firmware"};
++    fs::path tmp{fs::temp_directory_path() / EDEN_DIR / "firmware"};
+     std::error_code ec;
+     fs::remove_all(tmp, ec);
+     if (!fs::create_directories(tmp, ec)) {
+@@ -509,7 +510,7 @@
+     if (!qCacheDir.isEmpty()) {
+         QtCommon::Content::InstallFirmware(qCacheDir, true);
+         std::error_code ec;
+-        std::filesystem::remove_all(std::filesystem::temp_directory_path() / "eden" / "firmware",
++        std::filesystem::remove_all(std::filesystem::temp_directory_path() / EDEN_DIR / "firmware",
+                                     ec);
+ 
+         if (ec) {
+--- a/src/qt_common/util/mod.cpp
++++ b/src/qt_common/util/mod.cpp
+@@ -4,6 +4,7 @@
+ #include <filesystem>
+ #include <system_error>
+ #include <JlCompress.h>
++#include "common/fs/fs_paths.h"
+ #include "common/fs/fs_util.h"
+ #include "frontend_common/mod_manager.h"
+ #include "mod.h"
+@@ -76,7 +77,7 @@
+                 return {};
+             }
+ 
+-            const auto mod_dir = fs::temp_directory_path() / "eden" / "mod" / name.toStdU16String();
++            const auto mod_dir = fs::temp_directory_path() / EDEN_DIR / "mod" / name.toStdU16String();
+             const auto tmp = mod_dir / to_make;
+             std::error_code ec;
+             fs::remove_all(mod_dir, ec);
+@@ -110,6 +111,6 @@
+ const QString ExtractMod(const QString& path) {
+     namespace fs = std::filesystem;
+-    fs::path tmp{fs::temp_directory_path() / "eden" / "unzip_mod"};
++    fs::path tmp{fs::temp_directory_path() / EDEN_DIR / "unzip_mod"};
+     std::error_code ec;
+     fs::remove_all(tmp, ec);
+     if (!fs::create_directories(tmp, ec)) {

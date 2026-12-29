@@ -1,0 +1,26 @@
+pkgname=julia-git-clang_unified_jll-src
+pkgver=0.1.16+0
+_commit=a98b884ab6797761fd7e6393b7bd442892985b75
+pkgrel=1
+pkgdesc="Clang_unified_jll.jl"
+url="https://github.com/JuliaBinaryWrappers/Clang_unified_jll.jl.git"
+arch=('any')
+license=('MIT')
+makedepends=(git julia-pkg-scripts)
+depends=(julia-git clang)
+source=("git+https://github.com/JuliaBinaryWrappers/Clang_unified_jll.jl.git#commit=$_commit"
+        jll.toml)
+sha256sums=('bc5116e493ca8c3c8369504461a11f13fb43ae17a744bd8e774755e0bd6ecafc'
+            '95770c49718f23d957659820e7fd066c35b41bbf3c0d24ba9894d84f900c8c7a')
+
+build() {
+  cd Clang_unified_jll.jl
+
+  julia /usr/lib/julia/julia-gen-jll.jl Clang_unified_jll ../jll.toml
+}
+
+package() {
+  cd Clang_unified_jll.jl
+
+  JULIA_INSTALL_SRCPKG=1 . /usr/lib/julia/julia-install-pkg.sh Clang_unified_jll "${pkgdir}" "${pkgname}" julia-git
+}

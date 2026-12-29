@@ -2,19 +2,19 @@
 # Contributor: txtsd <aur.archlinux@ihavea.quest>
 
 pkgname=dissent
-pkgver=0.0.37
+pkgver=0.0.50
 _pkgver=$(sed 's/\./-/3' <<<${pkgver})
-pkgrel=2
+pkgrel=1
 pkgdesc="Discord client written in go and gtk4"
 arch=('x86_64' 'aarch64')
 url="https://github.com/diamondburned/${pkgname}"
 license=('GPL-3.0-or-later')
-depends=('gtk4' 'gobject-introspection' 'libadwaita' 'gtksourceview5' 'libspelling')
+depends=('gtk4' 'gobject-introspection' 'libadwaita' 'gtksourceview5' 'libspelling' 'webkitgtk-6.0')
 makedepends=('git' 'go')
 provides=("gtkcord4")
 replaces=("gtkcord4")
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${_pkgver}.tar.gz")
-sha256sums=('b08ae331e5c69759eb7b9511908007fc3e9c7a28208bfa66ffbd84b6f335364a')
+sha256sums=('b60e7b27b05ec8402b22855009f708355065501628dde5c7c14855aaa3a5d0e1')
 
 prepare() {
 	cd "${pkgname}-${_pkgver}/"

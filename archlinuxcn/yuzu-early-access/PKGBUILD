@@ -4,17 +4,18 @@ _pkgname=yuzu
 pkgname=$_pkgname-early-access
 epoch=2
 pkgver=4176
-pkgrel=26
+pkgrel=43
 pkgdesc="An experimental open-source Nintendo Switch emulator/debugger (early access version)"
 arch=('i686' 'x86_64')
 url="https://yuzu-emu.org/"
 license=('GPL2')
-depends=('boost-libs' 'shared-mime-info' 'hicolor-icon-theme' 'sdl2' 'qt5-base' 'qt5-multimedia' 'qt5-webengine' 'libxkbcommon-x11' 'fmt' 'libzip' 'opus' 'libfdk-aac' 'lz4' 'openssl' 'zstd' 'cubeb' 'enet' 'libinih' 'discord-rpc' 'cpp-httplib' 'enet')
+depends=('boost-libs' 'shared-mime-info' 'hicolor-icon-theme' 'sdl2' 'qt5-base' 'qt5-multimedia' 'qt5-webengine' 'libxkbcommon-x11' 'fmt' 'libzip' 'opus' 'libfdk-aac' 'lz4' 'openssl' 'zstd' 'cubeb' 'enet' 'libinih' 'discord-rpc')
 makedepends=('llvm' 'git' 'glslang' 'cmake' 'vulkan-memory-allocator' 'vulkan-utility-libraries' 'ninja' 'graphviz' 'doxygen' 'boost' 'catch2' 'nlohmann-json' 'rapidjson' 'qt5-tools' 'desktop-file-utils' 'robin-map' 'cpp-jwt' 'vulkan-headers' 'spirv-headers' 'dos2unix' 'clang' 'python' 'renderdoc' 'gamemode' 'perl' 'yasm' 'python-jsonschema' 'python-jinja' 'patch')
 optdepends=('qt5-wayland: for Wayland support')
 provides=('yuzu')
 conflicts=('yuzu')
-source=("git+https://source.hodakov.me/hdkv/yuzu.git"
+# Frozen early-access version 4176 (tag EA-4176).
+source=("yuzu::git+https://git.zajc.tel/mirror/pineapple-src.git#commit=d32620fe796f9cd90e8e5660deb0fc8f4decd61f"
   git+https://github.com/lioncash/dynarmic.git#commit=ba8192d
   git+https://github.com/yuzu-mirror/sirit.git#commit=ab75463
   git+https://github.com/yuzu-mirror/mbedtls.git#commit=8c88150
@@ -23,9 +24,15 @@ source=("git+https://source.hodakov.me/hdkv/yuzu.git"
   git+https://github.com/brofield/simpleini.git#commit=382ddbb
   ffmpeg::git+https://github.com/FFmpeg/FFmpeg.git#commit=9c1294e
   git+https://github.com/herumi/xbyak.git#commit=a1ac375
+  cpp-httplib::git+https://github.com/yhirose/cpp-httplib.git#tag=v0.12.6
   "tz-2024b.tar.gz::https://github.com/eggert/tz/archive/refs/tags/2024b.tar.gz"
   0001-fix-fmt11.patch
   0002-fix-mem.patch
+  0003-fix-flow-block-init.patch
+  0004-fix-renderdoc-api-typedef.patch
+  0005-fix-gcc16-cstring-includes.patch
+  0006-fix-dynamic-library-cstring-include.patch
+  0007-fix-fmt-format-includes.patch
 )
 options=('!buildflags') #[heavysink] Disable _FORTIFY_SOURCE for temporary fix for Bayonetta 3
 sha256sums=('SKIP'
@@ -37,18 +44,29 @@ sha256sums=('SKIP'
   '7f3093ae65cf462079e33599ccf8eba2369c25a4573229835a2481016104f9d8'
   '6efb40bae04b4af99682e33bd4aee285d5b0ff6a7964c42a0cd4579f6ac942f7'
   'c65c870a733fad6f9c78bec7d1720ae0aa3059d482f545b6fe6fe017e11cf623'
+  'SKIP'
   '557c41d8eb5c29387a9d496db87c4aeb4f2ac8a2b6d5f60e869a8cade26e679c'
   '826576b7254cf8df058caef607af8ef996a18bbb4d0cbff12b12ee08e5c4ae6b'
-  'dfb01cd56f73bae21113e73328405b337b7c8643b17018eb757bad04d5a23538')
+  'dfb01cd56f73bae21113e73328405b337b7c8643b17018eb757bad04d5a23538'
+  '0c6179c1459d70b72eebbf616e1f88b1f647662ef508e911209934bace38aa27'
+  '6f289821a56a8d62957279dd7d82589948017661c5c71525754605707ffe89d2'
+  '649fdf0f93f21e00cb3839f937983afe24b245b2d08a8221e7e8c32d52942cd7'
+  '2bd236772b58ef4c4aab76a71b9fe59282266b2748dc52ba380ddfa6c6cb3830'
+  '9495fc2bed26614cea1abd7afd1a715b057b053bedc4ac2478a6bc479fea5ff2')
 
 prepare() {
   cd $srcdir/yuzu
   patch --strip=1 --binary -i ../0001-fix-fmt11.patch
   patch --strip=1 --binary -i ../0002-fix-mem.patch
+  patch --strip=1 --binary -i ../0003-fix-flow-block-init.patch
+  patch --strip=1 --binary -i ../0004-fix-renderdoc-api-typedef.patch
+  patch --strip=1 --binary -i ../0005-fix-gcc16-cstring-includes.patch
+  patch --strip=1 --binary -i ../0006-fix-dynamic-library-cstring-include.patch
+  patch --strip=1 --binary -i ../0007-fix-fmt-format-includes.patch
 
   cd $srcdir
   cp -rf ${srcdir}/tz-2024b/* "${srcdir}/tzdb_to_nx/externals/tz/tz/"
-  for pro in {sirit,libadrenotools,simpleini,mbedtls,dynarmic,xbyak}; do
+  for pro in {sirit,libadrenotools,simpleini,mbedtls,dynarmic,xbyak,cpp-httplib}; do
     if [ -d $srcdir/yuzu/externals/${pro} ]; then
       cp -rf ${srcdir}/${pro}/* $srcdir/yuzu/externals/${pro}
     else
@@ -56,6 +74,8 @@ prepare() {
     fi
   done
   cp -rf tzdb_to_nx $srcdir/yuzu/externals/nx_tzdb/
+  # Vulkan headers 1.4.370 dropped the macro for this optional extension.
+  sed -i 's/VK_KHR_PORTABILITY_SUBSET_EXTENSION_NAME/"VK_KHR_portability_subset"/' ffmpeg/libavutil/hwcontext_vulkan.c
   cp -rf ffmpeg/* $srcdir/yuzu/externals/ffmpeg/ffmpeg
 
   cd $srcdir/yuzu
@@ -80,7 +100,12 @@ prepare() {
   perl -0777 -i.original -pe 's/(\s*target_compile_options\(video_core PRIVATE\s*-Wno-sign-conversion)/$1\n        -msse4.1/igs' src/video_core/CMakeLists.txt
 }
 build() {
-  export CXXFLAGS+=' -Wno-switch'
+  # This frozen source tree relies heavily on transitive standard-library and fmt includes.
+  # GCC 16 and fmt 12 no longer expose several of those declarations indirectly.
+  export CXXFLAGS+=' -Wno-switch -include algorithm -include bit -include cctype -include cerrno'
+  export CXXFLAGS+=' -include cmath -include cstddef -include cstdint -include cstdio'
+  export CXXFLAGS+=' -include cstdlib -include cstring -include functional -include limits -include memory'
+  export CXXFLAGS+=' -include type_traits -include utility -include fmt/format.h'
 
   local cmake_args=(
     -GNinja

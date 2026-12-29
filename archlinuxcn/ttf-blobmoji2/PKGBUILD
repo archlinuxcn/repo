@@ -1,0 +1,20 @@
+# Maintainer: Rocket Aaron <rocka@archlinuxcn.org>
+
+pkgname=ttf-blobmoji2
+pkgver=18r2
+pkgrel=1
+pkgdesc='Fork of googlefonts/noto-emoji updated to use C1710/blobmoji (font name is Noto Color Emoji)'
+arch=(any)
+url='https://github.com/DavidBerdik/blobmoji2'
+license=('OFL-1.1')
+provides=(emoji-font)
+conflicts=(noto-fonts-emoji)
+source=("${pkgname}-${pkgver}.ttf::${url}/releases/download/blobmoji-${pkgver}/NotoColorEmoji.ttf"
+        "${pkgname}-${pkgver}-LICENSE::${url}/raw/blobmoji-${pkgver}/LICENSE")
+b2sums=('98d18ccaddbc6ef9ff7eff0307a9a02e12c6192225f1848686b029ac37c724f2afaf0d29778db5fe992466cd7c15d05a778e0bb0ba5d84ef2bb4648208a160b8'
+        '9587c1579c053aa5e4ddc29b74f80080eadf17fa944ef31a010c6f9e874945338bfa98f1848e5ca348cd23a3e56d7d0dff2402e02cb36c22c250442e408e6f2b')
+
+package() {
+  install -Dm644 "${pkgname}-${pkgver}.ttf" "${pkgdir}/usr/share/fonts/TTF/NotoColorEmoji.ttf"
+  install -Dm644 "${pkgname}-${pkgver}-LICENSE" "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
+}

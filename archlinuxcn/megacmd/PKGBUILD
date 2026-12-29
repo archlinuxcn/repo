@@ -2,17 +2,31 @@
 # Contributor: Stephanie Wilde-Hobbs <hi@stephanie.is>
 
 pkgname=megacmd
-pkgver=2.4.0
+pkgver=2.8.1
 pkgrel=1
 pkgdesc="MEGA Command Line Interactive and Scriptable Application"
 url="https://github.com/meganz/MEGAcmd"
 arch=('x86_64')
-license=('custom')
-depends=('crypto++' 'sqlite' 'c-ares' 'libsodium' 'pcre' 'libuv' 'fuse2')
+license=('LicenseRef-megacmd')
+depends=(
+  'crypto++'
+  'curl'
+  'icu'
+  'libsodium'
+  'libuv'
+  'openssl'
+  'pcre'
+  'readline'
+  'sqlite'
+  'zlib'
+  'fuse2'
+  'libgcc'
+  'libstdc++'
+)
 makedepends=('cmake' 'git')
 source=("git+https://github.com/meganz/MEGAcmd.git#tag=${pkgver}_Linux"
         "git+https://github.com/meganz/sdk.git")
-sha512sums=('da7147ccf5b064702f80baee55c62cef99a1c344f026fb4196952998be92a3a2a88a4d4250c33aae13141c2597f12bbebcb0cb047f2ad81c34b8d5ae392c1d57'
+sha512sums=('4c7bf4d5e929faa6d923dae88fbcddaddddb10b19bf551d8a84460c7af8d874b8e9631575a9ddcee2c67d1f2123dd92c5106d86f1262d4203f56c50e31418da8'
             'SKIP')
 
 prepare() {
@@ -22,38 +36,56 @@ prepare() {
   git -c protocol.file.allow=always submodule update
 
   sed -i '/^set(VCPKG_ROOT/d' CMakeLists.txt
+
   echo true > build/clone_vcpkg_from_baseline.sh # this script is executed by bash (not using shebang)
   sed -i '/IMPORTED_TARGET libcrypto++/s/++/pp/' sdk/cmake/modules/sdklib_libraries.cmake
+
+  # Remove hardcoded install paths that break build-time options
+  sed -i \
+    '/set(CMAKE_INSTALL_LIBDIR "opt\/megacmd\/lib")/d; /set(CMAKE_INSTALL_BINDIR "usr\/bin")/d' \
+    CMakeLists.txt
+
+  # Fix PCRE and ZLib linking
+  sed -i '/target_link_libraries(LMegacmdServer PUBLIC MEGA::SDKlib LMEGAcmdCommonUtils)/a target_link_libraries(LMegacmdServer PUBLIC pcrecpp z)' CMakeLists.txt
 }
 
 build() {
-  cd MEGAcmd
-
-  mkdir ../builddir
-  # https://github.com/meganz/MEGAcmd/issues/1041
-  export LDFLAGS="-lpcrecpp -lz"
-  # -DCMAKE_BUILD_TYPE=None => https://github.com/meganz/sdk/issues/2679
-  cmake -B ../builddir -DCMAKE_BUILD_TYPE=RelWithDebInfo -DUSE_FREEIMAGE=no -DUSE_PDFIUM=no -DFULL_REQS=off
-  cmake --build ../builddir
+  local cmake_options=(
+    -B build
+    -S MEGAcmd
+    -DCMAKE_INSTALL_PREFIX=/usr
+    -DCMAKE_BUILD_TYPE=RelWithDebInfo # None does not work: https://github.com/meganz/sdk/issues/2679
+    -DUSE_FREEIMAGE=no
+    -DUSE_PDFIUM=no
+    -DFULL_REQS=off
+  )
+  cmake "${cmake_options[@]}"
+  cmake --build build
 }
 
 package() {
+  DESTDIR="${pkgdir}" cmake --install build
   cd MEGAcmd
 
-  DESTDIR="${pkgdir}" cmake --install ../builddir
+  # Remove unnecessary /usr/lib dir containing symlinks
+  rm -rf ${pkgdir}/usr/lib
 
-  rm -rf ${pkgdir}/opt/
-
-  # change completions location
-  rm -rf ${pkgdir}/etc/
+  # Fix completions location (/usr/etc/bash_completions.d/ -> /usr/share/bash-completion/completions)
+  rm -rf ${pkgdir}/usr/etc/
   install -Dm644 src/client/megacmd_completion.sh ${pkgdir}/usr/share/bash-completion/completions/${pkgname}
 
+  # Add completions for sub-commands
   for completion_cmd in ${pkgdir}/usr/bin/mega*;
   do
     completion_cmd=$(basename "$completion_cmd")
     ln -s "${pkgname}" "${pkgdir}/usr/share/bash-completion/completions/$completion_cmd"
   done
 
+  # Documentation
+  install -Dm644 README.md UserGuide.md build/megacmd/megacmd.changes -t "${pkgdir}/usr/share/doc/${pkgname}/"
+  install -Dm644 contrib/docs/*.md -t "${pkgdir}/usr/share/doc/${pkgname}/docs/"
+
+  # License
   install -Dm644 LICENSE ${pkgdir}/usr/share/licenses/${pkgname}/LICENSE
 }
 

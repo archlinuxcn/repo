@@ -3,8 +3,8 @@
 
 _pkgname=amaranth
 pkgname="python-$_pkgname"
-pkgver=0.5.8
-pkgrel=2
+pkgver=0.5.10
+pkgrel=1
 pkgdesc="A modern hardware definition language and toolchain based on Python (formerly nMigen)"
 arch=(any)
 url="https://github.com/amaranth-lang/amaranth"
@@ -17,7 +17,7 @@ provides=("python-nmigen=$pkgver" "python-$_pkgname=$pkgver")
 conflicts=('python-nmigen' "python-nmigen-git" "python-$_pkgname-git")
 replaces=('python-nmigen')
 source=("git+https://github.com/amaranth-lang/amaranth.git#tag=v${pkgver}")
-sha512sums=('e01ca1127cfedf50a3e9c993f3425716fb4b9024f819622b04939fb7ab291b4b4beca3b61bfdf5d68c0456c68efba013ffb2fe9e69e0a23ee357a3d71f4feb59')
+sha512sums=('8be3d078414014a4f54a34d27cdc107a89c9b50b756571ec61a0d0e0f3c363f12df54571592ee2f144afd22ef0be5707411270bfcfefffb786fa4aa56968db81')
 
 prepare() {
   cd "${_pkgname}"

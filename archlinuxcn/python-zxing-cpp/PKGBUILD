@@ -1,0 +1,31 @@
+# Maintainer: Gavin Luo <lunt.luo@gmail.com>
+
+pkgname=python-zxing-cpp
+pkgver=3.2.3
+pkgrel=1
+pkgdesc='Python bindings for zxing-cpp.'
+url='https://github.com/zxing-cpp/zxing-cpp'
+arch=('x86_64')
+license=('Apache-2.0')
+_name=${pkgname#python-}-${pkgver}
+source=("${_name}.tar.gz::${url}/releases/download/v${pkgver}/${_name}.tar.gz")
+b2sums=('0cb290b28b000dbb292aa8b20d88b33720bb9abdae59d06ee0cd078c754887294872211dc0609a02962dde3eb0c7bab126250e162e4a14a998ef525dd94c5f7c')
+depends=('python')
+makedepends=(
+    'python-build'
+    'python-installer'
+    'python-wheel'
+    'python-scikit-build-core'
+    'nanobind'
+    'cmake>=3.18'
+)
+
+build() {
+    cd "${srcdir}/${_name}/wrappers/python"
+    python -m build --wheel --no-isolation
+}
+
+package() {
+    cd "${srcdir}/${_name}/wrappers/python"
+    python -m installer --destdir="$pkgdir" dist/*.whl
+}

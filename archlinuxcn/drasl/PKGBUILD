@@ -2,7 +2,7 @@
 # Contributor: evan <mail@evangoo.de>
 _pkgname=drasl
 pkgname="${_pkgname}"
-pkgver=3.4.1
+pkgver=4.0.2
 pkgrel=1
 pkgdesc="Yggdrasil-compatible API server for Minecraft"
 arch=('x86_64' 'aarch64')
@@ -15,7 +15,7 @@ backup=("etc/drasl/config.toml")
 source=(
 	"${_pkgname}::git+https://github.com/unmojang/drasl.git#tag=v${pkgver}"
 )
-sha256sums=('5c1d26edad7d4e2476f3dc5b90a31e5fe512e417adff6b567ffc79f6d3b5a28e')
+sha256sums=('37ea14b6063e81ba7bbd84f77d88cd2629bae0aedfdb0dd9fd57a89f65a145c3')
 
 #function pkgver() {
 #	cd "${srcdir}/${_pkgname}"
@@ -26,9 +26,6 @@ function prepare() {
 	cd "${srcdir}/${_pkgname}"
 	git reset --hard
 	git clean -fdx
-	git remote add oidcfix https://github.com/evan-goode/drasl.git
-	git fetch --all
-	git cherry-pick 1a41da8f07c2c04d9d789bec5225c899c8f15946 --no-commit
 }
 
 function build() {

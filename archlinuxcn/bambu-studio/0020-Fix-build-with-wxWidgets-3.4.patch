@@ -1,0 +1,368 @@
+--- a/src/slic3r/GUI/Auxiliary.cpp
++++ b/src/slic3r/GUI/Auxiliary.cpp
+@@ -349,7 +349,7 @@
+     auto     new_fullname = new_file_name + m_file_path.extension().string();
+ 
+     
+-    wxString new_fullname_path = dir.wstring() + "/" + new_fullname;
++    wxString new_fullname_path = wxString(dir.wstring()) + "/" + new_fullname;
+     fs::path new_dir_path(new_fullname_path.c_str());
+     
+ 
+@@ -933,7 +933,7 @@
+             }
+             
+             if (!is_exist) {
+-                dir_path += "/" + src_bfs_path.filename().generic_wstring();
++                dir_path += "/" + wxString(src_bfs_path.filename().generic_wstring());
+             } else {
+                 time_t t1 = time(0);
+                 char   ch1[64];
+@@ -943,7 +943,7 @@
+                 wxString name = src_bfs_path.filename().generic_wstring();
+                 auto before_name = replaceSpace(name.ToStdString(), src_bfs_path.extension().string(), "");
+                 time_text = replaceSpace(time_text, ":", "_");
+-                dir_path += "/" + before_name + "_" + time_text + src_bfs_path.extension().wstring();
++                dir_path += "/" + before_name + "_" + time_text + wxString(src_bfs_path.extension().wstring());
+             }
+            
+ 
+--- a/src/slic3r/GUI/AuxiliaryDataViewModel.cpp
++++ b/src/slic3r/GUI/AuxiliaryDataViewModel.cpp
+@@ -332,7 +332,7 @@
+         wxString dir_path = m_root_dir;
+         if (sel != m_root)
+             dir_path += "\\" + sel->name;
+-        dir_path += "\\" + src_bfs_path.filename().generic_wstring();
++        dir_path += "\\" + wxString(src_bfs_path.filename().generic_wstring());
+ 
+         boost::system::error_code ec;
+         if (!fs::copy_file(src_bfs_path, fs::path(dir_path.ToStdWstring()), fs::copy_options::overwrite_existing, ec))
+--- a/src/slic3r/GUI/CalibrationPanel.cpp
++++ b/src/slic3r/GUI/CalibrationPanel.cpp
+@@ -271,7 +271,7 @@
+         }
+     }
+ 
+-    wxPostEvent(this, wxTimerEvent());
++    wxPostEvent(this, wxTimerEvent(*m_refresh_timer));
+     PopupWindow::Popup();
+ }
+ 
+@@ -686,7 +686,7 @@
+         if (shown) {
+             m_refresh_timer->SetOwner(this);
+             m_refresh_timer->Start(REFRESH_INTERVAL);
+-            wxPostEvent(this, wxTimerEvent());
++            wxPostEvent(this, wxTimerEvent(*m_refresh_timer));
+         }
+     }
+     if (!shown)
+--- a/src/slic3r/GUI/FilamentMapPanel.cpp
++++ b/src/slic3r/GUI/FilamentMapPanel.cpp
+@@ -931,7 +931,8 @@
+     const bool ret = FilamentMapPanel::Show(show);
+     // Validate at once rather than on the first tick: until then OK stays enabled for an invalid grouping.
+     if (show) {
+-        wxTimerEvent evt;
++        // wxTimerEvent has no public default constructor in wxWidgets 3.4.
++        wxTimerEvent evt(*m_timer);
+         OnTimer(evt);
+     }
+     return ret;
+@@ -1569,7 +1570,8 @@
+     const bool ret = FilamentMapPanel::Show(show);
+     // Validate at once rather than on the first tick: until then OK stays enabled for an invalid grouping.
+     if (show) {
+-        wxTimerEvent evt;
++        // wxTimerEvent has no public default constructor in wxWidgets 3.4.
++        wxTimerEvent evt(*m_timer);
+         OnTimer(evt);
+     }
+     return ret;
+--- a/src/slic3r/GUI/GUI.cpp
++++ b/src/slic3r/GUI/GUI.cpp
+@@ -453,7 +453,7 @@
+ {
+ 	unsigned int flags = 0;
+ 
+-	wxCheckListBoxComboPopup* popup = wxDynamicCast(comboCtrl->GetPopupControl(), wxCheckListBoxComboPopup);
++	wxCheckListBoxComboPopup* popup = dynamic_cast<wxCheckListBoxComboPopup*>(comboCtrl->GetPopupControl());
+ 	if (popup != nullptr) {
+ 		for (unsigned int i = 0; i < popup->GetCount(); ++i) {
+ 			if (popup->IsChecked(i))
+@@ -466,7 +466,7 @@
+ 
+ void combochecklist_set_flags(wxComboCtrl* comboCtrl, unsigned int flags)
+ {
+-	wxCheckListBoxComboPopup* popup = wxDynamicCast(comboCtrl->GetPopupControl(), wxCheckListBoxComboPopup);
++	wxCheckListBoxComboPopup* popup = dynamic_cast<wxCheckListBoxComboPopup*>(comboCtrl->GetPopupControl());
+ 	if (popup != nullptr) {
+ 		for (unsigned int i = 0; i < popup->GetCount(); ++i) {
+ 			popup->Check(i, (flags & (1 << i)) != 0);
+--- a/src/slic3r/GUI/GUI_ObjectTable.cpp
++++ b/src/slic3r/GUI/GUI_ObjectTable.cpp
+@@ -203,7 +203,12 @@
+ 
+ void GridCellFilamentsEditor::OnComboCloseUp(wxCommandEvent& evt)
+ {
++#if wxCHECK_VERSION(3, 3, 0)
++    // wxWidgets 3.3 renamed OnComboCloseUp() to DismissEditor().
++    DismissEditor();
++#else
+     wxGridCellChoiceEditor::OnComboCloseUp(evt);
++#endif
+ }
+ 
+ void GridCellFilamentsEditor::BeginEdit(int row, int col, wxGrid* grid)
+@@ -418,7 +423,14 @@
+     wxGridCellChoiceEditor::SetSize(rect);
+ }
+ 
+-void GridCellChoiceEditor::OnComboCloseUp(wxCommandEvent &evt) { wxGridCellChoiceEditor::OnComboCloseUp(evt); }
++void GridCellChoiceEditor::OnComboCloseUp(wxCommandEvent &evt)
++{
++#if wxCHECK_VERSION(3, 3, 0)
++    DismissEditor();
++#else
++    wxGridCellChoiceEditor::OnComboCloseUp(evt);
++#endif
++}
+ 
+ void GridCellChoiceEditor::BeginEdit(int row, int col, wxGrid *grid)
+ {
+--- a/src/slic3r/GUI/ImageGrid.cpp
++++ b/src/slic3r/GUI/ImageGrid.cpp
+@@ -705,10 +705,14 @@
+         // Draw buttons on hovered item
+         wxRect rect{pt.x, pt.y + m_content_rect.GetBottom() - m_buttons_background.GetHeight(), m_content_rect.GetWidth(), m_buttons_background.GetHeight()};
+         if (hit) {
+-            renderButtons(dc, {_L("Delete"), (wxChar const *) secondAction, thirdAction.IsEmpty() ? nullptr : (wxChar const *) thirdAction, nullptr}, rect,
+-                          m_hit_type == HIT_ACTION ? m_hit_item & 3 : -1, states);
++            // wxStringList has no null-terminated list constructor with
++            // wxUSE_STD_CONTAINERS (the default since wxWidgets 3.4).
++            std::vector<wxString> texts{_L("Delete"), secondAction};
++            if (!thirdAction.IsEmpty())
++                texts.push_back(thirdAction);
++            renderButtons(dc, texts, rect, m_hit_type == HIT_ACTION ? m_hit_item & 3 : -1, states);
+         } else if (!nonHoverText.IsEmpty()) {
+-            renderButtons(dc, {(wxChar const *) nonHoverText, nullptr}, rect, -1, states);
++            renderButtons(dc, {nonHoverText}, rect, -1, states);
+         }
+     } else {
+         dc.SetTextForeground(*wxWHITE); // time text color
+@@ -754,7 +758,7 @@
+     renderIconText(dc, m_model_weight_icon, file.Metadata("Weight", "0g"), rect);
+ }
+ 
+-void Slic3r::GUI::ImageGrid::renderButtons(wxDC &dc, wxStringList const &texts, wxRect const &rect2, size_t hit, int states)
++void Slic3r::GUI::ImageGrid::renderButtons(wxDC &dc, std::vector<wxString> const &texts, wxRect const &rect2, size_t hit, int states)
+ {
+     // Draw background
+     {
+--- a/src/slic3r/GUI/ImageGrid.h
++++ b/src/slic3r/GUI/ImageGrid.h
+@@ -92,7 +92,7 @@
+ 
+     void renderContent2(wxDC &dc, wxPoint const &pt, int index, bool hit);
+ 
+-    void renderButtons(wxDC &dc, wxStringList const &texts, wxRect const &rect, size_t hit, int states);
++    void renderButtons(wxDC &dc, std::vector<wxString> const &texts, wxRect const &rect, size_t hit, int states);
+ 
+     void renderText(wxDC &dc, wxString const &text, wxRect const &rect, int states);
+ 
+--- a/src/slic3r/GUI/MultiMachineManagerPage.cpp
++++ b/src/slic3r/GUI/MultiMachineManagerPage.cpp
+@@ -677,7 +677,7 @@
+ 
+     m_flipping_timer->SetOwner(this);
+     m_flipping_timer->Start(1000);
+-    wxPostEvent(this, wxTimerEvent());
++    wxPostEvent(this, wxTimerEvent(*m_flipping_timer));
+ }
+ 
+ void MultiMachineManagerPage::update_page_number()
+--- a/src/slic3r/GUI/MultiMachinePage.cpp
++++ b/src/slic3r/GUI/MultiMachinePage.cpp
+@@ -61,7 +61,7 @@
+         m_refresh_timer->Stop();
+         m_refresh_timer->SetOwner(this);
+         m_refresh_timer->Start(2000);
+-        wxPostEvent(this, wxTimerEvent());
++        wxPostEvent(this, wxTimerEvent(*m_refresh_timer));
+     }
+     else {
+         m_refresh_timer->Stop();
+--- a/src/slic3r/GUI/MultiTaskManagerPage.cpp
++++ b/src/slic3r/GUI/MultiTaskManagerPage.cpp
+@@ -1405,7 +1405,7 @@
+ 
+     m_flipping_timer->SetOwner(this);
+     m_flipping_timer->Start(1000);
+-    wxPostEvent(this, wxTimerEvent());
++    wxPostEvent(this, wxTimerEvent(*m_flipping_timer));
+ }
+ 
+ void CloudTaskManagerPage::on_timer(wxTimerEvent& event)
+--- a/src/slic3r/GUI/PlateMoveDialog.cpp
++++ b/src/slic3r/GUI/PlateMoveDialog.cpp
+@@ -94,7 +94,7 @@
+     m_specify_plate_idx            = GUI::wxGetApp().plater()->get_partplate_list().get_curr_plate_index();
+     for (size_t i = 0; i < plate_list.get_plate_count(); i++) {
+         if (i < 9) {
+-            m_plate_number_choices_str.Add("0" + std::to_wstring(i + 1));
++            m_plate_number_choices_str.Add("0" + wxString(std::to_wstring(i + 1)));
+         } else if (i == 9) {
+             m_plate_number_choices_str.Add("10");
+         } else {
+--- a/src/slic3r/GUI/Plater.cpp
++++ b/src/slic3r/GUI/Plater.cpp
+@@ -26797,7 +26797,7 @@
+ void ProjectDropDialog::select_radio(int index)
+ {
+     m_action                         = index;
+-    RadioSelectorList::Node *node    = m_radio_group.GetFirst();
++    RadioSelectorList::compatibility_iterator node    = m_radio_group.GetFirst();
+     auto                     groupid = 0;
+ 
+     while (node) {
+@@ -26817,7 +26817,7 @@
+ 
+ int ProjectDropDialog::get_select_radio(int groupid)
+ {
+-    RadioSelectorList::Node *node = m_radio_group.GetFirst();
++    RadioSelectorList::compatibility_iterator node = m_radio_group.GetFirst();
+     while (node) {
+         RadioSelector *rs = node->GetData();
+         if (rs->m_groupid == groupid && rs->m_radiobox->GetValue()) { return rs->m_select_id; }
+@@ -26828,7 +26828,7 @@
+ }
+ void ProjectDropDialog::on_select_radio(wxMouseEvent &event)
+ {
+-    RadioSelectorList::Node *node    = m_radio_group.GetFirst();
++    RadioSelectorList::compatibility_iterator node    = m_radio_group.GetFirst();
+     auto                     groupid = 0;
+ 
+     while (node) {
+--- a/src/slic3r/GUI/Preferences.cpp
++++ b/src/slic3r/GUI/Preferences.cpp
+@@ -442,7 +442,7 @@
+         if (combobox->GetSelection() == m_current_language_selected)
+             return;
+ 
+-        if (e.GetString().mb_str() != app_config->get(param)) {
++        if (e.GetString().mb_str().data() != app_config->get(param)) {
+             {
+                 //check if the project has changed
+                 if (wxGetApp().plater()->is_project_dirty()) {
+@@ -2197,7 +2197,7 @@
+ 
+ void PreferencesDialog::on_select_radio(std::string param)
+ {
+-    RadioSelectorList::Node *node    = m_radio_group.GetFirst();
++    RadioSelectorList::compatibility_iterator node    = m_radio_group.GetFirst();
+     auto                     groupid = 0;
+ 
+     while (node) {
+@@ -2217,7 +2217,7 @@
+ 
+ wxString PreferencesDialog::get_select_radio(int groupid)
+ {
+-    RadioSelectorList::Node *node = m_radio_group.GetFirst();
++    RadioSelectorList::compatibility_iterator node = m_radio_group.GetFirst();
+     while (node) {
+         RadioSelector *rs = node->GetData();
+         if (rs->m_groupid == groupid && rs->m_radiobox->GetValue()) { return rs->m_param_name; }
+@@ -2229,7 +2229,7 @@
+ 
+ void PreferencesDialog::OnSelectRadio(wxMouseEvent &event)
+ {
+-    RadioSelectorList::Node *node    = m_radio_group.GetFirst();
++    RadioSelectorList::compatibility_iterator node    = m_radio_group.GetFirst();
+     auto                     groupid = 0;
+ 
+     while (node) {
+--- a/src/slic3r/GUI/Search.cpp
++++ b/src/slic3r/GUI/Search.cpp
+@@ -233,7 +233,9 @@
+     };
+ 
+     auto get_tooltip = [this, &sep](const Option &opt) {
+-        return marker_by_type(opt.type, printer_technology) + opt.category_local + sep + opt.group_local + sep + opt.label_local;
++        // The markers are ASCII control characters. wxWidgets 3.4 no longer
++        // turns char + std::wstring into a wxString, so build a std::wstring.
++        return std::wstring(1, wchar_t(marker_by_type(opt.type, printer_technology))) + opt.category_local + sep + opt.group_local + sep + opt.label_local;
+     };
+ 
+     std::vector<uint16_t> matches, matches2;
+--- a/src/slic3r/GUI/SendMultiMachinePage.cpp
++++ b/src/slic3r/GUI/SendMultiMachinePage.cpp
+@@ -458,7 +458,7 @@
+     bool timelapse = app_config->get("print", "timelapse") == "1" ? true : false;
+     auto use_ams = false;
+ 
+-    AmsRadioSelectorList::Node* node = m_radio_group.GetFirst();
++    AmsRadioSelectorList::compatibility_iterator node = m_radio_group.GetFirst();
+     auto                     groupid = 0;
+ 
+ 
+@@ -816,7 +816,7 @@
+         m_refresh_timer->Stop();
+         m_refresh_timer->SetOwner(this);
+         m_refresh_timer->Start(4000);
+-        wxPostEvent(this, wxTimerEvent());
++        wxPostEvent(this, wxTimerEvent(*m_refresh_timer));
+     }
+     else {
+         m_refresh_timer->Stop();
+@@ -953,7 +953,7 @@
+ 
+ void SendMultiMachinePage::OnSelectRadio(wxMouseEvent& event)
+ {
+-    AmsRadioSelectorList::Node* node = m_radio_group.GetFirst();
++    AmsRadioSelectorList::compatibility_iterator node = m_radio_group.GetFirst();
+     auto                     groupid = 0;
+ 
+     //while (node) {
+@@ -990,7 +990,7 @@
+ 
+ void SendMultiMachinePage::on_select_radio(std::string param)
+ {
+-    AmsRadioSelectorList::Node* node = m_radio_group.GetFirst();
++    AmsRadioSelectorList::compatibility_iterator node = m_radio_group.GetFirst();
+     auto                     groupid = 0;
+ 
+     while (node) {
+@@ -1010,7 +1010,7 @@
+ 
+ bool SendMultiMachinePage::get_value_radio(std::string param)
+ {
+-    AmsRadioSelectorList::Node* node = m_radio_group.GetFirst();
++    AmsRadioSelectorList::compatibility_iterator node = m_radio_group.GetFirst();
+     auto                     groupid = 0;
+     while (node) {
+         AmsRadioSelector* rs = node->GetData();
+--- a/src/slic3r/GUI/UnsavedChangesDialog.cpp
++++ b/src/slic3r/GUI/UnsavedChangesDialog.cpp
+@@ -1992,7 +1992,7 @@
+                         category = category + (wxString(" {") + (extruder_id->values[variant_index] == 1 ? _L("Left: ") : _L("Right: "))
+                                 + L(extruder_variant->values[variant_index]) + "}");
+                     else
+-                        category = category + (" {" + L(extruder_variant->values[variant_index]) + "}");
++                        category = category + (wxString(" {") + L(extruder_variant->values[variant_index]) + "}");
+                     }
+             }
+ 
+--- a/src/slic3r/GUI/Widgets/Button.cpp
++++ b/src/slic3r/GUI/Widgets/Button.cpp
+@@ -46,7 +46,9 @@
+ bool Button::Create(wxWindow* parent, wxString text, wxString icon, long style, int iconSize, wxWindowID btn_id)
+ {
+     StaticBox::Create(parent, btn_id, wxDefaultPosition, wxDefaultSize, style);
+-    state_handler.attach({&text_color});
++    // With wxWidgets 3.4, {&text_color} also matches attach(StateColor const &)
++    // through wxString, making the call ambiguous. It's the same as this.
++    state_handler.attach(text_color);
+     state_handler.update_binds();
+     //BBS set default font
+     SetFont(Label::Body_14);

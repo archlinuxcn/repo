@@ -1,0 +1,43 @@
+# Maintainer: Carlos Aznarán <caznaranl@uni.pe>
+# Contributor: Antonio Rojas <arojas@archlinux.org>
+# Contributor: Ronald van Haren <ronald.archlinux.org>
+# Contributor: Jason Chu <jason@archlinux.org>
+pkgname=lyx
+pkgver=2.5.3
+pkgrel=1
+pkgdesc="An advanced WYSIWYM document processor & LaTeX front-end"
+arch=(aarch64 x86_64)
+url="https://www.lyx.org"
+depends=(qt6-svg python imagemagick enchant hunspell libmythes
+         file hicolor-icon-theme desktop-file-utils)
+makedepends=(git boost bc)
+optdepends=('rcs: built-in version control system'
+            'texlive-latexextra: float wrap support'
+            'python: support for python scripts')
+license=(GPL-2.0-or-later)
+backup=('etc/lyx/lyxrc.dist')
+options=('emptydirs')
+source=("git+https://codeberg.org/LyX-org/lyx.git#tag=$pkgver"
+        lyxrc.dist)
+sha512sums=('2fd74a260acbd9372989fc97c6096ba9202fa50d04fc7394f1bee16b841ffb158e25635f7fa1fdd0c8dc68a983a0cc8b7e56685ea13014ea6b13376d0d23e7c0'
+            'eef777cf6033a7b1e04700f33068b07309f8d5c6931c16927305dafb3a00fd46d4b536149349ab56b7455e7dea195c8889da2b6fbf9caa9e76bc0557f9358bc3')
+
+build() {
+  cd lyx
+  ./autogen.sh
+  ./configure \
+    --prefix=/usr \
+    --enable-qt6 \
+    --without-included-boost \
+    --without-included-mythes
+  make
+}
+
+package() {
+  cd lyx
+  make DESTDIR="${pkgdir}" install
+
+  # install default config file
+  install -Dm644 "${srcdir}/lyxrc.dist" "${pkgdir}/etc/lyx/lyxrc.dist"
+  ln -sf /etc/lyx/lyxrc.dist "${pkgdir}/usr/share/lyx/lyxrc.dist"
+}

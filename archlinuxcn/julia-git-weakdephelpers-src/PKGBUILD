@@ -1,0 +1,18 @@
+pkgname=julia-git-weakdephelpers-src
+pkgver=0.1.3
+_commit=a32b010e86b417a8819e0ccf1023f46243b91654
+pkgrel=1
+pkgdesc="WeakDepHelpers.jl"
+url="https://github.com/QuantumSavory/WeakDepHelpers.jl.git"
+arch=('any')
+license=('MIT')
+makedepends=(git julia-pkg-scripts)
+depends=(julia-git)
+source=("git+https://github.com/QuantumSavory/WeakDepHelpers.jl.git#commit=$_commit")
+sha256sums=('0de7c9d270b12d50eedee582461c5fe76bb3d46cbef50a4a7ea9dc45f81972a4')
+
+package() {
+  cd WeakDepHelpers.jl
+
+  JULIA_INSTALL_SRCPKG=1 . /usr/lib/julia/julia-install-pkg.sh WeakDepHelpers "${pkgdir}" "${pkgname}" julia-git
+}

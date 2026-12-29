@@ -1,0 +1,20 @@
+[[library]]
+name = "libsleef"
+
+[[library]]
+name = "libsleefdft"
+
+# sleef master no longer builds the gnuabi and scalar libraries (sleef#682, sleef#683).
+# No Julia package uses them (the only binary user is pocl_standalone's libmvec-ABI
+# vector math, which our pocl-standalone build needs to get from glibc's libmvec instead),
+# so point them at libsleef as dummies.
+[[library]]
+name = "libsleefgnuabi"
+file = "libsleef"
+
+[[library]]
+name = "libsleefquad"
+
+[[library]]
+name = "libsleefscalar"
+file = "libsleef"

@@ -1,6 +1,6 @@
 pkgname=julia-git-macrotools-src
-pkgver=0.5.16
-_commit=87ef1f8a7328174dee5df5fa7cfc5b7bb82f01a7
+pkgver=0.5.17
+_commit=561c4f2d97b410ca3548195d1ac65607cdfc50ef
 pkgrel=1
 pkgdesc="MacroTools.jl"
 url="https://github.com/FluxML/MacroTools.jl.git"
@@ -9,7 +9,7 @@ license=('MIT')
 makedepends=(git julia-pkg-scripts)
 depends=(julia-git)
 source=("git+https://github.com/FluxML/MacroTools.jl.git#commit=$_commit")
-sha256sums=('b1d452433b3f986956f32e166b955a96e97afa213502da236b643fabf41aa5b8')
+sha256sums=('31a389e46c7acd36dc2d512a7d9775401fd97bcc3c09df8badff33d9743d0673')
 
 package() {
   cd MacroTools.jl

@@ -1,6 +1,6 @@
 pkgname=julia-git-jpegturbo_jll-src
-pkgver=3.1.4+0
-_commit=35a492ca86e50fd7a32e304a2d9f4e6eae392a61
+pkgver=3.2.2
+_commit=643f5bd4bcdf06b12ffd81f71c0c975e63914d11
 pkgrel=1
 pkgdesc="JpegTurbo_jll.jl"
 url="https://github.com/JuliaBinaryWrappers/JpegTurbo_jll.jl.git"
@@ -10,7 +10,7 @@ makedepends=(git julia-pkg-scripts)
 depends=(julia-git libjpeg-turbo)
 source=("git+https://github.com/JuliaBinaryWrappers/JpegTurbo_jll.jl.git#commit=$_commit"
         jll.toml)
-sha256sums=('db7ff940c575343ae0d5ea749d5e85edbd4830aa813d628c38420757a416d86e'
+sha256sums=('cb7105a48523a3b2a38887576771bc0bd5cb2ab7c8625d29493348a1af728916'
             'b2282c2efc7ceff71e6c81a458b543aa595017d93274cc91fec632fa5581c50f')
 
 build() {

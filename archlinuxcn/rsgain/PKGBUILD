@@ -1,17 +1,17 @@
 # Maintainer: Kimiblock Moe
 
 pkgname=rsgain
-pkgver=3.6
-pkgrel=8
+pkgver=3.8
+pkgrel=10
 pkgdesc="A simple, but powerful ReplayGain 2.0 tagging utility"
 arch=('x86_64')
 url="https://github.com/complexlogic/rsgain?tab=readme-ov-file"
 license=('LicenseRef-custom')
-depends=(libebur128 taglib ffmpeg fmt libinih gcc-libs)
+depends=(libebur128 taglib ffmpeg fmt libinih libgcc)
 source=(
 	"${pkgname}"::"git+https://github.com/complexlogic/rsgain.git#tag=v${pkgver}"
 )
-sha256sums=('0baed6d66a23effb49edd6c985c187c8c074af4ed3dba7b79550c7daab872980')
+sha256sums=('6211e6a5c2bb30441e49f98c46e9762dd3851b89f0e176c043b3273bf0a6ed47')
 makedepends=("git" "cmake")
 
 build() {

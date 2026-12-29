@@ -6,7 +6,9 @@ pre_build_script: |
   update_pkgrel()
   vcs_update()
 
-post_build_script: git_pkgbuild_commit()
+post_build_script: |
+  git_pkgbuild_commit()
+  update_aur_repo()
 
 update_on:
   - source: github
@@ -17,8 +19,3 @@ update_on:
     alpm: ffmpeg
   - source: alpm
     alpm: libadwaita
-
-repo_depends:
-  - rust-nightly: rust-std-nightly-x86_64-unknown-linux-gnu
-  - rust-nightly: rust-nightly
-  - rust-nightly: cargo-nightly

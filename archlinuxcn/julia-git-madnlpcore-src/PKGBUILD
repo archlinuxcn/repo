@@ -1,0 +1,18 @@
+pkgname=julia-git-madnlpcore-src
+pkgver=0.12.1
+_commit=c5669dac0865b980a7bbe7990687a7d0bb34db41
+pkgrel=1
+pkgdesc="MadNLPCore.jl"
+url="https://github.com/madsuite-org/MadNLP.jl.git"
+arch=('any')
+license=('MIT')
+makedepends=(git julia-pkg-scripts)
+depends=(julia-git)
+source=("git+https://github.com/madsuite-org/MadNLP.jl.git#commit=$_commit")
+sha256sums=('7dabb636f83cc6fd80f97f89a1cf7ead7f3c707495597a7ebf2bf9e9cc417333')
+
+package() {
+  cd MadNLP.jl/MadNLPCore
+
+  JULIA_INSTALL_SRCPKG=1 . /usr/lib/julia/julia-install-pkg.sh MadNLPCore "${pkgdir}" "${pkgname}" julia-git
+}

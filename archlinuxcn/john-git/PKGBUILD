@@ -1,45 +1,74 @@
-# Maintainer: David Ryskalczyk <david.rysk at gmail.com>
-# Contributor: Vladimir Panteleev <arch-pkg at thecybershadow.net>
-# Contributor: Lex Black <autumn-wind at web dot de>
+# Maintainer: Xeonacid <h.dwwwwww@gmail.com>
+# Contributor: Levente Polyak <anthraxx[at]archlinux[dot]org>
+# Contributor: Caleb Maclennan <caleb@alerque.com>
 # Contributor: Thorsten Töpper <atsutane-tu@freethoughts.de>
-# Contributor: Zezadas
+# Contributor: David Ryskalczyk <david.rysk at gmail.com>
+# Contributor: Andrea Scarpino <andrea@archlinux.org>
+# Contributor: Dale Blount <dale@archlinux.org>
+# Contributor: Tom Newsom <Jeepster@gmx.co.uk>
+# Contributor: Michal Krenek <mikos@sg1.cz>
 
 _pkgname=john
 pkgname=john-git
-pkgver=1.9.0.Jumbo.1.r1925.g7a62a41ac
+pkgver=1.9.0.Jumbo.1.r1974.ge69301870
 pkgrel=1
-pkgdesc="fast password cracker (using the git repository of the jumbo patch)"
-arch=('i686' 'x86_64' "aarch64")
-url="http://www.openwall.com/$_pkgname/"
-license=('GPL2' 'custom')
-depends=('openssl' 'gmp' 'libpcap' 'openmpi' 'gcc-libs' 'opencl-icd-loader')
-makedepends=('git' 'libgsf' 'libxml2' 'nss' 'opencl-headers' 'pkg-config')
-optdepends=("perl: for executing some of the scripts at /usr/share/john"
-            "ruby: for executing some of the scripts at /usr/share/john"
-            "python: for executing some of the scripts at /usr/share/john"
-            "nss: to use mozilla2john"
-            "libgsf: to use office2john"
-            "libxml2: to use office2john"
-            "perl-compress-raw-lzma: to use 7z2john"
-            "python-scapy: to use oracle2john")
+pkgdesc='John the Ripper password cracker'
+url='https://www.openwall.com/john'
+arch=('x86_64')
+license=('GPL-2.0-or-later' 'LicenseRef-john')
+depends=(
+  'bash'
+  'bzip2'
+  'glibc'
+  'gmp'
+  'libcrypt.so'
+  'libgcc'
+  'libgomp'
+  'libpcap'
+  'libxcrypt'
+  'openmpi'
+  'openssl'
+  'zlib'
+)
+optdepends=(
+  'bash-completion: completion for bash'
+  'lua: lua based john scripts'
+  'opencl-icd-loader: OpenCL GPU acceleration'
+  'perl: perl based john scripts'
+  'ruby: ruby based john scripts'
+  'python: python based john scripts'
+)
+makedepends=('git' 'pkg-config' 'opencl-headers')
 provides=('john')
 conflicts=('john')
 backup=('etc/john/john.conf')
-options=('!strip')
-source=("$_pkgname::git+https://github.com/magnumripper/JohnTheRipper.git")
-md5sums=('SKIP')
+source=("${_pkgname}::git+https://github.com/openwall/${_pkgname}.git")
+sha512sums=('SKIP')
 
 pkgver() {
-  cd "$srcdir/$_pkgname"
+  cd "${_pkgname}"
   ( set -o pipefail
-    git describe --long --tag 2>/dev/null | sed 's/\([^-]*-g\)/r\1/;s/-/./g;s/^v//' ||
+    git describe --long --tags 2>/dev/null | sed 's/\([^-]*-g\)/r\1/;s/-/./g;s/^v//' ||
     printf "r%s.%s" "$(git rev-list --count HEAD)" "$(git rev-parse --short HEAD)"
   )
 }
 
+prepare() {
+  cd "${_pkgname}"
+
+  # Use python3 instead of EOL python2 in helper scripts
+  sed -i '1s|python2$|python3|' run/{ccache,pse,bitwarden}2john.py
+
+  cd src
+  # Honor CFLAGS and LDFLAGS (FULL RELRO & --as-needed) when building cprepair
+  sed -i 's|-O3 @CFLAGS_EXTRA@ @OPENSSL_CFLAGS@ -DNOT_JOHN -D_JOHN_MISC_NO_LOG \$(CPPFLAGS) cprepair\.c unicode\.c misc\.c memory\.c -o \$@$|@CFLAGS@ @CFLAGS_EXTRA@ @OPENSSL_CFLAGS@ -DNOT_JOHN -D_JOHN_MISC_NO_LOG $(CPPFLAGS) cprepair.c unicode.c misc.c memory.c $(LDFLAGS) -o $@|' Makefile.in
+
+  sed 's|$prefix/bin|/usr/lib/john|' -i configure.ac
+  autoreconf -fiv
+}
+
 build() {
-  cd "$srcdir/$_pkgname/src"
-  #export PKG_CONFIG_PATH=/usr/lib/openssl-1.0/pkgconfig
+  cd "${_pkgname}/src"
 
   local CFLAGS="${CFLAGS} -DCPU_FALLBACK"
   local options=(
@@ -62,9 +91,6 @@ build() {
     mv ../run/john{,-non-xop}
     ./configure "${options[@]}" CFLAGS="${CFLAGS} -mxop"
     make clean; make
-  elif [[ "${CARCH}" == "aarch64" ]]; then
-    ./configure "${options[@]}" CFLAGS="${CFLAGS/-DCPU_FALLBACK}"
-    make clean; make
   elif [[ "${CARCH}" == "i686" ]]; then
     ./configure "${options[@]}" CFLAGS="${CFLAGS}"
     make clean; make
@@ -84,13 +110,12 @@ build() {
     ./configure "${options[@]}" CFLAGS="${CFLAGS}"
     make clean; make
   fi
-    
 }
 
 package() {
-    cd ${srcdir}/$_pkgname/
-	
-	# config
+  cd "${_pkgname}"
+
+  # config
   install -Dm 644 run/john.conf -t "${pkgdir}/etc/john"
   install -Dm 644 run/*.conf -t "${pkgdir}/usr/share/john"
 
@@ -100,12 +125,12 @@ package() {
   chmod -R o+r "${pkgdir}/usr/share/john/opencl"
 
   # docs
-  install -d "${pkgdir}/usr/share/doc/john"
-  cp -rL doc/* "${pkgdir}/usr/share/doc/john"
-  rm "${pkgdir}/usr/share/doc/john/README"
-  install -Dm 644 README.md "${pkgdir}/usr/share/doc/${pkgname}"
+  install -d "${pkgdir}/usr/share/doc/${pkgname}"
+  cp -rL doc/* "${pkgdir}/usr/share/doc/${pkgname}"
+  rm "${pkgdir}/usr/share/doc/${pkgname}/README"
+  install -Dm 644 README.md -t "${pkgdir}/usr/share/doc/${pkgname}"
   install -Dm 644 doc/LICENSE -t "${pkgdir}/usr/share/licenses/${pkgname}"
-  chmod -R o+r "${pkgdir}"/usr/share/doc/john/*
+  chmod -R o+r "${pkgdir}/usr/share/doc/${pkgname}"/*
 
   # completion
   install -Dm 644 run/john.bash_completion "${pkgdir}/usr/share/bash-completion/completions/john"
@@ -119,10 +144,11 @@ package() {
       ln -sf "/usr/lib/john/$(basename "${script}")" "${pkgdir}/usr/bin/$(basename "${script/.${ext}/}")"
     done
   done
+  install -Dm 755 run/lib/* -t "${pkgdir}/usr/lib/john/lib"
 
   # binaries
   install -Dm 755 run/john -t "${pkgdir}/usr/bin"
-  install -Dm 755 run/john-non-* -t "${pkgdir}/usr/bin"||true
+  install -Dm 755 run/john-non-* -t "${pkgdir}/usr/lib/john"||true
   local john_bins=(bitlocker2john calc_stat cprepair dmg2john eapmd5tojohn genmkvpwd hccap2john \
                    keepass2john mkvcalcproba putty2john racf2john raw2dyna SIPdump uaf2john \
                    vncpcap2john wpapcap2john)
@@ -142,5 +168,4 @@ package() {
   install -Dm 644 run/rules/* -t "${pkgdir}/usr/share/john/rules"
 }
 
-# vim:set ts=2 sw=2 et:
-
+# vim: ts=2 sw=2 et:

@@ -1,0 +1,11 @@
+maintainers:
+  - github: jaxvanyang
+pre_build_script: |
+  aur_pre_build(maintainers=['orhun'])
+  for line in edit_file('PKGBUILD'):
+    print(line.replace("'gcc-libs'", "'libgcc' 'openssl'"))
+post_build: aur_post_build
+update_on:
+  - source: aur
+  - alias: libssl
+  - alias: libcrypto

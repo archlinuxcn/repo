@@ -1,7 +1,7 @@
 # Maintainer: Kimiblock Moe
 
 pkgname=epiphany-portable
-pkgver=49.2
+pkgver=51.3
 pkgrel=1
 epoch=1
 pkgdesc="Epiphany sandboxed by portable, avoids dGPU wakeups"
@@ -17,49 +17,60 @@ optdepends=()
 
 makedepends+=(epiphany)
 
+depends=(
+	  cairo
+	  dconf
+	  gcr-4
+	  gdk-pixbuf2
+	  glib2
+	  glibc
+	  gmp
+	  gstreamer
+	  gtk4
+	  hicolor-icon-theme
+	  json-glib
+	  libadwaita
+	  libarchive
+	  libgcc
+	  libportal
+	  libportal-gtk4
+	  libpwquality
+	  libsecret
+	  libsoup3
+	  libxml2
+	  nettle
+	  pango
+	  sqlite
+	  webkitgtk-6.0
+)
+
 checkdepends=()
 
 source=(
-	portable-config
-	epiphany.sh
+	config.toml
 	epiphany.desktop
 )
 
 
-md5sums=('b8cb38d132d285f3984b637a74eb66f1'
-         'fda14d915b1125e15eb9623c33022827'
-         'b90c2a2afddb3a9a1364a9e16dc82b83')
-
-function prepare() {
-	pacman -Ql epiphany >file.list
-}
+md5sums=('7ef5a217c97d3a66fccaa1b132128e9d'
+         '5029cf5125d7d443180d9f3682a17a33')
 
 function package() {
-	depends=("portable"
-	cairo  dconf  gcc-libs  gcr-4  gdk-pixbuf2  glib2  glibc  gmp  gstreamer  gtk4  hicolor-icon-theme  json-glib  libadwaita
-	libarchive  libportal  libportal-gtk4  libsecret  libsoup3  libxml2  nettle  pango  sqlite  webkitgtk-6.0
-	)
-	while IFS= read -r line; do
-		file="$(echo "$line" | awk '{print $2}')"
-		if [[ -d ${file} ]]; then
-			echo "Omitting Directory"
-		else
-			if [[ -L "${file}" ]]; then
-				mkdir -p "$(dirname "${pkgdir}/${file}")"
-				ln -vsf "$(readlink -f "${file}")" "${pkgdir}/${file}"
-			else
-				install -vDm755 "${file}" "${pkgdir}/${file}"
-			fi
-		fi
-	done < file.list
-	rm -f "${pkgdir}/usr/share/applications"/*
-	install -Dm755 "${pkgdir}/usr/bin/epiphany" -t "${pkgdir}/usr/lib/portable/overlay-usr/"
-	rm -f "${pkgdir}/usr/bin"/*
-	install -Dm644 portable-config \
-		"${pkgdir}/usr/lib/portable/info/org.gnome.Epiphany/config"
-	install -Dm755 "epiphany.sh" \
-		"${pkgdir}/usr/bin/epiphany-portable"
-	install -Dm644 "epiphany.desktop" "${pkgdir}/usr/share/applications/org.gnome.Epiphany.desktop"
+	depends+=("portable")
+
+	export pkgdir
+	export pkgname
+	export srcdir
+
+	portable-packer \
+		-v \
+		--distro arch \
+		--mode copy epiphany \
+		--hash true \
+		--config-ng "${srcdir}/config.toml" \
+		--desktop-file "${srcdir}/epiphany.desktop"
+
+
 	echo '''[Desktop Entry]
 Type=Application
 Name=Epiphany Web Browser

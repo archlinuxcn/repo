@@ -3,7 +3,7 @@
 # Contributor: Nick Cao <nickcao@nichi.co>
 
 pkgname=ranet
-pkgver=0.13.0
+pkgver=0.15.0
 pkgrel=1
 pkgdesc="ranet, acronym for redundant array of networks, forms full mesh IPSec VPN"
 arch=('x86_64' 'aarch64')
@@ -16,7 +16,7 @@ depends=(
 )
 makedepends=('cargo')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/NickCao/ranet/archive/refs/tags/v${pkgver}.tar.gz")
-b2sums=('9acefb3a34c57baa0b1d67154f354b004dad239e7dc4127e00d05549cfaf322e171eab39959bdd4497cdac66f89b219ed1be91ce170fa36ba1bad23f7d3d0e76')
+b2sums=('356fba930517ba3a7118391c10593e7dc38fd479b77af6c686e9a869f756f0a6798202b9f4e02a20dad23a61b73aaaaa4d495ed9c22044c8f3169f745a37488d')
 
 prepare() {
   cd "$pkgname-$pkgver"

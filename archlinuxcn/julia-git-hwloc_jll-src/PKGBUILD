@@ -1,7 +1,7 @@
 pkgname=julia-git-hwloc_jll-src
-pkgver=2.12.1+0
-_commit=8dff5713703629f6bf89c0d92c1180abca37ea87
-pkgrel=3
+pkgver=2.16.0+0
+_commit=8ca56d605b2baa4ba56fefce092436c516d0ea2d
+pkgrel=1
 pkgdesc="Hwloc_jll.jl"
 url="https://github.com/JuliaBinaryWrappers/Hwloc_jll.jl.git"
 arch=('any')
@@ -10,7 +10,7 @@ makedepends=(git julia-pkg-scripts)
 depends=(julia-git hwloc)
 source=("git+https://github.com/JuliaBinaryWrappers/Hwloc_jll.jl.git#commit=$_commit"
         jll.toml)
-sha256sums=('44b9793374651adea6d899b2b1dfca7c0291e66e7316ee4ee0db36c5bb333be0'
+sha256sums=('89500fe15790612e16050b557422cf7e7776feb06cb39b729cb69a56552c300c'
             '277fae3fad11afb45cd0ee676820badb5f9a1c489109f7a606cb533d5cc0f3c9')
 
 build() {

@@ -2,14 +2,15 @@
 
 pkgname=hyprwire-git
 _pkgname=${pkgname%-git}
-pkgver=0.3.0.r0.g37bc90e
-pkgrel=1
+pkgver=0.3.1.r50.g6cb7e9c
+pkgrel=3
 pkgdesc="A fast and consistent wire protocol for IPC"
 arch=('x86_64')
 url="https://github.com/hyprwm/${_pkgname}"
 license=('BSD-3-Clause')
-depends=('gcc-libs' 'hyprutils-git' 'libffi' 'pugixml')
+depends=('hyprutils-git' 'libffi' 'libgcc' 'libstdc++' 'pugixml')
 makedepends=('git' 'cmake')
+checkdepends=('gtest')
 conflicts=("${_pkgname}")
 provides=("${_pkgname}" "lib${_pkgname}.so")
 source=("git+${url}.git")
@@ -30,6 +31,10 @@ build() {
 
 	cmake "${cmake_options[@]}"
 	cmake --build build
+}
+
+check() {
+	ctest --test-dir build --output-on-failure
 }
 
 package() {

@@ -2,17 +2,17 @@
 
 pkgname=lx-music-desktop
 _name="LX Music"
-pkgver=2.12.0
+pkgver=2.12.6
 pkgrel=1
 pkgdesc='一个基于 Electron 的音乐软件'
 arch=(x86_64)
 url=https://github.com/lyswhut/lx-music-desktop
 license=('Apache-2.0 AND LicenseRef-LXMusicAddition')
-_electron=electron37
+_electron=electron42
 depends=("$_electron" 'bash')
 makedepends=('nodejs' 'npm' 'python' 'git')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-b2sums=('bb32a395d1abd3c9fd505d5e712c82f0380791db657ee3ab9373cd122a8996ac14f1363190caa76b3eb68449c00fae355aa2b6f30a347bdd86b8a1bd82ae00e1')
+b2sums=('6a2a74418d1b4ef2dfaeb3f96f6e2c3a1ea4bd8e29d139c5a1cce51880e45b50c727954e8644281103b293f845283941a74df3499a0d28a1ca9f9baef3a3f37e')
 
 prepare() {
     cat >"${pkgname}.desktop" <<EOD
@@ -40,8 +40,19 @@ if [[ -f \${FLAT_FILE} ]]; then
     mapfile -t _USER_FLAGS < <(sed 's/#.*//' "\${FLAT_FILE}" | tr '\n' ' ')
 fi
 
+# electron-log 靠工作目录向上找 package.json 推断应用名
+cd "/usr/lib/${pkgname}"
+
 exec /usr/bin/${_electron} /usr/lib/${pkgname}/app.asar "$@" "\${_USER_FLAGS[@]}"
 EOD
+
+    cd "$pkgname-$pkgver"
+    local _electron_dep=$(npm pkg get devDependencies.electron | tr -d '"^~')
+    local _electron_major=${_electron_dep%%.*}
+    if [ "${_electron/electron/}" != "$_electron_major" ]; then
+        echo "Error: Incorrect electron version detected. Please change the value of \"_electron\" from \"$_electron\" to \"electron$_electron_major\"."
+        return 1
+    fi
 }
 
 build() {
@@ -52,7 +63,10 @@ build() {
 
     export ELECTRON_SKIP_BINARY_DOWNLOAD=1
     export NPM_CACHE_DIR=${srcdir}/.npmcache
-    HOME="$srcdir/.electron-gyp" npm install
+    # npm 12 默认禁用 git 依赖与依赖的安装脚本(allow-git=none / allowScripts 策略);
+    # 五个 git 依赖均为本项目 package.json 直接声明, 故 allow-git=root;
+    # better-sqlite3 需跑安装脚本产出 build/Release, 否则上游 postinstall 会失败
+    HOME="$srcdir/.electron-gyp" npm install --allow-git=root --dangerously-allow-all-scripts
 
     export NODE_ENV=production
     export ELECTRON_DIST=/usr/lib/"$_electron"
@@ -62,12 +76,14 @@ build() {
 
 package() {
     install -Dm644 "${pkgname}.desktop" -t "${pkgdir}/usr/share/applications/"
-    install -Dm755 "${pkgname}.sh"         "${pkgdir}/usr/bin/${pkgname}"
+    install -Dm755 "${pkgname}.sh" "${pkgdir}/usr/bin/${pkgname}"
 
     cd "${srcdir}/${pkgname}-${pkgver}"
-    install -Dm644 ./licenses/*               -t "${pkgdir}/usr/share/licenses/${pkgname}/"
-    install -Dm644 ./resources/icons/icon.png    "${pkgdir}/usr/share/icons/${pkgname}.png"
- 
+    install -Dm644 ./licenses/* -t "${pkgdir}/usr/share/licenses/${pkgname}/"
+    install -Dm644 ./resources/icons/icon.png "${pkgdir}/usr/share/icons/${pkgname}.png"
+
     cd "${srcdir}/${pkgname}-${pkgver}/build/linux-unpacked/resources"
-    install -Dm644                 app.asar          -t "${pkgdir}/usr/lib/${pkgname}/"
+    install -Dm644 app.asar -t "${pkgdir}/usr/lib/${pkgname}/"
+    # 供 electron-log 确定应用名(与启动器的 cd 配合), 内容即上游 package.json
+    install -Dm644 "${srcdir}/${pkgname}-${pkgver}/package.json" "${pkgdir}/usr/lib/${pkgname}/package.json"
 }

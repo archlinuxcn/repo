@@ -2,7 +2,7 @@
 # Contributor: Cooper Pierce <cppierce@andrew.cmu.edu>
 
 pkgname=millet
-pkgver=0.15.0
+pkgver=0.15.3
 pkgrel=1
 pkgdesc="Language server implementation for Standard ML"
 arch=('x86_64')
@@ -14,7 +14,7 @@ depends=(
 )
 makedepends=('cargo')
 source=("$pkgname-$pkgver.tgz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-b2sums=('400e55d48cab1a11c7aeb058f863e6424341b0939f4660ab0a91c35156fc4dbd5432be1a4b789a8aec3ffeb54e21a1cab1bc6698f5b3bc95c7ba9ca0549c9572')
+b2sums=('7847aca1158147daddc49233509918fed8fbb7700f39b455bc44ebc2731d8003a07805ed9bf868249f632a517f75dad776f32677ba08b6671d6bebb163990360')
 
 prepare() {
   cd "$pkgname-$pkgver"

@@ -2,7 +2,7 @@
 # Contributor: lifespirit <life@crabs.pro>
 
 pkgname=pict-rs
-pkgver=0.5.22
+pkgver=0.5.25
 pkgrel=1
 pkgdesc="A simple image hosting service"
 arch=('x86_64')
@@ -16,7 +16,7 @@ depends=(
 )
 makedepends=('git' 'cargo' 'protobuf')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/v${pkgver}.tar.gz")
-sha256sums=('11f42dbda027d158da69dc77698b46925f55cd2017dd703966216ca4a43b947f')
+sha256sums=('7f6bf58d4de8f7962ab3700183f357a77fceecff195f3698ccde0b867c7d2178')
 
 prepare() {
 	cd "${pkgname}/"

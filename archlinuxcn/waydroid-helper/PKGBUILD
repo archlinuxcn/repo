@@ -2,41 +2,63 @@
 # Contributor: Rikka <ayasa0520@gmail.com>
 
 pkgname=waydroid-helper
-pkgver=0.2.9
-pkgrel=3
+pkgver=0.3.6
+pkgrel=1
 pkgdesc="A GUI application for Waydroid configuration and extension installation"
-arch=('any')
-url="https://github.com/ayasa520/${pkgname}"
+arch=('x86_64' 'aarch64')
+url="https://github.com/${pkgname}/${pkgname}"
 license=('GPL-3.0-or-later')
 depends=(
+	'cairo'
 	'dconf'
 	'glib2'
+	'glibc'
+	'graphene'
 	'gtk4'
 	'hicolor-icon-theme'
+	'hidapi'
 	'libadwaita'
-	'waydroid'
+	'libevdev'
+	'libgcc'
+	'libgudev'
+	'librsvg'
+	'libshumate'
+	'libx11'
+	'libxkbcommon'
+	'libxkbcommon-x11'
 	'pango'
+	'pixman'
 	'python'
-	'python-httpx'
-	'python-gobject>=3.50.0'
-	'python-yaml'
 	'python-aiofiles'
-	'python-dbus'
 	'python-cairo'
+	'python-dbus'
+	'python-gobject>=3.50.0'
+	'python-httpx'
 	'python-pywayland'
+	'python-yaml'
 	'vte4'
+	'waydroid'
+	'wayland'
+	'wlroots0.20'
 )
-makedepends=('meson')
+makedepends=('git' 'gobject-introspection' 'meson')
 provides=("${pkgname}")
 conflicts=("${pkgname}")
-source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('ec4ab70337938038a386a56872c24fc9d1ac13b0e28003b3d530854b9c77171c')
+source=("git+${url}.git#tag=v${pkgver}")
+sha256sums=('000780ced8bfa50a94162df25f0f989abe44c685e8cf897b354f2bc0c354a3cb')
+
+prepare() {
+	meson subprojects download --sourcedir="${pkgname}"
+}
 
 build() {
-	arch-meson "${pkgname}-${pkgver}/" build
+	arch-meson "${pkgname}" build
 	meson compile -C build
 }
 
 package() {
 	meson install -C build --destdir "${pkgdir}"
+
+	bash "${pkgname}/packaging/obs/install-private-casilda.sh" "${pkgdir}" /usr/lib
+	rmdir ${pkgdir}/usr/{include,lib/{girepository-1.0,pkgconfig},share/gir-1.0}
 }

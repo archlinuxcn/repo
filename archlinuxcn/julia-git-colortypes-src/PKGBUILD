@@ -1,6 +1,6 @@
 pkgname=julia-git-colortypes-src
-pkgver=0.12.1
-_commit=017bc1a8fe86154295e6d41c89bd1f442eb6ea97
+pkgver=0.12.5
+_commit=d4608e4378026a10f37bb20f04fdba8dd7146b4a
 pkgrel=1
 pkgdesc="ColorTypes.jl"
 url="https://github.com/JuliaGraphics/ColorTypes.jl.git"
@@ -9,7 +9,7 @@ license=('MIT')
 makedepends=(git julia-pkg-scripts)
 depends=(julia-git)
 source=("git+https://github.com/JuliaGraphics/ColorTypes.jl.git#commit=$_commit")
-sha256sums=('cf0d5c533967b0636c8e9a64d643402ff2b6c88f4cfb6635816909d6b0f63ff2')
+sha256sums=('a169f0d3e6efc19287396114370e327f6977438c6c8b45f883150e9a8e714807')
 
 package() {
   cd ColorTypes.jl

@@ -2,13 +2,13 @@
 
 _pkgname=imap2discourse
 pkgname=$_pkgname-git
-pkgver=r5.11ca40d
+pkgver=r7.5d1e55a
 pkgrel=2
 pkgdesc="Forward mails from IMAP to Discourse"
 arch=('any')
 url="https://github.com/archlinuxcn/imap2discourse"
 license=(GPL-3.0-or-later)
-depends=('python' 'python-aioimaplib' 'python-httpx')
+depends=('python' 'python-aioimaplib' 'python-httpx2')
 makedepends=('git')
 source=("git+${url}.git")
 backup=(etc/$_pkgname/config.toml)

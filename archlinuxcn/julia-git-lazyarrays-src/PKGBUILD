@@ -1,6 +1,6 @@
 pkgname=julia-git-lazyarrays-src
-pkgver=2.9.5
-_commit=693b3f4d8270b7e2150cd6bbe328ce11140727af
+pkgver=2.14.14
+_commit=cb596136f6ec91c67fe74e9bb036441a40baae6b
 pkgrel=1
 pkgdesc="LazyArrays.jl"
 url="https://github.com/JuliaArrays/LazyArrays.jl.git"
@@ -9,7 +9,7 @@ license=('MIT')
 makedepends=(git julia-pkg-scripts)
 depends=(julia-git)
 source=("git+https://github.com/JuliaArrays/LazyArrays.jl.git#commit=$_commit")
-sha256sums=('851d5998de67b29a4c6720758b63fa86e4a9171c04f165bae26e2119b623cac1')
+sha256sums=('075616ad79f6eac9e1a1fb3fcac257fd8bdc244b9ce28c94a317b5fe07addf1c')
 
 prepare() {
   cd LazyArrays.jl

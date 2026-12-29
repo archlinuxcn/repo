@@ -1,18 +1,18 @@
 # Maintainer: Xeonacid <h.dwwwwww@gmail.com>
 
 pkgname=evmone
-pkgver=0.18.0
+pkgver=0.26.0
 pkgrel=1
 pkgdesc="Fast Ethereum Virtual Machine implementation"
 arch=(x86_64)
 url="https://github.com/ethereum/$pkgname"
 license=(Apache-2.0)
-depends=(gcc-libs glibc)
+depends=(glibc libgcc libstdc++)
 makedepends=(cmake git)
 source=(git+$url.git#tag=v$pkgver
         git+https://github.com/ethereum/evmc.git
         git+https://github.com/ipsilon/evm-benchmarks.git)
-sha256sums=('ff18affffbad98c9b314c12c849c321bb9fb6bc1668fc29ca3bb1e5b52543129'
+sha256sums=('ebcdf90736baa7d707c496c9dcdd8da4dd67ae45af5667c7e906b8c280d239f4'
             'SKIP'
             'SKIP')
 

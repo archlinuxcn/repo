@@ -1,0 +1,10 @@
+diff --git a/packages/coding-agent/scripts/build-binary.ts b/packages/coding-agent/scripts/build-binary.ts
+index 746c00f..7339643 100644
+--- a/packages/coding-agent/scripts/build-binary.ts
++++ b/packages/coding-agent/scripts/build-binary.ts
+@@ -90,4 +90,4 @@ async function main(): Promise<void> {
+-			native: crossBuild ?? { platform: process.platform, arch: process.arch },
++			native: null,
+ 			target: crossBuild?.target,
+ 			executablePath: Bun.env.BUN_COMPILE_EXECUTABLE_PATH || undefined,
+ 			skipBuiltinCodesign: shouldAdhocSign,

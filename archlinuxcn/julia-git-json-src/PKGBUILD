@@ -1,7 +1,7 @@
 pkgname=julia-git-json-src
-pkgver=0.21.4
-_commit=0f0684ca79b4eef26af1485d40121e2a05559acb
-pkgrel=3
+pkgver=1.14.0
+_commit=9f9118912e754dd321a8ed187d5ca5766ad805b2
+pkgrel=1
 pkgdesc="JSON.jl"
 url="https://github.com/JuliaIO/JSON.jl.git"
 arch=('any')
@@ -9,7 +9,7 @@ license=('MIT')
 makedepends=(git julia-pkg-scripts)
 depends=(julia-git)
 source=("git+https://github.com/JuliaIO/JSON.jl.git#commit=$_commit")
-sha256sums=('SKIP')
+sha256sums=('acf7f8c500f84f1df14e1680f0d2419111dabdf555aef66dfd9eb9abd4cfc733')
 
 package() {
   cd JSON.jl

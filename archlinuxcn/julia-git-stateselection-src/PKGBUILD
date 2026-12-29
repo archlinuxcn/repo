@@ -1,0 +1,18 @@
+pkgname=julia-git-stateselection-src
+pkgver=1.11.1
+_commit=eac34b9a75efc3a3ba68b2a2a3871cb8a2e53e34
+pkgrel=1
+pkgdesc="StateSelection.jl"
+url="https://github.com/JuliaComputing/StateSelection.jl.git"
+arch=('any')
+license=('MIT')
+makedepends=(git julia-pkg-scripts)
+depends=(julia-git)
+source=("git+https://github.com/JuliaComputing/StateSelection.jl.git#commit=$_commit")
+sha256sums=('9a96bc0672215f91cff7510c50b0389cc4f46af37b44c729422c64d76892ec4e')
+
+package() {
+  cd StateSelection.jl
+
+  JULIA_INSTALL_SRCPKG=1 . /usr/lib/julia/julia-install-pkg.sh StateSelection "${pkgdir}" "${pkgname}" julia-git
+}

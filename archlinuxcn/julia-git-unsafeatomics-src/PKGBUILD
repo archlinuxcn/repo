@@ -1,6 +1,6 @@
 pkgname=julia-git-unsafeatomics-src
-pkgver=0.3.0
-_commit=0437ba79489eaba02fb8a8fdd92f5f79312b779e
+pkgver=0.4.0
+_commit=0ccddb7e06dd41d63e4fbe18140ddd1183060765
 pkgrel=1
 pkgdesc="UnsafeAtomics.jl"
 url="https://github.com/JuliaConcurrent/UnsafeAtomics.jl.git"
@@ -9,7 +9,7 @@ license=('MIT')
 makedepends=(git julia-pkg-scripts)
 depends=(julia-git)
 source=("git+https://github.com/JuliaConcurrent/UnsafeAtomics.jl.git#commit=$_commit")
-sha256sums=('dd68339fe5776430ac1fe33297e6707db0e11a324411cdf53ccc86cf41ef147f')
+sha256sums=('c5a28616c2e32f9a7647d4f891317aefe152e36de4255adba8c4965ce2cc019e')
 
 package() {
   cd UnsafeAtomics.jl

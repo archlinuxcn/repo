@@ -2,43 +2,41 @@
 
 pkgname="gnome-shell-extension-copyous"
 _uuid=copyous@boerdereinar.dev
-pkgver=1.3.0
+pkgver=2.1.2
 pkgrel=1
 pkgdesc="Modern Clipboard Manager for GNOME"
 arch=('any')
 url="https://github.com/boerdereinar/copyous"
-license=('GPL-3.0+')
-depends=('gnome-shell>=48'
-         'libgda6'
-         'gsound')
-makedepends=('pnpm' 'git')
+license=('GPL-3.0-or-later')
+depends=('gnome-shell>=48' 'libgda6' 'gsound' 'dconf')
+makedepends=('nodejs' 'pnpm' 'git' 'jq')
 source=("${pkgver}::git+${url}.git#tag=v${pkgver}")
-b2sums=('9a218e5d95a37cfc30341de65ca1f744d1ca2cac82f7a207336b62b4085606596a0b6530df70e2efcdad73a321c15ddb606e920ef1070651ecf9aecf28c1b620')
+b2sums=('2eaca9475e7da780f523e141ba011e01de433cb4db6f797e4a69f101e0a76d6fe231526c2a57f408cfad1e6b35b1f3232c464b0f2645865556225913b6bfd4cc')
 
 prepare() {
-  cd "${srcdir}/${pkgver}"
+    cd "${srcdir}/${pkgver}"
 
-  git submodule update --init --recursive --depth=1
+    git submodule update --init --recursive --depth=1
 }
 
 build() {
-  cd "${srcdir}/${pkgver}"
+    cd "${srcdir}/${pkgver}"
 
-  pnpm install --ignore-scripts
-  env RELEASE=1 make build
+    pnpm install --ignore-scripts
+    env RELEASE=1 make build
 }
 
 package() {
-  cd "${srcdir}/${pkgver}"
+    cd "${srcdir}/${pkgver}"
 
-  local extdir="${pkgdir}"/usr/share/gnome-shell/extensions/"${_uuid}"
+    local extdir="${pkgdir}"/usr/share/gnome-shell/extensions/"${_uuid}"
 
-  install -dm755 "${extdir}"
+    install -dm755 "${extdir}"
 
-  bsdtar xf "dist/"*.zip -C "${extdir}"
+    bsdtar --uid 0 --gid 0 -xf "dist/"*.zip -C "${extdir}"
 
-  install -Dm644 "${extdir}"/schemas/*.gschema.xml -t "${pkgdir}"/usr/share/glib-2.0/schemas/
-  rm -rf "${extdir}"/schemas
+    install -Dm644 "${extdir}"/schemas/*.gschema.xml -t "${pkgdir}"/usr/share/glib-2.0/schemas/
+    rm -rf "${extdir}"/schemas
 
-  mv "${extdir}/locale" "${pkgdir}"/usr/share/
+    mv "${extdir}/locale" "${pkgdir}"/usr/share/
 }

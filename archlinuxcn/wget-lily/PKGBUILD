@@ -5,7 +5,7 @@
 
 pkgname=wget-lily
 pkgver=1.25.0
-pkgrel=4
+pkgrel=7
 pkgdesc='Network utility to retrieve files from the web'
 url='https://www.gnu.org/software/wget/wget.html'
 arch=('x86_64')
@@ -18,7 +18,7 @@ optdepends=('ca-certificates: HTTPS downloads')
 conflicts=('wget')
 provides=("wget=$pkgver")
 backup=('etc/wgetrc')
-source=("git+https://git.savannah.gnu.org/git/wget.git?signed#tag=v${pkgver}"
+source=("git+https://gitlab.com/gnuwget/wget.git?signed#tag=v${pkgver}"
         "git+https://git.savannah.gnu.org/git/gnulib.git"
         "https://ftp.gnu.org/gnu/wget/wget-${pkgver}.tar.lz"{,.sig} wget.patch)
 sha256sums=('c63fd5c082a3a7ecf9309c2334df95e61abfc413cbefe81e5ed5d40a4301344e'
@@ -38,13 +38,17 @@ validpgpkeys=(
 prepare() {
   cd wget
 
-  # Skip downloading po files in bootstrap scripts
-  # to avoid non-deterministic builds
+  # Build with nettle 4
+  git cherry-pick -n fd4487b629edea789fc22baac8a6b641e942bb49
+
+  # Skip downloading po files in bootstrap to avoid non-deterministic builds
   # and to avoid wget (make-)depending on itself
   export SKIP_PO="1"
-  # The $SKIP_PO environment variable is only honored by
-  # the gnulib submodule if using its "sh" implementation
+  # The $SKIP_PO environment variable is only honored by the gnulib submodule
+  # if using its "sh" implementation
   export GNULIB_TOOL_IMPL="sh"
+  # Prevent git-version-gen from appending "-dirty" to the default user agent
+  echo "${pkgver}" > .tarball-version
 
   git submodule init
   git config submodule.gnulib.url "${srcdir}/gnulib"
@@ -80,7 +84,7 @@ build() {
 
 check() {
   cd wget
-  make check < /dev/null
+  make check
 }
 
 package() {
@@ -90,11 +94,13 @@ package() {
   # Install wget and wget-gnulib mo files from dist tarball
   cd "${srcdir}/wget-${pkgver}/po"
   for wget_mo in *.mo; do
-    install -Dm 644 "${wget_mo}" "${pkgdir}/usr/share/locale/${wget_mo%.mo}/LC_MESSAGES/wget.mo"
+    install -Dm 644 "${wget_mo}" \
+    "${pkgdir}/usr/share/locale/${wget_mo%.mo}/LC_MESSAGES/wget.mo"
   done
 
   for wget_gnulib_mo in *.gmo; do
-    install -Dm 644 "${wget_gnulib_mo}" "${pkgdir}/usr/share/locale/${wget_gnulib_mo%.gmo}/LC_MESSAGES/wget-gnulib.mo"
+    install -Dm 644 "${wget_gnulib_mo}" \
+    "${pkgdir}/usr/share/locale/${wget_gnulib_mo%.gmo}/LC_MESSAGES/wget-gnulib.mo"
   done
 }
 

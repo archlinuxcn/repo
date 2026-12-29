@@ -1,6 +1,6 @@
 pkgname=julia-git-loggingextras-src
-pkgver=1.2.0
-_commit=20229ffbbc0de824aa4d1618da0119fc58b1bf8a
+pkgver=1.3.0
+_commit=02128ac0047543e2461d512d00e40d799076f0cf
 pkgrel=1
 pkgdesc="LoggingExtras.jl"
 url="https://github.com/JuliaLogging/LoggingExtras.jl.git"
@@ -9,7 +9,7 @@ license=('MIT')
 makedepends=(git julia-pkg-scripts)
 depends=(julia-git)
 source=("git+https://github.com/JuliaLogging/LoggingExtras.jl.git#commit=$_commit")
-sha256sums=('4f49600954da3a325eedf8b54bb72d2b78833def2859a7c836910485a469ab65')
+sha256sums=('f1aebc933320d977c6514ee7448be7e4d5217c99b41f248548919fb3c5c49f9c')
 
 package() {
   cd LoggingExtras.jl

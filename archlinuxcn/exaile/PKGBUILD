@@ -7,14 +7,13 @@
 # Contributor: Joshua Stiefer <facedelajunk@gmail.com>
 
 pkgname=exaile
-pkgver=4.1.4
-pkgrel=1
+pkgver=4.2.2
+pkgrel=3
 pkgdesc="A full-featured Amarok-style media player for GTK+"
 arch=('any')
 url="https://www.exaile.org/"
 license=('GPL-2.0-only')
 depends=('python>=3.8'
-	'python-bsddb'
 	'gtk3>=3.24.0'
 	'gst-python>=1.16.0'
 	'gst-plugins-base>=1.16.0'
@@ -45,11 +44,13 @@ optdepends=('udisks2: device detection'
 	'python-beautifulsoup4: lyrics from lyrics.wikia.com (lyricwiki)'
 	'ipython: ipconsole plugin')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/exaile/exaile/archive/$pkgver.tar.gz")
-sha256sums=(SKIP)
+sha256sums=('77b7782e3dda26784c5ed1e0c73b29d9aca619ad8d3af2131dd40989cf452bab')
 
 prepare() {
 	cd "$srcdir/$pkgname-$pkgver"
 	sed -i '/__version__/s/devel/'"$pkgver"'/' xl/version.py
+    # disable migration test due to lack of bsddb
+    echo > tests/xl/trax/test_migration.py
 }
 
 build() {

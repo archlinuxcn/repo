@@ -1,14 +1,16 @@
 maintainers:
-  - github: yan12125
-    email: f2q9sf79f9owdg2o@chyen.cc
+  - github: lilydjwg
 
 build_prefix: extra-x86_64
 
 repo_depends:
   - pid_children-git
-  - python-fluent.runtime
-
-pre_build: aur_pre_build
+pre_build_script: |
+  aur_pre_build(maintainers=[
+    'malacology',
+    'yan12125',
+    'lilydjwg',
+  ])
 
 post_build: aur_post_build
 

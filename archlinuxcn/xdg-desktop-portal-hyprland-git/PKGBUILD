@@ -3,8 +3,8 @@
 
 pkgname=xdg-desktop-portal-hyprland-git
 _pkgname="${pkgname%-git}"
-pkgver=1.3.11.r1.g4b88012
-pkgrel=22
+pkgver=1.5.0.r53.gfc19a22
+pkgrel=3
 epoch=1
 pkgdesc="xdg-desktop-portal backend for hyprland"
 url="https://github.com/hyprwm/${_pkgname}"
@@ -14,12 +14,11 @@ depends=(
 	'libinih'
 	'pipewire'
 	'qt6-base'
-	'qt6-wayland'
 	'sdbus-cpp'
 	'util-linux-libs'
-	'wlroots0.19'
 	'xdg-desktop-portal'
 	'hyprlang-git'
+	'hyprtoolkit-git'
 	'hyprutils-git' 'libhyprutils.so'
 	'hyprwayland-scanner-git'
 )
@@ -28,16 +27,15 @@ makedepends=(
 	'cmake'
 	'wayland'
 	'wayland-protocols'
+	'hyprland-protocols'
 )
 optdepends=('grim: required for the screenshot portal to function'
 	'slurp: support for interactive mode for the screenshot portal')
 provides=("${_pkgname}" "xdg-desktop-portal-impl" "xdg-desktop-portal-wlr")
 conflicts=("${_pkgname}" "xdg-desktop-portal-wlr")
 source=("git+${url}.git"
-	"git+https://github.com/hyprwm/hyprland-protocols.git"
 	"hyprland-portals.conf")
 sha256sums=('SKIP'
-            'SKIP'
             '20bc215211f16a361086d59fa051df7337d95f91c695a29d8c5d23d40407fad5')
 
 pkgver() {
@@ -48,10 +46,8 @@ pkgver() {
 prepare() {
 	cd "${_pkgname}/"
 
-	git rm subprojects/sdbus-cpp # Use sdbus-cpp from [extra]
-	git submodule init
-	git config submodule.subprojects/hyprland-protocols.url "${srcdir}/hyprland-protocols"
-	git -c protocol.file.allow=always submodule update
+	# Use hyprland-protocols and sdbus-cpp from [extra]
+	git rm subprojects/{hyprland-protocols,sdbus-cpp}
 }
 
 build() {

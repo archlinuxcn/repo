@@ -1,6 +1,6 @@
 pkgname=julia-git-fastbroadcast-src
-pkgver=0.3.5
-_commit=f7aad35e44efe77f6eca5e9a15ca3f076c3a29ee
+pkgver=1.5.2
+_commit=194bac22b00bb5b58578bfad7cc9946be8e365fc
 pkgrel=1
 pkgdesc="FastBroadcast.jl"
 url="https://github.com/YingboMa/FastBroadcast.jl.git"
@@ -9,7 +9,7 @@ license=('MIT')
 makedepends=(git julia-pkg-scripts)
 depends=(julia-git)
 source=("git+https://github.com/YingboMa/FastBroadcast.jl.git#commit=$_commit")
-sha256sums=('a0c94781544f2e59be24383798f80379ef7505fdabf7d0026732efc284e4c31a')
+sha256sums=('935e0188a9e400117c3beb3355498cc8e8fb37064d486da92b4445965ba94ccb')
 
 package() {
   cd FastBroadcast.jl

@@ -1,6 +1,6 @@
 pkgname=julia-git-plotutils-src
-pkgver=1.4.4
-_commit=b1157243bab7df7566cb47fc25888c40cf69aa10
+pkgver=1.5.1
+_commit=99acefd1efa5ac15b579ef27caec7f34763378d7
 pkgrel=1
 pkgdesc="PlotUtils.jl"
 url="https://github.com/JuliaPlots/PlotUtils.jl.git"
@@ -9,7 +9,7 @@ license=('MIT')
 makedepends=(git julia-pkg-scripts)
 depends=(julia-git)
 source=("git+https://github.com/JuliaPlots/PlotUtils.jl.git#commit=$_commit")
-sha256sums=('c9d4c9a84c0360992e280f52e19641d6687beb9a9f54a497040683f3102273a0')
+sha256sums=('2971bb81b408c231d9795f72038457cf9d60077f955f3de4fb338ffacc8769c2')
 
 package() {
   cd PlotUtils.jl

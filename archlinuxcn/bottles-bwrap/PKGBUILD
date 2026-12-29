@@ -3,8 +3,7 @@
 # Contributor: lotation <xlapsiu@gmail.com>
 
 pkgname=bottles-bwrap
-_pkgname=Bottles
-pkgver=61.1
+pkgver=67.12
 pkgrel=1
 epoch=2
 pkgdesc='Easily manage wine and proton prefix. Sandboxed by portable.'
@@ -14,34 +13,33 @@ license=(GPL-3.0-only)
 provides+=(bottles)
 conflicts+=(bottles)
 depends=(
-	cabextract
-	dconf
-	gtk4
-	gtksourceview5
-	hicolor-icon-theme
-	icoextract
-	imagemagick
-	libadwaita
-	libportal-gtk4
-	p7zip
-	patool
-	python
-	python-chardet
-	python-fvs
-	python-gobject
-	python-markdown
-	python-orjson
-	python-pathvalidate
-	python-pycurl
-	python-requests
-	python-steamgriddb
-	python-yaml
-	python-yara
-	webkit2gtk
-	xorg-xdpyinfo
-	vkbasalt-cli
-	portable
-	gamemode
+  cabextract
+  fvs2
+  gamemode
+  gtk4
+  gtksourceview5
+  hicolor-icon-theme
+  icoextract
+  libadwaita
+  libportal-gtk4
+  patool
+  python
+  python-cairo
+  python-certifi
+  python-chardet
+  python-charset-normalizer
+  python-gobject
+  python-idna
+  python-markdown
+  python-pathvalidate
+  python-pefile
+  python-pycurl
+  python-requests
+  python-urllib3
+  python-yaml
+  python-yara
+  vkbasalt-cli
+  portable
 )
 
 optdepends=(
@@ -55,40 +53,79 @@ optdepends=(
 	wine
 )
 makedepends=(
+	appstream-glib
 	blueprint-compiler
+	desktop-file-utils
+	gettext
+	glib2-devel
 	meson
-	ninja
+	portable-packer
 	git
 )
+
+optdepends=(
+  '7zip: extract 7z archives'
+  'gamescope: gamescope session integration'
+  'imagemagick: icon/image conversion'
+  'lib32-alsa-lib: 32-bit ALSA for downloaded runners'
+  'lib32-fontconfig: 32-bit font rendering for downloaded runners'
+  'lib32-glibc: 32-bit support for downloaded runners'
+  'lib32-gnutls: 32-bit TLS for downloaded runners'
+  'lib32-libglvnd: 32-bit OpenGL/X11 for downloaded runners'
+  'lib32-libpulse: 32-bit PulseAudio for downloaded runners'
+  'lib32-vulkan-driver: 32-bit Vulkan driver (DXVK) for downloaded runners'
+  'lib32-vulkan-icd-loader: 32-bit Vulkan loader (DXVK) for downloaded runners'
+  'mangohud: performance overlay'
+  'python-pysocks: SOCKS proxy support'
+  'umu-launcher: manage UMU Launcher prefixes'
+  'vmtouch: preload bottle files into memory'
+  'vulkan-tools: vkcube test / Vulkan info'
+  'wine: use system installed wine as runner for bottles'
+  'xorg-xdpyinfo: display info detection'
+  'xterm: fallback terminal for "Run executable in terminal"'
+)
+
 source=(
 	"Bottles::git+https://github.com/bottlesdevs/Bottles.git#tag=${pkgver}"
 	remove-flatpak-checks.patch
-	portable-config
-	start.sh
+	config.toml
+	desktop.file
 )
-sha256sums=('e817f5be96618a4246c41c6c654949a4f02fba43ca1262a7716f661ffb80deed'
-            'a7b694567f942a3ae61db40cf2689e139997415d0b16061e2750f561608f88c0'
-            '15b16b8fdc61e5da2e62c80643351c1cbe981e5df4474564446e159ef7249766'
-            'e8151fe783b4c202c99e206535f6f2b3e025b070d7237cb6f8bbb1f23ad0eb94')
+sha256sums=('e0940e856a25c5ae8712c5e4a2d71efca5211807f956e499afa630de72b10067'
+            '2770f36f98e0a48464a13047a934c92b7eff5a9490a30868b86b90210e97b824'
+            '63390414d93f02c2e07829d93b1bce1f88f32dce68a081de46ee3b7dbf673cd2'
+            'ea8e990c57bddaa3079f80d7074a6b7939a96cd0cc37de3003a848408e45313a')
 
 function prepare() {
-	patch --forward --directory="${srcdir}/${_pkgname}" --strip=1 --input="${srcdir}/remove-flatpak-checks.patch"
+	cd Bottles
+
+	grep -q "fs.is_file('/' + '.flatpak-info')" bottles/frontend/meson.build
+	sed -i "s|fs.is_file('/' + '.flatpak-info')|fs.is_file(meson.current_source_dir() / 'meson.build')|" \
+		bottles/frontend/meson.build
+
+	grep -q '^import os$' bottles/frontend/bottles.py bottles/frontend/cli/cli.py
+	sed -i '/^import os$/a os.environ.setdefault("CPAK_CONTAINER_ID", "1")' \
+		bottles/frontend/bottles.py bottles/frontend/cli/cli.py
+
+	grep -q 'return "FLATPAK_ID" in os.environ or is_cpak()' bottles/backend/globals.py
+	sed -i 's|return "FLATPAK_ID" in os.environ or is_cpak()|return False|' \
+		bottles/backend/globals.py
 }
 
 build() {
-	cd "${srcdir}/${_pkgname}"
-	meson setup --prefix='/usr' build
-	ninja -C build
+	arch-meson Bottles build
+	meson compile -C build
 }
 
 package() {
-	install -vDm755 "${srcdir}/portable-config" \
-		"${pkgdir}/usr/lib/portable/info/com.usebottles.bottles/config"
-	install -vDm755 "${srcdir}/start.sh" \
-		"${pkgdir}/usr/bin/bottles-bwrap"
-	cd "${srcdir}/${_pkgname}"
-	DESTDIR="${pkgdir}" ninja -C build install
-	install -d "${pkgdir}/usr/lib/bottles-bwrap"
-	mv ${pkgdir}/usr/bin/bottles{,-cli} "${pkgdir}/usr/lib/bottles-bwrap"
+	meson install -C build --destdir "${pkgdir}"
+	declare -x -g pkgname
+	declare -x -g pkgdir
+	declare -x -g srcdir
+	portable-packer \
+		--distro arch \
+		--mode post \
+		--config-ng "${srcdir}/config.toml" \
+		--desktop-file "${srcdir}/desktop.file"
 	ln -srf "${pkgdir}/usr/bin/bottles-bwrap" "${pkgdir}/usr/bin/bottles"
 }

@@ -1,0 +1,63 @@
+# Maintainer: Integral <integral@archlinuxcn.org>
+# Contributor: Zhang Hua <zhanghua.00@qq.com>
+
+# Check deps.json
+_rstd_commit=f32290e40104daa668844a4eaaf6493d0510effc
+_luato_commit=54e82be9a191dda866eeb6809b5081ca3af67c89
+_licrypto_commit=ace1f124b03cbb7beed15d0155668275a4b040aa
+_ligraph_commit=26cfca9b2306f1de389487cabfe37f16363ee24f
+_liresto_commit=f5edd2cd78f5efccee9ff68b0e89197cc8269d3c
+
+pkgname=lito
+pkgver=0.8.22
+pkgrel=1
+pkgdesc="Module-first C++ build tool with manifest"
+arch=('x86_64' 'aarch64' 'riscv64')
+url="https://github.com/litocpp/${pkgname}"
+license=('MIT OR Apache-2.0')
+depends=('glibc' 'lua' 'zstd')
+makedepends=('clang' 'cmake' 'git' 'libc++' 'lld' 'llvm' 'ninja')
+source=("git+${url}.git#tag=v${pkgver}"
+	"git+https://github.com/litocpp/rstd.git#commit=${_rstd_commit}"
+	"git+https://github.com/litocpp/luato.git#commit=${_luato_commit}"
+	"git+https://github.com/litocpp/licrypto.git#commit=${_licrypto_commit}"
+	"git+https://github.com/litocpp/ligraph.git#commit=${_ligraph_commit}"
+	"git+https://github.com/litocpp/liresto.git#commit=${_liresto_commit}")
+sha256sums=('cb6bca2adee47d8477af8b4ce38da93e25cbec3bd959fc25ee8afa519e9dfc10'
+            '9cf9ca11c6f329253f5e2465d70097d2b1e07aed0742cabe4a370980dfaaf2b9'
+            '5fb52d1018d8817b50efc42a3048eca51a09d9e8a16f5d3f88d01b8c680d7668'
+            '3a41cb5da3140ca5056793706d463ba3d87f8addad59cb84fa21de983ba7122f'
+            '90dd0eb2a90813149c0392cbb05ea74d6a23e2a0a76617713088a0bc2bd9f27b'
+            'd77216fc7407acfb6d4abf119c575a29d639250fab45e8934f33e707b0226715')
+options=('!lto') # Linking fails with LLVM 23 when LTO is enabled
+
+build() {
+	# ld.lld: error: undefined symbol: open(char const*, int pass_dynamic_object_size1, unsigned int)
+	CXXFLAGS="${CXXFLAGS//-Wp,-D_FORTIFY_SOURCE=3/}"
+
+	# Diagnostics while scanning dependencies for '/usr/include/c++/16/bits/std.cc':
+	# /usr/include/c++/16/bits/std.cc:26:10: fatal error: 'bits/stdc++.h' file not found
+	CXXFLAGS+=" --stdlib=libc++"
+
+	cmake -B build \
+		-S "${pkgname}" \
+		-G Ninja \
+		-D CMAKE_BUILD_TYPE=None \
+		-D CMAKE_INSTALL_PREFIX=/usr \
+		-D CMAKE_C_COMPILER=clang \
+		-D CMAKE_CXX_COMPILER=clang++ \
+		-D CMAKE_INTERPROCEDURAL_OPTIMIZATION=OFF \
+		-D FETCHCONTENT_FULLY_DISCONNECTED=ON \
+		-D FETCHCONTENT_SOURCE_DIR_RSTD="${srcdir}/rstd" \
+		-D FETCHCONTENT_SOURCE_DIR_LUATO="${srcdir}/luato" \
+		-D FETCHCONTENT_SOURCE_DIR_LICRYPTO="${srcdir}/licrypto" \
+		-D FETCHCONTENT_SOURCE_DIR_LIGRAPH="${srcdir}/ligraph" \
+		-D FETCHCONTENT_SOURCE_DIR_LIRESTO="${srcdir}/liresto" \
+		-D LITO_USE_SYSTEM_ZSTD=ON
+
+	cmake --build build
+}
+
+package() {
+	DESTDIR="${pkgdir}" cmake --install build
+}

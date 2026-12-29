@@ -1,0 +1,18 @@
+pkgname=julia-git-bipartitegraphs-src
+pkgver=0.1.16
+_commit=e05498ef5c8d77c56afb40451b9c11b5a28a4daa
+pkgrel=1
+pkgdesc="BipartiteGraphs.jl"
+url="https://github.com/SciML/BipartiteGraphs.jl.git"
+arch=('any')
+license=('MIT')
+makedepends=(git julia-pkg-scripts)
+depends=(julia-git)
+source=("git+https://github.com/SciML/BipartiteGraphs.jl.git#commit=$_commit")
+sha256sums=('b7cdfc396d8c6bc0a5b9c0d5877010a31ace62000e0c54313e7f36ad42d0ef5e')
+
+package() {
+  cd BipartiteGraphs.jl
+
+  JULIA_INSTALL_SRCPKG=1 . /usr/lib/julia/julia-install-pkg.sh BipartiteGraphs "${pkgdir}" "${pkgname}" julia-git
+}

@@ -1,6 +1,6 @@
 pkgname=julia-git-aws_c_s3_jll-src
-pkgver=0.11.5+0
-_commit=7f5ea2c8614c67b111b8774954e96528c26c5d85
+pkgver=1.3.1+0
+_commit=88942890998f60937d74564f41152d0678f5735e
 pkgrel=1
 pkgdesc="aws_c_s3_jll.jl"
 url="https://github.com/JuliaBinaryWrappers/aws_c_s3_jll.jl.git"
@@ -10,7 +10,7 @@ makedepends=(git julia-pkg-scripts)
 depends=(julia-git aws-c-s3)
 source=("git+https://github.com/JuliaBinaryWrappers/aws_c_s3_jll.jl.git#commit=$_commit"
         jll.toml)
-sha256sums=('c2add3be5c32c1cf3e2e5f40e9d9030e959371aa2d026aec7e21009b9e3f21cd'
+sha256sums=('8cc036e3092b4c58704ab6320f0daf6a86f53b74565ed87e7bad714394179854'
             'fcd2650cf11c35b24e5819e081ed62bb77aa68adebd698959ecc725d901bb190')
 
 build() {

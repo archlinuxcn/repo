@@ -3,14 +3,15 @@
 
 pkgname=yazi-git
 _pkgname=yazi
-pkgver=26.1.22.r25.gc3bc4fe
+pkgver=26.9.1.r75.ge6de697
 pkgrel=1
 pkgdesc="Blazing fast terminal file manager written in Rust, based on async I/O."
 url="https://github.com/sxyazi/${_pkgname}"
 arch=("x86_64" "aarch64" "riscv64")
 license=("MIT")
+depends=('glibc' 'hicolor-icon-theme' 'libgcc' 'lua' 'oniguruma')
 optdepends=(
-	'ttf-nerd-fonts-symbols: for full display of icons'
+	'ttf-font-nerd: for full display of icons'
 	'ffmpeg: for video thumbnails'
 	'7zip: for archive extraction and preview'
 	'jq: for JSON preview'
@@ -41,40 +42,46 @@ pkgver() {
 
 prepare() {
 	cd "${_pkgname}/"
-	cargo fetch --locked --target "$(rustc -vV | sed -n 's/host: //p')"
+
+	# Cargo does not provide an option to disable features for all workspace members
+	# Upstream issue: https://github.com/rust-lang/cargo/issues/14866
+	find -name Cargo.toml -type f -exec sed -i '/"vendored-lua"/d' {} +
+
+	cargo fetch --locked --target host-tuple
 }
 
 build() {
 	cd "${_pkgname}/"
-	YAZI_GEN_COMPLETIONS=true cargo build --frozen --release --all-features
+	export RUSTONIG_DYNAMIC_LIBONIG=1
+	cargo build --frozen --release --no-default-features
 }
 
 check() {
 	cd "${_pkgname}/"
-	cargo test --frozen --all-features --workspace
+	export RUSTONIG_DYNAMIC_LIBONIG=1
+	cargo test --frozen --no-default-features --workspace
 }
 
 package() {
 	cd "${_pkgname}/"
-	install -Dm644 "LICENSE" -t "${pkgdir}/usr/share/licenses/${pkgname}/"
 	install -Dm755 target/release/{${_pkgname},ya} -t "${pkgdir}/usr/bin/"
-	install -Dm644 "assets/${_pkgname}.desktop" -t "${pkgdir}/usr/share/applications/"
+	install -Dm644 LICENSE -t "${pkgdir}/usr/share/licenses/${pkgname}/"
 
-	for r in 16 24 32 48 64 128 256 512; do
-		install -dm755 "${pkgdir}/usr/share/icons/hicolor/${r}x${r}/apps/"
-		magick assets/logo.png -resize "${r}x${r}" "$pkgdir/usr/share/icons/hicolor/${r}x${r}/apps/${_pkgname}.png"
-	done
-
-	cd "${_pkgname}-boot/completions"
+	cd assets
 	_install_completions "${_pkgname}"
+	_install_completions "ya"
 
-	cd "../../${_pkgname}-cli/completions"
-	_install_completions ya
+	install -Dm644 "${_pkgname}.desktop" -t "${pkgdir}/usr/share/applications/"
+	for r in 16 24 32 48 64 128 256 512; do
+		install -Dm644 <(magick logo.png -resize "${r}x${r}" -) "${pkgdir}/usr/share/icons/hicolor/${r}x${r}/apps/${_pkgname}.png"
+	done
 }
 
 _install_completions() {
+	pushd completions
 	install -Dm644 "$1.bash" "${pkgdir}/usr/share/bash-completion/completions/$1"
 	install -Dm644 "$1.fish" -t "${pkgdir}/usr/share/fish/vendor_completions.d/"
 	install -Dm644 "_$1" -t "${pkgdir}/usr/share/zsh/site-functions/"
 	install -Dm644 "$1.elv" -t "${pkgdir}/usr/share/elvish/lib/"
+	popd
 }

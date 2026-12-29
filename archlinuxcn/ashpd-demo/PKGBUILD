@@ -1,26 +1,26 @@
 pkgname=ashpd-demo
-pkgver=0.12.1
+pkgver=0.14.3
 epoch=1
 pkgrel=2
-pkgdesc='asph-demo'
+pkgdesc='Play with the portals'
 arch=('x86_64')
 url='https://github.com/bilelmoussaoui/ashpd'
 license=('MIT')
 depends=('gtk4' 'libadwaita' 'libshumate' xdg-desktop-portal)
 makedepends=('git' 'ninja' 'meson' 'rust' libpipewire clang)
 source=("git+https://github.com/bilelmoussaoui/ashpd.git#tag=${pkgver}")
-sha256sums=('8cdb73647d50479d1d8ed2e224c4457e3dda61427280e01a8ed5281e1a2a7fa5')
+sha256sums=('87d5caffb345fab53e7fa5ae2926260a224dc26ba7f8586eaa72d945123001fe')
 
 build() {
-  cd ashpd/ashpd-demo
-  meson setup \
-    -Dprefix=/usr \
-    -Dbuildtype=release \
-    build
-  ninja -C build
+	cd ashpd/demo/client
+	meson setup \
+		-Dprefix=/usr \
+		-Dbuildtype=release \
+		build
+	ninja -C build
 }
 
 package() {
-  cd ashpd/ashpd-demo
-  DESTDIR="$pkgdir" ninja -C build install
+	cd ashpd/demo/client
+	DESTDIR="$pkgdir" ninja -C build install
 }

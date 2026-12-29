@@ -2,7 +2,7 @@
 
 _pkgname=3dslicer
 pkgname=3dslicer-git
-pkgver=5.10.0.r170.8e556d8e1a
+pkgver=5.12.4.r721.8f8ff9da92
 pkgrel=1
 pkgdesc='A free, open source and multi-platform software package widely used for medical, biomedical, and related imaging research'
 arch=('x86_64')
@@ -27,7 +27,7 @@ depends=(
   libxext
   libxfixes
   libxrender
-  openssl
+  openssl-3
   qt5-base
   qt5-declarative
   qt5-location
@@ -57,9 +57,12 @@ provides=(3dslicer=${pkgver})
 conflicts=(3dslicer)
 source=("${_pkgname}::git+https://github.com/Slicer/Slicer.git"
         "${_pkgname}.svg::https://www.slicer.org/assets/img/3D-Slicer-Mark.svg"
+        "0001-ENH-Add-pip-target-fallback-for-read-only-site-packages.patch"
 )
 sha512sums=('SKIP'
-            '3422d244f819a7ec4c475d3d8a90c79fcb73738920c0830b100c6342ca24d5be607ba60ee3d91892402036a0adf31d5ab7c8fc83f451121a7b537f7de5306014')
+            '3422d244f819a7ec4c475d3d8a90c79fcb73738920c0830b100c6342ca24d5be607ba60ee3d91892402036a0adf31d5ab7c8fc83f451121a7b537f7de5306014'
+            '7870c6172dd4af00b9b9cd87a28d224cb8c5360717b98f1fdc2df2bab3bda0a6bcd8530fa0c2b6e25f90a88aa4b5f35cafe79eda77a154abced0fa09e70e0bed'
+)
 
 pkgver() {
   cd "${srcdir}/${_pkgname}"
@@ -74,17 +77,25 @@ pkgver() {
 prepare() {
   echo "Creating desktop file"
   gendesk -f -n --pkgname ${_pkgname} \
-    --categories "Graphics;MedicalSoftware;Science;" \
+    --categories "Science;MedicalSoftware;Education;MedicalSoftware" \
     --exec "Slicer" \
     --icon "${_pkgname}" \
     --pkgdesc "${pkgdesc}" \
     --startupnotify \
     --custom="StartupWMClass=Slicer"
+  patch -d ${_pkgname} -p1 -i ${srcdir}/0001-ENH-Add-pip-target-fallback-for-read-only-site-packages.patch
 }
 
 build() {
   export CC=clang
   export CXX=clang++
+
+  # openssl 4 makes ASN1_STRING internals opaque and CPython 3.12's _ssl.c
+  # accesses those fields, so build the embedded Python against openssl-3.
+  # FindOpenSSL resolves through pkg-config first; its hints take precedence
+  # over the system openssl in /usr/lib, and the resulting OPENSSL_INCLUDE_DIR
+  # / OPENSSL_LIBRARIES are forwarded to the Python superbuild.
+  export PKG_CONFIG_PATH="/usr/lib/openssl-3/pkgconfig${PKG_CONFIG_PATH:+:$PKG_CONFIG_PATH}"
   cmake \
     -B "${srcdir}/build" \
     -DBUILD_TESTING=OFF \
@@ -123,7 +134,7 @@ build() {
     -GNinja \
     -S "${srcdir}/${_pkgname}" \
     -Wno-dev
-  VERBOSE=1 cmake --build "${srcdir}/build"
+  cmake --build "${srcdir}/build"
 }
 
 package() {

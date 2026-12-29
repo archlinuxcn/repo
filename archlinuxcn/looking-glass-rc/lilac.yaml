@@ -14,5 +14,7 @@ update_on:
     include_prereleases: true
     from_pattern: "-"
     to_pattern: ""
-  - source: manual
-    manual: 1
+  - source: alpm
+    alpm: obs-studio
+    from_pattern: '^(\d+)\..*'
+    to_pattern: '\1'

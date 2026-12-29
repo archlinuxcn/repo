@@ -2,7 +2,7 @@
 
 pkgbase=vim-lily
 pkgname=(gvim-lily vim-runtime-lily vim-lily)
-pkgver=9.1.2141
+pkgver=9.2.1611
 _versiondir="vim$(echo $pkgver | awk -F. '{print $1$2}')"
 pkgrel=1
 arch=('i686' 'x86_64')
@@ -30,7 +30,7 @@ build() {
   sed -i 's|^.*\(#define VIMRC_FILE.*"\) .*$|\1|' \
     src/feature.h
 
-  local vim_options='--without-x --with-wayland=no --disable-canberra --disable-gui --disable-xsmp'
+  local vim_options='--without-x --with-wayland=no --disable-canberra --disable-gui --disable-xsmp --disable-pixman'
   local gvim_options='--enable-xsmp --enable-gui=gtk3'
 
   for name in vim gvim; do

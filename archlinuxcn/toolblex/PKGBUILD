@@ -1,16 +1,16 @@
 pkgname=toolblex
-pkgver=0.14.1
-pkgrel=4
+pkgver=0.18
+pkgrel=1
 pkgdesc="A Bluetooth Low Energy device scanner and analyzer"
 url="https://github.com/emericg/toolBLEx"
 arch=("x86_64")
 license=("GPL-3.0-or-later")
-depends=("qt6-base" "qt6-declarative" "qt6-svg" "qt6-connectivity" "qt6-charts")
+depends=("qt6-base" "qt6-declarative" "qt6-svg" "qt6-connectivity" "qt6-charts" "qt6-graphs")
 makedepends=("qt6-tools" "cmake" git)
 optdepends=("bluez-utils: extra bluetooth infos")
 
 source=("source::git+https://github.com/emericg/toolBLEx.git#tag=v${pkgver}")
-sha256sums=('448876c305c159582b3dfa6fb8681dc8ed34a9ec3820a92e75eef4701e364c76')
+sha256sums=('05f0d6b41abe0b38a2a5539cc13ef3f3fe6a8a5f26c39bdbc88201960a1320cc')
 
 build() {
 	cd source

@@ -1,0 +1,31 @@
+From 07c6070b715024c914cd80aa5e8dfd9cc4e20bdf Mon Sep 17 00:00:00 2001
+From: DeepChirp <DeepChirp@outlook.com>
+Date: Wed, 9 Dec 2026 16:29:22 +0800
+Subject: [PATCH 2/2] Set Wayland app ID and audio stream icon on Linux
+
+Signed-off-by: DeepChirp <DeepChirp@outlook.com>
+---
+ packages/player/src-tauri/src/main.rs | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/packages/player/src-tauri/src/main.rs b/packages/player/src-tauri/src/main.rs
+index 8bb45628f..bd44e0d5f 100644
+--- a/packages/player/src-tauri/src/main.rs
++++ b/packages/player/src-tauri/src/main.rs
+@@ -25,10 +25,11 @@ fn main() {
+ #[cfg(target_os = "linux")]
+ fn set_audio_stream_identity() {
+     glib::set_application_name("Nuclear");
++    glib::set_prgname(Some("com.nuclearplayer.Nuclear"));
+ 
+     if std::env::var("PULSE_PROP").is_err() {
+-        let icon =
+-            std::env::var("FLATPAK_ID").unwrap_or_else(|_| "nuclear-music-player".to_string());
++        let icon = std::env::var("FLATPAK_ID")
++            .unwrap_or_else(|_| "com.nuclearplayer.Nuclear".to_string());
+         unsafe {
+             std::env::set_var("PULSE_PROP", format!("application.icon_name={icon}"));
+         }
+-- 
+2.56.1
+

@@ -1,6 +1,6 @@
 pkgname=julia-git-ipopt_jll-src
-pkgver=300.1400.1901+0
-_commit=48a77cb37d5528e67ade6bb48a474b3fd933457d
+pkgver=300.1400.2001+0
+_commit=df373462f1f6b6fc3b52ea82b26d32bcc6570808
 pkgrel=1
 pkgdesc="Ipopt_jll.jl"
 url="https://github.com/JuliaBinaryWrappers/Ipopt_jll.jl.git"
@@ -10,7 +10,7 @@ makedepends=(git julia-pkg-scripts)
 depends=(julia-git coin-or-ipopt)
 source=("git+https://github.com/JuliaBinaryWrappers/Ipopt_jll.jl.git#commit=$_commit"
         jll.toml)
-sha256sums=('7c145c707b320fb395cc1e5cb0ecdea6d3b5d128f47ca4ef39f5b361d4bb45fc'
+sha256sums=('39b876871715e9073d07330942fa0eb6f8e3b894cc7596768234c80d98cb4f2e'
             'e10aa4bc590d30d86beb5534c7ba2481d07673d2aba11ed050ebba0598b0cb3b')
 
 build() {

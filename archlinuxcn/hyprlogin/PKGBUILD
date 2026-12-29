@@ -1,0 +1,52 @@
+pkgname=hyprlogin
+pkgver=0.4.1
+pkgrel=2
+pkgdesc='GPU-accelerated greetd greeter for Hyprland, forked from hyprlock'
+arch=('x86_64')
+url='https://github.com/AuthenticSm1les/hyprlogin'
+license=('BSD-3-Clause')
+depends=(
+  'cairo'
+  'glibc'
+  'greetd'
+  'hyprgraphics'
+  'hyprlang'
+  'hyprutils'
+  'libegl'
+  'libgcc'
+  'libgles'
+  'libstdc++'
+  'libxkbcommon'
+  'wayland'
+)
+makedepends=(
+  'cmake'
+  'hyprwayland-scanner'
+  'libdrm'
+  'pango'
+  'pkgconf'
+  'wayland-protocols'
+)
+optdepends=(
+  'hyprland: greeter compositor session'
+)
+backup=('etc/hyprlogin/hyprlogin.conf')
+options=(!debug)
+source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
+sha256sums=('0684b25b1921e59b2c2049bc501d0ee18020cad7565bf653fc3d0b7946259a1e')
+
+build() {
+  cmake -S "$pkgname-$pkgver" -B build \
+    -DCMAKE_BUILD_TYPE=None \
+    -DCMAKE_INSTALL_PREFIX=/usr \
+    -DHYPRLOGIN_COMMIT="v$pkgver" \
+    -DHYPRLOGIN_VERSION_COMMIT="v$pkgver"
+  cmake --build build --target hyprlogin
+}
+
+package() {
+  DESTDIR="$pkgdir" cmake --install build
+
+  install -Dm644 "$pkgname-$pkgver/LICENSE" -t "$pkgdir/usr/share/licenses/$pkgname"
+  install -Dm644 "$pkgname-$pkgver/assets/example.conf" "$pkgdir/etc/hyprlogin/hyprlogin.conf"
+}

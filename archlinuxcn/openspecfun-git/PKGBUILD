@@ -2,12 +2,12 @@
 
 pkgname=openspecfun-git
 pkgver=0.5.7
-pkgrel=1
+pkgrel=2
 pkgdesc="A collection of special mathematical functions"
 arch=('i686' 'x86_64' 'armv7h' 'aarch64')
 url="https://github.com/JuliaLang/openspecfun"
 license=('custom')
-depends=('gcc-libs' 'libopenlibm.so')
+depends=('libgcc' 'libgfortran' 'libopenlibm.so')
 provides=(openspecfun 'libopenspecfun.so')
 conflicts=(openspecfun)
 makedepends=('gcc-fortran' 'git')

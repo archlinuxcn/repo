@@ -2,31 +2,36 @@
 
 pkgname=kicad-hq
 _name=${pkgname%-hq}
-pkgver=9.0.7
-pkgrel=2
+pkgver=10.0.9
+pkgrel=3
 pkgdesc="Electronic schematic and printed circuit board (PCB) design tools"
 arch=('x86_64')
 url="https://gitlab.com/${pkgname}/${_name}"
 license=('GPL-3.0-or-later')
 depends=(
 	abseil-cpp
+	boost-libs
 	cairo
 	curl
 	freetype2
 	fontconfig
-	gcc-libs
 	glib2
 	glibc
 	glu
+	grpc
 	gtk3
+	libgcc
 	libglvnd
 	libgit2
 	libsecret
+	libspnav
+	libstdc++
 	harfbuzz
 	hicolor-icon-theme
 	nng
 	opencascade
 	openssl
+	poppler-glib
 	protobuf
 	python
 	python-wxpython
@@ -56,7 +61,7 @@ optdepends=(
 	'kicad-library-3d: KiCad 3D model libraries'
 )
 source=("${url}/-/archive/${pkgver}/${_name}-${pkgver}.tar.gz")
-sha256sums=('f651f1e2cb64c78e2e11fcafd60c396b191ed96104416e4e2faa3340b9bcb718')
+sha256sums=('3136290e6a9effcc631170bbc010ad0031b1aa09ffdc4e785661f8941599fc4d')
 
 build() {
 	cmake -B build \
@@ -69,6 +74,7 @@ build() {
 	      -D KICAD_BUILD_I18N=ON \
 	      -D KICAD_I18N_UNIX_STRICT_PATH=ON \
 	      -D KICAD_BUILD_QA_TESTS=OFF \
+	      -D KICAD_UPDATE_CHECK=OFF \
 	      -W no-dev
 
 	cmake --build build

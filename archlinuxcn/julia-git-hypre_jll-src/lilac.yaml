@@ -7,16 +7,13 @@ repo_depends:
 
   - metis
   - parmetis
-  - hypre
-
 update_on:
   - source: regex
-    url: 
-      https://raw.githubusercontent.com/yuyichao/archcn-julia-pkgs/master/pkgs/HYPRE_jll/version
+    url: https://build.archlinuxcn.org/~yuyichao/julia/pkgs/HYPRE_jll/version
     regex: 'version: *([^ ]*@[^ ]*)'
   - source: alpmfiles
     pkgname: hypre
     strip_dir: true
-    filename: libHYPRE-\d+.\d+.\d+.so
+    filename: libHYPRE\.so\.\d+
   - source: manual
     manual: 1

@@ -2,16 +2,16 @@
 # Maintainer: Xeonacid <h.dwwwwww@gmail.com>
 pkgname=ciel
 _pkgname=${pkgname}-rs
-pkgver=3.9.11
-pkgrel=1
+pkgver=3.11.5
+pkgrel=2
 pkgdesc="A tool for controlling multi-layer file systems and containers."
 arch=('i686' 'x86_64' 'aarch64')
 url="https://github.com/AOSC-Dev/ciel-rs"
 license=('MIT')
-depends=('systemd' 'dbus' 'openssl' 'libssh2' 'libgit2' 'xz' 'squashfs-tools' 'glibc' 'systemd-libs' 'zlib' 'gcc-libs' 'bash')
+depends=('systemd' 'dbus' 'openssl' 'libssh2' 'libgit2' 'xz' 'squashfs-tools' 'glibc' 'systemd-libs' 'zlib' 'libgcc' 'bash')
 makedepends=('rust' 'make' 'gcc')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/AOSC-Dev/${_pkgname}/archive/v${pkgver}.tar.gz")
-sha256sums=('fcc6f649b368151b7a6035667bfd70c6728368311dc6ce6090ddbcbe7206156f')
+sha256sums=('60ae284ad377988b395e3aa7b9b55b6f16ea14ba5d6bd96c9641a5370553cd71')
 
 prepare() {
     cd ${_pkgname}-${pkgver}
