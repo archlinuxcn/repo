@@ -1,19 +1,20 @@
-# Maintainer: Massimiliano Torromeo <massimiliano.torromeo@gmail.com>
+# Maintainer: Ben Song <bensongsyz@gmail.com>
+# Contributor: Massimiliano Torromeo <massimiliano.torromeo@gmail.com>
 
 pkgname=nginx-mainline-mod-dav-ext
 pkgver=3.0.0
 pkgrel=21
 
-_modname="${pkgname#nginx-mainline-mod-}"
+_modname=nginx-dav-ext-module
 
 pkgdesc='Nginx mainline module with support for missing PROPFIND and OPTIONS WebDAV methods'
 arch=('i686' 'x86_64' 'aarch64')
-depends=('nginx-mainline' 'libxslt')
+depends=('glibc' 'libxml2' 'libxslt')
 makedepends=('nginx-mainline-src')
-url="https://github.com/arut/nginx-dav-ext-module"
-license=('CUSTOM')
+url="https://github.com/arut/$_modname"
+license=('BSD-2-Clause')
 
-source=(https://github.com/arut/nginx-dav-ext-module/archive/v$pkgver/nginx-dav-ext-module-$pkgver.tar.gz)
+source=($url/archive/v$pkgver/$_modname-$pkgver.tar.gz)
 sha256sums=('d2499d94d82d4e4eac8425d799e52883131ae86a956524040ff2fd230ef9f859')
 
 prepare() {
@@ -25,13 +26,18 @@ prepare() {
 
 build() {
 	cd build
-	/usr/src/nginx/configure --with-compat --add-dynamic-module=../nginx-dav-ext-module-$pkgver
+	/usr/src/nginx/configure --with-compat --add-dynamic-module=../$_modname-$pkgver
 	make modules
 }
 
 package() {
-	cd build/objs
-	for mod in *.so; do
+	local nginxVer=$(pacman -Q nginx-mainline-src | awk '{print $NF}' | sed 's/-.*//')
+	depends+=("nginx-mainline=${nginxVer}")
+	install -Dm644 "$srcdir"/$_modname-$pkgver/LICENSE \
+		"$pkgdir"/usr/share/licenses/$pkgname/LICENSE
+
+	cd "$srcdir"/build/objs
+	for mod in ngx_*.so; do
 		install -Dm755 $mod "$pkgdir"/usr/lib/nginx/modules/$mod
 	done
 }
