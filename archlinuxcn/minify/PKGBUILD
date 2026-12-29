@@ -3,7 +3,7 @@
 # Maintainer: meepzh <meep.aur@meepzh.com>
 
 pkgname=minify
-pkgver=2.25.0
+pkgver=2.25.1
 pkgrel=1
 pkgdesc="Minifier CLI for HTML, CSS, JS, JSON, SVG and XML"
 arch=('x86_64' 'aarch64' 'armv7h')
@@ -14,7 +14,7 @@ makedepends=('go')
 optdepends=('bash-completion: command-line autocomplete with bash')
 options=('!lto')
 source=("$url/archive/v$pkgver.tar.gz")
-sha256sums=('aa66127cd3dbc6cdda731ef7b39533671b0ef346631ddbf33ba6b56eea527088')
+sha256sums=('990df92b60cc7587342587829fff925fdc836063f93b89b78d3d18443cd468bf')
 
 prepare() {
   cd "$pkgname-$pkgver"
