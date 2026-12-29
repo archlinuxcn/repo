@@ -1,7 +1,7 @@
 # Maintainer: Kimiblock Moe
 
 pkgname=back-limit
-pkgver=0.0.1
+pkgver=20261229.144256
 pkgrel=1
 pkgdesc="A helper to schedule background applications"
 arch=("x86_64" "aarch64")
