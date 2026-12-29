@@ -15,7 +15,7 @@ sha256sums=('009698f132ea60ab834e853e30f68ddedcda74e800acd1516ff9be876e631c80')
 prepare() {
 	cd "${pkgname}-${pkgver}/"
 	export RUSTUP_TOOLCHAIN=stable
-	cargo fetch --locked --target "$(rustc -vV | sed -n 's/host: //p')"
+	cargo fetch --locked --target host-tuple
 }
 
 build() {
