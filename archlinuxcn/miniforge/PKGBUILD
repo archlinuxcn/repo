@@ -2,7 +2,7 @@
 # Maintainer: Carlos Aznarán <caznaranl@uni.pe>
 ## Based on mambaforge aur package by Ashwin Vishn Immae, Martin Wimpress and Jingbei Li
 pkgname=miniforge
-pkgver=26.11.0.0
+pkgver=26.11.1.0
 _pkgver=${pkgver%.*}-${pkgver##*.}
 pkgrel=1
 pkgdesc="Conda and Mamba package managers configured to use conda-forge"
@@ -15,9 +15,9 @@ source_x86_64=(${url}/releases/download/${_pkgver}/Miniforge3-${_pkgver}-Linux-x
 source_aarch64=(${url}/releases/download/${_pkgver}/Miniforge3-${_pkgver}-Linux-aarch64.sh)
 source_powerpc64le=(${url}/releases/download/${_pkgver}/Miniforge3-${_pkgver}-Linux-ppc64le.sh)
 options=(!strip libtool staticlibs)
-sha256sums_x86_64=('40056e9f80834988db372dd68fe3c62d1dde98ea1d83d47c68e3850e64d188d7')
-sha256sums_aarch64=('52ee785a0d93d7ad9d917bb02acba83e4ffa86d5ea8d39e1fca34a0f88493648')
-sha256sums_powerpc64le=('671b2563762edf962de1eabbaf55ab61505ad0b90acd2029daf73473d52359d6')
+sha256sums_x86_64=('2857068d5f06e7493bc313f61d01fecd8d41ce664236b4c6b6a3e3188b8c8702')
+sha256sums_aarch64=('44491ec3e7281d6d2b4be49f7581899b002e6d0dbc561ab24ecef5b0e3bf0cb0')
+sha256sums_powerpc64le=('d5fab8f0383716b97c33cb0a60d6c6aec087fb020ae95833d71f7f07607392e1')
 install="${pkgname}.install"
 
 package() {
