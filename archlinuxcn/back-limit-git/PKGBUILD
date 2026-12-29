@@ -1,0 +1,52 @@
+# Maintainer: Kimiblock Moe
+
+pkgname=back-limit-git
+pkgver=1.1.1.r0.g4fd24e1b
+pkgrel=1
+pkgdesc="A helper to schedule background applications"
+arch=("x86_64" "aarch64")
+url="https://github.com/Kimiblock/back-limit"
+license=("GPL-3.0-or-later")
+depends=(glibc libgcc)
+provides+=(back-limit)
+makedepends=('rust' 'git')
+backup=()
+source=("source::git+${url}.git")
+sha256sums=('SKIP')
+
+conflicts+=(back-limit)
+
+function pkgver() {
+	cd source
+	git describe --long --tags --abbrev=8 | sed 's/^v//;s/\([^-]*-g\)/r\1/;s/-/./g'
+}
+
+function prepare() {
+	cd source
+	git submodule update --init --recursive
+	export RUSTUP_TOOLCHAIN=stable
+	cargo fetch --locked --target host-tuple
+}
+
+function build() {
+	cd source
+	export RUSTUP_TOOLCHAIN=stable
+	export CARGO_TARGET_DIR=target
+	cargo build --frozen --release
+}
+
+function check() {
+	export RUSTUP_TOOLCHAIN=stable
+	export CARGO_TARGET_DIR=target
+	cd source
+	cargo test --frozen
+}
+
+function package() {
+	export RUSTUP_TOOLCHAIN=stable
+	export CARGO_TARGET_DIR=target
+	install \
+		-vDm755 \
+		"${srcdir}/source/target/release/back-limit" \
+		-t "${pkgdir}/usr/bin/"
+}
