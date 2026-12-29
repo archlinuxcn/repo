@@ -1,14 +1,14 @@
 # Maintainer: Alexander F. Rødseth <xyproto@archlinux.org>
 
 pkgname=python-diffusers
-pkgver=0.43.0
+pkgver=0.44.0
 pkgrel=1
 pkgdesc='Pretrained diffusion models'
 arch=(x86_64)
 url='https://github.com/huggingface/diffusers'
 license=('Apache License 2.0')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/huggingface/diffusers/archive/refs/tags/v$pkgver.tar.gz")
-sha512sums=('cc25cdaaa7021df3267e80e003393c29810a2a7424e47980549eac0bf30083d14a0347ba35fc0b5f03352ece61a460857330796621a14acfc14ebd733ce01d4c')
+sha512sums=('d22a51bbb1fb06d9a55b6f11342bca62565cd259aa07afbdce1103379c1da7c1ff42999f1b747585239ee0139c81b34de325c772e0b3582b9ab6848311f737c5')
 depends=(
     'python-pillow'
     'python-requests'
