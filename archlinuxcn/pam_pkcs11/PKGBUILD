@@ -2,7 +2,7 @@
 # Contributor: Oleg Smirnov <oleg.smirnov@gmail.com>
 
 pkgname=pam_pkcs11
-pkgver=0.6.13
+pkgver=0.6.14
 pkgrel=1
 pkgdesc='PAM module allows a X.509 certificate based user login'
 arch=('i686' 'x86_64')
@@ -11,7 +11,7 @@ license=('LGPL')
 depends=('pcsclite')
 backup=('etc/pam_pkcs11/pam_pkcs11.conf' 'etc/pam_pkcs11/subject_mapping' 'etc/pam_pkcs11/card_eventmgr.conf')
 source=("https://github.com/OpenSC/${pkgname}/archive/${pkgname}-${pkgver}.tar.gz")
-md5sums=('329426f89f13a5374828c35199c54d73')
+md5sums=('2e93c2915d42092c978d7601cbb87831')
 
 build() {
     cd ${pkgname}-${pkgname}-${pkgver}
