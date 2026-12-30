@@ -16,7 +16,6 @@ depends=(
 	libdex
 	libmks
 	libosinfo
-	libvirt-glib-fb-git
 	passt
 	qemu-desktop
 	spice-gtk
@@ -40,7 +39,11 @@ provides=(
 	gnome-boxes
 )
 conflicts=(gnome-boxes)
-source=("git+$url.git")
+source=(
+	"git+$url.git"
+	"libvirt-glib::git+https://gitlab.gnome.org/felipeborges/libvirt-glib.git#branch=boxes"
+	"libvirt-glib-static.patch"
+)
 sha256sums=('SKIP')
 
 pkgver() {
@@ -49,16 +52,57 @@ pkgver() {
 }
 
 prepare() {
-	arch-meson \
-		boxes \
-		build \
+	# Bundle patched glib statically
+	cd libvirt-glib
+	patch -Np1 -i "$srcdir/libvirt-glib-static.patch"
+	cd ..
+
+	arch-meson libvirt-glib build-lib-shared \
+		-D default_library=shared \
+		-D introspection=enabled \
+		-D vapi=enabled \
+		-D docs=disabled \
+		-D tests=disabled \
+		-D git_werror=disabled \
+		-D rpath=disabled
+	arch-meson libvirt-glib build-lib-static \
 		-D default_library=static \
-		-D prefer_static=true \
-		-D profile=default \
-		-D docs=disabled
+		-D introspection=disabled \
+		-D vapi=disabled \
+		-D docs=disabled \
+		-D tests=disabled \
+		-D git_werror=disabled \
+		-D rpath=disabled
+
+	sed \
+		-i \
+		"s|^i18n = import('i18n')|add_project_arguments('--vapidir=$srcdir/staging/usr/share/vala/vapi', language: 'vala')\n\ni18n = import('i18n')|" \
+		boxes/meson.build
 }
 
 build() {
+	local staging="$srcdir/staging"
+
+	meson compile -C build-lib-shared
+	meson compile -C build-lib-static
+
+	DESTDIR="$staging" meson install -C build-lib-shared --no-rebuild
+	DESTDIR="$staging" meson install -C build-lib-static --no-rebuild
+
+	rm -f "$staging/usr/lib"/libvirt-glib-1.0.so* \
+		"$staging/usr/lib"/libvirt-gconfig-1.0.so* \
+		"$staging/usr/lib"/libvirt-gobject-1.0.so*
+
+	sed -i 's/^Requires: gobject-2.0 libxml-2.0$/& libvirt/' \
+		"$staging/usr/lib/pkgconfig/libvirt-gconfig-1.0.pc"
+	sed -i 's/^Requires: gio-2.0 gobject-2.0 libvirt-gconfig-1.0 libvirt$/& libvirt-glib-1.0/' \
+		"$staging/usr/lib/pkgconfig/libvirt-gobject-1.0.pc"
+
+	PKG_CONFIG_PATH="$staging/usr/lib/pkgconfig${PKG_CONFIG_PATH:+:$PKG_CONFIG_PATH}" \
+		arch-meson boxes build \
+		-D profile=default \
+		-D docs=disabled
+
 	meson compile -C build
 }
 

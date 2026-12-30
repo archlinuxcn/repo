@@ -1,0 +1,33 @@
+--- a/libvirt-glib/meson.build
++++ b/libvirt-glib/meson.build
+@@ -30,7 +30,7 @@
+   '-DG_LOG_DOMAIN="Libvirt.GLib"',
+ ]
+
+-libvirt_glib = shared_library(
++libvirt_glib = library(
+   'virt-glib-1.0',
+   sources: libvirt_glib_sources,
+   c_args: common_cflags + warning_cflags + glib_cflags,
+--- a/libvirt-gconfig/meson.build
++++ b/libvirt-gconfig/meson.build
+@@ -229,7 +229,7 @@
+   '-DG_LOG_DOMAIN="Libvirt.GConfig"',
+ ]
+
+-libvirt_gconfig = shared_library(
++libvirt_gconfig = library(
+   'virt-gconfig-1.0',
+   sources: libvirt_gconfig_sources,
+   c_args: common_cflags + warning_cflags + gconfig_cflags,
+--- a/libvirt-gobject/meson.build
++++ b/libvirt-gobject/meson.build
+@@ -90,7 +90,7 @@
+   '-DG_LOG_DOMAIN="Libvirt.GObject"',
+ ]
+
+-libvirt_gobject = shared_library(
++libvirt_gobject = library(
+   'virt-gobject-1.0',
+   sources: libvirt_gobject_sources,
+   c_args: common_cflags + warning_cflags + gobject_cflags,
