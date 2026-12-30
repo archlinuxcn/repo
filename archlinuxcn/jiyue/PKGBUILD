@@ -1,0 +1,72 @@
+# Maintainer: limitcool <initcoool@gmail.com>
+
+pkgname=jiyue
+pkgver=0.5.7
+pkgrel=1
+pkgdesc='Local-first Markdown note-taking app with wikilinks, graph view, and S3/WebDAV sync'
+arch=('x86_64' 'aarch64')
+url='https://github.com/limitcool/jiyue'
+license=('MIT OR Apache-2.0')
+depends=(
+    'glibc'
+    'libgcc'
+    'fontconfig'
+    'freetype2'
+    'libxcb'
+    'libxkbcommon'
+    'libxkbcommon-x11'
+    'wayland'
+    'vulkan-icd-loader'
+    'hicolor-icon-theme'
+    'zstd'
+)
+makedepends=(
+    'cargo'
+    'clang'
+    'cmake'
+    'git'
+    'pkgconf'
+    'vulkan-headers'
+)
+optdepends=(
+    'vulkan-driver: GPU-accelerated rendering'
+    'alsa-lib: audio support'
+)
+provides=('jiyue')
+conflicts=('jiyue-bin')
+options=('!lto' '!debug')
+
+source=(
+    "${pkgname}-${pkgver}.tar.gz::https://github.com/limitcool/jiyue/archive/refs/tags/v${pkgver}.tar.gz"
+    'jiyue.desktop'
+)
+sha256sums=(
+    '34f179ea58775afed5d9ac73401c6eb08c66d7f82e30216651c3e5e2113aa132'
+    '0eb17bca06295d96dbba3e350925e56aa7eed9404357d2eda609fd7c5c0bc588'
+)
+
+prepare() {
+    cd "${pkgname}-${pkgver}"
+    export RUSTUP_TOOLCHAIN=stable
+    cargo fetch --locked --target "$(rustc -vV | sed -n 's/host: //p')"
+}
+
+build() {
+    cd "${pkgname}-${pkgver}"
+    export RUSTUP_TOOLCHAIN=stable
+    export CARGO_TARGET_DIR=target
+    export ZSTD_SYS_USE_PKG_CONFIG=1
+    cargo build --frozen --release -p jiyue
+}
+
+package() {
+    cd "${pkgname}-${pkgver}"
+    install -Dm755 target/release/jiyue "${pkgdir}/usr/bin/jiyue"
+    install -Dm644 "${srcdir}/jiyue.desktop" "${pkgdir}/usr/share/applications/jiyue.desktop"
+    for size in 16 24 32 48 64 128 256 512; do
+        install -Dm644 "design/logo/final/jiyue-icon-${size}.png" \
+            "${pkgdir}/usr/share/icons/hicolor/${size}x${size}/apps/jiyue.png"
+    done
+    install -Dm644 LICENSE-MIT "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE-MIT"
+    install -Dm644 LICENSE-APACHE "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE-APACHE"
+}
