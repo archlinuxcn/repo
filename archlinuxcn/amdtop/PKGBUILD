@@ -1,7 +1,7 @@
 # Maintainer: lhl <lhl@randomfoo.net>
 
 pkgname=amdtop
-pkgver=0.2.6
+pkgver=0.3.1
 pkgrel=1
 pkgdesc='A btop/nvitop-style system monitor for AMD GPUs, CPUs, and XDNA NPUs'
 arch=('x86_64')
@@ -12,7 +12,7 @@ makedepends=('cargo')
 source=(
   "$pkgname-$pkgver.tar.gz::https://static.crates.io/crates/$pkgname/$pkgname-$pkgver.crate"
 )
-b2sums=('7f90eda512442d2c1f5848fd72045fc702dda3fa96c8e89f3d2dd4af87370e474c61f0f32eca3d33f67ad622526713806de4147061592f01ea338fb3c4b5219c')
+b2sums=('a375ebc1a525a03dcc629e35e2824b05d703b7af1aa03af4f58c54addc4114875abf26f5263f9c006cdeb5a5c6e2cc25291c725d9913765a7bacb1ebf41b15d1')
 
 prepare() {
   cd "$pkgname-$pkgver"
