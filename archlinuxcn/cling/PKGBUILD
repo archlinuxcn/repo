@@ -1,14 +1,12 @@
 # Maintainer: archibald869 <archibald869 at web dot de>
 
 pkgname=cling
-pkgver=1.0
+pkgver=1.3
 pkgrel=1
 pkgdesc="Interactive C++ interpreter, built on the top of LLVM and Clang libraries"
 arch=("i686" "x86_64")
 url="https://root.cern/cling/"
 license=("custom:Cling Release License")
-provides=("cling")
-conflicts=("cling")
 depends=("libxml2")
 makedepends=("git" "cmake" "ninja" "python")
 optdepends=(
@@ -18,7 +16,7 @@ optdepends=(
     "python-yaml: support for opt-viewer"
 )
 source=(
-    "cling-llvm::git+https://github.com/root-project/llvm-project.git#tag=cling-llvm13-20240318-01"
+    "cling-llvm::git+https://github.com/root-project/llvm-project.git#tag=cling-llvm20-20260119-01"
     "cling::git+https://github.com/root-project/cling.git#tag=v$pkgver"
 )
 sha256sums=(
@@ -27,6 +25,11 @@ sha256sums=(
 )
 options=(!lto !debug)
 
+prepare() {
+    # Keep the build directory out of clingInterpreter and its exported target.
+    sed -i '/target_compile_definitions(clingInterpreter PUBLIC "LLVM_PATH=/s/${LLVM_BINARY_DIR}/${CMAKE_INSTALL_PREFIX}/' \
+        "$srcdir/cling/lib/Interpreter/CMakeLists.txt"
+}
 
 build() {
     mkdir -p "$srcdir/build"
@@ -34,6 +37,8 @@ build() {
 
     cmake \
         -G Ninja \
+        -DLLVM_ENABLE_BINDINGS=OFF \
+        -DCLING_CXX_PATH="/opt/cling/bin/clang++" \
         -DCMAKE_BUILD_TYPE=Release \
         -DCMAKE_INSTALL_PREFIX="/opt/cling" \
         -DLLVM_TARGETS_TO_BUILD="host;NVPTX" \
@@ -63,19 +68,6 @@ package() {
     install -Dm644 "$srcdir/cling/LICENSE.TXT" \
         "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 
-    # include CMake target import file so that other packages are able to use
-    # `find_package(Cling REQUIRED)`
-    install -Dm644 "$srcdir/build/tools/cling/lib/cmake/cling/ClingTargets.cmake" \
-        "$pkgdir/opt/cling/lib/cmake/cling"
-
-    # adjust cling target locations
-    sed -Ei 's#(IMPORTED_LOCATION_RELEASE) ".*/([^/]*)"#\1 "/opt/cling/lib/\2"#g' \
-        "$pkgdir/opt/cling/lib/cmake/cling/ClingTargets.cmake"
-
     # omit man page for clang's scan-build
     rm -f "$pkgdir/opt/cling/share/man/man1/scan-build.1"
-
-    # remove empty directories
-    rmdir -p --ignore-fail-on-non-empty "$pkgdir/opt/cling/share/man/man1"
-    rmdir -p --ignore-fail-on-non-empty "$pkgdir/opt/cling/include/cling/cint"
 }
