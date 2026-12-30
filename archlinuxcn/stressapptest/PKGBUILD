@@ -10,7 +10,7 @@ pkgdesc="Stressful Application Test (or stressapptest, its unix name)"
 arch=('x86_64' 'aarch64' 'riscv64')
 url="https://github.com/${pkgname}/${pkgname}"
 license=('Apache-2.0')
-depends=('gcc-libs' 'libaio')
+depends=('libaio' 'libgcc' 'libstdc++')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/v${pkgver}.tar.gz")
 sha256sums=('91b6eefe49718a8c7c4de6e2bd81144db7b5612aeadb24e00e142d54fe9281cf')
 
