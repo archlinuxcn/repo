@@ -7,14 +7,20 @@ pkgbase=dotnet-core
 pkgname=(
  dotnet-host
  dotnet-runtime
+ dotnet-runtime-11.0
  aspnet-runtime
+ aspnet-runtime-11.0
  dotnet-sdk
+ dotnet-sdk-11.0
  dotnet-targeting-pack
+ dotnet-targeting-pack-11.0
  aspnet-targeting-pack
+ aspnet-targeting-pack-11.0
  dotnet-source-built-artifacts
+ dotnet-source-built-artifacts-11.0
 )
 pkgver=11.0.1.sdk101
-pkgrel=2
+pkgrel=3
 arch=(aarch64 x86_64)
 url=https://dotnet.microsoft.com
 license=(MIT)
@@ -113,6 +119,13 @@ package_dotnet-host() {
 package_dotnet-runtime() {
   pkgdesc='The .NET Core runtime'
   depends=(
+    dotnet-runtime-11.0
+  )
+}
+
+package_dotnet-runtime-11.0() {
+  pkgdesc='The .NET Core runtime'
+  depends=(
     dotnet-host
     glibc
     icu
@@ -132,12 +145,19 @@ package_dotnet-runtime() {
 
   install -dm 755 "${pkgdir}"/usr/share/{dotnet,licenses}
   bsdtar -xf dotnet/artifacts/assets/Release/dotnet-sdk-${pkgver%.*.sdk*}.${pkgver#*sdk}-arch*-*.tar.gz -C "${pkgdir}"/usr/share/dotnet/ --no-same-owner shared/Microsoft.NETCore.App
-  ln -s dotnet-host "${pkgdir}"/usr/share/licenses/dotnet-runtime
+  ln -s dotnet-host "${pkgdir}"/usr/share/licenses/dotnet-runtime-11.0
 }
 
 package_aspnet-runtime() {
   pkgdesc='The ASP.NET Core runtime'
-  depends=(dotnet-runtime)
+  depends=(
+    aspnet-runtime-11.0
+  )
+}
+
+package_aspnet-runtime-11.0() {
+  pkgdesc='The ASP.NET Core runtime'
+  depends=(dotnet-runtime-11.0)
   provides=(
     aspnet-runtime=${pkgver%.*.sdk*}
     aspnet-runtime-${pkgver%.*.sdk*}
@@ -146,14 +166,21 @@ package_aspnet-runtime() {
 
   install -dm 755 "${pkgdir}"/usr/share/{dotnet,licenses}
   bsdtar -xf dotnet/artifacts/assets/Release/dotnet-sdk-${pkgver%.*.sdk*}.${pkgver#*sdk}-arch*-*.tar.gz -C "${pkgdir}"/usr/share/dotnet/ --no-same-owner shared/Microsoft.AspNetCore.App
-  ln -s dotnet-host "${pkgdir}"/usr/share/licenses/aspnet-runtime
+  ln -s dotnet-host "${pkgdir}"/usr/share/licenses/aspnet-runtime-11.0
 }
 
 package_dotnet-sdk() {
   pkgdesc='The .NET Core SDK'
   depends=(
-    dotnet-runtime
-    dotnet-targeting-pack
+    dotnet-sdk-11.0
+  )
+}
+
+package_dotnet-sdk-11.0() {
+  pkgdesc='The .NET Core SDK'
+  depends=(
+    dotnet-runtime-11.0
+    dotnet-targeting-pack-11.0
     glibc
     libgcc
     libstdc++
@@ -169,10 +196,17 @@ package_dotnet-sdk() {
   bsdtar -xf dotnet/artifacts/assets/Release/dotnet-sdk-${pkgver%.*.sdk*}.${pkgver#*sdk}-arch*-*.tar.gz -C "${pkgdir}"/usr/share/dotnet/ --no-same-owner sdk sdk-manifests templates
   install -dm 755 "${pkgdir}"/usr/share/dotnet/metadata/workloads/${pkgver%.*.sdk*}.${pkgver#*.sdk}
   touch "${pkgdir}"/usr/share/dotnet/metadata/workloads/${pkgver%.*.sdk*}.${pkgver#*.sdk}/userlocal
-  ln -s dotnet-host "${pkgdir}"/usr/share/licenses/dotnet-sdk
+  ln -s dotnet-host "${pkgdir}"/usr/share/licenses/dotnet-sdk-11.0
 }
 
 package_dotnet-targeting-pack() {
+  pkgdesc='The .NET Core targeting pack'
+  depends=(
+    dotnet-targeting-pack-11.0
+  )
+}
+
+package_dotnet-targeting-pack-11.0() {
   pkgdesc='The .NET Core targeting pack'
   provides=(
     dotnet-targeting-pack=${pkgver%.*.sdk*}
@@ -182,10 +216,17 @@ package_dotnet-targeting-pack() {
 
   install -dm 755 "${pkgdir}"/usr/share/{dotnet,licenses}
   bsdtar -xf dotnet/artifacts/assets/Release/dotnet-sdk-${pkgver%.*.sdk*}.${pkgver#*sdk}-arch*-*.tar.gz -C "${pkgdir}"/usr/share/dotnet/ --no-same-owner packs/Microsoft.NETCore.App.{Host.arch*-*,Ref}
-  ln -s dotnet-host "${pkgdir}"/usr/share/licenses/dotnet-targeting-pack
+  ln -s dotnet-host "${pkgdir}"/usr/share/licenses/dotnet-targeting-pack-11.0
 }
 
 package_aspnet-targeting-pack() {
+  pkgdesc='The ASP.NET Core targeting pack'
+  depends=(
+    aspnet-targeting-pack-11.0
+  )
+}
+
+package_aspnet-targeting-pack-11.0() {
   pkgdesc='The ASP.NET Core targeting pack'
   depends=(dotnet-targeting-pack)
   provides=(
@@ -196,10 +237,17 @@ package_aspnet-targeting-pack() {
 
   install -dm 755 "${pkgdir}"/usr/share/{dotnet,licenses}
   bsdtar -xf dotnet/artifacts/assets/Release/dotnet-sdk-${pkgver%.*.sdk*}.${pkgver#*sdk}-arch*-*.tar.gz -C "${pkgdir}"/usr/share/dotnet/ --no-same-owner packs/Microsoft.AspNetCore.App.Ref
-  ln -s dotnet-host "${pkgdir}"/usr/share/licenses/aspnet-targeting-pack
+  ln -s dotnet-host "${pkgdir}"/usr/share/licenses/aspnet-targeting-pack-11.0
 }
 
 package_dotnet-source-built-artifacts() {
+  pkgdesc='Internal package for building the .NET Core SDK'
+  depends=(
+    dotnet-source-built-artifacts-11.0
+  )
+}
+
+package_dotnet-source-built-artifacts-11.0() {
   pkgdesc='Internal package for building the .NET Core SDK'
   provides=(
     dotnet-source-built-artifacts=${pkgver%.*.sdk*}
@@ -207,5 +255,5 @@ package_dotnet-source-built-artifacts() {
   )
   conflicts=(dotnet-source-built-artifacts-${pkgver%.*.sdk*})
 
-  install -Dm 644 dotnet/artifacts/assets/Release/Private.SourceBuilt.Artifacts.*.tar.gz -t "${pkgdir}"/usr/share/dotnet/source-built-artifacts/
+  install -Dm 644 dotnet/artifacts/assets/Release/Private.SourceBuilt.Artifacts.*.tar.gz -t "${pkgdir}"/usr/share/dotnet/source-built-artifacts-11.0/
 }
