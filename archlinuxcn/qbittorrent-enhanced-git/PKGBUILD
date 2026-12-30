@@ -2,13 +2,13 @@
 
 pkgname=qbittorrent-enhanced-git
 pkgver=5.3.1.10.r1.g4521235ed
-pkgrel=2
+pkgrel=3
 pkgdesc="A bittorrent client powered by C++, Qt6 and the good libtorrent library (Enhanced Edition)"
 arch=('arm' 'armv6h' 'armv7h' 'aarch64' 'i686' 'x86_64')
 url="https://github.com/c0re100/qBittorrent-Enhanced-Edition"
 license=('custom' 'GPL')
-depends=("libtorrent-rasterbar" "qt5-base" "qt5-svg" "qt6-base" "qt6-svg")
-makedepends=("boost" "cmake" "git" "qt5-tools" "qt6-tools")
+depends=("libtorrent-rasterbar" "openssl" "qt6-base" "qt6-svg")
+makedepends=("boost" "cmake" "git" "qt6-tools")
 optdepends=('python: needed for torrent search tab')
 conflicts=('qbittorrent')
 provides=('qbittorrent')
