@@ -1,7 +1,7 @@
 # Maintainer: George Hu <integral@archlinux.org>
 
 pkgname=shoes
-pkgver=0.3.8
+pkgver=0.4.0
 pkgrel=1
 pkgdesc="A multi-protocol proxy server written in Rust"
 arch=('x86_64')
@@ -11,7 +11,7 @@ depends=('glibc' 'jemalloc' 'libgcc')
 makedepends=('cargo')
 # checkdepends=('sing-box')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/v${pkgver}.tar.gz")
-sha256sums=('253a428457731bbabfce80261a97d6f53b7d5ed7f959d62d831288e475461e19')
+sha256sums=('d4e60e0bd74f621a1aac6b95c009c27da84fed37d1973202bb283892631d9b3c')
 
 prepare() {
 	cd "${pkgname}-${pkgver}/"
