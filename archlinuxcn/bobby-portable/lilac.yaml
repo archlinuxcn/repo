@@ -13,11 +13,9 @@ post_build_script: |
 update_on:
   - source: "alpm"
     alpm: "bobby"
-    repo: archlinuxcn
     #strip_release: true
 
 repo_depends:
   - portable-packer
-  - bobby
 
 build_prefix: archlinuxcn-x86_64
