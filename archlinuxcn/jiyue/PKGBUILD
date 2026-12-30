@@ -2,7 +2,7 @@
 
 pkgname=jiyue
 pkgver=0.5.7
-pkgrel=1
+pkgrel=2
 pkgdesc='Local-first Markdown note-taking app with wikilinks, graph view, and S3/WebDAV sync'
 arch=('x86_64' 'aarch64')
 url='https://github.com/limitcool/jiyue'
@@ -39,10 +39,8 @@ source=(
     "${pkgname}-${pkgver}.tar.gz::https://github.com/limitcool/jiyue/archive/refs/tags/v${pkgver}.tar.gz"
     'jiyue.desktop'
 )
-sha256sums=(
-    '34f179ea58775afed5d9ac73401c6eb08c66d7f82e30216651c3e5e2113aa132'
-    'a1e94ee3629cb0c3b492f8ea727b0e95b917ce908d01f87c4bef4aa13238e230'
-)
+sha256sums=('34f179ea58775afed5d9ac73401c6eb08c66d7f82e30216651c3e5e2113aa132'
+            'a1e94ee3629cb0c3b492f8ea727b0e95b917ce908d01f87c4bef4aa13238e230')
 
 prepare() {
     cd "${pkgname}-${pkgver}"
