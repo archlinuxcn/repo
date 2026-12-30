@@ -3,7 +3,7 @@
 
 pkgname=python-ffmpeg-progress-yield
 _name=${pkgname#python-}
-pkgver=1.1.8
+pkgver=1.1.9
 pkgrel=1
 pkgdesc="Run an ffmpeg command with its progress yielded."
 arch=('any')
@@ -13,7 +13,7 @@ depends=('ffmpeg' 'python-tqdm' python-uv-build)
 makedepends=('python-setuptools' 'python-build' 'python-installer' 'python-wheel' 'git' 'python-uv-build')
 checkdepends=('ffmpeg' 'python-pytest' 'python-pytest-asyncio')
 source=("git+https://github.com/slhck/ffmpeg-progress-yield.git#tag=v${pkgver}")
-sha512sums=('29516c3a75822737f06e2ee05fb1cd79545513413dfda7f224bea68a40d586d4bf7fd1cf23c6f330d712a68eab33460d4666a0177a416baba583b614b8c56ac9')
+sha512sums=('10c5e89342f53ffc389e5f3c9ed8950cc5f0e93c9c62329fc2f059b38c05a2919124e774c53f3e32f523b97f77a0c1fb50139717d3e174cdd3ad4a5b5b7ecca8')
 
 function prepare() {
 	cd ffmpeg-progress-yield
