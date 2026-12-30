@@ -44,7 +44,11 @@ source=(
 	"libvirt-glib::git+https://gitlab.gnome.org/felipeborges/libvirt-glib.git#branch=boxes"
 	"libvirt-glib-static.patch"
 )
-sha256sums=('SKIP')
+sha256sums=(
+	'SKIP'
+	'SKIP'
+	'SKIP'
+)
 
 pkgver() {
 	cd boxes
