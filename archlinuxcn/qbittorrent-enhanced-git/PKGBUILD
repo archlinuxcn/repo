@@ -1,14 +1,14 @@
 # Maintainer: c0re100 <corehusky@gmail.com> - https://husky.dev
 
 pkgname=qbittorrent-enhanced-git
-pkgver=5.3.1.10.r1.g4521235ed
-pkgrel=3
+pkgver=5.3.2.10.r0.g42af36276
+pkgrel=2
 pkgdesc="A bittorrent client powered by C++, Qt6 and the good libtorrent library (Enhanced Edition)"
 arch=('arm' 'armv6h' 'armv7h' 'aarch64' 'i686' 'x86_64')
 url="https://github.com/c0re100/qBittorrent-Enhanced-Edition"
 license=('custom' 'GPL')
 depends=("libtorrent-rasterbar" "openssl" "qt6-base" "qt6-svg")
-makedepends=("boost" "cmake" "git" "qt6-tools")
+makedepends=('cmake' 'boost' 'git' 'qt6-tools')
 optdepends=('python: needed for torrent search tab')
 conflicts=('qbittorrent')
 provides=('qbittorrent')
