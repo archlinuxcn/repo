@@ -2,7 +2,7 @@
 
 pkgname='bennu'
 _pkgname="Bennu"
-pkgver=0.5.1
+pkgver=0.6.2
 pkgrel=1
 arch=('x86_64' 'aarch64')
 url="https://github.com/nsjsv/Bennu"
@@ -64,7 +64,7 @@ conflicts=('bennu')
 _pkgsrc="$_pkgname-$pkgver"
 _pkgext="tar.gz"
 source=("$_pkgsrc.$_pkgext"::"${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('b3a41cda8c9a6c65fde0efd645e47f7429405b44eb63bcfa6b5008620a875b89')
+sha256sums=('f5268099174fdfab94118500dbcad7f9ef530f4b489c4bf245e56cc8414ac88f')
 install="bennu.install"
 
 # 关闭 LTO，否则 rust-lld 无法链接 gcc 编译出的 C 代码
@@ -87,9 +87,9 @@ package() {
 	cd "$_pkgsrc"
 	install -Dm755 "target/release/app-ui" "$pkgdir/usr/bin/bennu"
 	install -Dm755 "target/release/bennu-portal" "$pkgdir/usr/bin/bennu-portal"
-  install -Dm644 "target/release/bennu-confine" "$pkgdir/usr/lib/${pkgname}/bennu-confine"
-  install -Dm644 "target/release/bennu-decoder" "$pkgdir/usr/lib/${pkgname}/bennu-decoder"
-  install -Dm644 "target/release/bennu-portal" "$pkgdir/usr/lib/${pkgname}/bennu-portal"
+  install -Dm755 "target/release/bennu-confine" "$pkgdir/usr/lib/${pkgname}/bennu-confine"
+  install -Dm755 "target/release/bennu-decoder" "$pkgdir/usr/lib/${pkgname}/bennu-decoder"
+  install -Dm755 "target/release/bennu-portal" "$pkgdir/usr/lib/${pkgname}/bennu-portal"
   install -Dm644 "packaging/linux/bennu-portal.service" "$pkgdir/usr/lib/systemd/system/user/bennu-portal.service"
   install -Dm644 "packaging/linux/bennu-search.service" "$pkgdir/usr/lib/systemd/system/user/bennu-search.service"
   install -Dm644 "packaging/linux/${pkgname}.desktop" "${pkgdir}/usr/share/applications/${pkgname}.desktop"
