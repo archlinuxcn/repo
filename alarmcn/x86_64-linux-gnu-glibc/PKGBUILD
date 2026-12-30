@@ -2,7 +2,7 @@
 
 _target="x86_64-linux-gnu"
 pkgname=${_target}-glibc
-pkgver=2.44+r95+ga19add984c22
+pkgver=2.44+r118+gac9a357efef1
 pkgrel=1
 pkgdesc="GNU C Library (${_target})"
 arch=('any')
@@ -21,7 +21,7 @@ else
 fi
 source=("glibc::git+https://forge.sourceware.org/glibc/glibc-mirror#${_git_ref}"
         sdt.h sdt-config.h)
-sha256sums=('016648d8c187bd746af35fa859f8610051eeaa39fb81072c9e07da52349ea058'
+sha256sums=('1d68652cae606ed2b8079399aff05b08c8b2950ca7ef8b57d78ff026f475b777'
             '774061aff612a377714a509918a9e0e0aafce708b87d2d7e06b1bd1f6542fe70'
             'cdc234959c6fdb43f000d3bb7d1080b0103f4080f5e67bcfe8ae1aaf477812f0')
 
