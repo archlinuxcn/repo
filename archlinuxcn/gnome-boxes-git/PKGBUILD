@@ -65,6 +65,7 @@ prepare() {
 	cd ..
 
 	arch-meson libvirt-glib build-lib-shared \
+		--prefix="$srcdir/staging/usr" \
 		-D default_library=shared \
 		-D introspection=enabled \
 		-D vapi=enabled \
@@ -73,6 +74,7 @@ prepare() {
 		-D git_werror=disabled \
 		-D rpath=disabled
 	arch-meson libvirt-glib build-lib-static \
+		--prefix="$srcdir/staging/usr" \
 		-D default_library=static \
 		-D introspection=disabled \
 		-D vapi=disabled \
@@ -93,8 +95,8 @@ build() {
 	meson compile -C build-lib-shared
 	meson compile -C build-lib-static
 
-	DESTDIR="$staging" meson install -C build-lib-shared --no-rebuild
-	DESTDIR="$staging" meson install -C build-lib-static --no-rebuild
+	meson install -C build-lib-shared --no-rebuild
+	meson install -C build-lib-static --no-rebuild
 
 	rm -f "$staging/usr/lib"/libvirt-glib-1.0.so* \
 		"$staging/usr/lib"/libvirt-gconfig-1.0.so* \
