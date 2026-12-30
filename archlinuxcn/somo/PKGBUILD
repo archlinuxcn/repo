@@ -4,7 +4,7 @@
 _pkgauthor=theopfr
 _pkgname=somo
 pkgname=${_pkgname}
-pkgver=1.4.0
+pkgver=1.4.1
 pkgrel=1
 pkgdesc='A human-friendly alternative to netstat for socket and port monitoring'
 
@@ -21,7 +21,7 @@ depends=('glibc' 'libgcc')
 options=('!debug' '!lto' '!strip')
 
 source=("${_pkgname}-${pkgver}.tgz::${url}/archive/v${pkgver}.tar.gz")
-sha256sums=('b084d1617055f39f17e3ae08fe1fdba023b43f8f928c8edf53af0f8ce8a2b14a')
+sha256sums=('f9774698b28e6b1ce3d403108c17e7f77165dedbec57304eb285225ba495a648')
 
 _target="target"
 _toolchain="stable"
