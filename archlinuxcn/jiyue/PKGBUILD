@@ -1,4 +1,4 @@
-# Maintainer: limitcool <initcoool@gmail.com>
+# Maintainer: initcool <initcoool@gmail.com>
 
 pkgname=jiyue
 pkgver=0.5.7
@@ -32,9 +32,8 @@ optdepends=(
     'vulkan-driver: GPU-accelerated rendering'
     'alsa-lib: audio support'
 )
-provides=('jiyue')
 conflicts=('jiyue-bin')
-options=('!lto' '!debug')
+options=('!lto')
 
 source=(
     "${pkgname}-${pkgver}.tar.gz::https://github.com/limitcool/jiyue/archive/refs/tags/v${pkgver}.tar.gz"
@@ -42,7 +41,7 @@ source=(
 )
 sha256sums=(
     '34f179ea58775afed5d9ac73401c6eb08c66d7f82e30216651c3e5e2113aa132'
-    '0eb17bca06295d96dbba3e350925e56aa7eed9404357d2eda609fd7c5c0bc588'
+    'a1e94ee3629cb0c3b492f8ea727b0e95b917ce908d01f87c4bef4aa13238e230'
 )
 
 prepare() {
