@@ -2,7 +2,7 @@
 
 pkgname=(zen-browser-single-file firefox-extension-single-file)
 pkgbase=firefox-browser-single-file
-pkgver=1.51.1
+pkgver=1.52.0
 pkgrel=1
 arch=('any')
 url='https://github.com/gildas-lormeau/SingleFile'
@@ -11,7 +11,7 @@ groups=('zen-browser-addons')
 pkgdesc='Web Extension for saving a faithful copy of a complete web page in a single HTML file'
 makedepends=('nodejs' 'npm' 'unzip' 'zip' 'git' 'jq')
 source=("source::git+https://github.com/gildas-lormeau/SingleFile.git#tag=v${pkgver}")
-b2sums=('b09ea5c6b79983e9c2918823ccb690351c301111f8cdeefd01ea72c3dfdb933160fa4ce39621ef79333863386880a7d3fe51935f417fa696ed1339ed6e1706dc')
+b2sums=('ff9df0602aaf2a959e49ed3a943a7f05b6332f7cb484a7fa55dd98063f85cc30fc1c94764807d4d5e3f8f67683efa07e847d7d808733fa2a1a7854526790b968')
 
 prepare() {
   cd "${srcdir}/source"
