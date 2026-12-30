@@ -2,8 +2,8 @@
 
 _name=py-geth
 pkgname=python-${_name}
-pkgver=7.0.1
-pkgrel=2
+pkgver=7.0.2
+pkgrel=1
 pkgdesc="Python wrapping for running Go-Ethereum as a subprocess"
 arch=(any)
 url="https://github.com/ethereum/${_name}"
@@ -12,7 +12,7 @@ depends=(go-ethereum python python-pydantic python-requests python-semantic-vers
 makedepends=(git python-build python-installer python-setuptools python-setuptools-scm python-wheel)
 checkdepends=(go python-pytest python-flaky)
 source=(git+$url.git#tag=v$pkgver)
-sha512sums=('e83d4c90d897c3a9f32a38456bbba36e987b20365d36718374f9a4c351d111b2a456341704a4dc931a420bda9580390aa6e5e4dacd8fd3178cd73ff54ff915c8')
+sha512sums=('2f9e6f999a8ac0a44d16fc8c838198fae2d970c5dba7fb680d39270c404516e9acd25f93bcc231e1dce0f1d7be9733ad514ca215ec3252bdccbd36b011330e2e')
 
 build() {
   cd $_name
