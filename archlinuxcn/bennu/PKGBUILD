@@ -1,0 +1,83 @@
+# Maintainer: Dee.H.Y <dongfengweixiao at hotmail dot com>
+
+pkgname='bennu'
+_pkgname="Bennu"
+pkgver=0.6.2
+pkgrel=1
+arch=('x86_64' 'aarch64')
+url="https://github.com/nsjsv/Bennu"
+pkgdesc="File manager for Linux written in Rust"
+license=('GPL-3.0-or-later' 'MIT' 'ISC' 'Apache-2.0')
+depends=(
+  'acl'
+  'alsa-lib'
+  'dav1d'
+  'fontconfig'
+  'glib2'
+  'glibc'
+  'hicolor-icon-theme'
+  'libgcc'
+  'libjpeg-turbo'
+  'libnotify'
+  'libxkbcommon'
+  'wayland'
+  'xdg-utils'
+)
+
+optdepends=(
+  '7zip: .zip/.7z creation, .zip/.7z /.rar preview, browsing, and extraction'
+  'bzip2: .tar.bz2 archive handling'
+  'ffmpeg: Audio and video preview, media metadata, HEIC / JPEG XL and similar images'
+  'ffmpegthumbnailer: for video thumbnails'
+  'git: Git status'
+  'gvfs-afc: Apple / AFC devices backend'
+  'gvfs-dnssd: WebDAV backend'
+  'gvfs-gphoto2: Digital cameras backend'
+  'gvfs-mtp: MTP backend'
+  'gvfs-nfs: NFS backend'
+  'gvfs-smb: SMB backend'
+  'gvfs-wsdd: WS-Discovery backend'
+  'gvfs: SFTP, FTP, opening folders as administrator'
+  'gzip: .tar.gz archive handling'
+  'libreoffice: Office document preview'
+  'libsecret: Saving network passwords'
+  'poppler: PDF preview'
+  'tar: .tar.gz and .tar.xz archive handling'
+  'udisks2: Storage device discovery, mounting, unlocking encrypted drives, safe removal'
+  'xz: .tar.xz archive handling'
+  'zstd: .tar.zst archive handling'
+)
+makedepends=(
+  'rust'
+)
+_pkgsrc="$_pkgname-$pkgver"
+_pkgext="tar.gz"
+source=("$_pkgsrc.$_pkgext"::"${url}/archive/refs/tags/v${pkgver}.tar.gz")
+sha256sums=('f5268099174fdfab94118500dbcad7f9ef530f4b489c4bf245e56cc8414ac88f')
+install="bennu.install"
+
+# 关闭 LTO，否则 rust-lld 无法链接 gcc 编译出的 C 代码
+options=('!lto')
+
+build(){
+  cd "$_pkgsrc"
+  # 项目 Cargo.toml 的 [profile.release] 硬编码 lto="fat"，链接阶段内存会到十几 GB
+  # 导致 pkgctl 容器里 rust-lld 被 OOM killer SIGKILL。用环境变量覆盖关掉 fat LTO。
+  export CARGO_PROFILE_RELEASE_LTO=off
+  cargo build --release --locked \
+    -p app-ui \
+    -p file-search-daemon \
+    -p portal-backend \
+    -p bennu-confine
+  cargo build --release --locked -p bennu-decoder
+}
+
+package() {
+	cd "$_pkgsrc"
+  bash packaging/common/install-payload.sh "$pkgdir" \
+    target/release/app-ui \
+    target/release/bennu-searchd \
+    target/release/bennu-portal \
+    target/release/bennu-decoder \
+    target/release/bennu-confine
+}
