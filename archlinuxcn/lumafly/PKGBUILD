@@ -7,7 +7,7 @@ pkgdesc="A cross platform mod manager for Hollow Knight written in Avalonia."
 arch=('x86_64')
 url="https://github.com/TheMulhima/Lumafly"
 license=('GPL-3.0-only')
-depends=('glibc' 'dotnet-runtime-7.0' 'fontconfig' 'gcc-libs')
+depends=('glibc' 'dotnet-runtime-7.0' 'fontconfig' 'libgcc' 'libstdc++')
 makedepends=('dotnet-sdk-7.0')
 source=("$url/archive/refs/tags/v${pkgver}.tar.gz"
         $pkgname.desktop)
