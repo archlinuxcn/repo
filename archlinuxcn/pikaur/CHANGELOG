@@ -2544,3 +2544,68 @@ Mon Sep 7 08:23:54 2026 +0200
     *  2026-09-03 4768ab9d actionless feat(help_cli): in --help output show <placeholder>s for args which allow values to be set
     *  2026-09-03 b56378d4 actionless feat(privilege, config, args): allow `*` for preserving all env vars in --preserve-env flag and misc.PreserveEnv config
     *  2026-09-03 b6fb48f8 actionless fix(install_cli: get_package_builds): index cloned pkgbuild by pkgbase instead of pkgname (fixes: #917, #918)
+
+
+Wed Dec 30 23:19:31 2026 +0100
+-------------------------------------------------
+1.35            🎄 Release 1.35 🎄
+    
+    Notable changes:
+    
+    😼💹 New Features:
+    *  2026-12-30 930541e3 actionless feat(print_department: pretty_print_upgradeable): print third-party repo name in the warning
+    *  2026-12-29 a457cfe1 actionless feat(pikspect: user_input_reader): terminal-aware handling of erase characters (fixes: #704)
+    *  2026-12-29 a1153fbe actionless fix(pacman: find_upgradeable_packages: skip_dep_test): use faster package resolution
+    *  2026-12-29 269e4b93 actionless fix(updates: print_upgradeable: quiet): apply alphabet sorting instead of unsorted at all
+    *  2026-12-25 c26daf89 actionless feat(config): make UI decorations configurable
+    *  2026-12-25 e8008907 actionless feat(help_cli): in --help output highlights colors the same as in python's builtin argparse help
+    *  2026-12-25 17d67cc7 actionless refactor(pyproject, args, main, pikasay): move `pikasay` from separate executable into `-Xs` (`--extras --say`) CLI option
+    *  2026-12-25 f02a4287 actionless feat(extras): add --req-tree (-Xt) which together with --dep-tree (-Xd) shows dependencies or requiments tree of the package
+    *  2026-12-25 8344f583 actionless chore(config: network: aur{api,clone}concurrency): set to 1 and 4 accordingly
+    *  2026-12-16 1092fbbd actionless feat(args, config, aur): add --aur-api-concurrency, network.AurApiConcurrency and network.AurCloneConcurrency (fixes: #927)
+    *  2026-12-15 d7fa4cf6 deadly feat(config, print_department): add DisplayFirstSubmitted config option (#931)
+    *  2026-12-10 e5641a9f actionless feat(urllib_helper: read_bytes_from_url; args; main): setuid to original user-id for network requests (fixes: #732)
+    *  2026-12-10 4bc75779 actionless feat(urllib_helper: get_json_from_url): write wrong data which caused the error
+    *  2026-12-08 d61e94ca deadly feat: warn when -P runs from the build directory (#930)
+    *  2026-12-07 cb9a0778 deadly feat(config, install_cli): add NoNews option to skip the Arch news feed (#932)
+    *  2026-12-05 8bc84ba6 deadly refactor: remove dynamic users feature remnants (#929)
+    *  2026-09-10 6bc20bd7 Nicolas Arsenault feat(config, install_cli): replace GitDiffArgs with GitDiffCmd (#916)
+    
+    🔧😺 Fixes:
+    *  2026-12-30 391ee876 baimo fix(version): keep all constraints when merging version matchers (#952)
+    *  2026-12-29 acd95752 actionless fix(config): don't write to config resolved xdg-{data,cache}-path values
+    *  2026-12-29 e0d641b8 actionless fix(pacman: find_upgradeable_packages: skip_dep_test): remove last check whatever pkg is installed
+    *  2026-12-25 3b18836f actionless fix(build): make sure to apply both user-descalation and proxy env vars for every build-related command
+    *  2026-12-25 265feee4 actionless fix(pikasay): if running via pikaur - add required args to the --help message
+    *  2026-12-25 06f5ea79 actionless fix(pacman: get_provided_dict): correctly detect redundant "provide" records
+    *  2026-12-24 2abcaeed Meer Khurram fix(search_cli): don't ignore a search word without matches (#944)
+    *  2026-12-24 e3debcfb actionless fix(install_cli: _handle_refresh): don't check news in noconfirm mode (as they can't be used for prompt anyway)
+    *  2026-12-23 8862240d Ali Karaki fix(install_info_fetcher): keep real names of AUR deps which provide a repo package (#943) (Fixes: #938)
+    *  2026-12-12 6187ad83 actionless fix(maintenance_scripts: pikaman: escape): don't attempt to escape a single quote (`'`) character as groff treats it as backtick
+    *  2026-12-10 cb192860 actionless fix(privilege: isolate_root_cmd): honor --group-id arg
+    *  2026-12-10 5508b04b Samuel Bernard fix(main): preserve interactive selections when running as root (#936)
+    *  2026-12-06 1f90bb17 Samuel Bernard fix(build): clone AUR repositories from an accessible directory (#924)
+    
+    🧹😸 Chore:
+    *  2026-12-30 cb7274e3 Jacob Hodgkins test(config): cover CachePath precedence and document it (#955)
+    *  2026-12-25 c54f80cb actionless feat(pkgbuild): add check() with unit tests
+    *  2026-12-16 d2c654bd actionless feat(config): remove long-time-ago deprecated config values, particularly "AlwaysUseDynamicUsers" and "DynamicUsers"; mark deprecation version for other deprecated config options
+    *  2026-12-16 86925f85 actionless feat(config): remove long-time-ago deprecated config values, particularly SudoLoopInterval
+    
+    😹💬 Localization:
+    *  2026-12-27 0311e422 summoner chore(locale): update hu.po (#947)
+    *  2026-12-26 0eef5f9b Bundy01 chore(locale): update fr.po (#945)
+    *  2026-12-19 c2a46f04 mountaa chore(locale): update ja.po (#942)
+    *  2026-12-19 7257d88a mountaa chore(locale): update ru.po (#941)
+    *  2026-12-18 419bdfe5 mountaa chore(locale): update it.po (#939)
+    *  2026-12-18 faf846ab mountaa chore(locale): update es.po (#940)
+    *  2026-09-07 6edf6ca2 summoner Makefile: add hu to LANGS list and and sorting list by ABC (#922)
+
+
+Thu Dec 31 18:36:43 2026 +0100
+-------------------------------------------------
+1.35.1          Hotfix Release 1.35.1
+    
+    Notable changes:
+    *  2026-12-31 f7b5f157 actionless fix(config: Home): use SUDO_HOME unless SUDO_USER==root
+    *  2026-12-31 13d82b26 actionless feat(args, config): better integration with sudo - SUDO_HOME, SUDO_UID, SUDO_GID - breaking change for some users, as when running pikaur as root, it now would read the config from the user dir instead of the root
