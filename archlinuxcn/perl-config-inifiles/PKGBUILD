@@ -4,7 +4,7 @@
 # Contributor: Max Nemeth <max.nemeth@gmail.com>
 
 pkgname=perl-config-inifiles
-pkgver=3.003000
+pkgver=3.004000
 pkgrel=1
 pkgdesc="A Perl module for reading .ini-style configuration files"
 arch=('any')
@@ -14,7 +14,7 @@ depends=('perl' 'perl-list-moreutils' 'perl-io-stringy')
 makedepends=('perl-module-build')
 options=('!emptydirs')
 source=("http://search.cpan.org/CPAN/authors/id/S/SH/SHLOMIF/Config-IniFiles-$pkgver.tar.gz")
-md5sums=('017c009abafe1e060ce3d4038bca62b9')
+md5sums=('c8d08883f77b815efaf9b79dc9ec1a2b')
 
 build() {
   cd "$srcdir"/Config-IniFiles-$pkgver
