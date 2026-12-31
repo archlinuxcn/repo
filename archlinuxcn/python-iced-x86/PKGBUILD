@@ -1,7 +1,7 @@
 # Maintainer: RocketDev <ma2014119@outlook.com>
 # 如果需要拆包的话可以联系我
 pkgname=python-iced-x86
-pkgver=1.22.0
+pkgver=1.23.0
 pkgrel=1
 pkgdesc='Blazing fast and correct x86/x64 disassembler, assembler, decoder, encoder'
 arch=('x86_64')
@@ -21,7 +21,7 @@ makedepends=(
     'python-sphinx'
 )
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-b2sums=('939312daa93f9166aa0f153bf3d976f0da6981e48a567d45e3d235ebc9015e687ddeb1d6ba0e9a0934322440d8858e19f0492084cd731ac5303f15944ae4b7c2')
+b2sums=('64530bdaf4bae590e1af8823e91d5fe04348dfefb5595a2cc2f44926fa29fff61f515f1e18acd7bb324a0c487c91715615dcf771e94a229abd048f0b599e97e1')
 
 prepare() {
     # Use rust code in tar instead of downloaded
