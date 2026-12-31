@@ -7,10 +7,10 @@ pkgdesc="A simple utility for remapping keys using the Linux event handling syst
 arch=(x86_64 aarch64)
 url="https://github.com/ellbur/totalmapper"
 license=('GPL3')
-depends=()
+depends=('glibc' 'libgcc')
 provides=("${_pkgname}")
 conflicts=("${_pkgname}" "${_pkgname}-bin")
-makedepends=('cargo' 'git' 'glibc' 'gcc-libs')
+makedepends=('cargo' 'git')
 source=("${_pkgname}::git+${url}")
 sha512sums=('SKIP')
 

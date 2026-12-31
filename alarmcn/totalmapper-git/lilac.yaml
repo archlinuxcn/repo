@@ -2,7 +2,15 @@ maintainers:
   - github: xiaohuirong
     email: horeamxiao@archlinuxcn.org
 
-pre_build_script: aur_pre_build(maintainers=['Hoream', 'lilac'])
+pre_build_script: |
+  aur_pre_build(maintainers=['Hoream', 'lilac'])
+  # Keep the GCC runtime migration until the AUR recipe has been updated.
+  for line in edit_file('PKGBUILD'):
+      if line == 'depends=()':
+          line = "depends=('glibc' 'libgcc')"
+      elif line.startswith('makedepends='):
+          line = line.replace(" 'glibc' 'gcc-libs'", '')
+      print(line)
 post_build: aur_post_build
 
 update_on:
@@ -10,3 +18,5 @@ update_on:
     aur: totalmapper-git
   - source: github
     github: ellbur/totalmapper
+  - source: manual
+    manual: 1
