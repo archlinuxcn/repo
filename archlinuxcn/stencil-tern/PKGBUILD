@@ -36,7 +36,7 @@ optdepends=(
   'desktop-file-utils: refresh desktop and MIME caches'
   'gtk-update-icon-cache: refresh the icon cache'
 )
-conflicts=('tern' 'tern-bin' 'stencil-tern-bin')
+conflicts=('tern-bin' 'stencil-tern-bin')
 # !lto: makepkg's -flto=auto turns C deps into GCC LTO objects rust-lld cannot link.
 options=('!lto')
 makedepends=(
