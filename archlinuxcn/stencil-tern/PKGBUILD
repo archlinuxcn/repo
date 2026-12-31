@@ -83,7 +83,13 @@ build() {
 package() {
   cd "${_pkgname}-${pkgver}"
 
-  install -Dm755 target/ci/tern "$pkgdir/usr/bin/${_pkgname}"
+  local _appdir="$pkgdir/usr/lib/${pkgname}"
+  install -Dm755 target/ci/tern "$_appdir/tern"
+  # Upstream command is tern; AUR tern is an unrelated PostgreSQL migrator.
+  install -Dm755 /dev/stdin "$pkgdir/usr/bin/${pkgname}" <<'EOF'
+#!/bin/sh
+exec /usr/lib/stencil-tern/tern "$@"
+EOF
 
   install -Dm644 -t "$pkgdir/usr/share/licenses/$pkgname" \
     LICENSE THIRD-PARTY-NOTICES.txt
@@ -101,7 +107,7 @@ package() {
     XDG_STATE_HOME="$_home/.local/state" \
     XDG_RUNTIME_DIR="$_home/run" \
     TERN_CONFIG_DIR="$_home/tern" \
-    "$pkgdir/usr/bin/${_pkgname}" register
+    "$_appdir/tern" register
 
   install -d "$pkgdir/usr/share"
   cp -a "$_home/.local/share/applications" "$_home/.local/share/icons" \
@@ -120,29 +126,29 @@ package() {
     # File and URL handlers must not claim a taskbar window.
     [[ $_entry == "$_main" ]] || _drop=(-e '/^StartupWMClass=/d')
     sed -i -E \
-      -e "s|^TryExec=.*|TryExec=/usr/bin/${_pkgname}|" \
-      -e "s|^Exec=\"[^\"]*\"|Exec=/usr/bin/${_pkgname}|" \
-      -e "s|^Exec=[^ \"][^ ]*|Exec=/usr/bin/${_pkgname}|" \
+      -e "s|^TryExec=.*|TryExec=/usr/bin/${pkgname}|" \
+      -e "s|^Exec=\"[^\"]*\"|Exec=/usr/bin/${pkgname}|" \
+      -e "s|^Exec=[^ \"][^ ]*|Exec=/usr/bin/${pkgname}|" \
       -e 's|inode/directory;||g' \
       "${_drop[@]}" \
       "$_entry"
   done
 
   sed -i -E \
-    -e "s|^(X-XFCE-Commands(WithParameter)?=')[^']*|\1/usr/bin/${_pkgname}|" \
+    -e "s|^(X-XFCE-Commands(WithParameter)?=')[^']*|\1/usr/bin/${pkgname}|" \
     "$_helper"
 
   for _entry in "${_entries[@]}"; do
-    if ! grep -Eq "^Exec=/usr/bin/${_pkgname}([[:space:]]|$)" "$_entry"; then
-      echo "error: ${_entry##*/} Exec does not start /usr/bin/${_pkgname}" >&2
+    if ! grep -Eq "^Exec=/usr/bin/${pkgname}([[:space:]]|$)" "$_entry"; then
+      echo "error: ${_entry##*/} Exec does not start /usr/bin/${pkgname}" >&2
       return 1
     fi
   done
 
   local _field
   for _field in X-XFCE-Commands X-XFCE-CommandsWithParameter; do
-    if ! grep -Eq "^${_field}='/usr/bin/${_pkgname}'" "$_helper"; then
-      echo "error: ${_helper##*/} ${_field} does not point to /usr/bin/${_pkgname}" >&2
+    if ! grep -Eq "^${_field}='/usr/bin/${pkgname}'" "$_helper"; then
+      echo "error: ${_helper##*/} ${_field} does not point to /usr/bin/${pkgname}" >&2
       return 1
     fi
   done
