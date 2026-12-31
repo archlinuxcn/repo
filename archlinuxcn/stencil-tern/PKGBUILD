@@ -1,6 +1,6 @@
 # Maintainer: wukibaka
 
-pkgname=tern
+pkgname=stencil-tern
 _pkgname=tern
 _appid=so.stencil.tern
 pkgver=1.0.7
@@ -36,9 +36,9 @@ optdepends=(
   'desktop-file-utils: refresh desktop and MIME caches'
   'gtk-update-icon-cache: refresh the icon cache'
 )
-conflicts=('tern-bin' 'stencil-tern-bin')
+conflicts=('tern' 'tern-bin' 'stencil-tern-bin')
 # !lto: makepkg's -flto=auto turns C deps into GCC LTO objects rust-lld cannot link.
-options=('!strip' '!debug' '!lto')
+options=('!lto')
 makedepends=(
   'cmake'
   'git'
@@ -50,7 +50,6 @@ sha256sums=('5a9de9bfdd030d71156c72a69ca1afe0194098f463360050502ae00dc97febee')
 _setup_rust() {
   export RUSTUP_HOME="$srcdir/rustup"
   export CARGO_HOME="$srcdir/cargo"
-  export CARGO_TARGET_DIR="$PWD/target"
   export RUSTUP_TOOLCHAIN
   RUSTUP_TOOLCHAIN=$(sed -n 's/^channel = "\(.*\)"/\1/p' rust-toolchain.toml)
   [[ -n $RUSTUP_TOOLCHAIN ]] || {
@@ -62,11 +61,7 @@ _setup_rust() {
 prepare() {
   cd "${_pkgname}-${pkgver}"
   _setup_rust
-  # Archive directories get extraction time, which reruns build scripts that
-  # track groups of asset files; fix directory times to the release commit.
-  local _epoch _host
-  _epoch=$(stat -c %Y Cargo.toml)
-  find . -path ./target -prune -o -type d -exec touch -d "@$_epoch" {} +
+  local _host
   rustup toolchain install --profile minimal --no-self-update "$RUSTUP_TOOLCHAIN"
   _host=$(rustc -vV | sed -n 's/^host: //p')
   [[ -n $_host ]] || { echo 'error: rustc printed no host tuple' >&2; return 1; }
@@ -76,15 +71,12 @@ prepare() {
 build() {
   cd "${_pkgname}-${pkgver}"
   _setup_rust
-  # Build scripts (cc-rs) track SOURCE_DATE_EPOCH; keep it fixed across runs
-  # without overriding makepkg's own value.
-  local -x SOURCE_DATE_EPOCH
-  SOURCE_DATE_EPOCH=$(stat -c %Y Cargo.toml)
+  # Let upstream .cargo/config.toml and Cargo.toml control rustflags.
+  unset RUSTFLAGS
   export TERN_VERSION="$pkgver"
   # No TERN_BUILD_COMMIT: packaged builds must not self-update.
   unset TERN_BUILD_COMMIT
   export CARGO_INCREMENTAL=0
-  export CARGO_PROFILE_CI_DEBUG=0
 
   cargo build --frozen --profile ci -p tern --bin tern \
     --no-default-features --features tern/luau-jit,tern/devtools
@@ -94,8 +86,6 @@ package() {
   cd "${_pkgname}-${pkgver}"
 
   install -Dm755 target/ci/tern "$pkgdir/usr/bin/${_pkgname}"
-  # Upstream strips with objcopy; options=(!strip) keeps makepkg out of it.
-  objcopy --strip-all "$pkgdir/usr/bin/${_pkgname}"
 
   install -Dm644 -t "$pkgdir/usr/share/licenses/$pkgname" \
     LICENSE THIRD-PARTY-NOTICES.txt

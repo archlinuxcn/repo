@@ -5,8 +5,6 @@ pre_build_script: update_pkgver_and_pkgrel(_G.newver)
 
 post_build_script: git_pkgbuild_commit()
 
-time_limit_hours: 3
-
 update_on:
   - source: github
     github: stencil-hq/tern
