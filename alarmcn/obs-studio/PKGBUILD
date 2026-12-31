@@ -6,7 +6,7 @@
 # Contributor: Maciek Marciniak <mm2pl at kotmisia.pl>
 
 pkgname=obs-studio
-pkgver=33.0.3
+pkgver=33.1.0
 pkgrel=1
 pkgdesc="Free, open source software for live streaming and recording"
 arch=(aarch64 x86_64)
@@ -23,13 +23,12 @@ depends=(
 )
 makedepends=(
   'asio' 'cmake' 'extra-cmake-modules' 'ffnvcodec-headers' 'git'
-  'nlohmann-json' 'simde' 'sndio' 'swig' 'uthash' 'websocketpp'
+  'nlohmann-json' 'simde' 'swig' 'uthash' 'vst3sdk' 'websocketpp'
 )
 optdepends=(
   'libva-intel-driver: hardware encoding for older Intel GPUs'
   'intel-media-driver: hardware encoding for recent Intel GPUs'
   'libva-mesa-driver: hardware encoding'
-  'sndio: Sndio input client'
   'v4l2loopback-dkms: virtual camera support'
   'xdg-desktop-portal-impl: Wayland window/screen capture'
 )
@@ -42,7 +41,7 @@ source=(
   "${pkgname}-obs-browser::git+https://github.com/obsproject/obs-browser.git"
   "${pkgname}-obs-websocket::git+https://github.com/obsproject/obs-websocket.git"
 )
-sha256sums=('00e29d0f4f9f43118740ee427068cd31b0314e88da2088f92e115fadbcfb3149'
+sha256sums=('a8ed6319acc346b3d0198e536a830f5bf7bbd57690b2842edf7bb6e3f361f008'
             'SKIP'
             'SKIP'
             'SKIP')
@@ -78,6 +77,7 @@ build() {
     # mbedtls 4 not supported yet
     # https://github.com/obsproject/obs-studio/issues/13601
     -DMbedTLS_DIR="/usr/lib/mbedtls3/cmake/MbedTLS"
+    -DSTEINBERG_VST3_PATH="/usr/src/vst3sdk"
     -DENABLE_BROWSER=ON
     -DCEF_API_VERSION=$_cef_api_version
     -DENABLE_VST=ON
