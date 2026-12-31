@@ -2,7 +2,7 @@
 
 _name=pyhanko
 pkgname=python-$_name
-pkgver=0.38.2
+pkgver=0.38.3
 pkgrel=1
 pkgdesc="sign and stamp PDF files"
 arch=(any)
@@ -12,7 +12,7 @@ depends=(python python-asn1crypto python-qrcode python-tzlocal python-pyhanko-ce
 makedepends=(git python-build python-installer python-setuptools python-wheel)
 checkdepends=(python-pytest python-requests-mock certomancer python-freezegun python-pytest-asyncio python-defusedxml python-certomancer-csc-dummy python-pytest-aiohttp)
 source=(git+$url.git#tag=v$pkgver)
-sha256sums=('d6b7ec1d5bde7b54e62e530b9d5d27dea2f8b4d3e4e6962782d91c1b94fbb20d')
+sha256sums=('a8f50cec162295b114fe4fa5db5d2fe95a2ef98f151340a798287a994d4f7c4c')
 
 prepare() {
   cd $_name
