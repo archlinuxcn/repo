@@ -1,7 +1,7 @@
 # Maintainer: RocketDev <ma2014119@outlook.com>
 
 pkgname=deepseek-harness
-pkgver=0.4.1.alpha1
+pkgver=0.4.1.alpha2
 _npmver=$(sed -E 's/\.([a-z]+)([0-9]+)$/-\1.\2/' <<< "$pkgver")
 pkgrel=1
 pkgdesc="An open-source agent harness developed by DeepSeek AI"
@@ -21,7 +21,7 @@ makedepends=("npm" "rdfind")
 options=('!strip')
 source=("$pkgname-$pkgver.tgz::https://registry.npmjs.org/@deepseek-ai/dsh/-/dsh-${_npmver}.tgz")
 noextract=("$pkgname-$pkgver.tgz")
-b2sums=('b481a40512201a8500a31ce0b942b9fdb3593538fae8890feafdc4ae13b17d2bee6ebf9359857ae3bfe84d93aec9ac7fbee6e198ba4e5b00252d342381263ff0')
+b2sums=('8f466a3cb3ec3854d84cd4ef4fd87f34f79e3640ab0d632334bcb3518aa6430149f1360ccd84fc17844ba7ec61dc66cf0d4e7356d8941733e18df63ade8f5dd7')
 
 package() {
     npm install -g --prefix "$pkgdir/usr" --cache "$srcdir/npm-cache" \
