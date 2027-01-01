@@ -1,5 +1,6 @@
-# Maintainer: Kimiblock Moe
-# Maintainer: JohanChane
+# Maintainer: nlsdt <nlsdt@archlinuxcn.org>
+# Contributor: Kimiblock Moe
+# Contributor: JohanChane
 
 pkgname=clashtui-git
 pkgdesc="Mihomo (Clash.Meta) TUI Client"
@@ -9,7 +10,7 @@ arch=("x86_64" "aarch64")
 pkgver=0.3.2.alpha.2.r23.g8eb76a12
 pkgrel=2
 makedepends=("rust" "git")
-depends=("gcc-libs" "glibc" "mihomo")
+depends=("libgcc" "glibc" "mihomo")
 source=("source::git+https://github.com/JohanChane/clashtui.git")
 md5sums=('SKIP')
 provides=("clashtui")
