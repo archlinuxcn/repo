@@ -1,0 +1,162 @@
+# Maintainer: wukibaka
+
+pkgname=stencil-tern
+_pkgname=tern
+_appid=so.stencil.tern
+pkgver=1.0.7
+pkgrel=1
+pkgdesc="Native terminal workspace whose sessions outlive the window"
+arch=('x86_64' 'aarch64')
+url="https://github.com/stencil-hq/tern"
+license=('MIT')
+depends=(
+  'glibc'
+  'hicolor-icon-theme'
+  'libgcc'
+  'libglvnd'
+  'libstdc++'
+  'libxkbcommon'
+  'libxkbcommon-x11'
+  'pam'
+  'vulkan-icd-loader'
+  'wayland'
+  'xdg-utils'
+)
+optdepends=(
+  'wpewebkit: browser blocks (WPE WebKit 2.54+)'
+  'webkit2gtk-4.1: browser blocks (WebKitGTK 4.1 fallback)'
+  'gsettings-desktop-schemas: correct scaling in browser blocks'
+  'libpipewire: screen sharing on Wayland'
+  'libpulse: audio playback and recording'
+  'git: remote host boot and cloud'
+  'openssh: remote hosts and SSH keys'
+  'zenity: native file dialogs'
+  'kdialog: native file dialogs (KDE)'
+  'perf: generate perf script output for profiles'
+  'desktop-file-utils: refresh desktop and MIME caches'
+  'gtk-update-icon-cache: refresh the icon cache'
+)
+conflicts=('tern-bin' 'stencil-tern-bin')
+# !lto: makepkg's -flto=auto turns C deps into GCC LTO objects rust-lld cannot link.
+options=('!lto')
+makedepends=(
+  'cmake'
+  'git'
+  'rustup'
+)
+source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
+sha256sums=('5a9de9bfdd030d71156c72a69ca1afe0194098f463360050502ae00dc97febee')
+
+_setup_rust() {
+  export RUSTUP_TOOLCHAIN
+  RUSTUP_TOOLCHAIN=$(sed -n 's/^channel = "\(.*\)"/\1/p' rust-toolchain.toml)
+  [[ -n $RUSTUP_TOOLCHAIN ]] || {
+    echo 'error: no channel in rust-toolchain.toml' >&2
+    return 1
+  }
+}
+
+prepare() {
+  cd "${_pkgname}-${pkgver}"
+  _setup_rust
+  local _host
+  rustup toolchain install --profile minimal --no-self-update "$RUSTUP_TOOLCHAIN"
+  _host=$(rustc -vV | sed -n 's/^host: //p')
+  [[ -n $_host ]] || { echo 'error: rustc printed no host tuple' >&2; return 1; }
+  cargo fetch --locked --target "$_host"
+}
+
+build() {
+  cd "${_pkgname}-${pkgver}"
+  _setup_rust
+  # Let upstream .cargo/config.toml and Cargo.toml control rustflags.
+  unset RUSTFLAGS
+  export TERN_VERSION="$pkgver"
+  # No TERN_BUILD_COMMIT: packaged builds must not self-update.
+  unset TERN_BUILD_COMMIT
+  export CARGO_INCREMENTAL=0
+
+  cargo build --frozen --profile ci -p tern --bin tern \
+    --no-default-features --features tern/luau-jit,tern/devtools
+}
+
+package() {
+  cd "${_pkgname}-${pkgver}"
+
+  local _appdir="$pkgdir/usr/lib/${pkgname}"
+  install -Dm755 target/ci/tern "$_appdir/tern"
+  # Upstream command is tern; AUR tern is an unrelated PostgreSQL migrator.
+  install -Dm755 /dev/stdin "$pkgdir/usr/bin/${pkgname}" <<'EOF'
+#!/bin/sh
+exec /usr/lib/stencil-tern/tern "$@"
+EOF
+
+  install -Dm644 -t "$pkgdir/usr/share/licenses/$pkgname" \
+    LICENSE THIRD-PARTY-NOTICES.txt
+
+  # Throwaway HOME so register does not touch the builder's user config.
+  local _home="$srcdir/register-home"
+  rm -rf "$_home"
+  install -d "$_home/.local/share" "$_home/.config" "$_home/.cache"
+  install -dm700 "$_home/run"
+  env -i PATH=/usr/bin:/bin \
+    HOME="$_home" \
+    XDG_DATA_HOME="$_home/.local/share" \
+    XDG_CONFIG_HOME="$_home/.config" \
+    XDG_CACHE_HOME="$_home/.cache" \
+    XDG_STATE_HOME="$_home/.local/state" \
+    XDG_RUNTIME_DIR="$_home/run" \
+    TERN_CONFIG_DIR="$_home/tern" \
+    "$_appdir/tern" register
+
+  install -d "$pkgdir/usr/share"
+  cp -a "$_home/.local/share/applications" "$_home/.local/share/icons" \
+    "$_home/.local/share/xfce4" "$pkgdir/usr/share/"
+
+  rm -f "$pkgdir/usr/share/icons/hicolor/icon-theme.cache" \
+    "$pkgdir/usr/share/applications/mimeinfo.cache" \
+    "$pkgdir/usr/share/applications/intent.cache"
+
+  local _entry _main="$pkgdir/usr/share/applications/${_appid}.desktop"
+  local _entries=("$pkgdir"/usr/share/applications/"${_appid}"*.desktop)
+  local _helper="$pkgdir/usr/share/xfce4/helpers/${_appid}.desktop"
+
+  for _entry in "${_entries[@]}"; do
+    local _drop=()
+    # File and URL handlers must not claim a taskbar window.
+    [[ $_entry == "$_main" ]] || _drop=(-e '/^StartupWMClass=/d')
+    sed -i -E \
+      -e "s|^TryExec=.*|TryExec=/usr/bin/${pkgname}|" \
+      -e "s|^Exec=\"[^\"]*\"|Exec=/usr/bin/${pkgname}|" \
+      -e "s|^Exec=[^ \"][^ ]*|Exec=/usr/bin/${pkgname}|" \
+      -e 's|inode/directory;||g' \
+      "${_drop[@]}" \
+      "$_entry"
+  done
+
+  sed -i -E \
+    -e "s|^(X-XFCE-Commands(WithParameter)?=')[^']*|\1/usr/bin/${pkgname}|" \
+    "$_helper"
+
+  for _entry in "${_entries[@]}"; do
+    if ! grep -Eq "^Exec=/usr/bin/${pkgname}([[:space:]]|$)" "$_entry"; then
+      echo "error: ${_entry##*/} Exec does not start /usr/bin/${pkgname}" >&2
+      return 1
+    fi
+  done
+
+  local _field
+  for _field in X-XFCE-Commands X-XFCE-CommandsWithParameter; do
+    if ! grep -Eq "^${_field}='/usr/bin/${pkgname}'" "$_helper"; then
+      echo "error: ${_helper##*/} ${_field} does not point to /usr/bin/${pkgname}" >&2
+      return 1
+    fi
+  done
+
+  for _entry in "${_entries[@]}" "$_helper"; do
+    if grep -Fq -e "$pkgdir" -e "$srcdir" "$_entry"; then
+      echo "error: ${_entry##*/} still points into the build directory" >&2
+      return 1
+    fi
+  done
+}
