@@ -1,0 +1,167 @@
+--- a/src-tauri/Cargo.toml
++++ b/src-tauri/Cargo.toml
+@@ -93,7 +93,7 @@
+ url = "2"
+ urlencoding = "2"
+ rand = "0.10.0"
+-rusqlite = { version = "0.42", features = ["bundled", "fallible_uint"] }
++rusqlite = { version = "0.42", features = ["modern_sqlite", "fallible_uint"] }
+ base64 = "0.23.1"
+ tempfile = "=3.27.0"
+ sha2 = "0.11"
+--- a/src-tauri/crates/omniget-canvas-core/Cargo.toml
++++ b/src-tauri/crates/omniget-canvas-core/Cargo.toml
+@@ -22,7 +22,7 @@
+ omniget-core = { path = "../../omniget-core" }
+ omniget-workspace-hack = { path = "../omniget-workspace-hack" }
+ reqwest = { version = "0.12", default-features = false, features = ["json", "cookies", "stream", "http2", "gzip", "brotli", "deflate", "rustls-tls", "multipart", "socks"] }
+-rusqlite = { version = "0.42", features = ["bundled", "fallible_uint"] }
++rusqlite = { version = "0.42", features = ["modern_sqlite", "fallible_uint"] }
+ serde = { version = "1", features = ["derive"] }
+ serde_json = "1"
+ sha2 = "0.11"
+--- a/src-tauri/crates/omniget-convert/Cargo.toml
++++ b/src-tauri/crates/omniget-convert/Cargo.toml
+@@ -50,7 +50,7 @@
+ regex = "1"
+ reqwest = { version = "0.12", default-features = false, features = ["json", "cookies", "stream", "http2", "gzip", "brotli", "deflate", "rustls-tls", "multipart", "socks"] }
+ resvg = "0.49"
+-rusqlite = { version = "0.42", features = ["bundled", "fallible_uint"] }
++rusqlite = { version = "0.42", features = ["modern_sqlite", "fallible_uint"] }
+ sanitize-filename = "0.6"
+ scraper = "0.27"
+ serde = { version = "1", features = ["derive"] }
+--- a/src-tauri/crates/omniget-link/Cargo.toml
++++ b/src-tauri/crates/omniget-link/Cargo.toml
+@@ -23,7 +23,7 @@
+ omniget-core = { path = "../../omniget-core" }
+ omniget-workspace-hack = { path = "../omniget-workspace-hack" }
+ ring = "0.17"
+-rusqlite = { version = "0.42", features = ["bundled", "fallible_uint"] }
++rusqlite = { version = "0.42", features = ["modern_sqlite", "fallible_uint"] }
+ rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12", "logging"] }
+ serde = { version = "1", features = ["derive"] }
+ serde_json = "1"
+--- a/src-tauri/crates/omniget-music/Cargo.toml
++++ b/src-tauri/crates/omniget-music/Cargo.toml
+@@ -27,7 +27,7 @@
+ omniget-workspace-hack = { path = "../omniget-workspace-hack" }
+ rand = "0.10.0"
+ reqwest = { version = "0.12", default-features = false, features = ["json", "cookies", "stream", "http2", "gzip", "brotli", "deflate", "rustls-tls", "socks"] }
+-rusqlite = { version = "0.42", features = ["bundled", "fallible_uint"] }
++rusqlite = { version = "0.42", features = ["modern_sqlite", "fallible_uint"] }
+ serde = { version = "1", features = ["derive"] }
+ serde_json = "1"
+ sha2 = "0.11"
+--- a/src-tauri/crates/omniget-read/Cargo.toml
++++ b/src-tauri/crates/omniget-read/Cargo.toml
+@@ -29,7 +29,7 @@
+ rand = "0.10.0"
+ regex = "1"
+ reqwest = { version = "0.12", default-features = false, features = ["json", "cookies", "stream", "http2", "gzip", "brotli", "deflate", "rustls-tls", "socks"] }
+-rusqlite = { version = "0.42", features = ["bundled", "fallible_uint"] }
++rusqlite = { version = "0.42", features = ["modern_sqlite", "fallible_uint"] }
+ sanitize-filename = "0.6"
+ serde = { version = "1", features = ["derive"] }
+ serde_json = "1"
+--- a/src-tauri/crates/omniget-research/Cargo.toml
++++ b/src-tauri/crates/omniget-research/Cargo.toml
+@@ -18,7 +18,7 @@
+ omniget-workspace-hack = { path = "../omniget-workspace-hack" }
+ regex = "1"
+ reqwest = { version = "0.12", default-features = false, features = ["json", "cookies", "stream", "http2", "gzip", "brotli", "deflate", "rustls-tls", "socks"] }
+-rusqlite = { version = "0.42", features = ["bundled", "fallible_uint"] }
++rusqlite = { version = "0.42", features = ["modern_sqlite", "fallible_uint"] }
+ serde = { version = "1", features = ["derive"] }
+ serde_json = "1"
+ tauri = { version = "2", features = ["tray-icon", "macos-private-api", "protocol-asset"] }
+--- a/src-tauri/crates/omniget-social/Cargo.toml
++++ b/src-tauri/crates/omniget-social/Cargo.toml
+@@ -22,7 +22,7 @@
+ regex = "1"
+ reqwest = { version = "0.12", default-features = false, features = ["json", "cookies", "stream", "http2", "gzip", "brotli", "deflate", "rustls-tls", "socks"] }
+ roxmltree = "0.21.1"
+-rusqlite = { version = "0.42", features = ["bundled", "fallible_uint"] }
++rusqlite = { version = "0.42", features = ["modern_sqlite", "fallible_uint"] }
+ serde = { version = "1", features = ["derive"] }
+ serde_json = "1"
+ sha2 = "0.11"
+--- a/src-tauri/crates/omniget-telegram/Cargo.toml
++++ b/src-tauri/crates/omniget-telegram/Cargo.toml
+@@ -36,7 +36,7 @@
+ rand = "0.10.0"
+ regex = "1"
+ reqwest = { version = "0.12", default-features = false, features = ["json", "cookies", "stream", "http2", "gzip", "brotli", "deflate", "rustls-tls", "multipart", "socks"] }
+-rusqlite = { version = "0.42", features = ["bundled", "fallible_uint"] }
++rusqlite = { version = "0.42", features = ["modern_sqlite", "fallible_uint"] }
+ sanitize-filename = "0.6"
+ serde = { version = "1", features = ["derive"] }
+ serde_json = "1"
+--- a/src-tauri/crates/omniget-video/Cargo.toml
++++ b/src-tauri/crates/omniget-video/Cargo.toml
+@@ -25,7 +25,7 @@
+ omniget-devtools = { path = "../omniget-devtools" }
+ omniget-workspace-hack = { path = "../omniget-workspace-hack" }
+ reqwest = { version = "0.12", default-features = false, features = ["json", "cookies", "stream", "http2", "gzip", "brotli", "deflate", "rustls-tls", "socks"] }
+-rusqlite = { version = "0.42", features = ["bundled", "fallible_uint"] }
++rusqlite = { version = "0.42", features = ["modern_sqlite", "fallible_uint"] }
+ serde = { version = "1", features = ["derive"] }
+ serde_json = "1"
+ sha2 = "0.11"
+--- a/src-tauri/crates/omniget-washmybelly/Cargo.toml
++++ b/src-tauri/crates/omniget-washmybelly/Cargo.toml
+@@ -28,7 +28,7 @@
+ rand = "0.10"
+ regex = "1"
+ roxmltree = "0.21.1"
+-rusqlite = { version = "0.42", features = ["bundled", "fallible_uint"] }
++rusqlite = { version = "0.42", features = ["modern_sqlite", "fallible_uint"] }
+ serde = { version = "1", features = ["derive"] }
+ serde_json = "1"
+ serde_yaml = "0.9.34"
+--- a/src-tauri/omniget-core/Cargo.toml
++++ b/src-tauri/omniget-core/Cargo.toml
+@@ -50,12 +50,12 @@
+ tar = "0.4"
+ flate2 = "1"
+ encoding_rs = "0.8"
+-xz2 = { version = "0.1", features = ["static"] }
++xz2 = "0.1"
+ walkdir = "2"
+ ort = { version = "=2.0.0-rc.15", default-features = false, features = ["std", "ndarray", "tracing", "load-dynamic", "api-27"] }
+-rusqlite = { version = "0.42", features = ["bundled", "fallible_uint"] }
++rusqlite = { version = "0.42", features = ["modern_sqlite", "fallible_uint"] }
+ tempfile = "=3.27.0"
+-zstd = "0.13"
++zstd = { version = "0.13", features = ["pkg-config"] }
+ sha1 = "0.11"
+ trash = "5"
+ sysinfo = "0.39.6"
+--- a/src-tauri/omniget-phonechat/Cargo.toml
++++ b/src-tauri/omniget-phonechat/Cargo.toml
+@@ -14,12 +14,12 @@
+ 
+ [dependencies]
+ omniget-workspace-hack = { path = "../crates/omniget-workspace-hack" }
+-whatsapp-rust = { git = "https://github.com/oxidezap/whatsapp-rust", rev = "cd2d885891851405648c109c8db9ed78b7ca93c4", default-features = false, features = ["sqlite-storage", "sqlite-storage-bundled", "tokio-transport", "tokio-runtime", "ureq-client", "tokio-native"] }
++whatsapp-rust = { git = "https://github.com/oxidezap/whatsapp-rust", rev = "cd2d885891851405648c109c8db9ed78b7ca93c4", default-features = false, features = ["sqlite-storage", "tokio-transport", "tokio-runtime", "ureq-client", "tokio-native"] }
+ tokio = { version = "1", features = ["full"] }
+ serde = { version = "1", features = ["derive"] }
+ serde_json = "1"
+ anyhow = "1"
+-rusqlite = { version = "0.42", features = ["bundled", "fallible_uint"] }
++rusqlite = { version = "0.42", features = ["modern_sqlite", "fallible_uint"] }
+ qrcode = { version = "0.14", default-features = false, features = ["svg"] }
+ chrono = { version = "0.4", features = ["serde"] }
+ base64 = "0.23.1"
+--- a/src-tauri/vendor/grammers-session-patched/Cargo.toml
++++ b/src-tauri/vendor/grammers-session-patched/Cargo.toml
+@@ -71,7 +71,7 @@
+ 
+ [dependencies.rusqlite]
+ version = "0.42"
+-features = ["bundled"]
++features = ["modern_sqlite"]
+ 
+ [dev-dependencies.toml]
+ version = "0.9.8"

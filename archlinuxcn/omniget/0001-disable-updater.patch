@@ -1,0 +1,15 @@
+--- a/src-tauri/src/lib.rs
++++ b/src-tauri/src/lib.rs
+@@ -428,11 +428,7 @@
+         .plugin(tauri_plugin_shell::init())
+         .plugin(tauri_plugin_dialog::init())
+         .plugin(tauri_plugin_notification::init());
+-    let builder = if omniget_core::core::dependencies::is_flatpak() {
+-        builder
+-    } else {
+-        builder.plugin(tauri_plugin_updater::Builder::new().build())
+-    };
++    let builder = builder;
+     builder
+         .plugin(tauri_plugin_process::init())
+         .plugin(

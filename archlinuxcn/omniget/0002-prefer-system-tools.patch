@@ -1,0 +1,184 @@
+--- a/src-tauri/omniget-core/src/core/dependencies.rs
++++ b/src-tauri/omniget-core/src/core/dependencies.rs
+@@ -11,6 +11,10 @@
+     std::path::Path::new("/.flatpak-info").exists() || std::env::var("FLATPAK_ID").is_ok()
+ }
+ 
++pub fn prefer_system_tools() -> bool {
++    true
++}
++
+ pub fn managed_bin_dir() -> Option<PathBuf> {
+     Some(crate::core::paths::app_data_dir()?.join("bin"))
+ }
+@@ -313,6 +317,15 @@
+         }
+     }
+ 
++    if prefer_system_tools()
++        && version_status(std::path::Path::new(&name), version_flag)
++            .await
++            .is_ok_and(|status| status.success())
++    {
++        let abs = resolve_absolute_path(&name);
++        return Some((abs, "system"));
++    }
++
+     let bin_dir = managed_bin_dir();
+     let ffmpeg_dir = bin_dir
+         .as_ref()
+@@ -549,9 +562,9 @@
+ }
+ 
+ pub async fn update_ffmpeg() -> anyhow::Result<PathBuf> {
+-    if is_flatpak() {
++    if is_flatpak() || prefer_system_tools() {
+         return Err(anyhow!(
+-            "FFmpeg is provided by the Flatpak runtime and cannot be updated from inside the app"
++            "FFmpeg is provided by the system package manager and cannot be updated from inside the app"
+         ));
+     }
+     let path = download_ffmpeg(true).await?;
+@@ -577,10 +590,10 @@
+         selected_ffmpeg_location(&path)?;
+         return Ok(path);
+     }
+-    if is_flatpak() {
++    if is_flatpak() || prefer_system_tools() {
+         return find_tool("ffmpeg")
+             .await
+-            .ok_or_else(|| anyhow!("FFmpeg not found in Flatpak sandbox"));
++            .ok_or_else(|| anyhow!("FFmpeg not found; install the ffmpeg package"));
+     }
+     if managed_bin_dir().is_some_and(|dir| {
+         has_ffmpeg_and_ffprobe(&dir)
+@@ -1045,7 +1058,7 @@
+         }
+     }
+ 
+-    if is_flatpak() {
++    if is_flatpak() || prefer_system_tools() {
+         return None;
+     }
+ 
+@@ -1137,7 +1150,7 @@
+     if let Some(path) = find_tool("gallery-dl").await {
+         return Some(path);
+     }
+-    if is_flatpak() {
++    if is_flatpak() || prefer_system_tools() {
+         return None;
+     }
+ 
+--- a/src-tauri/omniget-core/src/core/ytdlp/binaries.rs
++++ b/src-tauri/omniget-core/src/core/ytdlp/binaries.rs
+@@ -20,6 +20,31 @@
+         }
+     }
+ 
++    if crate::core::dependencies::prefer_system_tools() {
++        if let Some(custom) = crate::core::binary_overrides::get("yt-dlp") {
++            return Some(custom);
++        }
++        let bin_name_owned = bin_name.to_string();
++        let found = crate::core::blocking::spawn_blocking(move || {
++            crate::core::process::std_command(&bin_name_owned)
++                .arg("--version")
++                .stdout(Stdio::null())
++                .stderr(Stdio::null())
++                .status()
++                .ok()
++                .filter(|s| s.success())
++        })
++        .await
++        .ok()
++        .flatten();
++        if found.is_some() {
++            let abs = resolve_absolute_path(bin_name);
++            tracing::debug!("[perf] find_ytdlp took {:?}", _timer_start.elapsed());
++            return Some(abs);
++        }
++        return None;
++    }
++
+     if let Some(picked) = select_managed_ytdlp(true).await {
+         tracing::debug!("[perf] find_ytdlp took {:?}", _timer_start.elapsed());
+         return Some(picked);
+@@ -327,7 +352,9 @@
+ pub(super) static ZIPAPP_DOWNLOAD_STARTED: AtomicBool = AtomicBool::new(false);
+ 
+ pub(super) async fn spawn_zipapp_download_if_missing() {
+-    if crate::core::dependencies::is_flatpak() {
++    if crate::core::dependencies::is_flatpak()
++        || crate::core::dependencies::prefer_system_tools()
++    {
+         return;
+     }
+     let Some(zip) = managed_ytdlp_zipapp_path() else {
+@@ -402,7 +429,10 @@
+ pub(super) static ONEDIR_INSTALL_STARTED: AtomicBool = AtomicBool::new(false);
+ 
+ pub(super) fn spawn_onedir_install_if_missing() {
+-    if crate::core::dependencies::is_flatpak() || crate::core::dependencies::worker_mode() {
++    if crate::core::dependencies::is_flatpak()
++        || crate::core::dependencies::prefer_system_tools()
++        || crate::core::dependencies::worker_mode()
++    {
+         return;
+     }
+     let Some(dir) = managed_ytdlp_onedir_dir() else {
+@@ -455,6 +485,16 @@
+     }
+     let _timer_start = std::time::Instant::now();
+ 
++    if crate::core::dependencies::prefer_system_tools() {
++        if let Some(path) = find_ytdlp_cached().await {
++            tracing::debug!("[perf] ensure_ytdlp took {:?}", _timer_start.elapsed());
++            return Ok(path);
++        }
++        return Err(anyhow!(
++            "yt-dlp not found; install the system yt-dlp package"
++        ));
++    }
++
+     if !crate::core::dependencies::is_flatpak() {
+         if let Some(dir) = managed_ytdlp_onedir_dir() {
+             if !crate::core::dependencies::ytdlp_onedir::is_complete(&dir) {
+@@ -621,7 +661,10 @@
+ 
+ pub async fn install_ytdlp() -> anyhow::Result<PathBuf> {
+     use crate::core::dependencies;
+-    if dependencies::worker_mode() || dependencies::is_flatpak() {
++    if dependencies::worker_mode()
++        || dependencies::is_flatpak()
++        || dependencies::prefer_system_tools()
++    {
+         return ensure_ytdlp().await;
+     }
+     if let Some(custom) = crate::core::binary_overrides::get("yt-dlp") {
+@@ -647,9 +690,11 @@
+     if crate::core::dependencies::worker_mode() {
+         anyhow::bail!("Cannot update a worker-pinned yt-dlp");
+     }
+-    if crate::core::dependencies::is_flatpak() {
++    if crate::core::dependencies::is_flatpak()
++        || crate::core::dependencies::prefer_system_tools()
++    {
+         return Err(anyhow!(
+-            "yt-dlp is provided by the Flatpak runtime and cannot be updated from inside the app"
++            "yt-dlp is provided by the system package manager and cannot be updated from inside the app"
+         ));
+     }
+     if managed_ytdlp_onedir_exe().is_some() {
+--- a/src-tauri/omniget-core/src/core/ytdlp/mod.rs
++++ b/src-tauri/omniget-core/src/core/ytdlp/mod.rs
+@@ -1248,6 +1248,9 @@
+ }
+ 
+ pub async fn check_ytdlp_update_detailed(ytdlp: &Path) -> anyhow::Result<UpdateCheck> {
++    if crate::core::dependencies::prefer_system_tools() {
++        return Ok(UpdateCheck::AlreadyChecked);
++    }
+     if YTDLP_UPDATE_CHECKED.load(Ordering::Relaxed) {
+         return Ok(UpdateCheck::AlreadyChecked);
+     }

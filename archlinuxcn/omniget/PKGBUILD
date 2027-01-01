@@ -1,0 +1,123 @@
+# Maintainer: nlsdt <nlsdt@archlinuxcn.org>
+
+pkgname=omniget
+pkgver=1.0.6
+pkgrel=1
+pkgdesc="Desktop downloader and local MCP server for coding agents"
+arch=('x86_64')
+url="https://github.com/tonhowtf/omniget"
+options=('!lto')
+license=('GPL-3.0-only')
+depends=(
+	'gtk3'
+	'webkit2gtk-4.1'
+	'libayatana-appindicator'
+	'libgcc'
+	'hicolor-icon-theme'
+	'xdg-utils'
+	'sqlite'
+	'xz'
+	'zstd'
+	'yt-dlp'
+	'ffmpeg'
+	'deno'
+)
+makedepends=(
+	'clang'
+	'git'
+	'nodejs'
+	'npm'
+	'rust'
+)
+optdepends=(
+	'aria2: multi-connection downloads'
+	'gallery-dl: image and gallery downloads'
+	'polkit: run system cleanup tasks that need administrator rights'
+)
+source=(
+	"${pkgname}-${pkgver}.tar.gz::${url}/archive/v${pkgver}.tar.gz"
+	'0001-disable-updater.patch'
+	'0002-prefer-system-tools.patch'
+	'0003-use-system-libs.patch'
+)
+sha256sums=(
+	'381c641f792e94dae99ec6b38897f78b124d9bf24f1bbe8dcb1286e633883027'
+	'41d0ac5b58dce0f5db3053f70f281b2b167a4aabde48f0683107d1a2a279c928'
+	'2bf2360f5fe954649f543a0b71f852031c153b95304a4c3c650e0c2f0612b7ed'
+	'678ca8c4d5de7d9d3f9545d5fa222c44d1f4064b045ad9c89585a30a532b45a8'
+)
+
+prepare() {
+	cd "${pkgname}-${pkgver}"
+
+	patch -Np1 -i "${srcdir}/0001-disable-updater.patch"
+	patch -Np1 -i "${srcdir}/0002-prefer-system-tools.patch"
+	patch -Np1 -i "${srcdir}/0003-use-system-libs.patch"
+
+	export npm_config_cache="${srcdir}/npm-cache"
+	npm ci --ignore-scripts --no-audit --no-fund --legacy-peer-deps
+	node browser-extension/sync.mjs
+
+	cargo fetch --manifest-path src-tauri/Cargo.toml \
+		--target "$(rustc -vV | sed -n 's/host: //p')"
+}
+
+build() {
+	cd "${pkgname}-${pkgver}"
+
+	npm run build
+
+	local _comment
+	_comment=$(node -p "require('./src-tauri/tauri.conf.json').bundle.shortDescription")
+	_comment=${_comment//&/\\&}
+	_comment=${_comment//|/\\|}
+	sed -e '/{{#if/d' -e '/{{\/if}}/d' \
+		-e "s|{{comment}}|${_comment}|" \
+		-e 's|{{exec}}|omniget|g' \
+		-e 's|{{icon}}|omniget|g' \
+		-e 's|{{mime_type}}|application/x-bittorrent;x-scheme-handler/omniget|' \
+		-e 's|^Exec=omniget$|Exec=omniget %u|' \
+		src-tauri/desktop.template > "${srcdir}/omniget.desktop"
+	! grep -q '{{' "${srcdir}/omniget.desktop"
+
+	cargo build --release --frozen --manifest-path src-tauri/Cargo.toml \
+		--workspace \
+		--bin omniget \
+		--bin omniget-worker \
+		--bin omniget-elevate \
+		--bin omniget-hook-shim
+}
+
+package() {
+	cd "${pkgname}-${pkgver}"
+
+	install -Dm755 src-tauri/target/release/omniget "${pkgdir}/usr/bin/omniget"
+	install -Dm755 src-tauri/target/release/omniget-worker "${pkgdir}/usr/bin/omniget-worker"
+	install -Dm755 src-tauri/target/release/omniget-elevate "${pkgdir}/usr/bin/omniget-elevate"
+	install -Dm755 src-tauri/target/release/omniget-hook-shim "${pkgdir}/usr/bin/omniget-hook"
+
+	install -d "${pkgdir}/usr/lib/omniget/browser-extension/chrome"
+	local _res
+	for _res in manifest.json _locales icons pages popup src; do
+		cp -a "browser-extension/chrome/${_res}" \
+			"${pkgdir}/usr/lib/omniget/browser-extension/chrome/"
+	done
+	cp -a browser-extension/firefox \
+		"${pkgdir}/usr/lib/omniget/browser-extension/"
+	chmod -R u=rwX,go=rX "${pkgdir}/usr/lib/omniget/browser-extension"
+
+	install -Dm644 "${srcdir}/omniget.desktop" \
+		"${pkgdir}/usr/share/applications/omniget.desktop"
+	install -Dm644 src-tauri/linux/wtf.tonho.omniget.washmybelly.policy \
+		"${pkgdir}/usr/share/polkit-1/actions/wtf.tonho.omniget.washmybelly.policy"
+
+	local _size
+	for _size in 32 64 128; do
+		install -Dm644 "src-tauri/icons/${_size}x${_size}.png" \
+			"${pkgdir}/usr/share/icons/hicolor/${_size}x${_size}/apps/omniget.png"
+	done
+	install -Dm644 src-tauri/icons/128x128@2x.png \
+		"${pkgdir}/usr/share/icons/hicolor/256x256/apps/omniget.png"
+	install -Dm644 src-tauri/icons/icon.png \
+		"${pkgdir}/usr/share/icons/hicolor/512x512/apps/omniget.png"
+}
