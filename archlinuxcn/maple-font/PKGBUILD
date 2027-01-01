@@ -10,6 +10,101 @@ arch=("any")
 license=("OFL-1.1")
 makedepends=("unzip")
 
+_profiles=(MapleMono MapleMonoNL MapleMonoNormal MapleMonoNormalNL)
+_default_formats=(VF TTF TTF-AutoHint OTF Woff2 NF NF-unhinted NF-VF NFMono-unhinted NFPropo-unhinted)
+_cn_default=(NF-CN NF-CN-unhinted NF-CN-VF)
+_compact_formats=(VF TTF TTF-AutoHint OTF Woff2 NF NF-unhinted)
+_cn_compact=(NF-CN-unhinted)
+
+_variant=()
+for _profile in "${_profiles[@]}"; do
+  for _format in "${_default_formats[@]}" "${_cn_default[@]}"; do
+    _variant+=("${_profile}-${_format}")
+  done
+  for _width in NR SL; do
+    for _format in "${_compact_formats[@]}" "${_cn_compact[@]}"; do
+      _variant+=("${_profile}${_width}-${_format}")
+    done
+  done
+done
+
+declare -A _family_map=(
+  [MapleMono]="maple-mono"
+  [MapleMonoNL]="maple-mono-nl"
+  [MapleMonoNormal]="maple-mono-normal"
+  [MapleMonoNormalNL]="maple-mono-normal-nl"
+  [MapleMonoNR]="maple-mono-nr"
+  [MapleMonoNLNR]="maple-mono-nl-nr"
+  [MapleMonoNormalNR]="maple-mono-normal-nr"
+  [MapleMonoNormalNLNR]="maple-mono-normal-nl-nr"
+  [MapleMonoSL]="maple-mono-sl"
+  [MapleMonoNLSL]="maple-mono-nl-sl"
+  [MapleMonoNormalSL]="maple-mono-normal-sl"
+  [MapleMonoNormalNLSL]="maple-mono-normal-nl-sl"
+)
+declare -A _format_map=(
+  [VF]="ttf variable"
+  [TTF]="ttf "
+  [TTF-AutoHint]="ttf autohint"
+  [OTF]="otf "
+  [Woff2]="woff2 "
+  [NF]="ttf nf"
+  [NF-unhinted]="ttf nf-unhinted"
+  [NF-VF]="ttf nf-variable"
+  [NFMono-unhinted]="ttf nfm-unhinted"
+  [NFPropo-unhinted]="ttf nfp-unhinted"
+  [NF-CN]="ttf nf-cn"
+  [NF-CN-unhinted]="ttf nf-cn-unhinted"
+  [NF-CN-VF]="ttf nf-cn-variable"
+)
+
+declare -A _replaces_map=(
+  [MapleMono-VF]="ttf-maplemono-variable"
+  [MapleMono-TTF]="ttf-maplemono ttf-maple"
+  [MapleMono-OTF]="otf-maplemono otf-maple"
+  [MapleMono-Woff2]="woff2-maplemono woff2-maple"
+  [MapleMono-NF]="ttf-maplemono-nf ttf-maple-nerd"
+  [MapleMono-NF-unhinted]="ttf-maplemono-nf-unhinted"
+  [MapleMono-NF-CN]="ttf-maplemono-cn ttf-maplemono-nf-cn ttf-maple-sc-nerd"
+  [MapleMono-NF-CN-unhinted]="ttf-maplemono-cn-unhinted ttf-maplemono-nf-cn-unhinted"
+  [MapleMonoNL-VF]="ttf-maplemononl-variable"
+  [MapleMonoNL-TTF]="ttf-maplemononl ttf-maple-autohint"
+  [MapleMonoNL-OTF]="otf-maplemononl"
+  [MapleMonoNL-Woff2]="woff2-maplemononl"
+  [MapleMonoNL-NF]="ttf-maplemononl-nf"
+  [MapleMonoNL-NF-unhinted]="ttf-maplemononl-nf-unhinted"
+  [MapleMonoNL-NF-CN]="ttf-maplemononl-cn ttf-maplemononl-nf-cn"
+  [MapleMonoNL-NF-CN-unhinted]="ttf-maplemononl-cn-unhinted ttf-maplemononl-nf-cn-unhinted"
+  [MapleMonoNormal-VF]="ttf-maplemononormal-variable"
+  [MapleMonoNormal-TTF]="ttf-maplemononormal"
+  [MapleMonoNormal-OTF]="otf-maplemononormal"
+  [MapleMonoNormal-Woff2]="woff2-maplemononormal"
+  [MapleMonoNormal-NF]="ttf-maplemononormal-nf"
+  [MapleMonoNormal-NF-unhinted]="ttf-maplemononormal-nf-unhinted"
+  [MapleMonoNormal-NF-CN]="ttf-maplemononormal-cn ttf-maplemononormal-nf-cn"
+  [MapleMonoNormal-NF-CN-unhinted]="ttf-maplemononormal-cn-unhinted ttf-maplemononormal-nf-cn-unhinted"
+  [MapleMonoNormalNL-VF]="ttf-maplemononormalnl-variable"
+  [MapleMonoNormalNL-TTF]="ttf-maplemononormalnl"
+  [MapleMonoNormalNL-OTF]="otf-maplemononormalnl"
+  [MapleMonoNormalNL-Woff2]="woff2-maplemononormalnl"
+  [MapleMonoNormalNL-NF]="ttf-maplemononormalnl-nf"
+  [MapleMonoNormalNL-NF-unhinted]="ttf-maplemononormalnl-nf-unhinted"
+  [MapleMonoNormalNL-NF-CN]="ttf-maplemononormalnl-cn ttf-maplemononormalnl-nf-cn"
+  [MapleMonoNormalNL-NF-CN-unhinted]="ttf-maplemononormalnl-cn-unhinted ttf-maplemononormalnl-nf-cn-unhinted"
+)
+
+declare -A _feature_labels=(
+  [Normal]="使用normal预设"
+  [NL]="无连字"
+  [NR]="narrow字宽"
+  [SL]="slim字宽"
+  [CN]="含中文"
+  [AutoHint]="自动微调"
+  [unhinted]="无微调"
+  [-VF]="可变"
+)
+_feature_order=(Normal NL NR SL CN AutoHint unhinted -VF)
+
 pkgname=()
 source=()
 noextract=()
@@ -53,96 +148,53 @@ sha256sums=('d41cb72721e99cfe4fbd1a7b0f182a013457de46aa612018f924dd024699d3b9'
             '5db24a284d2d04e527a775a47d418169eb1d1165818ff54659534bc06b7d61e7'
             'fa7423c5377a587d2008209431ae16afaa49cee7dd75ca70c6c7f8632ca484b9'
             '6fd6c8668657d4b55f108a115e59fa7a081757f29f599ebfc30a8558b85725bf')
-_variant=("MapleMono-CN-unhinted"
-          "MapleMono-CN"
-          "MapleMono-NF-CN-unhinted"
-          "MapleMono-NF-CN"
-          "MapleMono-NF-unhinted"
-          "MapleMono-NF"
-          "MapleMono-OTF"
-          "MapleMono-TTF"
-          "MapleMono-Variable"
-          "MapleMono-Woff2"
-          "MapleMonoNL-CN-unhinted"
-          "MapleMonoNL-CN"
-          "MapleMonoNL-NF-CN-unhinted"
-          "MapleMonoNL-NF-CN"
-          "MapleMonoNL-NF-unhinted"
-          "MapleMonoNL-NF"
-          "MapleMonoNL-OTF"
-          "MapleMonoNL-TTF"
-          "MapleMonoNL-Variable"
-          "MapleMonoNL-Woff2"
-          "MapleMonoNormal-CN-unhinted"
-          "MapleMonoNormal-CN"
-          "MapleMonoNormal-NF-CN-unhinted"
-          "MapleMonoNormal-NF-CN"
-          "MapleMonoNormal-NF-unhinted"
-          "MapleMonoNormal-NF"
-          "MapleMonoNormal-OTF"
-          "MapleMonoNormal-TTF"
-          "MapleMonoNormal-Variable"
-          "MapleMonoNormal-Woff2"
-          "MapleMonoNormalNL-CN-unhinted"
-          "MapleMonoNormalNL-CN"
-          "MapleMonoNormalNL-NF-CN-unhinted"
-          "MapleMonoNormalNL-NF-CN"
-          "MapleMonoNormalNL-NF-unhinted"
-          "MapleMonoNormalNL-NF"
-          "MapleMonoNormalNL-OTF"
-          "MapleMonoNormalNL-TTF"
-          "MapleMonoNormalNL-Variable"
-          "MapleMonoNormalNL-Woff2")
+
+declare -A _variant_set=()
+for _var in "${_variant[@]}"; do
+  _variant_set["${_var}"]=1
+done
 
 for _var in "${_variant[@]}"; do
   _filename="${_var}.zip"
-  noextract+=("${_filename}")
-  source+=("${url}/releases/download/v${pkgver}/${_filename}")
+  _local_file="v${pkgver}-${_filename}"
+  noextract+=("${_local_file}")
+  source+=("${_local_file}::${url}/releases/download/v${pkgver}/${_filename}")
 
-  if [[ "${_var}" == *"OTF"* ]]; then
-    _pkgname="otf-${_var//-OTF/}"
-  elif [[ "${_var}" == *"Woff2"* ]]; then
-    _pkgname="woff2-${_var//-Woff2/}"
-  else
-    _pkgname="ttf-${_var//-TTF/}"
+  _profile="${_var%%-*}"
+  _format="${_var#*-}"
+  read -r _prefix _suffix <<<"${_format_map[${_format}]}"
+  _pkgname="${_prefix}-${_family_map[${_profile}]}"
+  if [[ -n "${_suffix}" ]]; then
+    _pkgname+="-${_suffix}"
   fi
-  _pkgname=${_pkgname,,}
   pkgname+=("${_pkgname}")
 
-  if [[ "${_var}" == "MapleMono-TTF" ]]; then
-    _replaces="ttf-maple"
-  elif [[ "${_var}" == "MapleMonoNL-TTF" ]]; then
-    _replaces="ttf-maple-autohint"
-  elif [[ "${_var}" == "MapleMono-OTF" ]]; then
-    _replaces="otf-maple"
-  elif [[ "${_var}" == "MapleMono-Woff2" ]]; then
-    _replaces="woff2-maple"
-  elif [[ "${_var}" == "MapleMono-NF" ]]; then
-    _replaces="ttf-maple-nerd"
-  elif [[ "${_var}" == "MapleMono-NF-CN" ]]; then
-    _replaces="ttf-maple-sc-nerd"
-  else
-    _replaces=""
-  fi
+  _replaces="${_replaces_map[${_var}]:-}"
 
   _features=()
-  if [[ "${_var}" == *"Normal"* ]]; then _features+=("使用normal预设"); fi
-  if [[ "${_var}" == *"NL"* ]]; then _features+=("无连字"); fi
-  if [[ "${_var}" == *"NF"* ]]; then _features+=("内嵌Nerd-Font"); fi
-  if [[ "${_var}" == *"CN"* ]]; then _features+=("含中文"); fi
-  if [[ "${_var}" == *"unhinted"* ]]; then _features+=("无微调"); fi
-  if [[ "${_var}" == *"Variable"* ]]; then _features+=("可变"); fi
+  case "${_var}" in
+    *"NFMono"*) _features+=("固定宽度Nerd-Font图标") ;;
+    *"NFPropo"*) _features+=("比例宽度Nerd-Font图标") ;;
+    *"NF"*) _features+=("内嵌Nerd-Font") ;;
+  esac
+  for _key in "${_feature_order[@]}"; do
+    if [[ "${_var}" == *"${_key}"* ]]; then
+      _features+=("${_feature_labels[$_key]}")
+    fi
+  done
 
+  _pkg_desc="${pkgdesc}"
   if (( ${#_features[@]} > 0 )); then
-    old_ifs="$IFS"
-    IFS='，'
-    _pkg_desc="${pkgdesc//。/}（${_features[*]}版本）"
-    IFS=${old_ifs}
+    _features_str="${_features[0]}"
+    for _feature in "${_features[@]:1}"; do
+      _features_str+="，${_feature}"
+    done
+    _pkg_desc="${pkgdesc//。/}（${_features_str}版本）"
   fi
 
   _conflicts=""
-  if [[ "${_pkgname}" == *"-unhinted" ]]; then
-    _conflicts="${_pkgname//-unhinted/}"
+  if [[ "${_var}" == *"-unhinted" ]] && [[ -n "${_variant_set[${_var%-unhinted}]:-}" ]]; then
+    _conflicts="${_pkgname%-unhinted}"
   fi
 
   eval "package_${_pkgname}() {
@@ -150,19 +202,21 @@ for _var in "${_variant[@]}"; do
   conflicts=(${_conflicts})
   pkgdesc='${_pkg_desc}'
 
-  _package '${_pkgname}' '${_filename}'
+  _package '${_pkgname}' '${_local_file}'
 }"
 done
 
 _package() {
   local _pkg_name=$1
-  local _filename=$2
+  local _local_file=$2
 
-  unzip "${_filename}" -d "${_pkg_name}"
+  unzip "${_local_file}" -d "${_pkg_name}"
 
   install -d "${pkgdir}/usr/share/fonts/maple"
   install -Dm644 -t "${pkgdir}/usr/share/fonts/maple" "${_pkg_name}"/Maple*
 
   install -d "${pkgdir}/usr/share/licenses/${_pkg_name}"
   install -Dm644 -t "${pkgdir}/usr/share/licenses/${_pkg_name}" "${_pkg_name}"/LICENSE.txt
+
+  rm -rf "${_pkg_name}"
 }
