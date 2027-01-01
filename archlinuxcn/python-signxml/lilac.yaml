@@ -4,6 +4,9 @@ maintainers:
 
 build_prefix: extra-x86_64
 
+repo_depends:
+  - python-tsp-client
+
 pre_build_script: aur_pre_build(maintainers=['lapsus'])
 
 post_build: aur_post_build
