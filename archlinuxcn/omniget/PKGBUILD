@@ -2,7 +2,7 @@
 
 pkgname=omniget
 pkgver=1.0.6
-pkgrel=1
+pkgrel=2
 pkgdesc="Desktop downloader and local MCP server for coding agents"
 arch=('x86_64')
 url="https://github.com/tonhowtf/omniget"
@@ -40,12 +40,10 @@ source=(
 	'0002-prefer-system-tools.patch'
 	'0003-use-system-libs.patch'
 )
-sha256sums=(
-	'381c641f792e94dae99ec6b38897f78b124d9bf24f1bbe8dcb1286e633883027'
-	'41d0ac5b58dce0f5db3053f70f281b2b167a4aabde48f0683107d1a2a279c928'
-	'2bf2360f5fe954649f543a0b71f852031c153b95304a4c3c650e0c2f0612b7ed'
-	'678ca8c4d5de7d9d3f9545d5fa222c44d1f4064b045ad9c89585a30a532b45a8'
-)
+sha256sums=('381c641f792e94dae99ec6b38897f78b124d9bf24f1bbe8dcb1286e633883027'
+            '41d0ac5b58dce0f5db3053f70f281b2b167a4aabde48f0683107d1a2a279c928'
+            '2bf2360f5fe954649f543a0b71f852031c153b95304a4c3c650e0c2f0612b7ed'
+            '678ca8c4d5de7d9d3f9545d5fa222c44d1f4064b045ad9c89585a30a532b45a8')
 
 prepare() {
 	cd "${pkgname}-${pkgver}"
