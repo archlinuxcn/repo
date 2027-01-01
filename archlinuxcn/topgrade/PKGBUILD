@@ -2,7 +2,7 @@
 # Co-Maintainer: Thomas Schoenauer <t.schoenauer@hgs-wt.at>
 # Contributor: Roey Darwish Dror <roey.ghost@gmail.com>
 pkgname=topgrade
-pkgver=18.0.0
+pkgver=18.1.1
 pkgrel=1
 pkgdesc="Upgrade all the things"
 arch=('x86_64' 'aarch64')
@@ -11,7 +11,7 @@ license=('GPL-3.0-or-later')
 depends=('libgcc')
 makedepends=('cargo')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/topgrade-rs/topgrade/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('402d297a44b72b7d55e095df159386ece843751ff60168e141d839679c1de11e')
+sha256sums=('b0837ee1053b3733a78d65036dd3ebd0745054b90c8a1322544459d180410a34')
 
 prepare() {
   cd "$pkgname-$pkgver"
