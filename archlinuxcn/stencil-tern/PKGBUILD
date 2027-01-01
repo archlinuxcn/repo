@@ -3,7 +3,7 @@
 pkgname=stencil-tern
 _pkgname=tern
 _appid=so.stencil.tern
-pkgver=1.0.7
+pkgver=1.0.8
 pkgrel=1
 pkgdesc="Native terminal workspace whose sessions outlive the window"
 arch=('x86_64' 'aarch64')
@@ -45,7 +45,7 @@ makedepends=(
   'rustup'
 )
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('5a9de9bfdd030d71156c72a69ca1afe0194098f463360050502ae00dc97febee')
+sha256sums=('95c714e16aca276b97519b7c05cdfd370a38a8cb48cf8fd736a7c74cce9e16de')
 
 _setup_rust() {
   export RUSTUP_TOOLCHAIN
