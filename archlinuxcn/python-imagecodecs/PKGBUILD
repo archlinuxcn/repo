@@ -2,8 +2,8 @@
 
 _name=imagecodecs
 pkgname=python-imagecodecs
-pkgver=2026.11.11
-pkgrel=2
+pkgver=2027.1.1
+pkgrel=1
 pkgdesc='Image transformation, compression, and decompression codecs'
 arch=('x86_64')
 url='https://github.com/cgohlke/imagecodecs'
@@ -54,7 +54,7 @@ makedepends=(
 source=("${_name}-${pkgver}.tar.gz::https://github.com/cgohlke/imagecodecs/archive/v${pkgver}.tar.gz"
         imagecodecs_distributor_setup.py
 )
-sha256sums=('c6eac78c57aa1952bf4e73fd4927c162e863e0e7b6f3675e61adbd0e59a90bb2'
+sha256sums=('c1c3ba3ffc11dc41bb6aa7043250ea088818b058e231a540dbd757fa4fd45e1a'
             '4b3777ca76f8f200843591d7698dd5a77a747d53b6a84fb8aa10071df65c793b')
 
 build() {
