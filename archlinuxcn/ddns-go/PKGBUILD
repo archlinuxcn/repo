@@ -1,14 +1,12 @@
 # Maintainer: devome <evinedeng@hotmail.com>
 
 pkgname="ddns-go"
-pkgver=7.0.9
-pkgrel=2
+pkgver=7.0.10
+pkgrel=1
 pkgdesc="A simple, easy-to-use ddns service"
-license=('MIT')
+license=("MIT")
 arch=('i686' 'pentium4' 'x86_64' 'arm' 'armv7h' 'armv6h' 'aarch64' 'riscv64')
 url="https://github.com/jeessy2/${pkgname}"
-provides=("${pkgname}")
-conflicts=("${pkgname}")
 backup=("etc/${pkgname}/${pkgname}.env")
 install="${pkgname}.install"
 license=("MIT")
@@ -19,7 +17,7 @@ source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz
         "${pkgname}.user.service"
         "${pkgname}.sysusers"
         "${pkgname}.tmpfiles")
-sha256sums=('5c67ee52ec0bfc4b93e806f06e294bbba5dde301fa279c0b2cea1c9ac2dfaa4d'
+sha256sums=('ddc0a55fcb99dc288734b62e1aa2e1ce0360a1b713878eead118d7b2e3ccb906'
             '588c80f2100b80978552b8160180724452ac99e1e95cd965ef1cb3c0c1a20d61'
             '27bbe2296c4977666ffbe0901e315f1c80cb0b3d0ae0ea39c535456801f389bf'
             '0ed4b5d476ec49a896dc30aafba488d0717a9c8c97f6f71096f1926ffc84a5b4'
