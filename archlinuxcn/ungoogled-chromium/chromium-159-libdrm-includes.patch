@@ -1,0 +1,22 @@
+--- a/gpu/command_buffer/service/gl_utils.cc
++++ b/gpu/command_buffer/service/gl_utils.cc
+@@ -32,7 +32,7 @@
+ #endif
+ 
+ #if BUILDFLAG(IS_LINUX)
+-#include "third_party/libdrm/src/include/drm/drm_fourcc.h"
++#include <libdrm/drm_fourcc.h>
+ #include "ui/gl/gl_display.h"
+ #include "ui/gl/gl_surface_egl.h"
+ #endif
+--- a/gpu/command_buffer/service/raster_decoder.cc
++++ b/gpu/command_buffer/service/raster_decoder.cc
+@@ -121,7 +121,7 @@
+ #endif                                    // BUILDFLAG(IS_CHROMEOS)
+ 
+ #if BUILDFLAG(IS_LINUX)
+-#include "third_party/libdrm/src/include/drm/drm_fourcc.h"
++#include <libdrm/drm_fourcc.h>
+ #endif
+ 
+ // Local versions of the SET_GL_ERROR macros
