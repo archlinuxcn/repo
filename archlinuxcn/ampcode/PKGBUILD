@@ -1,7 +1,7 @@
 # Maintainer: Yuzu <aur at vitayuzu dot day>
 
 pkgname=ampcode
-pkgver=0.0.1798819236_ga1af33
+pkgver=0.0.1798848059_g649233
 pkgrel=1
 pkgdesc="The frontier coding agent."
 arch=('x86_64')
@@ -14,7 +14,7 @@ options=("!strip")
 _upstream_ver=${pkgver/_/-}
 _archive="cli-linux-x64-${_upstream_ver}.tgz"
 source=("${_archive}::https://registry.npmjs.org/@ampcode/cli-linux-x64/-/${_archive}")
-sha512sums=('89c151f605d10b6576f91e96dd02c935164eae4474946690d998aad74291a7ae02dcd2c32abf9090fd710afc3a18f9d799d07b1aa515ab7d331b991f55d292c3')
+sha512sums=('a3b10780883abb580f0b1143abd8849e3e2e515e8a8512ed70c186ba77c9df0a7c932dcf50c010dc71157cfc28dda405f7ca71c0bc1a16e93d1443e9a8cfc45a')
 
 package() {
     install -Dm755 "${srcdir}/package/amp" \
