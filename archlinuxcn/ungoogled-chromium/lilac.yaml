@@ -3,7 +3,13 @@ maintainers:
 
 build_prefix: extra-x86_64
 
-pre_build_script: aur_pre_build(maintainers=['JstKddng', 'networkException'])
+pre_build_script: |
+  aur_pre_build(maintainers=['JstKddng', 'networkException'])
+  for line in edit_file('PKGBUILD'):
+    print(line.replace(
+      '14785ef091598166f20dcd3b787f0e945929db56150010febecc5c7fdf5349c6',
+      '393c87b5e5d2d7c4a4ee6c2f69bdb744ae4b08c5edce2b66c206028010f1eff7'
+    ))
 
 post_build: aur_post_build
 
