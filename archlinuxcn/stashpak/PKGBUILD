@@ -1,7 +1,7 @@
 # Maintainer: Kimiblock Moe
 
 pkgname=stashpak
-pkgver=0.8.0
+pkgver=0.8.1
 pkgrel=1
 pkgdesc="Build Portable packages with ease."
 arch=("x86_64")
@@ -14,7 +14,7 @@ optdepends=(
 makedepends=('go' 'git')
 backup=()
 source=("source::git+https://github.com/Kimiblock/stashpak.git#tag=${pkgver}")
-sha256sums=('305c87308f604be8f86b9bb1c9db00bf56433510ec459fde1e866e20907e1e86')
+sha256sums=('f705c53da0f7368c855f99e21a231ebc829f321454a1d921d66b3cc0419ca11b')
 
 function prepare() {
 	cd source
