@@ -1,0 +1,19 @@
+# Grants members of the "kvm" group read/write access to USB device nodes
+# under /dev/bus/usb/, so QEMU (KEMU) can pass USB devices through to a VM.
+#
+# The user running KEMU must be in the "kvm" group:
+#   sudo usermod -aG kvm "$USER"
+# then log in again (group membership only changes for new sessions).
+#
+# Apply/reload:
+#   sudo udevadm control --reload-rules
+#   sudo udevadm trigger --subsystem-match=usb
+#
+# SECURITY WARNING: This rule grants members of the "kvm" group access to
+# ALL USB devices, including keyboards, mice and storage devices. To limit
+# access to specific devices, comment out the generic rule below and use a
+# rule matching the vendor/product IDs, for example:
+#
+# SUBSYSTEM=="usb", ATTR{idVendor}=="0951", ATTR{idProduct}=="1666", MODE="0664", GROUP="kvm"
+
+SUBSYSTEM=="usb", MODE="0664", GROUP="kvm"

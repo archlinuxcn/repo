@@ -1,0 +1,11 @@
+maintainers:
+  - github: VConet
+    email: VConet <v-conet@outlook.com>
+
+pre_build_script: vcs_update()
+post_build: git_pkgbuild_commit
+
+update_on:
+  - source: gitlab
+    gitlab: marcon/kemu
+    host: invent.kde.org
