@@ -1,0 +1,92 @@
+# Maintainer: Dee.H.Y <dongfengweixiao at hotmail dot com>
+
+pkg_identifier="io.github.dongfengweixiao.calculator"
+_pkgname="calculator"
+pkgname="${pkg_identifier}"
+pkgver=1.0.2
+pkgrel=1
+pkgdesc="Implemented with Flutter, using Microsoft's calculation engine as the core."
+url="https://github.com/dongfengweixiao/calculator"
+license=('GPL-3.0-or-later')
+arch=('x86_64' 'aarch64')
+depends=(
+  'at-spi2-core'
+  'cairo'
+  'fontconfig'
+  'gdk-pixbuf2'
+  'glib2'
+  'glibc'
+  'gtk3'
+  'harfbuzz'
+  'libepoxy'
+  'libgcc'
+  'libstdc++'
+  'libx11'
+  'libxi'
+  'pango'
+  'wayland'
+  'zlib'
+)
+makedepends=(
+  'clang'
+  'cmake'
+  'fvm'
+  'git'
+  'lld'
+  'llvm'
+  'ninja'
+  'patchelf'
+  'rustup'
+)
+
+options=('!lto' '!strip' '!debug')
+
+_pkgsrc="$_pkgname-$pkgver"
+_pkgext="tar.gz"
+source=("$_pkgsrc.$_pkgext"::"$url/archive/refs/tags/v$pkgver.$_pkgext" "io.github.dongfengweixiao.calculator.desktop")
+sha256sums=('cbaecffdb8bb1441f44eea11d37da2383882527e2389cffc85fe5a4ec31e3ac7'
+            'c99258b18af737736f7afd60a474a7cd4a347255fe9c76ae6e87b3a0bddf841e')
+
+build() {
+  export FVM_CACHE_PATH="$SRCDEST/fvm-cache"
+
+  cd "$_pkgsrc"
+  fvm use stable
+
+  fvm flutter --disable-analytics
+  #fvm flutter pub upgrade --major-versions
+  fvm flutter --no-version-check pub get
+  fvm flutter clean && fvm flutter build linux --release
+}
+
+package() {
+  if [ $CARCH == "aarch64" ]; then
+    FLUTTER_ARCH=arm64
+  else
+    FLUTTER_ARCH=x64
+  fi
+
+  cd "$_pkgsrc/build/linux/$FLUTTER_ARCH/release/bundle"
+
+  install -Dm755 "$_pkgname" "$pkgdir/usr/lib/$pkg_identifier/$_pkgname"
+  cp --reflink=auto -r lib/ "$pkgdir/usr/lib/$pkg_identifier/"
+  cp --reflink=auto -r data/ "$pkgdir/usr/lib/$pkg_identifier/"
+
+  # runpath
+  patchelf --set-rpath '$ORIGIN/lib' "$pkgdir/usr/lib/$pkg_identifier/$_pkgname"
+  for i in "$pkgdir/usr/lib/$pkg_identifier/lib"/*.so; do
+    [ -z "$(patchelf --print-rpath "$i")" ] && continue
+    patchelf --set-rpath '$ORIGIN' "$i"
+  done
+
+  # symlink
+  install -dm755 "${pkgdir}/usr/bin"
+  ln -sfr "$pkgdir/usr/lib/$pkg_identifier/$_pkgname" "$pkgdir/usr/bin/${pkg_identifier}"
+
+  # icon
+  install -Dm644 "$srcdir/$_pkgsrc/assets/logo.png" \
+    "$pkgdir/usr/share/pixmaps/$pkg_identifier.png"
+
+  # .desktop file
+  install -Dm644 "$srcdir/$pkg_identifier.desktop" "${pkgdir}/usr/share/applications/$pkg_identifier.desktop"
+}
