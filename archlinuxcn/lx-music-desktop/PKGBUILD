@@ -2,7 +2,7 @@
 
 pkgname=lx-music-desktop
 _name="LX Music"
-pkgver=2.12.6
+pkgver=2.12.8
 pkgrel=1
 pkgdesc='一个基于 Electron 的音乐软件'
 arch=(x86_64)
@@ -12,7 +12,7 @@ _electron=electron44
 depends=("$_electron" 'bash')
 makedepends=('nodejs' 'npm' 'python' 'git')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-b2sums=('6a2a74418d1b4ef2dfaeb3f96f6e2c3a1ea4bd8e29d139c5a1cce51880e45b50c727954e8644281103b293f845283941a74df3499a0d28a1ca9f9baef3a3f37e')
+b2sums=('4c1b64d7afa89332d43b8a22672657f3f0e3e2008f9f0eb2014436c0c5d8e42de9e0138d2fc81b67e63d706563d059d0125c24f923118e31f083741d4852732a')
 
 prepare() {
     cat >"${pkgname}.desktop" <<EOD
