@@ -2,8 +2,8 @@
 
 pkgname=piliplus
 _srcname=PiliPlus
-pkgver=2.2.2pre3
-_tag=2.2.2-pre3
+pkgver=2.2.2
+_tag=2.2.2
 pkgrel=1
 pkgdesc="A third-party Bilibili client developed in Flutter"
 url="https://github.com/bggRGjQaUbCoE/${_srcname}"
@@ -13,7 +13,7 @@ depends=('gtk3' 'mpv' 'webkit2gtk-4.1')
 makedepends=('git' 'clang' 'cmake' 'ninja' 'fvm' 'patchelf')
 options=('!debug')
 source=("git+${url}.git#tag=${_tag}")
-sha256sums=('52251b8d79154cd605123e2fa5ba9dc0bc1969fdb6bf65315e4bca3140c9c71a')
+sha256sums=('0dfa13e3e949f5ca4344c63d0a259bb59d99b6f928506d2a8999efec869d3a98')
 
 prepare() {
 	cd "${_srcname}/"
