@@ -20,8 +20,8 @@ _unsupported_chromium_ver=0
 _system_clang=1
 # Check the CRUBIT_REVISION found in tools/rust/update_rust.py
 # and keep in sync with the chromium PKGBUILD
-_crubit_rev=d757594f6f7ac27c0cf9c8ea63d9136f8e1f77ae
-pkgrel=3
+_crubit_rev=6cdbd6b427cbaf539e32c84d8df42a4830981304
+pkgrel=4
 pkgdesc="Chromium Embedded Framework (CEF), simple framework for embedding Chromium-based browsers in other applications"
 arch=(aarch64 x86_64)
 url="https://chromiumembedded.github.io/cef"
@@ -97,7 +97,7 @@ source=(
 )
 sha256sums=('cf436ce96b24bbe60bd76c6812bd3e274459382aca82a17833d93c8632e2cf82'
             '599eebe345d0727fa15474d823b21808cd4c3e8182ec7380f07227c567471516'
-            'fa10e66c8078c2e02cf7e1df0810b7c7d77b89592cc27fca7a756cc4a5ba06cb'
+            'f2119ac50e75bde8591829e090f4b78b45361e92e799ab972a619ea27c7aa9ea'
             '11a96ffa21448ec4c63dd5c8d6795a1998d8e5cd5a689d91aea4d2bdd13fb06e'
             '4fc040a0656a0a524dd8ad090cd129fc5b6cb21adcc66be82080165789e8c13e'
             'b9e6339221efe03540ffb360c161d93604a1fc93a5a1c53e5e9849066f987d05'
@@ -273,6 +273,11 @@ prepare() {
 
     # To link to rust libraries we need to compile with prebuilt clang
     ./tools/clang/scripts/update.py
+  elif [[ $(clang -dumpversion) == 23.* ]]; then
+    # Clang 23 requires the earlier AllocToken pointer-split mode.
+    # https://github.com/llvm/llvm-project/pull/228492
+    sed -i 's/-falloc-token-mode=typefunchashpointersplit/-falloc-token-mode=typehashpointersplit/' \
+      build/config/sanitizers/BUILD.gn
   fi
 
   # Remove bundled libraries for which we will use the system copies; this
